@@ -12,12 +12,13 @@
   const ext = a => /^https?:/i.test(a.getAttribute('href') || '');
 
   /* Kategorilerin varsayılan vurgu renkleri: [koyu ton, açık ton]; yazının kendi --a/--b değeri varsa o kullanılır */
-  const PAL = {
+  /* Renkler site.js > colors içinden gelir; burada yalnızca yedek olarak durur */
+  const PAL = Object.assign({
     windows: ['#0067c0', '#00a4ef'], windowsos: ['#1f4e8c', '#3d8bd9'], html: ['#e44d26', '#f0a04b'], htmlaraclari: ['#c0392b', '#ff7e5f'],
     linux: ['#e95420', '#f39c12'], linuxos: ['#e95420', '#f39c12'], linuxgelismis: ['#8e3a12', '#d9822b'], batch: ['#1e8449', '#58d68d'],
     batchornek: ['#0e6655', '#1abc9c'], sistemaraclari: ['#5b3fa0', '#9b6bd9'], medya: ['#c2185b', '#ff6f91'], ofis: ['#1565c0', '#42a5f5'],
     guvenlik: ['#b71c1c', '#ef5350'], gelistirici: ['#283593', '#7986cb'], eklentiler: ['#00838f', '#4dd0e1'], araclar: ['#c2410c', '#fb923c']
-  };
+  }, (g.SITE && g.SITE.colors) || {});
   const SURF_DARK = '#2a2a2e', SURF_LIGHT = '#e7e4df';
 
   /* ---- Renk yardımcıları: vurgu rengini zemine göre okunaklı tona getirir (WCAG 4.5:1) ---- */

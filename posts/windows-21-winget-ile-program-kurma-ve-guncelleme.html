@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<!--kalip:head-->
+<title>winget ile program kurma, güncelleme ve kaldırma</title>
+<meta name="description" content="Windows Paket Yöneticisi (winget) ile programları tek komutla arama, kurma, toplu güncelleme, kaldırma ve program listesini yeni bilgisayara taşıma.">
+<meta name="kategori" content="windows">
+<meta name="tarih" content="2026-11-16 10:30">
+</head>
+<!--kalip:ust-->
+<main id="app">
+<article class="post">
+<div class="body">
+<p><b>winget</b> (Windows Paket Yöneticisi), Microsoft'un Windows 10 ve 11 için geliştirdiği komut satırı aracıdır. Programları sitelerde tek tek aramak, kurulum dosyası indirmek ve "İleri" düğmelerine basmak yerine tek bir komutla kurmayı ve hepsini birlikte güncellemeyi sağlar. Linux'taki <code>apt</code> veya <code>dnf</code> komutlarının Windows karşılığı gibi düşünülebilir.</p>
+<h2 id="b1">winget yüklü mü?</h2>
+<p>winget, Windows 11'de ve güncel Windows 10 sürümlerinde <b>Uygulama Yükleyicisi</b> (App Installer) paketinin parçası olarak hazır gelir. Kontrol etmek için Başlat menüsüne <b>Terminal</b> yazıp açın ve şu komutu çalıştırın:</p>
+<pre>winget --version</pre>
+<p>Bir sürüm numarası (ör. <code>v1.x.x</code>) görünüyorsa hazırsınız. Komut tanınmıyorsa Microsoft Store'dan <b>Uygulama Yükleyicisi</b> uygulamasını güncelleyin.</p>
+<h2 id="b2">Program arama</h2>
+<pre>winget search vlc</pre>
+<p>Çıktıda <b>Ad</b>, <b>Kimlik</b> (Id), <b>Sürüm</b> ve <b>Kaynak</b> sütunları görünür. Kurulumda en güvenli yol, adı değil <b>kimliği</b> kullanmaktır; çünkü benzer adlı birden fazla paket olabilir.</p>
+<table>
+<thead><tr><th>Kaynak</th><th>Anlamı</th></tr></thead>
+<tbody>
+<tr><td><code>winget</code></td><td>Topluluk tarafından hazırlanan, Microsoft'un denetimden geçirdiği açık depo. Paketler genellikle programın resmî kurulum dosyasını indirir.</td></tr>
+<tr><td><code>msstore</code></td><td>Microsoft Store uygulamaları.</td></tr>
+</tbody>
+</table>
+<h2 id="b3">Program kurma</h2>
+<pre>winget install --id VideoLAN.VLC -e
+winget install --id 7zip.7zip -e
+winget install --id Mozilla.Firefox -e</pre>
+<ul>
+<li><code>--id</code> ve <code>-e</code> (<code>--exact</code>) birlikte kullanılınca yalnızca kimliği tam eşleşen paket kurulur.</li>
+<li>İlk kullanımda kaynak sözleşmesini kabul etmeniz istenebilir; <b>Y</b> yazıp Enter'a basın.</li>
+<li>Bazı programlar kurulum sırasında yönetici izni ister ve ekranda Kullanıcı Hesabı Denetimi (UAC) penceresi açılır.</li>
+<li>Sessiz kurulum için <code>--silent</code>, belirli bir sürüm için <code>--version 1.2.3</code> eklenebilir.</li>
+</ul>
+<h2 id="b4">Programları güncelleme</h2>
+<pre>winget upgrade
+winget upgrade --id VideoLAN.VLC -e
+winget upgrade --all</pre>
+<p>İlk komut güncellemesi olan programları listeler, ikincisi tek bir programı, üçüncüsü hepsini günceller. winget, kendisiyle kurulmamış programları da (ör. elle kurduğunuz Chrome) tanıyıp güncelleyebilir.</p>
+<blockquote>Bir programın otomatik güncellenmesini istemiyorsanız <code>winget pin add --id Kimlik</code> komutuyla sürümünü sabitleyebilirsiniz. <code>winget pin list</code> sabitlenenleri gösterir, <code>winget pin remove</code> sabitlemeyi kaldırır.</blockquote>
+<h2 id="b5">Kaldırma ve listeleme</h2>
+<pre>winget list
+winget uninstall --id VideoLAN.VLC -e
+winget show --id VideoLAN.VLC</pre>
+<p><code>winget list</code> bilgisayarda kurulu tüm programları (winget ile kurulmamış olanlar dahil) listeler. <code>winget show</code> bir paketin yayıncısını, lisansını, resmî sitesini ve indirme adresini gösterir; kurmadan önce paketin doğru yayıncıya ait olduğunu bununla kontrol edebilirsiniz.</p>
+<h2 id="b6">Program listesini yeni bilgisayara taşıma</h2>
+<p>Format sonrası tüm programları yeniden kurmak için kurulu listeyi bir dosyaya aktarıp yeni sistemde içe aktarabilirsiniz:</p>
+<pre>:: Eski bilgisayarda
+winget export -o programlar.json
+
+:: Yeni bilgisayarda
+winget import -i programlar.json --accept-package-agreements --accept-source-agreements</pre>
+<p>Dışa aktarma yalnızca winget deposunda bulunan programları içerir. Dosyayı açıp istemediğiniz satırları silebilirsiniz.</p>
+<h2 id="b7">Toplu kurulum betiği</h2>
+<p>Sık kullandığınız programları bir <code>.bat</code> dosyasına yazarak yeni kurulumlarda tek tıkla kurabilirsiniz:</p>
+<pre>@echo off
+echo Programlar kuruluyor...
+for %%P in (7zip.7zip VideoLAN.VLC Mozilla.Firefox Notepad++.Notepad++) do (
+  winget install --id %%P -e --silent --accept-package-agreements --accept-source-agreements
+)
+echo Bitti.
+pause</pre>
+<h2 id="b8">Güvenlik notları</h2>
+<ul>
+<li>winget deposundaki paketler otomatik ve elle denetlenir, ancak depo topluluk katkısıyla oluşur. Kurmadan önce <code>winget show</code> ile yayıncıyı ve indirme adresini kontrol etmek iyi bir alışkanlıktır.</li>
+<li>Paket kimliklerini her zaman <code>winget search</code> çıktısından alın; internette gördüğünüz komutları körü körüne kopyalamayın.</li>
+<li>Ücretli programların winget ile kurulması lisans gerektirmediği anlamına gelmez; lisans koşulları geçerliliğini korur.</li>
+</ul>
+<p>Komutların PowerShell ve Linux karşılıklarını <a href="arac-24-komut-karsiliklari-rehberi.html">Komut Karşılıkları Rehberi</a>'nde bulabilirsiniz.</p>
+</div>
+</article>
+</main>
+<!--kalip:alt-->
+</body>
+</html>

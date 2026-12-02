@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<!--kalip:head-->
+<title>Windows Sandbox ile şüpheli programları güvenle deneme</title>
+<meta name="description" content="Windows Sandbox (Korumalı Alan) nedir, nasıl etkinleştirilir, .wsb yapılandırma dosyasıyla klasör paylaşımı ve ağ kapatma nasıl yapılır.">
+<meta name="kategori" content="windows">
+<meta name="tarih" content="2026-11-27 17:25">
+</head>
+<!--kalip:ust-->
+<main id="app">
+<article class="post">
+<div class="body">
+<p>Yeni bir programı denemek istiyorsunuz ama bilgisayarınıza kurmak istemiyor musunuz? <b>Windows Sandbox</b> (Windows Korumalı Alanı), birkaç saniyede açılan, ana sisteminizden yalıtılmış, tek kullanımlık bir Windows masaüstü sunar. Pencereyi kapattığınızda içindeki her şey (kurulan programlar, indirilen dosyalar, yapılan ayarlar) kalıcı olarak silinir.</p>
+<h2 id="b1">Gereksinimler</h2>
+<ul>
+<li>Windows 10 veya 11 <b>Pro, Enterprise ya da Education</b> sürümü (Home sürümünde bulunmaz).</li>
+<li>64 bit işlemci ve BIOS/UEFI'de açık <b>sanallaştırma</b> desteği (Intel VT-x veya AMD-V / SVM).</li>
+<li>En az 4 GB RAM (8 GB önerilir) ve 1 GB boş disk alanı.</li>
+</ul>
+<p>Sanallaştırmanın açık olup olmadığını <b>Görev Yöneticisi &gt; Performans &gt; CPU</b> sekmesindeki <b>Sanallaştırma: Etkin</b> satırından görebilirsiniz.</p>
+<h2 id="b2">Etkinleştirme</h2>
+<ol>
+<li>Başlat menüsüne <b>Windows özelliklerini aç veya kapat</b> yazıp açın.</li>
+<li>Listeden <b>Windows Korumalı Alanı</b> (Windows Sandbox) kutusunu işaretleyin ve <b>Tamam</b>'a basın.</li>
+<li>İstenirse bilgisayarı yeniden başlatın.</li>
+</ol>
+<p>Aynı işlem yönetici PowerShell'de şu komutla da yapılabilir:</p>
+<pre>Enable-WindowsOptionalFeature -FeatureName "Containers-DisposableClientVM" -All -Online</pre>
+<h2 id="b3">Kullanım</h2>
+<ol>
+<li>Başlat menüsünden <b>Windows Sandbox</b>'ı açın. Temiz bir Windows masaüstü penceresi gelir.</li>
+<li>Denemek istediğiniz kurulum dosyasını ana bilgisayarda kopyalayıp (Ctrl+C) Sandbox penceresinde yapıştırın (Ctrl+V).</li>
+<li>Programı Sandbox içinde kurun ve deneyin.</li>
+<li>İşiniz bitince pencereyi kapatın. Onay iletisinden sonra içerik tamamen silinir.</li>
+</ol>
+<blockquote>Sandbox varsayılan olarak internete bağlıdır ve panoyu ana sistemle paylaşır. Gerçekten şüpheli bir dosyayı açacaksanız aşağıdaki gibi ağı ve panoyu kapatan bir yapılandırma kullanın.</blockquote>
+<h2 id="b4">.wsb yapılandırma dosyası</h2>
+<p>Sandbox'ın davranışı, uzantısı <code>.wsb</code> olan küçük bir XML dosyasıyla ayarlanabilir. Not Defteri'ne aşağıdakini yazıp <code>guvenli-test.wsb</code> adıyla kaydedin (<b>Kayıt türü: Tüm dosyalar</b>). Dosyaya çift tıklandığında Sandbox bu ayarlarla açılır.</p>
+<pre>&lt;Configuration&gt;
+  &lt;Networking&gt;Disable&lt;/Networking&gt;
+  &lt;ClipboardRedirection&gt;Disable&lt;/ClipboardRedirection&gt;
+  &lt;vGPU&gt;Disable&lt;/vGPU&gt;
+  &lt;MappedFolders&gt;
+    &lt;MappedFolder&gt;
+      &lt;HostFolder&gt;C:\Users\Kullanici\Downloads\Deneme&lt;/HostFolder&gt;
+      &lt;SandboxFolder&gt;C:\Users\WDAGUtilityAccount\Desktop\Deneme&lt;/SandboxFolder&gt;
+      &lt;ReadOnly&gt;true&lt;/ReadOnly&gt;
+    &lt;/MappedFolder&gt;
+  &lt;/MappedFolders&gt;
+&lt;/Configuration&gt;</pre>
+<table>
+<thead><tr><th>Ayar</th><th>Açıklama</th></tr></thead>
+<tbody>
+<tr><td><code>Networking</code></td><td><code>Disable</code> yapılınca Sandbox internete ve yerel ağa erişemez.</td></tr>
+<tr><td><code>ClipboardRedirection</code></td><td>Ana sistemle pano paylaşımını kapatır.</td></tr>
+<tr><td><code>vGPU</code></td><td>Ekran kartı paylaşımını kapatır; saldırı yüzeyini azaltır.</td></tr>
+<tr><td><code>MappedFolder</code></td><td>Ana bilgisayardaki bir klasörü Sandbox içinde gösterir. <code>ReadOnly</code> değeri <code>true</code> ise Sandbox bu klasöre yazamaz.</td></tr>
+<tr><td><code>LogonCommand</code></td><td>Sandbox açılınca otomatik çalışacak komutu belirtir (ör. bir kurulum betiği).</td></tr>
+<tr><td><code>MemoryInMB</code></td><td>Sandbox'a ayrılacak bellek miktarı.</td></tr>
+</tbody>
+</table>
+<p><code>HostFolder</code> satırındaki yolu kendi bilgisayarınızdaki klasörle değiştirin. Klasör yoksa Sandbox açılmaz.</p>
+<h2 id="b5">Sınırlar ve dikkat edilecekler</h2>
+<ul>
+<li>Sandbox ana sistemle aynı Windows çekirdek dosyalarını paylaşır ve Hyper-V tabanlı yalıtım kullanır. Güçlü bir koruma sağlar ama hiçbir yalıtım %100 garanti vermez; bilinen zararlı yazılımları "denemek" için kullanılmamalıdır.</li>
+<li>Yazılabilir paylaşılan klasöre konan dosyalar ana sistemde de değişir. Şüpheli dosyalar için klasörü her zaman <code>ReadOnly</code> paylaşın.</li>
+<li>Aynı anda yalnızca bir Sandbox penceresi açılabilir.</li>
+<li>Bazı programlar (özellikle oyunlar ve kopya koruması olanlar) sanal ortamda çalışmayı reddedebilir.</li>
+<li>Sandbox içinde yapılan Windows güncellemeleri kalıcı değildir; Sandbox, ana sistemin güncel dosyalarını kullanır.</li>
+</ul>
+<h2 id="b6">Home sürümü kullananlar için</h2>
+<p>Home sürümünde Sandbox yoktur. Benzer bir yalıtım için ücretsiz sanal makine programları (ör. VirtualBox) ile ayrı bir Windows veya Linux sanal makinesi kurulabilir; sanal makinede alınan anlık görüntüler (snapshot) sayesinde her denemeden sonra temiz duruma dönülebilir. İndirdiğiniz dosyayı açmadan önce <a href="windows-12-windows-defender-ile-virus-taramasi.html">Windows Defender ile taramak</a> ve <a href="arac-11-dosya-hash-hesaplayici.html">özet değerini doğrulamak</a> da iyi birer alışkanlıktır.</p>
+</div>
+</article>
+</main>
+<!--kalip:alt-->
+</body>
+</html>

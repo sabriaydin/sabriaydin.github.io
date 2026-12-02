@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<!--kalip:head-->
+<title>BitLocker ve cihaz şifreleme ile diski koruma, kurtarma anahtarı</title>
+<meta name="description" content="Windows'ta BitLocker ve Cihaz şifrelemesi nedir, nasıl açılır, kurtarma anahtarı nerede saklanır ve kurtarma ekranıyla karşılaşınca ne yapılır.">
+<meta name="kategori" content="windows">
+<meta name="tarih" content="2026-11-23 12:00">
+</head>
+<!--kalip:ust-->
+<main id="app">
+<article class="post">
+<div class="body">
+<p>Dizüstü bilgisayarınız çalınırsa, parolanız olmasa bile disk başka bir bilgisayara takılarak dosyalarınız okunabilir. <b>Disk şifreleme</b> bunu engeller: disk şifreli olduğunda, doğru anahtar olmadan içerik okunamaz. Windows bu iş için iki özellik sunar: <b>BitLocker</b> ve <b>Cihaz şifrelemesi</b>.</p>
+<h2 id="b1">BitLocker mı, Cihaz şifrelemesi mi?</h2>
+<table>
+<thead><tr><th></th><th>Cihaz şifrelemesi</th><th>BitLocker</th></tr></thead>
+<tbody>
+<tr><td>Hangi sürümlerde?</td><td>Home dahil, uygun donanımlı cihazlarda</td><td>Pro, Enterprise ve Education</td></tr>
+<tr><td>Ayar seçenekleri</td><td>Açık / kapalı</td><td>Sürücü bazında şifreleme, açılış PIN'i, USB bellek şifreleme (BitLocker To Go)</td></tr>
+<tr><td>Kurtarma anahtarı</td><td>Microsoft hesabına otomatik yedeklenir</td><td>Hesaba, dosyaya veya kâğıda yedeklenebilir</td></tr>
+</tbody>
+</table>
+<p>Her ikisi de aynı şifreleme altyapısını kullanır ve anahtarı bilgisayardaki <b>TPM</b> yongasında saklar. Bu sayede normal kullanımda açılışta ek bir parola sorulmaz; disk başka bir bilgisayara takıldığında ise kilitli kalır.</p>
+<h2 id="b2">Şifreleme açık mı?</h2>
+<ul>
+<li><b>Windows 11:</b> Ayarlar &gt; Gizlilik ve güvenlik &gt; <b>Cihaz şifrelemesi</b> sayfası varsa durum oradadır.</li>
+<li><b>Pro sürümler:</b> Denetim Masası &gt; Sistem ve Güvenlik &gt; <b>BitLocker Sürücü Şifrelemesi</b>.</li>
+<li><b>Komutla:</b> Yönetici terminalinde aşağıdaki komut tüm sürücülerin durumunu gösterir.</li>
+</ul>
+<pre>manage-bde -status</pre>
+<p>Çıktıdaki <b>Koruma Durumu: Koruma Açık</b> satırı sürücünün şifreli ve korunuyor olduğunu gösterir. Yeni bilgisayarların birçoğunda, Microsoft hesabıyla oturum açıldığında cihaz şifrelemesi kendiliğinden etkinleşir; birçok kullanıcı diskinin şifreli olduğunu bilmez.</p>
+<h2 id="b3">Kurtarma anahtarını bulma ve yedekleme</h2>
+<p>Kurtarma anahtarı 48 haneli bir sayıdır. Anakart değişimi, BIOS güncellemesi veya TPM sıfırlaması gibi durumlarda Windows bu anahtarı ister. <b>Anahtar olmadan şifreli diskteki veriler kurtarılamaz.</b></p>
+<ol>
+<li>Microsoft hesabıyla oturum açtıysanız anahtar genellikle <b>account.microsoft.com/devices/recoverykey</b> adresindedir. Bu adresi başka bir cihazdan da açabilirsiniz.</li>
+<li>Pro sürümde BitLocker sayfasındaki <b>Kurtarma anahtarınızı yedekleyin</b> bağlantısıyla dosyaya kaydedebilir veya yazdırabilirsiniz. Dosyayı şifrelenen diskin kendisine değil, başka bir yere kaydedin.</li>
+<li>Komutla görmek için:</li>
+</ol>
+<pre>manage-bde -protectors -get C:</pre>
+<p><b>Sayısal Parola</b> başlığı altındaki 48 haneli değer kurtarma anahtarıdır. Bunu kâğıda yazıp güvenli bir yerde saklamak, hesabınıza erişemediğiniz durumlara karşı iyi bir önlemdir.</p>
+<h2 id="b4">BitLocker'ı açma (Pro)</h2>
+<ol>
+<li>Önemli dosyalarınızın yedeğini alın.</li>
+<li>Denetim Masası &gt; BitLocker Sürücü Şifrelemesi &gt; <b>BitLocker'ı aç</b>.</li>
+<li>Kurtarma anahtarını nereye yedekleyeceğinizi seçin.</li>
+<li>Yeni bilgisayarlarda <b>Yalnızca kullanılan disk alanını şifrele</b>, eski ve kullanılmış disklerde <b>Tüm sürücüyü şifrele</b> seçilir.</li>
+<li>Şifreleme modu olarak sabit diskler için <b>Yeni şifreleme modu (XTS-AES)</b> seçilir.</li>
+<li>Şifreleme arka planda yapılır; bu sırada bilgisayarı kullanmaya devam edebilirsiniz.</li>
+</ol>
+<p>Harici diskler ve USB bellekler için sürücüye sağ tıklayıp <b>BitLocker'ı aç</b> seçilerek parola ile korunan <b>BitLocker To Go</b> kullanılabilir.</p>
+<h2 id="b5">Kurtarma ekranı geldiyse</h2>
+<p>Açılışta mavi <b>BitLocker kurtarma</b> ekranı çıkıyorsa:</p>
+<ol>
+<li>Ekranda yazan <b>Kurtarma anahtarı kimliği</b>nin ilk 8 karakterini not alın.</li>
+<li>Başka bir cihazdan Microsoft hesabınızın kurtarma anahtarı sayfasına girin ve aynı kimliğe sahip anahtarı bulun.</li>
+<li>48 haneli anahtarı yazın. Windows açılınca, ekranın neden geldiğini düşünün: yakın zamanda BIOS güncellemesi, Secure Boot ayarı değişikliği veya donanım değişikliği yapıldıysa sorun genellikle bir sonraki açılışta tekrarlanmaz.</li>
+</ol>
+<blockquote>Kurtarma anahtarı isteyen, "diskinizin kilidini açarız" diyen e-postalara, sitelere veya telefonla arayan kişilere güvenmeyin. Anahtarınızı yalnızca kendi bilgisayarınızın kurtarma ekranına yazın.</blockquote>
+<h2 id="b6">Şifreleme ve performans</h2>
+<ul>
+<li>Güncel işlemciler şifrelemeyi donanımla hızlandırır; günlük kullanımda fark genellikle hissedilmez.</li>
+<li>Disk şifreleme, bilgisayar açık ve oturum açılmışken dosyalarınızı virüslere karşı korumaz; yalnızca cihazın veya diskin fiziksel olarak ele geçirilmesine karşı korur.</li>
+<li>Format atmadan veya diski başka bilgisayara takmadan önce kurtarma anahtarının elinizde olduğundan emin olun.</li>
+</ul>
+<p>TPM ve Güvenli Önyükleme hakkında ayrıntılar için <a href="windows-20-windows-11-sistem-gereksinimleri-tpm-ve-guvenli-onyukleme.html">Windows 11 sistem gereksinimleri, TPM ve Güvenli Önyükleme</a> yazısına bakabilirsiniz. Tek tek dosya ve klasörleri şifrelemek için <a href="ucretsiz-34-veracrypt.html">VeraCrypt</a> da bir seçenektir.</p>
+</div>
+</article>
+</main>
+<!--kalip:alt-->
+</body>
+</html>

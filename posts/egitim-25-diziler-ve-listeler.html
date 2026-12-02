@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<!--kalip:head-->
+<title>Batch Rehberi: Diziler ve Listeler</title>
+<meta name="description" content="Batch'te gerçek dizi olmadan dizi benzeri yapılar kurma: numaralı değişkenler, döngüyle doldurma ve okuma, eleman sayısı, listede arama ve dosyadan diziye aktarma.">
+<meta name="kategori" content="batch">
+<meta name="tarih" content="2026-11-26 09:15">
+</head>
+<!--kalip:ust-->
+<main id="app">
+<article class="post">
+<div class="body">
+<p>Batch dilinde diğer programlama dillerindeki gibi gerçek bir <b>dizi</b> (array) türü yoktur. Ancak değişken adlarına numara ekleyerek (<code>ISIM[1]</code>, <code>ISIM[2]</code>…) dizi gibi davranan yapılar kurulabilir. Bu yazıda bu yöntemi ve boşlukla ayrılmış listelerle çalışmayı öğreneceksiniz. Konunun temelinde gecikmeli genişletme olduğu için önce <a href="egitim-10-ileri-seviye.html">İleri Seviye</a> yazısına göz atmanız önerilir.</p>
+<h2 id="b1">Numaralı değişkenlerle dizi</h2>
+<p>Köşeli parantezler Batch için özel bir anlam taşımaz; yalnızca değişken adının bir parçasıdır. Okunabilirlik için tercih edilir:</p>
+<pre>@echo off
+set "MEYVE[1]=Elma"
+set "MEYVE[2]=Armut"
+set "MEYVE[3]=Kiraz"
+
+echo Ikinci meyve: %MEYVE[2]%
+pause</pre>
+<p><code>set MEYVE[</code> komutu adı bu şekilde başlayan tüm değişkenleri listeler; hata ayıklarken işe yarar.</p>
+<h2 id="b2">Döngüyle okuma: gecikmeli genişletme</h2>
+<p>Sıra numarası bir döngü değişkeninden geliyorsa, değişken adının içinde başka bir değişken kullanmak gerekir. Bunun için <code>EnableDelayedExpansion</code> açılır ve dış katman <code>!...!</code>, iç katman <code>%%i</code> olarak yazılır:</p>
+<pre>@echo off
+setlocal EnableDelayedExpansion
+set "MEYVE[1]=Elma"
+set "MEYVE[2]=Armut"
+set "MEYVE[3]=Kiraz"
+
+for /l %%i in (1,1,3) do (
+  echo %%i. !MEYVE[%%i]!
+)
+pause</pre>
+<p>Çıktı:</p>
+<pre>1. Elma
+2. Armut
+3. Kiraz</pre>
+<h2 id="b3">Eleman sayısını tutma ve ekleme</h2>
+<p>Dizinin kaç elemanı olduğunu ayrı bir sayaç değişkeninde tutmak, eleman eklemeyi ve döngü sınırını kolaylaştırır:</p>
+<pre>@echo off
+setlocal EnableDelayedExpansion
+set "N=0"
+
+call :ekle "Pazartesi"
+call :ekle "Sali"
+call :ekle "Carsamba"
+
+echo Toplam !N! eleman var.
+for /l %%i in (1,1,!N!) do echo   [%%i] !GUN[%%i]!
+pause
+exit /b
+
+:ekle
+set /a N+=1
+set "GUN[!N!]=%~1"
+exit /b</pre>
+<p><code>for /l</code> döngüsünün sınırında <code>!N!</code> kullanılabilir; çünkü sınır, döngü başlamadan önce bir kez okunur.</p>
+<h2 id="b4">Boşlukla ayrılmış listeler</h2>
+<p>Küçük ve sabit listeler için en kolay yol, öğeleri boşlukla yazıp düz <code>for</code> döngüsüyle dolaşmaktır:</p>
+<pre>@echo off
+set "UZANTILAR=jpg png gif webp"
+for %%u in (%UZANTILAR%) do (
+  echo *.%%u dosyalari araniyor...
+  dir /b *.%%u 2&gt;nul
+)
+pause</pre>
+<p>Öğelerin içinde boşluk varsa her biri çift tırnak içine alınır ve <code>%%~u</code> ile tırnaksız kullanılır:</p>
+<pre>for %%u in ("Program Files" "Kullanici Belgeleri" "Yedek") do echo Klasor: %%~u</pre>
+<h2 id="b5">Listede arama</h2>
+<p>Bir değerin listede olup olmadığını anlamanın kısa yolu, değeri listeden silmeyi denemek ve listenin değişip değişmediğine bakmaktır:</p>
+<pre>@echo off
+setlocal EnableDelayedExpansion
+set "IZINLI= admin editor yazar "
+set /p "ROL=Rol girin: "
+
+if "!IZINLI: %ROL% =!"=="!IZINLI!" (
+  echo %ROL% izinli roller arasinda DEGIL.
+) else (
+  echo %ROL% izinli.
+)
+pause</pre>
+<p>Listenin başına ve sonuna boşluk koymak, <code>edit</code> gibi bir değerin <code>editor</code> içinde yanlışlıkla bulunmasını önler. Bu yöntem büyük/küçük harf ayrımı yapmaz.</p>
+<h2 id="b6">Dosyadan diziye aktarma</h2>
+<p>Bir metin dosyasının her satırını dizinin bir elemanı yapmak için <code>for /f</code> kullanılır. Örnek <code>sunucular.txt</code> dosyası:</p>
+<pre>google.com
+github.com
+microsoft.com</pre>
+<pre>@echo off
+setlocal EnableDelayedExpansion
+set "N=0"
+for /f "usebackq delims=" %%s in ("sunucular.txt") do (
+  set /a N+=1
+  set "SUNUCU[!N!]=%%s"
+)
+
+echo !N! sunucu okundu.
+for /l %%i in (1,1,!N!) do (
+  ping -n 1 -w 1000 !SUNUCU[%%i]! &gt;nul &amp;&amp; (echo [ACIK]   !SUNUCU[%%i]!) || (echo [YANIT YOK] !SUNUCU[%%i]!)
+)
+pause</pre>
+<blockquote>Gecikmeli genişletme açıkken, dosyadan okunan satırlarda <code>!</code> karakteri varsa kaybolur. Satırlarda ünlem işareti bulunabiliyorsa okuma döngüsünde gecikmeli genişletmeyi kapatıp atamayı bir alt programda (<code>call :ata</code>) yapmak gerekir.</blockquote>
+<h2 id="b7">Diziyi sıralama ve dosyaya yazma</h2>
+<p>Batch'in yerleşik bir sıralama komutu olmasa da <code>sort</code> komutu metin satırlarını sıralar. Diziyi geçici dosyaya yazıp sıralamak en pratik yoldur:</p>
+<pre>@echo off
+setlocal EnableDelayedExpansion
+set "N=4"
+set "AD[1]=Zeynep" &amp; set "AD[2]=Ali" &amp; set "AD[3]=Mehmet" &amp; set "AD[4]=Burak"
+
+(for /l %%i in (1,1,!N!) do echo !AD[%%i]!) &gt; "%TEMP%\adlar.txt"
+sort "%TEMP%\adlar.txt" /o "%TEMP%\sirali.txt"
+type "%TEMP%\sirali.txt"
+del "%TEMP%\adlar.txt" "%TEMP%\sirali.txt"
+pause</pre>
+<h2 id="b8">Özet</h2>
+<ul>
+<li>Batch'te dizi, <code>AD[1]</code>, <code>AD[2]</code> gibi numaralı değişkenlerle taklit edilir.</li>
+<li>Döngü içinde okumak için <code>setlocal EnableDelayedExpansion</code> ve <code>!AD[%%i]!</code> yazımı kullanılır.</li>
+<li>Eleman sayısını ayrı bir sayaçta tutun; ekleme ve döngüler kolaylaşır.</li>
+<li>Küçük sabit listeler için boşlukla ayrılmış liste ve düz <code>for</code> yeterlidir.</li>
+</ul>
+<p>Önceki konu: <a href="egitim-24-dagitim-yonetici.html">Dağıtım ve Yönetici Yetkisi</a>.</p>
+</div>
+</article>
+</main>
+<!--kalip:alt-->
+</body>
+</html>

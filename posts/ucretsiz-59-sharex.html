@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<!--kalip:head-->
+<title>ShareX: Ücretsiz Ekran Görüntüsü ve Ekran Kaydı Aracı</title>
+<meta name="description" content="ShareX nedir, ekran görüntüsü alma, ekran kaydı ve GIF oluşturma, metin tanıma (OCR) özellikleri ve resmi indirme bağlantıları.">
+<meta name="kategori" content="medya">
+<meta name="tarih" content="2026-11-15 13:20">
+</head>
+<!--kalip:ust-->
+<main id="app">
+<article class="post">
+<div class="body">
+<p><b>ShareX</b>, Windows için geliştirilen ücretsiz ve açık kaynaklı bir ekran görüntüsü ve ekran kaydı programıdır. Basit bir ekran alıntısından çok daha fazlasını yapar: kaydırmalı sayfa görüntüsü, GIF kaydı, görüntü üzerine ok ve metin ekleme, ekrandaki yazıyı metne çevirme (OCR) ve alınan görüntüyü otomatik olarak bir klasöre kaydetme veya paylaşma gibi işleri tek kısayolla yapar. Reklam içermez.</p>
+<h2 id="b1">Ne işe yarar?</h2>
+<ul>
+<li><b>Ekran görüntüsü:</b> Tüm ekran, etkin pencere, seçilen bölge veya monitör; kaydırarak uzun sayfa görüntüsü alma.</li>
+<li><b>Ekran kaydı:</b> Seçilen bölgeyi video (MP4) veya GIF olarak kaydetme. Kayıt için FFmpeg kullanılır; ilk kayıtta program FFmpeg'i indirmeyi önerir.</li>
+<li><b>Düzenleyici:</b> Görüntüye ok, kutu, metin, numaralı adım, bulanıklaştırma ve pikselleştirme ekleme. Kişisel bilgileri paylaşmadan önce gizlemek için kullanışlıdır.</li>
+<li><b>Metin tanıma (OCR):</b> Ekrandaki seçilen bölgedeki yazıyı kopyalanabilir metne çevirir.</li>
+<li><b>Araçlar:</b> Renk seçici (ekrandaki rengin kodunu alma), cetvel, QR kod okuma/oluşturma, görüntü birleştirme.</li>
+<li><b>İş akışları:</b> "Görüntü al → klasöre kaydet → panoya kopyala" gibi adımları otomatikleştirme.</li>
+</ul>
+<h2 id="b2">Desteklenen platformlar</h2>
+<p>Windows 10 ve Windows 11. ShareX yalnızca Windows için geliştirilmiştir; macOS ve Linux sürümü yoktur.</p>
+<h2 id="b3">Resmi indirme bağlantıları</h2>
+<table>
+<thead><tr><th>Seçenek</th><th>Bağlantı</th></tr></thead>
+<tbody>
+<tr><td>Resmî site</td><td><a href="https://getsharex.com/">getsharex.com</a></td></tr>
+<tr><td>Kaynak kodu ve sürümler (GitHub)</td><td><a href="https://github.com/ShareX/ShareX/releases">github.com/ShareX/ShareX</a></td></tr>
+</tbody>
+</table>
+<p>winget ile kurmak için: <code>winget install --id ShareX.ShareX -e</code></p>
+<h2 id="b4">Kullanım</h2>
+<ol>
+<li>Programı kurup açın. Simgesi saat yanındaki bildirim alanına yerleşir.</li>
+<li><b>Ctrl + Print Screen</b> ile bölge seçerek görüntü alın. Varsayılan kısayollar: <b>Print Screen</b> tüm ekran, <b>Alt + Print Screen</b> etkin pencere, <b>Shift + Print Screen</b> ekran kaydı.</li>
+<li>Görüntülerin nereye kaydedileceğini ana penceredeki <b>After capture tasks</b> (yakalama sonrası görevler) menüsünden ve <b>Task settings</b> (görev ayarları) penceresinden seçin. Arayüz dili <b>Application settings</b> bölümünden Türkçe yapılabilir; menü adları çeviriye göre biraz farklı görünebilir.</li>
+<li>Görüntü aldıktan sonra düzenleyicinin açılmasını istiyorsanız <b>After capture tasks &gt; Open in image editor</b> (görüntü düzenleyicide aç) seçeneğini işaretleyin.</li>
+</ol>
+<blockquote>Windows'un kendi Ekran Alıntısı Aracı da Print Screen tuşunu kullanabilir. Kısayollar çakışırsa Windows Ayarlar &gt; Erişilebilirlik &gt; Klavye bölümündeki "Ekran alıntısı aracını açmak için Print Screen tuşunu kullan" seçeneğini kapatın veya ShareX kısayollarını değiştirin.</blockquote>
+<h2 id="b5">Güvenli kullanım ve notlar</h2>
+<ul>
+<li><b>Otomatik yükleme ayarını kontrol edin:</b> ShareX, alınan görüntüleri isteğe bağlı olarak resim barındırma sitelerine yükleyip bağlantı oluşturabilir. Ekranınızda kişisel bilgi olabileceği için <b>After capture tasks</b> menüsünde yükleme seçeneğinin istediğiniz gibi ayarlandığından emin olun. Yalnızca yerel kayıt istiyorsanız <b>Save image to file</b> (dosyaya kaydet) seçili, <b>Upload image to host</b> (sunucuya yükle) seçeneği kapalı olsun.</li>
+<li>Bir yere yüklenen görüntü, bağlantıyı bilen herkes tarafından açılabilir. Parola, adres, kimlik gibi bilgileri paylaşmadan önce düzenleyicideki bulanıklaştırma aracıyla gizleyin.</li>
+<li>Programı yalnızca resmî siteden, GitHub sürüm sayfasından veya resmî sitede bağlantısı verilen mağazalardan (Microsoft Store, Steam) indirin.</li>
+</ul>
+<h2 id="b6">Güvenlik Geçmişi</h2>
+<div class="sec-card sec-ok"><span class="sec-pill ok">Bilinen önemli bir güvenlik olayı yok</span><p>ShareX, kaynak kodu herkese açık olarak GitHub'da geliştirilen, uzun süredir yaygın kullanılan bir projedir. Yazının hazırlandığı tarihte programın kendisini etkileyen bilinen ciddi bir güvenlik ihlali veya kötü niyetli el değiştirme kaydı bulunmamaktadır.</p><p class="sec-note"><b>Not:</b> Asıl risk programın kendisinden değil, yanlışlıkla açık bırakılan otomatik yükleme ayarından kaynaklanır; görüntülerin nereye gittiğini bilmek önemlidir.</p></div>
+<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır.</blockquote>
+</div>
+</article>
+</main>
+<!--kalip:alt-->
+</body>
+</html>

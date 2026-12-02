@@ -62,7 +62,7 @@ set /a MB=BAYT/1048576</pre>
 <h2 id="b5">Sekizlik sayı tuzağı</h2>
 <p>Başında <code>0</code> bulunan sayılar <code>set /a</code> içinde <b>sekizlik</b> (octal) kabul edilir. <code>08</code> ve <code>09</code> geçersiz rakamlar içerdiği için hata verir. Bu durum özellikle <code>%time%</code> veya <code>%date%</code> içindeki saat ve dakika değerleri sayı olarak kullanıldığında sorun çıkarır:</p>
 <pre>set "DAKIKA=08"
-set /a TOPLAM=DAKIKA+5            rem HATA: gecersiz sayi
+set /a TOPLAM=DAKIKA+5            &amp; rem HATA: gecersiz sayi
 set /a TOPLAM=1%DAKIKA% %% 100 + 5 rem DOGRU: 108 mod 100 = 8, sonuc 13</pre>
 <p>Çözümde sayının önüne <code>1</code> eklenerek <code>108</code> elde edilir, <code>%% 100</code> ile baştaki <code>1</code> atılır. <code>0x</code> ile başlayan sayılar onaltılık kabul edilir: <code>set /a X=0xFF</code> sonucu 255'tir.</p>
 <h2 id="b6">Ondalık sayılar</h2>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<!--kalip:head-->
+<title>Komut Karşılıkları Rehberi: CMD, PowerShell ve Linux</title>
+<meta name="description" content="Aynı işi Windows Komut İstemi (CMD), PowerShell ve Linux terminalinde yapan komutları tek tabloda arayın ve kopyalayın: dosya, ağ, süreç, sistem bilgisi ve daha fazlası.">
+<meta name="kategori" content="araclar">
+<meta name="tarih" content="2026-11-28 10:00">
+</head>
+<!--kalip:ust-->
+<main id="app">
+<article class="post">
+<div class="body">
+<p>Windows'tan Linux'a geçerken, ya da Batch betiğini PowerShell'e çevirirken en çok sorulan soru "Bu komutun orada karşılığı ne?" olur. Bu rehber, aynı işi üç ortamda yapan komutları bir arada gösterir. Arama kutusuna yapmak istediğiniz işi (ör. <i>klasör</i>, <i>ip</i>, <i>süreç</i>) ya da bildiğiniz bir komutu (ör. <i>grep</i>, <i>dir</i>) yazın. Herhangi bir komuta tıklayınca panoya kopyalanır.</p>
+<h2 id="b1">Komut arama</h2>
+<div class="arac">
+  <div class="satir">
+    <label for="kk-ara">Ara (iş, komut veya açıklama)
+      <input type="text" id="kk-ara" placeholder="ör. dosya kopyala, ping, grep" autocomplete="off" spellcheck="false">
+    </label>
+    <label for="kk-grup">Konu
+      <select id="kk-grup"><option value="">Tümü</option></select>
+    </label>
+  </div>
+  <p class="not" id="kk-sayi" role="status" aria-live="polite"></p>
+  <div style="overflow-x:auto">
+    <table id="kk-tablo" class="kk-tablo" style="margin:0">
+      <thead><tr><th>Yapılacak iş</th><th>CMD</th><th>PowerShell</th><th>Linux (bash)</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</div>
+<style>
+.kk-tablo{font-size:.92rem}
+.kk-tablo td{vertical-align:top}
+.kk-tablo code{display:inline-block;margin:1px 0;cursor:pointer;white-space:pre-wrap}
+.kk-tablo code:hover{background:rgba(0,0,0,.14)}
+.kk-tablo code.ok{background:#1b7a3d;color:#fff}
+.kk-tablo .kk-g{display:block;margin-top:3px;font-size:.78rem;color:#5b5853}
+.kk-tablo .yok{color:#6b665f;font-style:italic}
+</style>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+/* [konu, iş, CMD, PowerShell, Linux] — "—" doğrudan karşılığı olmayanları gösterir */
+const K=[
+['Dosya ve klasör','Klasör içeriğini listele','dir','Get-ChildItem   (kısa: ls, dir)','ls -la'],
+['Dosya ve klasör','Alt klasörler dahil dosya ara','dir /s /b *.txt','Get-ChildItem -Recurse -Filter *.txt','find . -name "*.txt"'],
+['Dosya ve klasör','Bulunulan klasörü göster','cd','Get-Location   (kısa: pwd)','pwd'],
+['Dosya ve klasör','Klasör değiştir','cd /d D:\\Proje','Set-Location D:\\Proje   (kısa: cd)','cd ~/proje'],
+['Dosya ve klasör','Klasör oluştur','mkdir yeni\\alt','New-Item -ItemType Directory yeni\\alt','mkdir -p yeni/alt'],
+['Dosya ve klasör','Dosya kopyala','copy a.txt b.txt','Copy-Item a.txt b.txt','cp a.txt b.txt'],
+['Dosya ve klasör','Klasörü içeriğiyle kopyala','robocopy kaynak hedef /E','Copy-Item kaynak hedef -Recurse','cp -r kaynak hedef'],
+['Dosya ve klasör','Taşı veya yeniden adlandır','move a.txt yedek\\   /   ren a.txt b.txt','Move-Item a.txt yedek\\   /   Rename-Item a.txt b.txt','mv a.txt yedek/   /   mv a.txt b.txt'],
+['Dosya ve klasör','Dosya sil','del dosya.txt','Remove-Item dosya.txt','rm dosya.txt'],
+['Dosya ve klasör','Klasörü içeriğiyle sil','rmdir /s /q klasor','Remove-Item klasor -Recurse -Force','rm -rf klasor'],
+['Dosya ve klasör','Boş dosya oluştur','type nul > yeni.txt','New-Item yeni.txt','touch yeni.txt'],
+['Dosya ve klasör','Klasör ağacını göster','tree /f','tree /f   (CMD komutu çalışır)','tree   (paket gerekebilir)'],
+['Dosya ve klasör','Klasör boyutunu öğren','—','(Get-ChildItem klasor -Recurse | Measure-Object Length -Sum).Sum','du -sh klasor'],
+['Metin','Dosya içeriğini göster','type dosya.txt','Get-Content dosya.txt   (kısa: cat)','cat dosya.txt'],
+['Metin','Sayfa sayfa göster','more dosya.txt','Get-Content dosya.txt | more','less dosya.txt'],
+['Metin','Dosyanın son 20 satırı','—','Get-Content dosya.log -Tail 20','tail -n 20 dosya.log'],
+['Metin','Dosyayı canlı izle','—','Get-Content dosya.log -Wait -Tail 10','tail -f dosya.log'],
+['Metin','Metin içinde ara','findstr /i "hata" dosya.log','Select-String -Pattern "hata" dosya.log','grep -i "hata" dosya.log'],
+['Metin','Klasörde metin ara','findstr /s /i "hata" *.log','Select-String -Path *.log -Pattern "hata"   (alt klasörler için Get-ChildItem -Recurse ile)','grep -rin "hata" .'],
+['Metin','Satırları sırala','sort dosya.txt','Get-Content dosya.txt | Sort-Object','sort dosya.txt'],
+['Metin','Satır sayısını bul','find /c /v "" dosya.txt','(Get-Content dosya.txt).Count','wc -l dosya.txt'],
+['Metin','Dosyaya yaz / sonuna ekle','echo metin > d.txt   /   echo metin >> d.txt','"metin" | Set-Content d.txt   /   Add-Content d.txt "metin"','echo metin > d.txt   /   echo metin >> d.txt'],
+['Metin','İki dosyayı karşılaştır','fc a.txt b.txt','Compare-Object (Get-Content a.txt) (Get-Content b.txt)','diff -u a.txt b.txt'],
+['Metin','Çıktıyı panoya kopyala','dir | clip','Get-ChildItem | Set-Clipboard','ls | xclip -selection clipboard   (ya da wl-copy)'],
+['Ağ','IP adreslerini göster','ipconfig','Get-NetIPAddress','ip addr'],
+['Ağ','Ayrıntılı ağ bilgisi (DNS, MAC)','ipconfig /all','Get-NetIPConfiguration -Detailed','ip addr; resolvectl status'],
+['Ağ','Bağlantıyı test et','ping 8.8.8.8','Test-Connection 8.8.8.8','ping -c 4 8.8.8.8'],
+['Ağ','Bir porta bağlanabiliyor mu?','—','Test-NetConnection ornek.com -Port 443','nc -zv ornek.com 443'],
+['Ağ','Paketin izlediği yol','tracert ornek.com','Test-NetConnection ornek.com -TraceRoute','traceroute ornek.com   (ya da tracepath)'],
+['Ağ','DNS sorgusu','nslookup ornek.com','Resolve-DnsName ornek.com','dig ornek.com   (ya da nslookup)'],
+['Ağ','DNS önbelleğini temizle','ipconfig /flushdns','Clear-DnsClientCache','resolvectl flush-caches'],
+['Ağ','Açık bağlantı ve portlar','netstat -ano','Get-NetTCPConnection','ss -tulpn'],
+['Ağ','Dosya indir','curl -L -o dosya.zip https://ornek.com/dosya.zip','Invoke-WebRequest https://ornek.com/dosya.zip -OutFile dosya.zip','curl -L -o dosya.zip https://ornek.com/dosya.zip   (ya da wget)'],
+['Ağ','Uzak sunucuya bağlan','ssh kullanici@sunucu','ssh kullanici@sunucu','ssh kullanici@sunucu'],
+['Süreç ve hizmet','Çalışan süreçleri listele','tasklist','Get-Process','ps aux   (canlı: top / htop)'],
+['Süreç ve hizmet','Süreci sonlandır','taskkill /im notepad.exe /f','Stop-Process -Name notepad -Force','pkill notepad   /   kill -9 PID'],
+['Süreç ve hizmet','Hizmetleri listele','sc query','Get-Service','systemctl list-units --type=service'],
+['Süreç ve hizmet','Hizmeti başlat / durdur','net start Spooler   /   net stop Spooler','Start-Service Spooler   /   Stop-Service Spooler','sudo systemctl start nginx   /   sudo systemctl stop nginx'],
+['Süreç ve hizmet','Hizmet durumunu gör','sc query Spooler','Get-Service Spooler','systemctl status nginx'],
+['Süreç ve hizmet','Sistem günlüklerini oku','—   (Olay Görüntüleyicisi: eventvwr)','Get-WinEvent -LogName System -MaxEvents 20','journalctl -n 20'],
+['Sistem','Sistem bilgisi','systeminfo','Get-ComputerInfo','uname -a; hostnamectl'],
+['Sistem','Bilgisayar adı','hostname','$env:COMPUTERNAME','hostname'],
+['Sistem','Oturumdaki kullanıcı','whoami','whoami   /   $env:USERNAME','whoami'],
+['Sistem','Disk doluluğu','wmic logicaldisk get caption,freespace,size   (eski)','Get-Volume','df -h'],
+['Sistem','Bellek kullanımı','systeminfo | find "Bellek"','Get-CimInstance Win32_OperatingSystem | Select FreePhysicalMemory,TotalVisibleMemorySize','free -h'],
+['Sistem','Ortam değişkenlerini listele','set','Get-ChildItem Env:','env'],
+['Sistem','Ortam değişkeni oku','echo %PATH%','$env:PATH','echo $PATH'],
+['Sistem','Kalıcı ortam değişkeni ata','setx DEGISKEN "deger"','[Environment]::SetEnvironmentVariable("DEGISKEN","deger","User")','echo \'export DEGISKEN="deger"\' >> ~/.bashrc'],
+['Sistem','Komutun yerini bul','where python','Get-Command python','which python3'],
+['Sistem','Bilgisayarı kapat / yeniden başlat','shutdown /s /t 0   /   shutdown /r /t 0','Stop-Computer   /   Restart-Computer','sudo shutdown now   /   sudo reboot'],
+['Sistem','Yönetici yetkisiyle çalıştır','—   (sağ tık > Yönetici olarak çalıştır)','Start-Process powershell -Verb RunAs','sudo komut'],
+['Sistem','Ekranı temizle','cls','Clear-Host   (kısa: cls)','clear'],
+['Sistem','Komutun yardımını göster','komut /?','Get-Help Komut -Full','man komut   /   komut --help'],
+['Paket ve program','Program ara','winget search firefox','winget search firefox','apt search firefox   (Debian/Ubuntu)'],
+['Paket ve program','Program kur','winget install Mozilla.Firefox','winget install Mozilla.Firefox','sudo apt install firefox'],
+['Paket ve program','Tüm programları güncelle','winget upgrade --all','winget upgrade --all','sudo apt update && sudo apt upgrade'],
+['Paket ve program','Program kaldır','winget uninstall Mozilla.Firefox','winget uninstall Mozilla.Firefox','sudo apt remove firefox'],
+['Arşiv','Klasörü zip olarak sıkıştır','tar -a -c -f arsiv.zip klasor','Compress-Archive klasor arsiv.zip','zip -r arsiv.zip klasor'],
+['Arşiv','Zip arşivini aç','tar -xf arsiv.zip','Expand-Archive arsiv.zip hedef','unzip arsiv.zip -d hedef'],
+['Arşiv','tar.gz oluştur / aç','tar -czf a.tar.gz klasor   /   tar -xzf a.tar.gz','tar -czf a.tar.gz klasor   /   tar -xzf a.tar.gz','tar -czf a.tar.gz klasor   /   tar -xzf a.tar.gz'],
+['Güvenlik','Dosya özeti (SHA-256)','certutil -hashfile dosya.iso SHA256','Get-FileHash dosya.iso -Algorithm SHA256','sha256sum dosya.iso'],
+['Güvenlik','Dosya izinlerini görüntüle','icacls dosya.txt','Get-Acl dosya.txt | Format-List','ls -l dosya.txt'],
+['Güvenlik','Dosya sahibini değiştir','takeown /f dosya.txt','—   (takeown veya Set-Acl ile)','sudo chown kullanici:grup dosya.txt'],
+['Zamanlama','Komutu ileri bir zamanda çalıştır','schtasks /create /tn Yedek /tr C:\\yedek.bat /sc daily /st 03:00','Register-ScheduledTask (New-ScheduledTaskAction ... ile)','crontab -e   →   0 3 * * * /home/k/yedek.sh'],
+['Zamanlama','Belirli süre bekle','timeout /t 10','Start-Sleep -Seconds 10','sleep 10']
+];
+const gruplar=[...new Set(K.map(k=>k[0]))];gruplar.forEach(g=>{const o=document.createElement('option');o.textContent=g;$('kk-grup').append(o)});
+const fold=s=>s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const hucre=s=>s==='—'||s.startsWith('—   ')?`<span class="yok">${esc(s)}</span>`:s.split('   /   ').map(p=>{const m=p.match(/^(.*?)(\s{3}\(.+\))$/);return m?`<code tabindex="0">${esc(m[1])}</code><span class="kk-g">${esc(m[2].trim())}</span>`:`<code tabindex="0">${esc(p)}</code>`}).join(' ');
+const ciz=()=>{const t=fold($('kk-ara').value.trim()),g=$('kk-grup').value;
+const r=K.filter(k=>(!g||k[0]===g)&&(!t||t.split(/\s+/).every(w=>fold(k.join(' ')).includes(w))));
+$('kk-tablo').querySelector('tbody').innerHTML=r.map(k=>`<tr><td><b>${esc(k[1])}</b><span class="kk-g">${esc(k[0])}</span></td><td>${hucre(k[2])}</td><td>${hucre(k[3])}</td><td>${hucre(k[4])}</td></tr>`).join('')||'<tr><td colspan="4">Eşleşen komut bulunamadı. Daha genel bir kelime deneyin.</td></tr>';
+$('kk-sayi').textContent=r.length+' / '+K.length+' komut gösteriliyor. Kopyalamak için komuta tıklayın.'};
+$('kk-ara').addEventListener('input',ciz);$('kk-grup').addEventListener('change',ciz);
+const kopya=e=>{const c=e.target.closest('#kk-tablo code');if(!c)return;if(e.type==='keydown'&&e.key!=='Enter')return;
+Arac.kopyala(c.textContent).then(ok=>{if(!ok)return;c.classList.add('ok');setTimeout(()=>c.classList.remove('ok'),900)})};
+$('kk-tablo').addEventListener('click',kopya);$('kk-tablo').addEventListener('keydown',kopya);
+ciz();
+})();
+</script>
+<h2 id="b2">Temel farklar</h2>
+<ul>
+<li><b>Yol ayırıcı:</b> Windows ters eğik çizgi (<code>C:\Kullanıcılar</code>), Linux düz eğik çizgi (<code>/home/kullanici</code>) kullanır. PowerShell her ikisini de kabul eder.</li>
+<li><b>Büyük/küçük harf:</b> Linux'ta dosya adları ve komutlar büyük/küçük harfe duyarlıdır (<code>Belge.txt</code> ile <code>belge.txt</code> farklı dosyalardır). Windows'ta değildir.</li>
+<li><b>Seçenek yazımı:</b> CMD'de seçenekler <code>/s</code>, Linux'ta <code>-s</code> veya <code>--uzun-ad</code>, PowerShell'de <code>-Parametre</code> biçimindedir.</li>
+<li><b>Nesne ve metin:</b> CMD ve bash komutları birbirine <b>metin</b> aktarır. PowerShell ise <b>nesne</b> aktarır; bu yüzden <code>Get-Process | Sort-Object CPU</code> gibi sütun adlarıyla çalışılabilir.</li>
+<li><b>Yönetici yetkisi:</b> Linux'ta tek bir komut <code>sudo</code> ile yetkili çalıştırılır. Windows'ta genellikle terminalin tamamı yönetici olarak açılır.</li>
+</ul>
+<h2 id="b3">Takma adlara dikkat</h2>
+<p>PowerShell, alışkanlıkları kolaylaştırmak için <code>ls</code>, <code>cat</code>, <code>cp</code>, <code>rm</code> gibi takma adlar tanımlar. Ancak bunlar Linux komutlarıyla aynı seçenekleri kabul etmez: PowerShell'de <code>ls -la</code> hata verir, doğrusu <code>Get-ChildItem -Force</code> olur. Betik yazarken takma ad yerine tam komut adını kullanmak, betiği hem okunur hem taşınabilir yapar.</p>
+<blockquote>Silme ve taşıma komutları (<code>rm -rf</code>, <code>rmdir /s /q</code>, <code>Remove-Item -Recurse -Force</code>) geri dönüşüm kutusunu kullanmaz. Çalıştırmadan önce yolu iki kez kontrol edin.</blockquote>
+<p>Ayrıntılı anlatımlar için <a href="egitim-11-temel-komutlar.html">Batch Rehberi: Temel Komutlar</a>, <a href="egitim-21-powershell-araclar.html">Batch Rehberi: PowerShell ve Yardımcı Araçlar</a> ve <a href="linux-rehber-04-dosya-ve-dizin-komutlari.html">Linux dosya ve dizin komutları</a> yazılarına bakabilirsiniz.</p>
+<script src="../assets/js/arac.js"></script>
+</div>
+</article>
+</main>
+<!--kalip:alt-->
+</body>
+</html>

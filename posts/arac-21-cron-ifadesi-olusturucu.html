@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<!--kalip:head-->
+<title>Cron İfadesi Oluşturucu ve Açıklayıcı</title>
+<meta name="description" content="Linux crontab için zamanlama ifadesi oluşturun veya var olan bir cron ifadesini Türkçe açıklamaya çevirin; sonraki çalışma zamanlarını görün.">
+<meta name="kategori" content="araclar">
+<meta name="tarih" content="2026-11-22 14:05">
+</head>
+<!--kalip:ust-->
+<main id="app">
+<article class="post">
+<div class="body">
+<p>Linux'ta düzenli işler (yedekleme, temizlik, rapor) <b>cron</b> ile zamanlanır. Her satırdaki beş alanlı ifade, komutun ne zaman çalışacağını belirler. Bu araçla hazır kalıplardan seçim yapabilir, ifadeyi elle düzenleyebilir, Türkçe açıklamasını ve sonraki çalışma zamanlarını görebilirsiniz.</p>
+<h2 id="b1">Cron ifadesi oluşturucu</h2>
+<div class="arac">
+  <label for="cr-hazir">Hazır kalıplar
+    <select id="cr-hazir">
+      <option value="">— Seçin —</option>
+      <option value="* * * * *">Her dakika</option>
+      <option value="*/5 * * * *">Her 5 dakikada bir</option>
+      <option value="0 * * * *">Her saat başı</option>
+      <option value="0 3 * * *">Her gün saat 03:00</option>
+      <option value="30 8 * * 1-5">Hafta içi her gün 08:30</option>
+      <option value="0 22 * * 0">Her pazar 22:00</option>
+      <option value="0 0 1 * *">Her ayın 1'i gece yarısı</option>
+      <option value="0 9 1 1 *">Her yıl 1 Ocak 09:00</option>
+      <option value="0 */6 * * *">6 saatte bir</option>
+    </select>
+  </label>
+  <div class="satir">
+    <label for="cr-dk">Dakika (0-59)<input type="text" id="cr-dk" value="0" spellcheck="false"></label>
+    <label for="cr-sa">Saat (0-23)<input type="text" id="cr-sa" value="3" spellcheck="false"></label>
+    <label for="cr-gun">Ayın günü (1-31)<input type="text" id="cr-gun" value="*" spellcheck="false"></label>
+    <label for="cr-ay">Ay (1-12)<input type="text" id="cr-ay" value="*" spellcheck="false"></label>
+    <label for="cr-hg">Haftanın günü (0-7, 0 ve 7 = Pazar)<input type="text" id="cr-hg" value="*" spellcheck="false"></label>
+  </div>
+  <label for="cr-komut">Çalıştırılacak komut
+    <input type="text" id="cr-komut" value="/home/kullanici/yedekle.sh &gt;&gt; /home/kullanici/yedek.log 2&gt;&amp;1" spellcheck="false">
+  </label>
+  <div class="kod"><b>İfade</b><code id="cr-ifade"></code><button type="button" data-kopyala="cr-ifade">Kopyala</button></div>
+  <div class="kod"><b>Satır</b><code id="cr-satir"></code><button type="button" data-kopyala="cr-satir">Kopyala</button></div>
+  <p style="margin:0;font-weight:700;font-size:1.08rem" id="cr-acik" role="status" aria-live="polite"></p>
+  <div><b>Sonraki 5 çalışma (bu cihazın saatine göre):</b><ul id="cr-sonraki" style="margin:.4em 0 0"></ul></div>
+</div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const AL=[['cr-dk',0,59,'dakika'],['cr-sa',0,23,'saat'],['cr-gun',1,31,'gün'],['cr-ay',1,12,'ay'],['cr-hg',0,7,'haftanın günü']];
+const AY=['','Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+const HG=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'];
+const ADLAR={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12,sun:0,mon:1,tue:2,wed:3,thu:4,fri:5,sat:6};
+/* Bir alanı sayı kümesine çevirir; hatalıysa hata metni fırlatır */
+const coz=(s,min,max,ad)=>{const k=new Set();s=s.toLowerCase().replace(/[a-z]{3}/g,m=>m in ADLAR?ADLAR[m]:m);
+for(const p of s.split(',')){const m=p.match(/^(\*|(\d+)(?:-(\d+))?)(?:\/(\d+))?$/);if(!m)throw ad+' alanı anlaşılamadı: "'+p+'"';
+let a=min,b=max;if(m[1]!=='*'){a=+m[2];b=m[3]!==undefined?+m[3]:(m[4]?max:a)}const adim=m[4]?+m[4]:1;
+if(a<min||b>max||a>b||adim<1)throw ad+' alanı '+min+'-'+max+' aralığında olmalı: "'+p+'"';for(let i=a;i<=b;i+=adim)k.add(i)}return k};
+const liste=(k,f)=>{const a=[...k].sort((x,y)=>x-y);return a.length>6?a.slice(0,6).map(f).join(', ')+'…':a.map(f).join(', ')};
+const iki=n=>String(n).padStart(2,'0');
+const acikla=(v,K)=>{const[dk,sa,gun,ay,hg]=v;let z;
+if(dk==='*'&&sa==='*')z='her dakika';
+else if(/^\*\/\d+$/.test(dk)&&sa==='*')z=dk.slice(2)+' dakikada bir';
+else if(sa==='*')z='her saatin '+liste(K[0],x=>x+'.')+' dakikasında';
+else if(/^\*\/\d+$/.test(sa)&&/^\d+$/.test(dk))z=sa.slice(2)+' saatte bir, '+dk+'. dakikada';
+else if(/^\d+$/.test(dk))z='saat '+liste(K[1],x=>iki(x)+':'+iki(+dk));
+else z='saat '+liste(K[1],iki)+' içinde, '+liste(K[0],x=>x+'.')+' dakikalarda';
+const p=[];if(gun!=='*')p.push('ayın '+liste(K[2],x=>x+'.')+' günü');
+if(hg!=='*')p.push(liste(new Set([...K[4]].map(x=>x%7)),x=>HG[x])+' günleri');
+if(ay!=='*')p.push(liste(K[3],x=>AY[x])+' ayında');
+const bag=gun!=='*'&&hg!=='*'?' (ayın günü veya haftanın günü tutarsa)':'';
+return'Çalışma zamanı: '+(p.length?p.join(gun!=='*'&&hg!=='*'?' veya ':', ')+bag+', ':'her gün, ')+z+'.'};
+const sonraki=(v,K)=>{const out=[];const d=new Date();d.setSeconds(0,0);d.setMinutes(d.getMinutes()+1);
+const hgK=new Set([...K[4]].map(x=>x%7));const gunYild=v[2]==='*',hgYild=v[4]==='*';
+const bitis=d.getTime()+366*864e5; // en fazla bir yıl ileri bakar
+while(d.getTime()<bitis&&out.length<5){
+ const gunT=K[2].has(d.getDate()),hgT=hgK.has(d.getDay());
+ const gunUy=gunYild||hgYild?(gunT&&hgT):(gunT||hgT);
+ /* Uymayan gün ve saatler tek tek dakika dakika değil, toptan atlanır */
+ if(!K[3].has(d.getMonth()+1)||!gunUy){d.setHours(0,0,0,0);d.setDate(d.getDate()+1);continue}
+ if(!K[1].has(d.getHours())){d.setMinutes(0,0,0);d.setHours(d.getHours()+1);continue}
+ if(K[0].has(d.getMinutes()))out.push(new Date(d));
+ d.setMinutes(d.getMinutes()+1)}
+return out};
+const ciz=()=>{const v=AL.map(([id])=>$(id).value.trim()||'*');const ifade=v.join(' ');$('cr-ifade').textContent=ifade;$('cr-satir').textContent=ifade+' '+$('cr-komut').value.trim();
+try{const K=AL.map(([id,min,max,ad],i)=>coz(v[i],min,max,ad));$('cr-acik').textContent=acikla(v,K);
+const s=sonraki(v,K);$('cr-sonraki').innerHTML=s.length?s.map(x=>'<li>'+x.toLocaleString('tr-TR',{weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'})+'</li>').join(''):'<li>Önümüzdeki bir yıl içinde eşleşen zaman yok (ör. 31 Şubat).</li>'}
+catch(e){$('cr-acik').textContent='Hata: '+e;$('cr-sonraki').innerHTML=''}};
+AL.forEach(([id])=>$(id).addEventListener('input',ciz));$('cr-komut').addEventListener('input',ciz);
+$('cr-hazir').addEventListener('change',e=>{if(!e.target.value)return;e.target.value.split(' ').forEach((x,i)=>$(AL[i][0]).value=x);ciz()});
+ciz();
+})();
+</script>
+<h2 id="b2">Cron ifadesinin yapısı</h2>
+<pre>┌───────── dakika (0-59)
+│ ┌─────── saat (0-23)
+│ │ ┌───── ayın günü (1-31)
+│ │ │ ┌─── ay (1-12)
+│ │ │ │ ┌─ haftanın günü (0-7; 0 ve 7 = Pazar)
+│ │ │ │ │
+0 3 * * *  /home/kullanici/yedekle.sh</pre>
+<table>
+<thead><tr><th>Yazım</th><th>Anlamı</th><th>Örnek</th></tr></thead>
+<tbody>
+<tr><td><code>*</code></td><td>Her değer</td><td><code>* * * * *</code> her dakika</td></tr>
+<tr><td><code>,</code></td><td>Liste</td><td><code>0 9,18 * * *</code> 09:00 ve 18:00</td></tr>
+<tr><td><code>-</code></td><td>Aralık</td><td><code>0 9 * * 1-5</code> hafta içi 09:00</td></tr>
+<tr><td><code>/</code></td><td>Adım</td><td><code>*/15 * * * *</code> 15 dakikada bir</td></tr>
+</tbody>
+</table>
+<h2 id="b3">Crontab'a ekleme</h2>
+<ol>
+<li>Terminalde <code>crontab -e</code> yazın. İlk seferde düzenleyici seçmeniz istenebilir (yeni başlayanlar için <b>nano</b> kolaydır).</li>
+<li>Araçta oluşan <b>Satır</b> değerini dosyanın sonuna yapıştırıp kaydedin.</li>
+<li><code>crontab -l</code> ile kayıtlı görevleri listeleyin.</li>
+</ol>
+<h2 id="b4">Sık yapılan hatalar</h2>
+<ul>
+<li><b>Göreli yol:</b> Cron, sizin terminalinizdeki ortamla çalışmaz. Komutlarda ve betiklerde tam yol (<code>/usr/bin/python3</code>, <code>/home/kullanici/...</code>) kullanın.</li>
+<li><b>Çıktının kaybolması:</b> Hataları görmek için satırın sonuna <code>&gt;&gt; dosya.log 2&gt;&amp;1</code> ekleyin.</li>
+<li><b>% işareti:</b> Crontab satırında <code>%</code> yeni satır anlamına gelir; <code>date +%F</code> gibi kullanımlarda <code>\%</code> yazılmalıdır.</li>
+<li><b>Gün alanları:</b> Hem ayın günü hem haftanın günü doluysa cron ikisinden <b>biri</b> tutunca çalışır (ve değil, veya).</li>
+<li><b>Saat dilimi:</b> Cron sunucunun saat dilimini kullanır; <code>timedatectl</code> ile kontrol edin.</li>
+</ul>
+<p>Cron ve systemd zamanlayıcılarının ayrıntılı anlatımı için <a href="linux-rehber-13-cron-ve-systemd-timer.html">Zamanlanmış görevler: cron ve systemd timer</a> yazısına bakabilirsiniz. Windows'ta aynı iş için <a href="arac-04-gorev-zamanlayici-komutu.html">schtasks komutu oluşturucu</a> kullanılabilir.</p>
+<script src="../assets/js/arac.js"></script>
+</div>
+</article>
+</main>
+<!--kalip:alt-->
+</body>
+</html>

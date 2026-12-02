@@ -254,7 +254,7 @@ ${posts.slice(0, 20).map(p => `  <item>
 // tarayıcı eski sürümü önbellekten göstermesin diye bağlantılara ?v=içerik-özeti eklenir ----
 const hashOf = s => require('node:crypto').createHash('md5').update(s).digest('hex').slice(0, 8);
 const assetVersions = {};
-for (const rel of ['assets/js/site.js', 'assets/js/app.js', 'assets/js/frame.js', 'assets/js/arac.js', 'assets/js/linux-secici.js', 'assets/js/yonlendir.js', 'assets/css/style.css', 'assets/css/yazi.css', 'assets/css/linux.css', 'assets/css/linux-secici.css', 'assets/css/yonlendir.css']) {
+for (const rel of ['assets/js/site.js', 'assets/js/app.js', 'assets/js/frame.js', 'assets/js/arac.js', 'assets/js/sablon.js', 'assets/js/linux-secici.js', 'assets/js/yonlendir.js', 'assets/css/style.css', 'assets/css/yazi.css', 'assets/css/sablon.css', 'assets/css/fonts.css', 'assets/css/linux.css', 'assets/css/linux-secici.css', 'assets/css/yonlendir.css']) {
   const f = path.join(OUT, rel);
   if (fs.existsSync(f)) assetVersions[rel] = hashOf(read(f));
 }

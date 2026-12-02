@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<!--kalip:head-->
+<title>Pil Sağlığı ve Enerji Raporu Aracı (Battery Check)</title>
+<meta name="description" content="Windows'un yerleşik powercfg komutuyla dizüstü bilgisayarın pil sağlığı, enerji verimliliği ve uyku sorunları raporlarını tek menüden oluşturan batch uygulaması.">
+<meta name="kategori" content="batchornek">
+<meta name="tarih" content="2026-11-28 15:40">
+</head>
+<!--kalip:ust-->
+<main id="app">
+<article class="post">
+<div class="body">
+<p>Dizüstü bilgisayarın pili eskidikçe tam şarjla kullanım süresi kısalır. Windows, pilin fabrikadaki kapasitesini ve bugünkü gerçek kapasitesini kaydeder; ancak bu bilgiyi görmek için komut yazmak gerekir. Bu uygulama, yerleşik <code>powercfg</code> komutunun raporlarını tek bir menüden oluşturur ve masaüstüne kaydeder.</p>
+<h2 id="b1">Ne yapar?</h2>
+<ul>
+<li><b>Pil raporu:</b> Tasarım kapasitesi, tam şarj kapasitesi, şarj döngüsü sayısı ve son günlerdeki kullanım geçmişi (HTML).</li>
+<li><b>Hızlı pil sağlığı:</b> Rapordaki iki kapasite değerini okuyup pil sağlığını yüzde olarak ekrana yazar.</li>
+<li><b>Enerji verimliliği raporu:</b> 60 saniye boyunca sistemi izleyip güç tüketimini artıran ayar ve sürücüleri listeler (yönetici yetkisi gerekir).</li>
+<li><b>Uyku çalışması raporu:</b> Modern Bekleme destekli cihazlarda uykudayken pili tüketen bileşenleri gösterir.</li>
+<li><b>Uykuyu engelleyenler:</b> Şu anda bilgisayarın uykuya geçmesini engelleyen programları listeler.</li>
+</ul>
+<h2 id="b2">Nasıl kullanılır?</h2>
+<ol>
+<li>Kodu Not Defteri'ne yapıştırıp <code>pil_raporu.bat</code> adıyla kaydedin (<b>Kayıt türü: Tüm dosyalar</b>).</li>
+<li>Enerji verimliliği ve uykuyu engelleyenler raporları için dosyaya sağ tıklayıp <b>Yönetici olarak çalıştır</b>'ı seçin. Pil raporu yönetici gerektirmez.</li>
+<li>Menüden istediğiniz raporu seçin. HTML raporlar masaüstündeki <code>Enerji_Raporlari</code> klasörüne kaydedilir ve tarayıcıda açılır.</li>
+</ol>
+<pre>@echo off
+setlocal EnableExtensions EnableDelayedExpansion
+title [ BATTERY CHECK ] Pil ve Enerji Raporu
+color 0B
+set "HEDEF=%USERPROFILE%\Desktop\Enerji_Raporlari"
+if not exist "%HEDEF%" mkdir "%HEDEF%"
+
+net session &gt;nul 2&gt;&amp;1 &amp;&amp; (set "YONETICI=1") || (set "YONETICI=0")
+
+:menu
+cls
+echo.
+echo   ==============================================
+echo    [ BATTERY CHECK ]  Pil ve Enerji Raporu
+echo   ==============================================
+if "%YONETICI%"=="1" (echo    Yetki: Yonetici) else (echo    Yetki: Standart ^(3 ve 5 icin yonetici gerekir^))
+echo.
+echo    1. Pil raporu ^(HTML^)
+echo    2. Hizli pil sagligi ^(yuzde^)
+echo    3. Enerji verimliligi raporu ^(60 sn^)
+echo    4. Uyku calismasi raporu ^(Modern Bekleme^)
+echo    5. Uykuyu engelleyen programlar
+echo    6. Rapor klasorunu ac
+echo    0. Cikis
+echo.
+choice /c 1234560 /n /m "Seciminiz: "
+if errorlevel 7 exit /b 0
+if errorlevel 6 (start "" "%HEDEF%" &amp; goto :menu)
+if errorlevel 5 goto :engel
+if errorlevel 4 goto :uyku
+if errorlevel 3 goto :verim
+if errorlevel 2 goto :saglik
+goto :pil
+
+:pil
+powercfg /batteryreport /output "%HEDEF%\pil_raporu.html" &gt;nul 2&gt;&amp;1
+if errorlevel 1 (echo [-] Pil raporu olusturulamadi. Bu cihazda pil olmayabilir.) else (echo [+] Kaydedildi: %HEDEF%\pil_raporu.html &amp; start "" "%HEDEF%\pil_raporu.html")
+pause &amp; goto :menu
+
+:saglik
+set "XML=%TEMP%\pil_raporu.xml"
+powercfg /batteryreport /xml /output "%XML%" &gt;nul 2&gt;&amp;1
+if not exist "%XML%" (echo [-] Pil bilgisi okunamadi. Bu cihazda pil olmayabilir. &amp; pause &amp; goto :menu)
+set "TASARIM=" &amp; set "TAM="
+for /f "tokens=1,2" %%a in ('powershell -NoProfile -Command "[xml]$x=Get-Content -Raw '%XML%'; $b=@($x.BatteryReport.Batteries.Battery)[0]; '{0} {1}' -f $b.DesignCapacity,$b.FullChargeCapacity"') do (set "TASARIM=%%a" &amp; set "TAM=%%b")
+del "%XML%" &gt;nul 2&gt;&amp;1
+if not defined TASARIM (echo [-] Kapasite bilgisi bulunamadi. &amp; pause &amp; goto :menu)
+if "!TASARIM!"=="0" (echo [-] Tasarim kapasitesi 0 bildirildi; saglik hesaplanamiyor. &amp; pause &amp; goto :menu)
+set /a SAGLIK=TAM*100/TASARIM
+echo.
+echo    Tasarim kapasitesi : !TASARIM! mWh
+echo    Tam sarj kapasitesi: !TAM! mWh
+echo    Pil sagligi        : %%!SAGLIK!
+echo.
+if !SAGLIK! GEQ 80 (echo    Durum: IYI) else if !SAGLIK! GEQ 60 (echo    Durum: ORTA - pil yipranmaya basladi) else (echo    Durum: ZAYIF - degisim dusunulebilir)
+echo.
+pause &amp; goto :menu
+
+:verim
+if "%YONETICI%"=="0" (echo [-] Bu rapor icin betigi yonetici olarak calistirin. &amp; pause &amp; goto :menu)
+echo [*] Sistem 60 saniye izleniyor; bu surede bilgisayari kullanmayin...
+powercfg /energy /output "%HEDEF%\enerji_raporu.html" /duration 60
+start "" "%HEDEF%\enerji_raporu.html"
+pause &amp; goto :menu
+
+:uyku
+powercfg /sleepstudy /output "%HEDEF%\uyku_raporu.html" &gt;nul 2&gt;&amp;1
+if errorlevel 1 (echo [-] Rapor olusturulamadi: cihaz Modern Bekleme desteklemiyor olabilir veya yonetici yetkisi gerekebilir. Desteklenen uyku durumlari icin: powercfg /a) else (echo [+] Kaydedildi. &amp; start "" "%HEDEF%\uyku_raporu.html")
+pause &amp; goto :menu
+
+:engel
+if "%YONETICI%"=="0" (echo [-] Bu liste icin betigi yonetici olarak calistirin. &amp; pause &amp; goto :menu)
+echo.
+powercfg /requests
+echo [i] "Yok" yazmayan bolumlerdeki programlar uykuya gecisi engelliyor.
+pause &amp; goto :menu</pre>
+<h2 id="b3">Kod nasıl çalışıyor?</h2>
+<ul>
+<li><b><code>net session</code>:</b> Yalnızca yönetici yetkisiyle başarılı olan bir komuttur; betiğin yönetici olarak çalışıp çalışmadığını anlamak için kullanılır.</li>
+<li><b><code>powercfg /batteryreport</code>:</b> Windows'un pil geçmişinden HTML rapor üretir. <code>/xml</code> seçeneği aynı bilgiyi betiğin okuyabileceği XML biçiminde verir.</li>
+<li><b>Kapasite okuma:</b> XML dosyası PowerShell'in <code>[xml]</code> türüyle okunur ve ilk pilin <code>DesignCapacity</code> ile <code>FullChargeCapacity</code> değerleri tek satırda yazdırılır; <code>for /f "tokens=1,2"</code> bu iki değeri değişkenlere alır.</li>
+<li><b>Yüzde hesabı:</b> <code>set /a</code> yalnızca tam sayılarla çalıştığı için önce 100 ile çarpılır, sonra bölünür. Ekrana <code>%</code> yazmak için <code>%%</code> kullanılır.</li>
+<li><b><code>powercfg /energy</code>:</b> Belirtilen süre boyunca sistemi izler ve hataları, uyarıları ve bilgileri renkli bir raporda toplar.</li>
+</ul>
+<h2 id="b4">Sonuçların yorumlanması</h2>
+<table>
+<thead><tr><th>Pil sağlığı</th><th>Anlamı</th></tr></thead>
+<tbody>
+<tr><td>%80 ve üstü</td><td>Pil iyi durumda. Lityum iyon piller kullanıldıkça yavaşça kapasite kaybeder; bu normaldir.</td></tr>
+<tr><td>%60 – %79</td><td>Belirgin yıpranma. Kullanım süresi yeni pile göre kısalmıştır.</td></tr>
+<tr><td>%60'ın altı</td><td>Pil zayıf. Bilgisayar beklenmedik şekilde kapanıyorsa değişim düşünülebilir.</td></tr>
+</tbody>
+</table>
+<ul>
+<li>Bazı yeni pillerde tam şarj kapasitesi tasarım kapasitesinden biraz yüksek görünebilir; yüzde 100'ü geçen değerler normaldir.</li>
+<li>Değerler pilin kendi denetleyicisinden gelir ve tahmini olabilir. Pil kalibre edilmemişse birkaç tam şarj-deşarj döngüsünden sonra değer değişebilir.</li>
+<li>Pilin şiştiği (kasada kabarma, touchpad'in yükselmesi) fark edilirse cihaz şarja takılmamalı ve yetkili servise başvurulmalıdır.</li>
+</ul>
+<blockquote>Betik yalnızca rapor oluşturur; güç planını veya herhangi bir sistem ayarını değiştirmez. Raporlar bilgisayar adı ve cihaz bilgisi içerdiğinden başkalarıyla paylaşmadan önce gözden geçirin.</blockquote>
+</div>
+</article>
+</main>
+<!--kalip:alt-->
+</body>
+</html>

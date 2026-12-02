@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<!--kalip:head-->
+<title>HTML Rehberi: CSS Değişkenleri ve Koyu Tema</title>
+<meta name="description" content="CSS özel özellikleri (değişkenler) ile renkleri tek yerden yönetme, prefers-color-scheme ile otomatik koyu tema ve JavaScript ile kalıcı tema düğmesi yapımı.">
+<meta name="kategori" content="html">
+<meta name="tarih" content="2026-11-30 11:10">
+</head>
+<!--kalip:ust-->
+<main id="app">
+<article class="post">
+<div class="body">
+<p>Bir sitenin ana rengini değiştirmek istediğinizde CSS dosyasında aynı renk kodunu onlarca yerde aramak zorunda kalıyorsanız <b>CSS değişkenleri</b> tam size göre. Bu yazıda değişkenlerle renkleri tek yerden yönetmeyi, ardından sistem ayarına uyan ve kullanıcının seçimini hatırlayan bir <b>koyu tema</b> yapmayı öğreneceksiniz.</p>
+<h2 id="b1">CSS değişkeni tanımlama ve kullanma</h2>
+<p>Değişkenler iki tire ile başlar ve genellikle <code>:root</code> (yani <code>html</code> öğesi) üzerinde tanımlanır. Kullanırken <code>var()</code> işlevi yazılır:</p>
+<pre>:root {
+  --ana-renk: #b72a25;
+  --zemin: #ffffff;
+  --yazi: #1c1c1e;
+  --kenar-bosluk: 16px;
+  --kose: 10px;
+}
+
+body {
+  background: var(--zemin);
+  color: var(--yazi);
+}
+
+.dugme {
+  background: var(--ana-renk);
+  padding: var(--kenar-bosluk);
+  border-radius: var(--kose);
+}</pre>
+<p>Artık ana rengi değiştirmek için yalnızca <code>--ana-renk</code> satırını düzenlemek yeterlidir.</p>
+<h2 id="b2">Yedek değer ve kapsam</h2>
+<ul>
+<li><b>Yedek değer:</b> <code>var(--vurgu, orange)</code> yazılırsa değişken tanımlı değilse <code>orange</code> kullanılır.</li>
+<li><b>Kapsam:</b> Değişkenler alt öğelere miras kalır. Bir bileşenin içinde yeniden tanımlanırsa yalnızca o bileşeni etkiler:</li>
+</ul>
+<pre>.uyari {
+  --ana-renk: #e0a100;   /* yalnızca .uyari ve içindekiler için sarı */
+}</pre>
+<ul>
+<li><b>Hesaplama:</b> <code>calc()</code> ile birlikte kullanılabilir: <code>margin: calc(var(--kenar-bosluk) * 2);</code></li>
+</ul>
+<h2 id="b3">Sisteme uyan koyu tema</h2>
+<p>Kullanıcının işletim sisteminde koyu mod açıksa tarayıcı bunu <code>prefers-color-scheme</code> medya sorgusuyla bildirir. Yalnızca değişkenlerin değerini değiştirmek tüm sayfayı koyu yapar:</p>
+<pre>:root {
+  color-scheme: light dark;   /* form öğeleri ve kaydırma çubukları da uyum sağlar */
+  --zemin: #ffffff;
+  --yazi: #1c1c1e;
+  --kart: #f3f1ed;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --zemin: #1e1e21;
+    --yazi: #e9e6e1;
+    --kart: #2a2a2e;
+  }
+}</pre>
+<p>Koyu temada saf siyah (<code>#000</code>) ve saf beyaz (<code>#fff</code>) yerine biraz yumuşatılmış tonlar göz yorgunluğunu azaltır. Metin ile zemin arasındaki kontrastı <a href="html-arac-10-renk-kontrast-denetleyicisi.html">Renk Kontrast Denetleyicisi</a> ile kontrol edebilirsiniz.</p>
+<h2 id="b4">Elle tema seçme düğmesi</h2>
+<p>Kullanıcıya sistem ayarından bağımsız seçim hakkı vermek için <code>html</code> öğesine bir <code>data-tema</code> özelliği eklenir:</p>
+<pre>&lt;button type="button" id="temaDugmesi" aria-pressed="false"&gt;Koyu tema&lt;/button&gt;</pre>
+<pre>:root[data-tema="koyu"] {
+  --zemin: #1e1e21;
+  --yazi: #e9e6e1;
+  --kart: #2a2a2e;
+}
+:root[data-tema="acik"] {
+  --zemin: #ffffff;
+  --yazi: #1c1c1e;
+  --kart: #f3f1ed;
+}</pre>
+<pre>const dugme = document.getElementById('temaDugmesi');
+const sistemKoyu = matchMedia('(prefers-color-scheme: dark)').matches;
+
+function uygula(tema) {
+  document.documentElement.dataset.tema = tema;
+  dugme.textContent = tema === 'koyu' ? 'Açık tema' : 'Koyu tema';
+  dugme.setAttribute('aria-pressed', tema === 'koyu');
+}
+
+let kayitli = null;
+try { kayitli = localStorage.getItem('tema'); } catch (e) {}
+uygula(kayitli || (sistemKoyu ? 'koyu' : 'acik'));
+
+dugme.addEventListener('click', () =&gt; {
+  const yeni = document.documentElement.dataset.tema === 'koyu' ? 'acik' : 'koyu';
+  uygula(yeni);
+  try { localStorage.setItem('tema', yeni); } catch (e) {}
+});</pre>
+<p><code>localStorage</code> kullanımının ayrıntıları için bir sonraki yazıya, <a href="html-27-localstorage-ile-veri-saklama.html">localStorage ile veri saklama</a>'ya bakabilirsiniz.</p>
+<h2 id="b5">Sayfa açılırken beyaz parlamayı önleme</h2>
+<p>Tema betiği sayfanın sonunda çalışırsa, koyu tema seçen kullanıcı sayfa yüklenirken bir an beyaz ekran görür. Bunu önlemek için tema seçimini uygulayan küçük bir betik <code>&lt;head&gt;</code> içine, CSS'ten önce yazılır:</p>
+<pre>&lt;script&gt;
+  try {
+    const t = localStorage.getItem('tema');
+    if (t) document.documentElement.dataset.tema = t;
+  } catch (e) {}
+&lt;/script&gt;</pre>
+<h2 id="b6">Kendiniz deneyin</h2>
+<p>Aşağıdaki örnekte kaydırıcıyla ana rengi, düğmeyle temayı değiştirin. Tüm değişiklik yalnızca iki değişkenin değeri değiştirilerek yapılır:</p>
+<div class="arac">
+  <div id="cd-ornek" style="--o-ana:#b72a25;--o-zemin:#ffffff;--o-yazi:#1c1c1e;--o-kart:#f3f1ed;padding:20px;border-radius:12px;background:var(--o-zemin);color:var(--o-yazi);border:1px solid #8f8a82;transition:background .25s,color .25s">
+    <div style="padding:16px;border-radius:10px;background:var(--o-kart)">
+      <b style="color:var(--o-ana);font-size:1.1rem">Örnek kart başlığı</b>
+      <p style="margin:.4em 0 .8em;color:inherit">Bu kartın tüm renkleri CSS değişkenlerinden geliyor.</p>
+      <span style="display:inline-block;padding:8px 14px;border-radius:8px;background:var(--o-ana);color:#fff;font-weight:700">Düğme</span>
+    </div>
+  </div>
+  <div class="satir">
+    <label for="cd-ton">Ana renk tonu (hue)<input type="range" id="cd-ton" min="0" max="359" value="2"></label>
+    <div class="dugmeler" style="align-items:end"><button type="button" id="cd-tema">Koyu temayı dene</button></div>
+  </div>
+  <div class="kod"><b>CSS</b><code id="cd-kod"></code></div>
+</div>
+<script>
+(()=>{
+const o=document.getElementById('cd-ornek'),t=document.getElementById('cd-ton'),b=document.getElementById('cd-tema'),k=document.getElementById('cd-kod');let koyu=false;
+const ciz=()=>{const ana='hsl('+t.value+' 66% '+(koyu?'60%':'43%')+')';o.style.setProperty('--o-ana',ana);o.style.setProperty('--o-zemin',koyu?'#1e1e21':'#ffffff');o.style.setProperty('--o-yazi',koyu?'#e9e6e1':'#1c1c1e');o.style.setProperty('--o-kart',koyu?'#2a2a2e':'#f3f1ed');b.textContent=koyu?'Açık temaya dön':'Koyu temayı dene';k.textContent='--ana-renk: '+ana+'; --zemin: '+(koyu?'#1e1e21':'#ffffff')+';'};
+t.addEventListener('input',ciz);b.addEventListener('click',()=>{koyu=!koyu;ciz()});ciz();
+})();
+</script>
+<h2 id="b7">Özet</h2>
+<ul>
+<li>Tekrarlanan renk, boşluk ve köşe değerlerini <code>:root</code> üzerinde değişken olarak tanımlayın.</li>
+<li>Koyu tema için yalnızca değişkenlerin değerini değiştirin; kuralları kopyalamayın.</li>
+<li><code>prefers-color-scheme</code> ile sistem ayarına uyun, düğme ile kullanıcıya seçim hakkı tanıyın ve seçimi <code>localStorage</code>'da saklayın.</li>
+</ul>
+<p>Önceki konu: <a href="html-25-git-github.html">Git ve GitHub ile Sürüm Kontrolü</a>.</p>
+</div>
+</article>
+</main>
+<!--kalip:alt-->
+</body>
+</html>

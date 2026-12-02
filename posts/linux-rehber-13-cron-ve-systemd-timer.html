@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<!--kalip:head-->
+<title>Zamanlanmış görevler: cron ve systemd timer</title>
+<meta name="description" content="Linux'ta crontab ile düzenli görev ekleme, cron ortamının tuzakları, systemd timer birimi yazma, kaçırılan görevleri telafi etme ve günlükleri izleme.">
+<meta name="kategori" content="linux">
+<meta name="tarih" content="2026-11-25 20:10">
+</head>
+<!--kalip:ust-->
+<main id="app">
+<article class="post">
+<div class="body">
+<p>Her gece yedek almak, her saat bir klasörü temizlemek veya her pazartesi rapor üretmek gibi işler Linux'ta iki yolla otomatikleştirilir: geleneksel <b>cron</b> ve modern dağıtımlarda yerleşik gelen <b>systemd timer</b>. Bu yazıda ikisini de örneklerle öğreneceksiniz.</p>
+<h2 id="b1">Önce betiği hazırlayın</h2>
+<p>Zamanlanacak işi bir betik olarak yazmak, hem denemeyi hem bakımı kolaylaştırır:</p>
+<pre>#!/usr/bin/env bash
+set -euo pipefail
+HEDEF="/mnt/yedek"
+tar -czf "$HEDEF/belgeler-$(date +%F).tar.gz" -C "$HOME" Belgeler
+find "$HEDEF" -name 'belgeler-*.tar.gz' -mtime +14 -delete   # 14 günden eski yedekleri sil
+echo "$(date '+%F %T') yedek tamam"</pre>
+<pre>chmod +x ~/bin/yedekle.sh
+~/bin/yedekle.sh        # önce elle çalıştırıp deneyin</pre>
+<h2 id="b2">cron ile zamanlama</h2>
+<pre>crontab -e     # kendi görevlerinizi düzenleyin
+crontab -l     # listeleyin</pre>
+<p>Açılan dosyaya her görev için bir satır yazılır. Beş zaman alanı sırasıyla <b>dakika, saat, ayın günü, ay, haftanın günü</b>dür:</p>
+<pre># her gece 02:30'da yedek
+30 2 * * * /home/kullanici/bin/yedekle.sh &gt;&gt; /home/kullanici/yedek.log 2&gt;&amp;1
+
+# hafta içi her saat başı
+0 * * * 1-5 /home/kullanici/bin/kontrol.sh
+
+# açılıştan sonra bir kez
+@reboot /home/kullanici/bin/baslangic.sh</pre>
+<p>İfadeyi kolayca oluşturmak ve sonraki çalışma zamanlarını görmek için <a href="arac-21-cron-ifadesi-olusturucu.html">Cron İfadesi Oluşturucu</a> aracını kullanabilirsiniz.</p>
+<h2 id="b3">cron'un tuzakları</h2>
+<ul>
+<li><b>Ortam farklıdır:</b> cron, terminalinizdeki <code>PATH</code> ve değişkenlerle çalışmaz. Komutlarda tam yol kullanın veya crontab'ın başına <code>PATH=/usr/local/bin:/usr/bin:/bin</code> satırı ekleyin.</li>
+<li><b>Çıktı kaybolur:</b> Çıktıyı ve hataları <code>&gt;&gt; dosya.log 2&gt;&amp;1</code> ile bir dosyaya yönlendirmezseniz hataları göremezsiniz.</li>
+<li><b><code>%</code> işareti:</b> crontab satırında yeni satır anlamına gelir; <code>date +\%F</code> şeklinde kaçırılmalıdır. Betik içinde kullanırken sorun olmaz.</li>
+<li><b>Bilgisayar kapalıysa görev kaçar:</b> Saat 02:30'da kapalı olan bir dizüstünde o günün görevi çalışmaz. Bu sorun için systemd timer'daki <code>Persistent=true</code> ya da <code>anacron</code> kullanılır.</li>
+<li><b>Grafik uygulamalar:</b> cron'dan masaüstü bildirimi veya pencere açmak ek ayar gerektirir; cron arka plan işleri içindir.</li>
+</ul>
+<h2 id="b4">systemd timer ile zamanlama</h2>
+<p>systemd timer iki dosyadan oluşur: işi tanımlayan bir <b>.service</b> ve ne zaman çalışacağını belirten bir <b>.timer</b>. Kullanıcıya ait görevler <code>~/.config/systemd/user/</code> klasörüne yazılır ve <code>sudo</code> gerektirmez.</p>
+<pre>mkdir -p ~/.config/systemd/user</pre>
+<p><code>~/.config/systemd/user/yedek.service</code>:</p>
+<pre>[Unit]
+Description=Belgeler klasörünün yedeği
+
+[Service]
+Type=oneshot
+ExecStart=%h/bin/yedekle.sh</pre>
+<p><code>~/.config/systemd/user/yedek.timer</code>:</p>
+<pre>[Unit]
+Description=Her gece yedek al
+
+[Timer]
+OnCalendar=*-*-* 02:30:00
+Persistent=true
+RandomizedDelaySec=5min
+
+[Install]
+WantedBy=timers.target</pre>
+<p>Etkinleştirme ve kontrol:</p>
+<pre>systemctl --user daemon-reload
+systemctl --user enable --now yedek.timer
+systemctl --user list-timers          # sonraki çalışma zamanı
+systemctl --user start yedek.service  # hemen bir kez çalıştırıp deneyin
+journalctl --user -u yedek.service    # çıktılar ve hatalar</pre>
+<ul>
+<li><code>%h</code> kullanıcının ev klasörü anlamına gelir.</li>
+<li><code>Persistent=true</code>: Bilgisayar o saatte kapalıysa görev açılışta telafi edilir.</li>
+<li><code>RandomizedDelaySec</code>: Birden fazla görevin aynı saniyede başlamasını önler.</li>
+<li>Oturum kapalıyken de kullanıcı görevlerinin çalışması için bir kez <code>sudo loginctl enable-linger $USER</code> çalıştırılır.</li>
+</ul>
+<h2 id="b5">OnCalendar örnekleri</h2>
+<table>
+<thead><tr><th>Değer</th><th>Anlamı</th></tr></thead>
+<tbody>
+<tr><td><code>hourly</code> / <code>daily</code> / <code>weekly</code></td><td>Saat başı / her gün 00:00 / pazartesi 00:00</td></tr>
+<tr><td><code>Mon..Fri 08:30</code></td><td>Hafta içi 08:30</td></tr>
+<tr><td><code>*-*-01 03:00</code></td><td>Her ayın 1'i 03:00</td></tr>
+<tr><td><code>*:0/15</code></td><td>15 dakikada bir</td></tr>
+<tr><td><code>Sat,Sun 10:00</code></td><td>Hafta sonu 10:00</td></tr>
+</tbody>
+</table>
+<p>Yazdığınız ifadenin ne zaman tetikleneceğini görmek için:</p>
+<pre>systemd-analyze calendar "Mon..Fri 08:30" --iterations=3</pre>
+<p>Belirli bir süre sonra bir kez çalışacak işler için <code>systemd-run --user --on-active=30min komut</code> pratik bir yoldur.</p>
+<h2 id="b6">Hangisini seçmeli?</h2>
+<table>
+<thead><tr><th></th><th>cron</th><th>systemd timer</th></tr></thead>
+<tbody>
+<tr><td>Kurulum</td><td>Tek satır</td><td>İki dosya</td></tr>
+<tr><td>Kaçırılan görev</td><td>Çalışmaz (anacron hariç)</td><td><code>Persistent=true</code> ile telafi edilir</td></tr>
+<tr><td>Günlük</td><td>Elle yönlendirme gerekir</td><td>journalctl'de otomatik</td></tr>
+<tr><td>Bağımlılık ve kaynak sınırı</td><td>Yok</td><td>systemd özellikleriyle (ör. ağ hazır olunca çalış)</td></tr>
+<tr><td>Taşınabilirlik</td><td>Neredeyse her Unix sisteminde</td><td>systemd kullanan dağıtımlarda</td></tr>
+</tbody>
+</table>
+<p>Basit, tek satırlık işler için cron; dizüstü bilgisayarlarda ve günlüğü önemli işlerde systemd timer daha uygundur.</p>
+<p>Önceki konu: <a href="linux-rehber-12-arsivleme-ve-sikistirma-tar.html">Arşivleme ve sıkıştırma</a>. Servis yönetiminin temelleri için <a href="linux-rehber-08-surec-ve-servis-yonetimi-systemctl.html">Süreç ve servis yönetimi</a> yazısına bakabilirsiniz.</p>
+</div>
+</article>
+</main>
+<!--kalip:alt-->
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<!--kalip:head-->
+<title>Ventoy: Tek USB Bellekte Birden Fazla ISO ile Önyükleme</title>
+<meta name="description" content="Ventoy nedir, USB belleğe kurulumu, ISO dosyalarını kopyalayarak çoklu önyüklenebilir USB hazırlama, Güvenli Önyükleme desteği ve resmi indirme bağlantıları.">
+<meta name="kategori" content="sistemaraclari">
+<meta name="tarih" content="2026-11-19 20:30">
+</head>
+<!--kalip:ust-->
+<main id="app">
+<article class="post">
+<div class="body">
+<p><b>Ventoy</b>, bir USB belleği bir kez hazırladıktan sonra içine ISO dosyalarını <b>kopyalayarak</b> önyüklenebilir hâle getiren ücretsiz ve açık kaynaklı bir araçtır. Her yeni işletim sistemi için belleği yeniden biçimlendirmek gerekmez: Windows kurulum ISO'su, birkaç Linux dağıtımı ve kurtarma araçları aynı bellekte durabilir. Bilgisayar bellekten açıldığında Ventoy bir menü gösterir ve hangi ISO'nun başlatılacağını seçersiniz.</p>
+<h2 id="b1">Ne işe yarar?</h2>
+<ul>
+<li>Tek USB bellekte çok sayıda ISO, WIM, IMG, VHD(x) ve EFI dosyasından önyükleme.</li>
+<li>ISO eklemek veya silmek için yalnızca dosya kopyalamak ya da silmek yeterlidir.</li>
+<li>Bellekteki boş alan normal veri depolamak için de kullanılabilir.</li>
+<li>UEFI ve eski BIOS (Legacy) önyüklemesini destekler; Güvenli Önyükleme (Secure Boot) açık bilgisayarlarda da çalışabilir.</li>
+<li>Linux canlı sistemleri için kalıcı depolama (persistence) desteği sunar.</li>
+</ul>
+<h2 id="b2">Desteklenen platformlar</h2>
+<p>Ventoy'u USB belleğe kurmak için Windows (<code>Ventoy2Disk.exe</code>) veya Linux (<code>Ventoy2Disk.sh</code> ya da web arayüzü) kullanılır. Hazırlanan bellek, işletim sisteminden bağımsız olarak x86 (32/64 bit) ve ARM64 UEFI bilgisayarlarda önyükleme yapabilir.</p>
+<h2 id="b3">Resmi indirme bağlantıları</h2>
+<table>
+<thead><tr><th>Seçenek</th><th>Bağlantı</th></tr></thead>
+<tbody>
+<tr><td>Resmî site ve belgeler</td><td><a href="https://www.ventoy.net/">ventoy.net</a></td></tr>
+<tr><td>Kaynak kodu ve sürümler (GitHub)</td><td><a href="https://github.com/ventoy/Ventoy/releases">github.com/ventoy/Ventoy</a></td></tr>
+</tbody>
+</table>
+<h2 id="b4">Kullanım</h2>
+<ol>
+<li>Resmî sayfadan Windows için <code>ventoy-x.x.xx-windows.zip</code> dosyasını indirip bir klasöre çıkarın.</li>
+<li><code>Ventoy2Disk.exe</code>'yi çalıştırın ve <b>Device</b> listesinden USB belleğinizi seçin. <b>Doğru belleği seçtiğinizden emin olun</b>; seçilen bellekteki tüm veriler silinir.</li>
+<li>Güvenli Önyükleme açık bilgisayarlarda kullanacaksanız <b>Option &gt; Secure Boot Support</b> seçeneğini işaretleyin.</li>
+<li><b>Install</b>'a basın ve iki kez onaylayın.</li>
+<li>Kurulum bitince bellek <b>Ventoy</b> adlı tek bir bölüm olarak görünür. ISO dosyalarınızı bu bölüme kopyalayın.</li>
+<li>Bilgisayarı yeniden başlatıp önyükleme menüsünden (F12, F11, Esc vb.) USB belleği seçin; Ventoy menüsünden ISO'yu başlatın.</li>
+</ol>
+<p>Ventoy'un yeni bir sürümü çıktığında <b>Update</b> düğmesi yalnızca Ventoy'un kendi dosyalarını günceller; bellekteki ISO dosyaları silinmez.</p>
+<blockquote>Güvenli Önyükleme açık bir bilgisayarda ilk açılışta mavi bir "Verification failed" ekranı görülebilir. Bu, Ventoy'un anahtarının bilgisayara bir kez kaydedilmesi (Enroll key / MOK) gerektiğini gösterir; ayrıntılı adımlar resmî belgelerin Secure Boot bölümündedir. Bu işlemi yapmak istemiyorsanız tek bir ISO için <a href="ucretsiz-05-rufus.html">Rufus</a> daha basit bir seçenektir.</blockquote>
+<h2 id="b5">Güvenli indirme ve notlar</h2>
+<ul>
+<li>Ventoy'u yalnızca resmî siteden veya GitHub sürüm sayfasından indirin. İndirme sayfasında yayımlanan SHA-256 değerini <a href="arac-11-dosya-hash-hesaplayici.html">hash hesaplayıcı</a> ile karşılaştırabilirsiniz.</li>
+<li>Belleğe kopyaladığınız ISO dosyalarını da yalnızca resmî kaynaklardan indirin. Windows için Microsoft'un sitesi, Linux dağıtımları için dağıtımların kendi siteleri kullanılmalıdır.</li>
+<li>Bazı ISO'lar Ventoy ile tam uyumlu olmayabilir; desteklenen ISO listesi resmî sitede yayımlanır. Sorun yaşanırsa Ventoy menüsünde ISO seçiliyken <b>Ctrl + W</b> (WIMBOOT modu) veya <b>Ctrl + R</b> (GRUB2 modu) gibi alternatif önyükleme modları denenebilir.</li>
+<li>Kurumsal veya başkasına ait bilgisayarlarda Güvenli Önyükleme anahtarı eklemeden önce yöneticiden izin alın.</li>
+</ul>
+<h2 id="b6">Güvenlik Geçmişi</h2>
+<div class="sec-card sec-warn"><span class="sec-pill warn">Programın kendisinde bilinen bir saldırı yok; şeffaflık eleştirileri var</span><p>Ventoy açık kaynaklıdır; ancak depoda önceden derlenmiş bazı ikili dosyaların (ör. önyükleyici bileşenleri) bulunması, bunların kaynaktan nasıl üretildiğinin yeterince belgelenmediği gerekçesiyle 2024 yılında topluluk tarafından eleştirilmiştir. Bu durum programın zararlı olduğu anlamına gelmez; yalnızca bağımsız doğrulamanın daha zor olduğunu gösterir.</p><p class="sec-note"><b>Not:</b> Güvenli Önyükleme desteği için kaydedilen anahtar, Ventoy önyükleyicisinin o bilgisayarda imzalı kabul edilmesini sağlar. Kendi bilgisayarınız dışında bu adımı uygulamayın.</p></div>
+<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır.</blockquote>
+</div>
+</article>
+</main>
+<!--kalip:alt-->
+</body>
+</html>

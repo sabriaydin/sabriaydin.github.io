@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<!--kalip:head-->
+<title>Metin Karşılaştırma (Diff) Aracı: İki Metin Arasındaki Farkları Bulun</title>
+<meta name="description" content="İki metni veya kod dosyasını satır satır karşılaştırın; eklenen, silinen ve değişen satırları renkli olarak görün. Veriler tarayıcıdan çıkmaz.">
+<meta name="kategori" content="araclar">
+<meta name="tarih" content="2026-11-26 16:20">
+</head>
+<!--kalip:ust-->
+<main id="app">
+<article class="post">
+<div class="body">
+<p>Bir yapılandırma dosyasının eski ve yeni hâlini, bir betiğin iki sürümünü ya da iki metin taslağını karşılaştırmak için soldaki kutuya ilk metni, sağdakine ikinciyi yapıştırın. Araç farkları satır satır bulur ve değişen satırlardaki kelimeleri ayrıca vurgular. Metinler hiçbir yere gönderilmez.</p>
+<h2 id="b1">Karşılaştırma aracı</h2>
+<div class="arac">
+  <div class="satir">
+    <label for="df-a">Eski metin (1)
+      <textarea id="df-a" spellcheck="false">@echo off
+set KAYNAK=C:\Belgeler
+set HEDEF=D:\Yedek
+xcopy "%KAYNAK%" "%HEDEF%" /E /I /Y
+echo Yedekleme bitti.
+pause</textarea>
+    </label>
+    <label for="df-b">Yeni metin (2)
+      <textarea id="df-b" spellcheck="false">@echo off
+set KAYNAK=C:\Belgeler
+set HEDEF=E:\Yedek
+robocopy "%KAYNAK%" "%HEDEF%" /MIR /R:2 /W:5
+echo Yedekleme bitti.
+echo Gunluk: %HEDEF%\yedek.log
+pause</textarea>
+    </label>
+  </div>
+  <div class="satir">
+    <label class="onay"><input type="checkbox" id="df-bosluk"> Satır başı/sonu boşlukları yok say</label>
+    <label class="onay"><input type="checkbox" id="df-harf"> Büyük/küçük harf farkını yok say</label>
+    <label class="onay"><input type="checkbox" id="df-ayni" checked> Aynı satırları da göster</label>
+  </div>
+  <div class="dugmeler">
+    <button type="button" id="df-karsilastir">Karşılaştır</button>
+    <button type="button" class="ikinci" id="df-degistir">Metinlerin yerini değiştir</button>
+  </div>
+  <p style="margin:0;font-weight:700" id="df-ozet" role="status" aria-live="polite"></p>
+  <div id="df-sonuc" class="df-sonuc"></div>
+</div>
+<style>
+.df-sonuc{max-height:520px;overflow:auto;border:1px solid #8f8a82;border-radius:8px;background:#f8f7f4;font:.88rem/1.55 ui-monospace,Consolas,monospace}
+.df-sonuc:empty{display:none}
+.df-s{display:grid;grid-template-columns:3.2em 3.2em 1.6em minmax(0,1fr);white-space:pre-wrap;overflow-wrap:anywhere}
+.df-s span{padding:0 6px}.df-s .n{color:#6b665f;text-align:right;user-select:none;border-right:1px solid #d6d2ca}
+.df-s .i{text-align:center;font-weight:700;user-select:none}
+.df-s.ek{background:#e3f5e6}.df-s.ek .i{color:#1b7a3d}
+.df-s.sil{background:#fbe5e3}.df-s.sil .i{color:#a12a22}
+.df-s ins{background:#a8e0b3;text-decoration:none;border-radius:3px}.df-s del{background:#f3b4ae;text-decoration:none;border-radius:3px}
+.df-gizli{padding:2px 10px;color:#6b665f;background:#ece9e3;font-style:italic}
+</style>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const SINIR=2000;
+/* En uzun ortak alt dizi (LCS) ile fark: aynı / eklenen / silinen parçalar */
+const lcs=(a,b,eq)=>{const n=a.length,m=b.length,w=m+1,t=new Uint32Array((n+1)*w);
+for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)t[i*w+j]=eq(a[i],b[j])?t[(i+1)*w+j+1]+1:Math.max(t[(i+1)*w+j],t[i*w+j+1]);
+const out=[];let i=0,j=0;while(i<n&&j<m){if(eq(a[i],b[j])){out.push(['=',i,j]);i++;j++}else if(t[(i+1)*w+j]>=t[i*w+j+1])out.push(['-',i++,-1]);else out.push(['+',-1,j++])}
+while(i<n)out.push(['-',i++,-1]);while(j<m)out.push(['+',-1,j++]);return out};
+/* Değişen satır çiftinde kelime düzeyinde vurgu */
+const kelime=(x,y)=>{const A=x.split(/(\s+|\b)/).filter(Boolean),B=y.split(/(\s+|\b)/).filter(Boolean);if(A.length*B.length>40000)return[esc(x),esc(y)];
+const d=lcs(A,B,(p,q)=>p===q);let s='',e='';d.forEach(([o,i,j])=>{if(o==='=')s+=esc(A[i]),e+=esc(B[j]);else if(o==='-')s+='<del>'+esc(A[i])+'</del>';else e+='<ins>'+esc(B[j])+'</ins>'});return[s,e]};
+const satir=(cls,na,nb,isr,html)=>`<div class="df-s ${cls}"><span class="n">${na}</span><span class="n">${nb}</span><span class="i">${isr}</span><span>${html||' '}</span></div>`;
+const karsilastir=()=>{
+  const A=$('df-a').value.replace(/\r/g,'').split('\n'),B=$('df-b').value.replace(/\r/g,'').split('\n');
+  if(A.length>SINIR||B.length>SINIR){$('df-ozet').textContent='Metinler en fazla '+SINIR+' satır olabilir.';$('df-sonuc').innerHTML='';return}
+  const nor=s=>{if($('df-bosluk').checked)s=s.trim();if($('df-harf').checked)s=s.toLocaleLowerCase('tr');return s};
+  const d=lcs(A,B,(x,y)=>nor(x)===nor(y));const ayni=$('df-ayni').checked;
+  let ek=0,sil=0,h='',gizli=0;
+  const bosalt=()=>{if(gizli){h+=`<div class="df-gizli">… ${gizli} aynı satır gizlendi</div>`;gizli=0}};
+  for(let k=0;k<d.length;k++){const[o,i,j]=d[k];
+    if(o==='='){if(ayni){h+=satir('',i+1,j+1,'',esc(A[i]))}else gizli++;continue}
+    bosalt();
+    /* Ardışık silme + ekleme çiftlerini "değişen satır" olarak eşleştir */
+    if(o==='-'){const sl=[];let x=k;while(x<d.length&&d[x][0]==='-')sl.push(d[x++][1]);const el=[];while(x<d.length&&d[x][0]==='+')el.push(d[x++][2]);
+      const c=Math.min(sl.length,el.length);const parca=[];for(let z=0;z<c;z++)parca.push(kelime(A[sl[z]],B[el[z]]));
+      sl.forEach((ia,z)=>{h+=satir('sil',ia+1,'','−',z<c?parca[z][0]:esc(A[ia]));sil++});
+      el.forEach((ib,z)=>{h+=satir('ek','',ib+1,'+',z<c?parca[z][1]:esc(B[ib]));ek++});
+      k=x-1;continue}
+    h+=satir('ek','',j+1,'+',esc(B[j]));ek++}
+  bosalt();
+  $('df-sonuc').innerHTML=h;
+  $('df-ozet').textContent=ek||sil?`${sil} satır silindi, ${ek} satır eklendi.`:'İki metin aynı.'};
+$('df-karsilastir').addEventListener('click',karsilastir);
+['df-bosluk','df-harf','df-ayni'].forEach(i=>$(i).addEventListener('change',karsilastir));
+$('df-degistir').addEventListener('click',()=>{const t=$('df-a').value;$('df-a').value=$('df-b').value;$('df-b').value=t;karsilastir()});
+karsilastir();
+})();
+</script>
+<h2 id="b2">Sonuçlar nasıl okunur?</h2>
+<ul>
+<li><b>Kırmızı satırlar (−):</b> Yalnızca eski metinde olan, yeni metinden silinmiş satırlardır. Soldaki numara eski metindeki satır numarasıdır.</li>
+<li><b>Yeşil satırlar (+):</b> Yeni metne eklenmiş satırlardır. Sağdaki numara yeni metindeki satır numarasıdır.</li>
+<li><b>Koyu vurgular:</b> Değişen bir satırda tam olarak hangi kelimelerin silinip eklendiği ayrıca işaretlenir.</li>
+<li><b>Aynı satırları gizle:</b> Uzun dosyalarda yalnızca farklara odaklanmak için "Aynı satırları da göster" kutusunun işaretini kaldırın.</li>
+</ul>
+<h2 id="b3">Komut satırında karşılaştırma</h2>
+<p>Dosyaları komut satırında karşılaştırmak için işletim sistemlerinin yerleşik araçları da kullanılabilir:</p>
+<pre>:: Windows Komut İstemi
+fc eski.txt yeni.txt
+fc /b dosya1.bin dosya2.bin
+
+# PowerShell
+Compare-Object (Get-Content eski.txt) (Get-Content yeni.txt)
+
+# Linux
+diff -u eski.txt yeni.txt</pre>
+<blockquote>Bu araç metin karşılaştırması içindir. İki dosyanın birebir aynı olup olmadığını (ör. indirilen bir programın bütünlüğünü) anlamak için <a href="arac-11-dosya-hash-hesaplayici.html">Dosya Hash Hesaplayıcı</a> daha uygundur.</blockquote>
+<script src="../assets/js/arac.js"></script>
+</div>
+</article>
+</main>
+<!--kalip:alt-->
+</body>
+</html>

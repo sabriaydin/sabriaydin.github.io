@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<!--kalip:head-->
+<title>Disk Doluluk ve Büyük Dosya Raporu (Disk Report)</title>
+<meta name="description" content="Tüm sürücülerin doluluk oranını çubuk grafikle gösteren, seçilen klasördeki en büyük dosyaları ve klasörleri bulup rapor dosyasına yazan batch uygulaması.">
+<meta name="kategori" content="batchornek">
+<meta name="tarih" content="2026-12-02 09:30">
+</head>
+<!--kalip:ust-->
+<main id="app">
+<article class="post">
+<div class="body">
+<p>"Disk doldu" uyarısı geldiğinde ilk soru, yeri neyin kapladığıdır. Bu uygulama önce tüm sürücülerin doluluk durumunu çubuk grafikle gösterir, ardından seçtiğiniz klasördeki <b>en büyük 20 dosyayı</b> ve <b>alt klasörlerin boyutlarını</b> listeleyip masaüstüne bir rapor olarak kaydeder. Hiçbir dosyayı silmez veya taşımaz.</p>
+<h2 id="b1">Ne yapar?</h2>
+<ul>
+<li>Bilgisayardaki tüm sabit ve çıkarılabilir sürücülerin toplam, boş alan ve doluluk yüzdesini gösterir.</li>
+<li>Doluluk %90'ı geçen sürücüleri <b>UYARI</b> ile işaretler.</li>
+<li>Seçilen klasörde (ör. <code>C:\Users\Adiniz</code>) en büyük 20 dosyayı boyutlarıyla listeler.</li>
+<li>Seçilen klasörün alt klasörlerini boyutlarına göre sıralar.</li>
+<li>Tüm sonuçları <code>Disk_Raporu.txt</code> dosyasına yazar.</li>
+</ul>
+<h2 id="b2">Nasıl kullanılır?</h2>
+<ol>
+<li>Kodu Not Defteri'ne yapıştırıp <code>disk_raporu.bat</code> adıyla kaydedin (<b>Kayıt türü: Tüm dosyalar</b>).</li>
+<li>Dosyaya çift tıklayın. Sürücü özeti hemen görünür.</li>
+<li>İncelemek istediğiniz klasörün yolunu yazın veya klasörü pencereye sürükleyin. Boş bırakılırsa kullanıcı klasörünüz taranır.</li>
+<li>Büyük klasörlerde tarama birkaç dakika sürebilir.</li>
+</ol>
+<pre>@echo off
+setlocal EnableExtensions
+title [ DISK REPORT ] Disk Doluluk ve Buyuk Dosya Raporu
+color 0E
+set "RAPOR=%USERPROFILE%\Desktop\Disk_Raporu.txt"
+set "PS=powershell -NoProfile -ExecutionPolicy Bypass -Command"
+
+cls
+echo.
+echo   ====================================================
+echo    [ DISK REPORT ]  Disk Doluluk ve Buyuk Dosya Raporu
+echo   ====================================================
+echo.
+echo [*] Surucu ozeti
+echo.
+%PS% "Get-CimInstance Win32_LogicalDisk -Filter 'DriveType=2 or DriveType=3' | ForEach-Object { if(-not $_.Size){return}; $d=[math]::Round(($_.Size-$_.FreeSpace)/$_.Size*100); $c=('#'*[int]($d/5)).PadRight(20,'.'); $u=if($d -ge 90){'  UYARI'}else{''}; '   {0}  [{1}] %%{2,3}  bos {3,7:N1} GB / {4,7:N1} GB{5}' -f $_.DeviceID,$c,$d,($_.FreeSpace/1GB),($_.Size/1GB),$u }"
+echo.
+
+set "KLASOR=%~1"
+if not defined KLASOR set /p "KLASOR=Taranacak klasor (bos = %USERPROFILE%): "
+if not defined KLASOR set "KLASOR=%USERPROFILE%"
+set "KLASOR=%KLASOR:"=%"
+if not exist "%KLASOR%\" goto :yok
+set "DISK_KLASOR=%KLASOR%"
+
+echo.
+echo [*] Taraniyor: %KLASOR%
+echo     Bu islem klasorun buyuklugune gore birkac dakika surebilir...
+
+rem Klasor adi parantez icerebilecegi icin baslik blok disinda yazilir
+&gt; "%RAPOR%" echo Disk Raporu - %DATE% %TIME:~0,8%
+&gt;&gt; "%RAPOR%" echo Klasor: %KLASOR%
+(
+  echo.
+  echo === SURUCULER ===
+  %PS% "Get-CimInstance Win32_LogicalDisk -Filter 'DriveType=2 or DriveType=3' | Where-Object Size | ForEach-Object { '{0}  doluluk %%{1}  bos {2:N1} GB / {3:N1} GB' -f $_.DeviceID,[math]::Round(($_.Size-$_.FreeSpace)/$_.Size*100),($_.FreeSpace/1GB),($_.Size/1GB) }"
+  echo.
+  echo === EN BUYUK 20 DOSYA ===
+  %PS% "Get-ChildItem -LiteralPath $env:DISK_KLASOR -File -Recurse -Force -ErrorAction SilentlyContinue | Sort-Object Length -Descending | Select-Object -First 20 | ForEach-Object { '{0,10:N1} MB  {1}' -f ($_.Length/1MB),$_.FullName }"
+  echo.
+  echo === ALT KLASORLER ^(boyuta gore^) ===
+  %PS% "Get-ChildItem -LiteralPath $env:DISK_KLASOR -Directory -Force -ErrorAction SilentlyContinue | ForEach-Object { $s=(Get-ChildItem -LiteralPath $_.FullName -File -Recurse -Force -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum; [pscustomobject]@{Ad=$_.Name;Boyut=[double]$s} } | Sort-Object Boyut -Descending | ForEach-Object { '{0,12:N1} MB  {1}' -f ($_.Boyut/1MB),$_.Ad }"
+) &gt;&gt; "%RAPOR%"
+
+echo.
+type "%RAPOR%" | more
+echo.
+echo [+] Rapor kaydedildi: %RAPOR%
+echo.
+pause
+exit /b 0
+
+:yok
+echo [-] Klasor bulunamadi: %KLASOR%
+pause
+exit /b 1</pre>
+<h2 id="b3">Kod nasıl çalışıyor?</h2>
+<ul>
+<li><b><code>Win32_LogicalDisk</code>:</b> Sürücü bilgilerini verir. <code>DriveType=3</code> yerel diskleri, <code>DriveType=2</code> USB bellek gibi çıkarılabilir sürücüleri seçer. Takılı ama boş kart okuyucular gibi boyutu olmayan sürücüler atlanır.</li>
+<li><b>Çubuk grafik:</b> Doluluk yüzdesi 5'e bölünerek 20 karakterlik bir çubuğa çevrilir; dolu kısım <code>#</code>, boş kısım <code>.</code> ile çizilir.</li>
+<li><b><code>%%</code>:</b> Batch dosyasında tek bir <code>%</code> işareti yazdırmak için iki kez yazılır.</li>
+<li><b><code>DISK_KLASOR</code> ortam değişkeni:</b> Klasör yolu PowerShell'e komut metni içinde değil ortam değişkeniyle (<code>$env:DISK_KLASOR</code>) aktarılır. Böylece yolda boşluk, tırnak veya <code>&amp;</code> gibi karakterler olsa bile komut bozulmaz.</li>
+<li><b><code>-ErrorAction SilentlyContinue</code>:</b> Erişim izni olmayan sistem klasörlerinde hata mesajlarının ekranı doldurmasını önler. Bu klasörler hesaba katılmaz.</li>
+<li><b>Parantez bloğu ve <code>&gt;&gt;</code>:</b> Bloktaki tüm komutların çıktısı tek seferde rapor dosyasının sonuna eklenir. Klasör adı parantez içerebileceği için (ör. <code>Program Files (x86)</code>) başlık satırları bloğun dışında yazılır; aksi halde <code>)</code> karakteri bloğu erken kapatır.</li>
+</ul>
+<h2 id="b4">Yer açmak için ipuçları</h2>
+<ul>
+<li>Listede en üstte çıkan dosyalar çoğunlukla eski ISO kalıpları, video dosyaları, sanal makine diskleri (<code>.vhdx</code>, <code>.vdi</code>) ve kurulum dosyalarıdır.</li>
+<li><code>C:\Windows</code>, <code>C:\Program Files</code> ve <code>AppData</code> altındaki dosyaları elle silmeyin. Bunlar için <a href="windows-04-disk-temizleme-ve-depolama-duyarliligi.html">Disk Temizleme ve Depolama Duyarlılığı</a> kullanılmalıdır.</li>
+<li><code>pagefile.sys</code> ve <code>hiberfil.sys</code> sistem dosyalarıdır; boyutları Windows ayarlarından yönetilir.</li>
+<li>Yinelenen dosyaları bulmak için <a href="ucretsiz-48-dupeguru.html">dupeGuru</a>, anında dosya aramak için <a href="ucretsiz-03-everything.html">Everything</a> kullanılabilir.</li>
+</ul>
+<blockquote>Betik yalnızca okuma yapar ve masaüstüne bir metin raporu yazar. Hiçbir dosyayı silmez, taşımaz veya değiştirmez.</blockquote>
+</div>
+</article>
+</main>
+<!--kalip:alt-->
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<!--kalip:head-->
+<title>Meta Etiketi Oluşturucu: SEO, Open Graph ve Twitter Kartı</title>
+<meta name="description" content="Sayfa başlığı, açıklama, paylaşım görseli ve adres bilgilerinden arama motoru ve sosyal medya için gerekli meta etiketlerini oluşturun; paylaşım önizlemesini görün.">
+<meta name="kategori" content="htmlaraclari">
+<meta name="tarih" content="2026-11-29 13:45">
+</head>
+<!--kalip:ust-->
+<main id="app">
+<article class="post">
+<div class="body">
+<p>Bir sayfanın arama sonuçlarında ve sosyal medyada nasıl görüneceğini <code>&lt;head&gt;</code> içindeki meta etiketleri belirler. Aşağıdaki alanları doldurun; araç HTML kodunu hazırlar, karakter sınırlarını denetler ve paylaşım kartının yaklaşık görünümünü gösterir.</p>
+<h2 id="b1">Meta etiketi oluşturucu</h2>
+<div class="arac">
+  <label for="me-baslik">Sayfa başlığı <span class="not" id="me-baslik-say"></span>
+    <input type="text" id="me-baslik" value="Ev Yapımı Ekşi Maya Ekmeği Tarifi">
+  </label>
+  <label for="me-aciklama">Açıklama <span class="not" id="me-aciklama-say"></span>
+    <textarea id="me-aciklama" style="min-height:90px;font-family:inherit">Üç malzemeyle, adım adım fotoğraflarla ev yapımı ekşi maya ekmeği tarifi: maya besleme, hamur yoğurma ve fırınlama süreleri.</textarea>
+  </label>
+  <div class="satir">
+    <label for="me-url">Sayfa adresi (canonical)<input type="text" id="me-url" value="https://ornek.com/tarifler/eksi-maya-ekmegi.html" spellcheck="false"></label>
+    <label for="me-gorsel">Paylaşım görseli adresi (1200×630 önerilir)<input type="text" id="me-gorsel" value="" placeholder="https://ornek.com/gorseller/kapak.jpg" spellcheck="false"></label>
+  </div>
+  <div class="satir">
+    <label for="me-site">Site adı<input type="text" id="me-site" value="Örnek Mutfak"></label>
+    <label for="me-yazar">Yazar<input type="text" id="me-yazar" value=""></label>
+    <label for="me-tur">İçerik türü
+      <select id="me-tur"><option value="website">website (ana sayfa)</option><option value="article" selected>article (yazı)</option><option value="product">product (ürün)</option></select>
+    </label>
+    <label for="me-dil">Dil<select id="me-dil"><option value="tr_TR|tr">Türkçe</option><option value="en_US|en">İngilizce</option><option value="de_DE|de">Almanca</option></select></label>
+  </div>
+  <div class="satir">
+    <label class="onay"><input type="checkbox" id="me-noindex"> Arama motorları dizine eklemesin (noindex)</label>
+    <label class="onay"><input type="checkbox" id="me-tema" checked> Tema rengi ekle</label>
+    <label for="me-renk" style="max-width:120px">Tema rengi<input type="color" id="me-renk" value="#b72a25"></label>
+  </div>
+  <div class="lb">Paylaşım önizlemesi (yaklaşık)</div>
+  <div id="me-kart" class="me-kart">
+    <div class="me-img" id="me-img"><span>Görsel</span></div>
+    <div class="me-txt"><small id="me-k-alan"></small><b id="me-k-baslik"></b><span id="me-k-aciklama"></span></div>
+  </div>
+  <div class="lb">Arama sonucu önizlemesi (yaklaşık)</div>
+  <div class="me-serp"><small id="me-s-url"></small><b id="me-s-baslik"></b><span id="me-s-aciklama"></span></div>
+  <label for="me-kod">Oluşan kod (head içine yapıştırın)
+    <textarea id="me-kod" readonly spellcheck="false"></textarea>
+  </label>
+  <div class="dugmeler"><button type="button" data-kopyala="me-kod">Kodu kopyala</button></div>
+</div>
+<style>
+.me-kart{display:flex;flex-direction:column;max-width:520px;border:1px solid #cfd2d6;border-radius:10px;overflow:hidden;background:#fff;font-family:system-ui,sans-serif}
+.me-img{aspect-ratio:1200/630;display:grid;place-items:center;background:#e9ebee center/cover no-repeat;color:#8a8f96;font-size:.9rem}
+.me-img.var span{display:none}
+.me-txt{display:flex;flex-direction:column;gap:3px;padding:10px 12px 12px;background:#f2f3f5}
+.me-txt small{color:#606770;font-size:.75rem;text-transform:uppercase}
+.me-txt b{color:#1c1e21;font-size:1rem;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.me-txt span{color:#606770;font-size:.88rem;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}
+.me-serp{display:flex;flex-direction:column;gap:2px;max-width:600px;padding:12px 14px;border-radius:10px;background:#fff;font-family:Arial,sans-serif}
+.me-serp small{color:#202124;font-size:.82rem;overflow-wrap:anywhere}
+.me-serp b{color:#1a0dab;font-weight:400;font-size:1.2rem;line-height:1.3}
+.me-serp span{color:#4d5156;font-size:.88rem;line-height:1.5}
+</style>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const kisalt=(s,n)=>s.length>n?s.slice(0,n-1).trimEnd()+'…':s;
+const say=(id,n,a,b)=>{const el=$(id+'-say'),u=n<a?'kısa':n>b?'uzun; arama sonucunda kesilebilir':'uygun';el.textContent='('+n+' karakter, '+u+')';el.style.color=n<a||n>b?'#a12a22':'#1b7a3d'};
+const ciz=()=>{
+  const b=$('me-baslik').value.trim(),a=$('me-aciklama').value.replace(/\s+/g,' ').trim(),u=$('me-url').value.trim(),g=$('me-gorsel').value.trim(),s=$('me-site').value.trim(),y=$('me-yazar').value.trim(),t=$('me-tur').value,[loc,dil]=$('me-dil').value.split('|');
+  say('me-baslik',b.length,30,60);say('me-aciklama',a.length,70,160);
+  const L=[];
+  L.push('<meta charset="utf-8">','<meta name="viewport" content="width=device-width,initial-scale=1">');
+  if(b)L.push(`<title>${esc(b)}</title>`);
+  if(a)L.push(`<meta name="description" content="${esc(a)}">`);
+  if(y)L.push(`<meta name="author" content="${esc(y)}">`);
+  if($('me-noindex').checked)L.push('<meta name="robots" content="noindex, nofollow">');
+  if(u)L.push(`<link rel="canonical" href="${esc(u)}">`);
+  if($('me-tema').checked)L.push(`<meta name="theme-color" content="${$('me-renk').value}">`);
+  L.push('','<!-- Open Graph (Facebook, LinkedIn, WhatsApp, Discord vb.) -->',`<meta property="og:type" content="${t}">`);
+  if(s)L.push(`<meta property="og:site_name" content="${esc(s)}">`);
+  L.push(`<meta property="og:locale" content="${loc}">`);
+  if(b)L.push(`<meta property="og:title" content="${esc(b)}">`);
+  if(a)L.push(`<meta property="og:description" content="${esc(a)}">`);
+  if(u)L.push(`<meta property="og:url" content="${esc(u)}">`);
+  if(g)L.push(`<meta property="og:image" content="${esc(g)}">`,'<meta property="og:image:width" content="1200">','<meta property="og:image:height" content="630">');
+  L.push('','<!-- X (Twitter) kartı -->',`<meta name="twitter:card" content="${g?'summary_large_image':'summary'}">`);
+  if(b)L.push(`<meta name="twitter:title" content="${esc(b)}">`);
+  if(a)L.push(`<meta name="twitter:description" content="${esc(a)}">`);
+  if(g)L.push(`<meta name="twitter:image" content="${esc(g)}">`);
+  $('me-kod').value=`<html lang="${dil}">\n<head>\n`+L.map(x=>x?'  '+x:'').join('\n')+'\n</head>';
+  let alan='';try{alan=new URL(u).hostname}catch(e){alan=u}
+  $('me-k-alan').textContent=alan;$('me-k-baslik').textContent=b||'Başlık yok';$('me-k-aciklama').textContent=a;
+  const im=$('me-img');if(/^https?:\/\//.test(g)){im.style.backgroundImage='url("'+g.replace(/["\\]/g,'')+'")';im.classList.add('var')}else{im.style.backgroundImage='';im.classList.remove('var')}
+  $('me-s-url').textContent=(s?s+' › ':'')+u;$('me-s-baslik').textContent=kisalt(b||'Başlık yok',60);$('me-s-aciklama').textContent=kisalt(a,160)};
+['me-baslik','me-aciklama','me-url','me-gorsel','me-site','me-yazar','me-tur','me-dil','me-noindex','me-tema','me-renk'].forEach(i=>$(i).addEventListener('input',ciz));
+ciz();
+})();
+</script>
+<h2 id="b2">Etiketler ne işe yarar?</h2>
+<table>
+<thead><tr><th>Etiket</th><th>Görevi</th></tr></thead>
+<tbody>
+<tr><td><code>&lt;title&gt;</code></td><td>Tarayıcı sekmesinde ve arama sonucunda görünen başlık. 30–60 karakter arası idealdir.</td></tr>
+<tr><td><code>description</code></td><td>Arama sonucundaki açıklama metni. Sıralamayı doğrudan etkilemez ama tıklanma oranını etkiler; 70–160 karakter önerilir.</td></tr>
+<tr><td><code>canonical</code></td><td>Aynı içerik birden fazla adreste açılıyorsa asıl adresi belirtir; yinelenen içerik sorununu önler.</td></tr>
+<tr><td><code>robots</code></td><td>Sayfanın dizine eklenip eklenmeyeceğini ve bağlantıların izlenip izlenmeyeceğini söyler.</td></tr>
+<tr><td><code>og:*</code></td><td>Open Graph: Bağlantı Facebook, LinkedIn, WhatsApp, Discord gibi yerlerde paylaşıldığında oluşan kartın başlığı, açıklaması ve görseli.</td></tr>
+<tr><td><code>twitter:card</code></td><td>X (Twitter) kart türü. Görsel varsa <code>summary_large_image</code> büyük görselli kart oluşturur. X, eksik <code>twitter:*</code> alanları için <code>og:*</code> değerlerini kullanır.</td></tr>
+</tbody>
+</table>
+<h2 id="b3">İyi uygulamalar</h2>
+<ul>
+<li>Her sayfanın başlığı ve açıklaması <b>farklı</b> olmalıdır; tüm sayfalarda aynı açıklamayı kullanmak arama motorları için anlamsızdır.</li>
+<li>Paylaşım görseli için <b>1200×630</b> piksel, 1 MB'tan küçük JPG veya PNG kullanın. Görsel adresi <code>https://</code> ile başlayan <b>tam adres</b> olmalıdır.</li>
+<li>Görselde önemli yazıları kenarlardan uzak, ortada tutun; bazı uygulamalar görseli kare olarak kırpar.</li>
+<li>Sosyal medya siteleri kartları önbelleğe alır. Etiketleri değiştirdikten sonra eski kart bir süre görünmeye devam edebilir.</li>
+</ul>
+<blockquote>Önizlemeler yaklaşık görünümdür; her platform kartı kendi tasarımıyla ve farklı kırpma oranlarıyla gösterir.</blockquote>
+<p>Konunun ayrıntılı anlatımı için <a href="html-21-seo-meta-etiketleri.html">HTML Rehberi: Arama Motoru Uyumu (SEO) ve Meta Etiketleri</a> yazısına bakabilirsiniz.</p>
+<script src="../assets/js/arac.js"></script>
+</div>
+</article>
+</main>
+<!--kalip:alt-->
+</body>
+</html>

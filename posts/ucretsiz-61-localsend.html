@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<!--kalip:head-->
+<title>LocalSend: Kablo ve İnternet Olmadan Cihazlar Arası Dosya Paylaşımı</title>
+<meta name="description" content="LocalSend nedir, aynı Wi-Fi ağındaki telefon ve bilgisayarlar arasında şifreli dosya gönderme, desteklenen platformlar, güvenlik notları ve resmi indirme bağlantıları.">
+<meta name="kategori" content="sistemaraclari">
+<meta name="tarih" content="2026-11-29 18:45">
+</head>
+<!--kalip:ust-->
+<main id="app">
+<article class="post">
+<div class="body">
+<p><b>LocalSend</b>, aynı yerel ağa (ör. evdeki Wi-Fi) bağlı cihazlar arasında dosya ve metin göndermeyi sağlayan ücretsiz ve açık kaynaklı bir uygulamadır. Telefondan bilgisayara fotoğraf aktarmak için kablo, bulut hesabı veya mesajlaşma uygulaması gerekmez. Aktarım internete çıkmadan doğrudan cihazlar arasında, şifreli olarak yapılır. Hesap açmak gerekmez ve reklam içermez.</p>
+<h2 id="b1">Ne işe yarar?</h2>
+<ul>
+<li>Windows, macOS, Linux, Android ve iOS cihazlar arasında her türden dosya ve klasör gönderme.</li>
+<li>Kopyalanan metni veya bağlantıyı diğer cihaza gönderme.</li>
+<li>Ağdaki LocalSend açık cihazları otomatik bulma; cihazlara takma ad verme.</li>
+<li>Gelen dosyaları kabul etmeden önce onay isteme; isteğe bağlı olarak belirli cihazlardan otomatik kabul.</li>
+<li><b>Web paylaşımı:</b> Uygulaması olmayan bir cihaza, tarayıcıdan açılan yerel bir bağlantı üzerinden dosya gönderme.</li>
+</ul>
+<h2 id="b2">Desteklenen platformlar</h2>
+<p>Windows, macOS, Linux, Android ve iOS. Tüm platformlarda aynı uygulama kullanıldığı için cihazlar birbirini doğrudan görür.</p>
+<h2 id="b3">Resmi indirme bağlantıları</h2>
+<table>
+<thead><tr><th>Seçenek</th><th>Bağlantı</th></tr></thead>
+<tbody>
+<tr><td>Resmî site (tüm platformlar)</td><td><a href="https://localsend.org/">localsend.org</a></td></tr>
+<tr><td>Kaynak kodu ve sürümler (GitHub)</td><td><a href="https://github.com/localsend/localsend/releases">github.com/localsend/localsend</a></td></tr>
+</tbody>
+</table>
+<p>Android için Google Play ve F-Droid, iPhone için App Store, Windows için Microsoft Store bağlantıları resmî sitenin indirme sayfasında yer alır. Windows'ta winget ile kurmak için: <code>winget install --id LocalSend.LocalSend -e</code></p>
+<h2 id="b4">Kullanım</h2>
+<ol>
+<li>Uygulamayı dosya alışverişi yapılacak <b>her iki cihaza</b> da kurun ve açın.</li>
+<li>Cihazların <b>aynı ağa</b> bağlı olduğundan emin olun (ör. ikisi de evdeki Wi-Fi'da).</li>
+<li>Gönderen cihazda <b>Gönder</b> sekmesine geçin; dosya, klasör, fotoğraf veya metin seçin.</li>
+<li>Altta listelenen yakındaki cihazlardan alıcıyı seçin.</li>
+<li>Alıcı cihazda gelen isteği <b>Kabul et</b>'e basarak onaylayın. Dosyalar alıcının ayarlarda belirtilen klasörüne kaydedilir.</li>
+</ol>
+<h2 id="b5">Cihaz görünmüyorsa</h2>
+<ul>
+<li><b>Windows Güvenlik Duvarı:</b> İlk açılışta çıkan izin penceresinde <b>Özel ağlar</b>'a izin verin. Ağ profiliniz "Ortak" ise Ayarlar &gt; Ağ ve İnternet bölümünden ev ağınızı <b>Özel</b> olarak işaretleyin.</li>
+<li><b>Misafir ağları ve AP yalıtımı:</b> Bazı modemlerin misafir ağı ve otel/okul ağları cihazların birbirini görmesini engeller. Bu durumda telefonun kişisel erişim noktası (hotspot) üzerinden iki cihazı bağlamak çözüm olabilir.</li>
+<li><b>VPN:</b> Açık bir VPN, yerel ağ trafiğini engelleyebilir; aktarım sırasında kapatmayı deneyin.</li>
+<li>Gerekirse alıcı cihazın IP adresini <b>Gönder &gt; elle ekle</b> seçeneğiyle girebilirsiniz. Uygulama varsayılan olarak <b>53317</b> numaralı portu kullanır.</li>
+</ul>
+<h2 id="b6">Güvenlik ve gizlilik notları</h2>
+<ul>
+<li>Aktarım yerel ağda kalır ve HTTPS (TLS) ile şifrelenir; dosyalar bir sunucuya yüklenmez.</li>
+<li>Kafe, otel gibi ortak ağlarda başkaları da cihazınızı listede görebilir. Bu ağlarda gelen istekleri dikkatle onaylayın veya ayarlardan cihazınızın görünürlüğünü kapatın.</li>
+<li>Tanımadığınız cihazlardan gelen dosyaları kabul etmeyin. "Otomatik kabul" seçeneğini yalnızca güvendiğiniz ağlarda açın.</li>
+<li>Uygulamayı yalnızca resmî siteden veya resmî mağaza sayfalarından indirin; adı benzeyen taklit uygulamalara dikkat edin.</li>
+</ul>
+<h2 id="b7">Güvenlik Geçmişi</h2>
+<div class="sec-card sec-ok"><span class="sec-pill ok">Bilinen önemli bir güvenlik olayı yok</span><p>LocalSend, kaynak kodu GitHub'da herkese açık olarak geliştirilen bir projedir. Yazının hazırlandığı tarihte uygulamayı etkileyen yaygın istismar edilmiş bir güvenlik açığı veya kötü niyetli el değiştirme kaydı bulunmamaktadır.</p><p class="sec-note"><b>Not:</b> Uygulama yalnızca yerel ağda çalıştığı için güvenlik büyük ölçüde bağlı olduğunuz ağın güvenliğine ve gelen istekleri onaylama alışkanlığınıza bağlıdır.</p></div>
+<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır.</blockquote>
+</div>
+</article>
+</main>
+<!--kalip:alt-->
+</body>
+</html>

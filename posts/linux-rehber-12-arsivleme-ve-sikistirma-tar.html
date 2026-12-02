@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<!--kalip:head-->
+<title>Arşivleme ve sıkıştırma (tar, gzip, xz, zstd, zip)</title>
+<meta name="description" content="Linux'ta tar ile arşiv oluşturma ve açma, gzip, xz ve zstd sıkıştırma farkları, zip ve 7z kullanımı, rsync ile yedekleme.">
+<meta name="kategori" content="linux">
+<meta name="tarih" content="2026-11-21 19:05">
+</head>
+<!--kalip:ust-->
+<main id="app">
+<article class="post">
+<div class="body">
+<p>Linux'ta yedek almak, kaynak kod indirmek veya dosya göndermek için en sık karşılaşılan biçim <code>.tar.gz</code>'dir. Burada iki ayrı iş vardır: <b>arşivleme</b> birçok dosyayı tek dosyada toplar (<code>tar</code>), <b>sıkıştırma</b> bu dosyayı küçültür (<code>gzip</code>, <code>xz</code>, <code>zstd</code>). <code>tar</code> ikisini tek komutta yapabilir.</p>
+<h2 id="b1">tar seçenekleri</h2>
+<table>
+<thead><tr><th>Seçenek</th><th>Anlamı</th></tr></thead>
+<tbody>
+<tr><td><code>-c</code></td><td>Arşiv oluştur (create)</td></tr>
+<tr><td><code>-x</code></td><td>Arşivi aç (extract)</td></tr>
+<tr><td><code>-t</code></td><td>Arşivin içeriğini listele</td></tr>
+<tr><td><code>-f dosya</code></td><td>Arşiv dosyasının adı (hemen ardından yazılır)</td></tr>
+<tr><td><code>-v</code></td><td>İşlenen dosyaları göster</td></tr>
+<tr><td><code>-z</code> / <code>-J</code> / <code>--zstd</code></td><td>gzip / xz / zstd ile sıkıştır veya aç</td></tr>
+<tr><td><code>-C klasör</code></td><td>Belirtilen klasöre çıkar</td></tr>
+</tbody>
+</table>
+<h2 id="b2">Arşiv oluşturma</h2>
+<pre>tar -czvf proje.tar.gz proje/            # gzip ile
+tar -cJvf proje.tar.xz proje/            # xz ile (daha küçük, daha yavaş)
+tar --zstd -cvf proje.tar.zst proje/     # zstd ile (hızlı ve iyi oran)
+tar -czf yedek-$(date +%F).tar.gz ~/Belgeler   # adında tarih olan yedek</pre>
+<p>Belirli dosyaları hariç tutmak için <code>--exclude</code> kullanılır:</p>
+<pre>tar -czf site.tar.gz --exclude='node_modules' --exclude='*.log' site/</pre>
+<h2 id="b3">Arşivi açma ve inceleme</h2>
+<pre>tar -tf proje.tar.gz                     # önce içeriğe bakın
+tar -xf proje.tar.gz                     # bulunulan klasöre aç
+tar -xf proje.tar.gz -C ~/hedef          # başka klasöre aç
+tar -xf proje.tar.gz proje/README.md     # yalnızca bir dosyayı çıkar</pre>
+<p>Güncel <code>tar</code> sürümleri açarken sıkıştırma türünü kendisi algılar; <code>-z</code> veya <code>-J</code> yazmanız gerekmez.</p>
+<blockquote>Güvenmediğiniz bir arşivi açmadan önce <code>tar -tf</code> ile içeriğine bakın. Tüm dosyaların tek bir klasör altında olup olmadığını kontrol etmek, bulunduğunuz klasörün yüzlerce dosyayla dolmasını önler. Arşivleri <code>sudo</code> ile açmaktan kaçının.</blockquote>
+<h2 id="b4">Hangi sıkıştırma?</h2>
+<table>
+<thead><tr><th>Biçim</th><th>Hız</th><th>Boyut</th><th>Ne zaman?</th></tr></thead>
+<tbody>
+<tr><td><code>.tar.gz</code> (gzip)</td><td>Hızlı</td><td>Orta</td><td>En yaygın; her sistemde açılır</td></tr>
+<tr><td><code>.tar.xz</code> (xz)</td><td>Yavaş</td><td>Küçük</td><td>Bir kez sıkıştırılıp çok kez indirilecek dosyalar</td></tr>
+<tr><td><code>.tar.zst</code> (zstd)</td><td>Çok hızlı</td><td>Küçük</td><td>Yedekler ve büyük veriler; güncel dağıtımlarda yaygın</td></tr>
+<tr><td><code>.tar.bz2</code> (bzip2)</td><td>Yavaş</td><td>Orta</td><td>Eski projeler; yeni iş için tercih edilmez</td></tr>
+<tr><td><code>.zip</code></td><td>Hızlı</td><td>Orta</td><td>Windows kullanıcılarıyla paylaşım</td></tr>
+</tbody>
+</table>
+<p>Tek bir dosyayı sıkıştırmak için arşive gerek yoktur:</p>
+<pre>gzip buyuk.log          # buyuk.log.gz olur, asıl dosya silinir
+gzip -k buyuk.log       # asıl dosyayı korur
+gunzip buyuk.log.gz     # geri açar
+zcat buyuk.log.gz | less   # açmadan okur</pre>
+<h2 id="b5">zip ve 7z</h2>
+<pre>zip -r proje.zip proje/
+unzip proje.zip -d hedef/
+unzip -l proje.zip                # içeriği listele
+
+7z a arsiv.7z klasor/             # p7zip veya 7zip paketi gerekir
+7z x arsiv.7z</pre>
+<p>Windows'tan gelen Türkçe adlı zip dosyalarında karakterler bozuk görünüyorsa <code>unzip -O cp857 dosya.zip</code> denenebilir (bu seçenek bazı dağıtımların unzip sürümünde bulunur) ya da arşiv 7z ile açılabilir.</p>
+<h2 id="b6">Yedekleme için rsync</h2>
+<p>Her seferinde tüm klasörü arşivlemek yerine yalnızca değişen dosyaları kopyalamak için <code>rsync</code> kullanılır:</p>
+<pre>rsync -av --delete ~/Belgeler/ /mnt/yedek/Belgeler/
+rsync -av --dry-run --delete ~/Belgeler/ /mnt/yedek/Belgeler/   # önce deneme
+rsync -avz ~/site/ kullanici@sunucu:/var/www/site/              # SSH üzerinden</pre>
+<ul>
+<li><code>-a</code> izinleri, tarihleri ve alt klasörleri korur; <code>-v</code> ayrıntı gösterir; <code>-z</code> aktarım sırasında sıkıştırır.</li>
+<li>Kaynak yolun sonundaki <code>/</code> önemlidir: <code>Belgeler/</code> klasörün <b>içeriğini</b>, <code>Belgeler</code> klasörün <b>kendisini</b> kopyalar.</li>
+<li><code>--delete</code> kaynakta silinen dosyaları hedeften de siler. Yanlış hedefte çalıştırmamak için önce <code>--dry-run</code> ile deneyin.</li>
+</ul>
+<p>Önceki konu: <a href="linux-rehber-11-disk-ve-bolum-yonetimi.html">Disk ve bölüm yönetimi</a>. Sonraki konu: <a href="linux-rehber-13-cron-ve-systemd-timer.html">Zamanlanmış görevler: cron ve systemd timer</a>.</p>
+</div>
+</article>
+</main>
+<!--kalip:alt-->
+</body>
+</html>

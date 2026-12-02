@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<!--kalip:head-->
+<title>SFC ve DISM ile bozuk Windows sistem dosyalarını onarma</title>
+<meta name="description" content="sfc /scannow ve DISM komutlarıyla bozuk sistem dosyalarını bulma ve onarma, chkdsk ile disk denetimi, CBS günlüğünü okuma ve doğru sıralama.">
+<meta name="kategori" content="windows">
+<meta name="tarih" content="2026-11-19 15:10">
+</head>
+<!--kalip:ust-->
+<main id="app">
+<article class="post">
+<div class="body">
+<p>Windows'ta açıklanamayan çökmeler, açılmayan Ayarlar sayfası, çalışmayan Başlat menüsü veya yüklenemeyen güncellemeler çoğu zaman <b>bozulmuş sistem dosyalarından</b> kaynaklanır. Windows bu sorunlar için iki yerleşik onarım aracı sunar: <b>SFC</b> (Sistem Dosyası Denetleyicisi) ve <b>DISM</b> (Dağıtım Görüntüsü Hizmeti ve Yönetimi). Her ikisi de ek program gerektirmez ve dosyalarınızı silmez.</p>
+<h2 id="b1">Hangisi ne yapar?</h2>
+<table>
+<thead><tr><th>Araç</th><th>Görevi</th></tr></thead>
+<tbody>
+<tr><td><b>SFC</b></td><td>Korunan sistem dosyalarını tarar; bozuk veya değiştirilmiş olanları Windows'un yerel onarım deposundaki sağlam kopyalarla değiştirir.</td></tr>
+<tr><td><b>DISM</b></td><td>SFC'nin kullandığı bu yerel onarım deposunu (bileşen deposu) denetler ve gerekirse Windows Update üzerinden onarır.</td></tr>
+<tr><td><b>chkdsk</b></td><td>Dosya sistemi hatalarını ve diskteki bozuk kesimleri denetler. Sorun dosyalarda değil diskin kendisindeyse kullanılır.</td></tr>
+</tbody>
+</table>
+<p>Kısacası: SFC dosyaları onarır, DISM ise SFC'nin onarım için kullandığı kaynağı onarır. Kaynak bozuksa SFC tek başına başarılı olamaz.</p>
+<h2 id="b2">Yönetici terminalini açma</h2>
+<ol>
+<li>Başlat düğmesine sağ tıklayın.</li>
+<li><b>Terminal (Yönetici)</b> veya Windows 10'da <b>Windows PowerShell (Yönetici)</b> seçeneğini seçin.</li>
+<li>Kullanıcı Hesabı Denetimi penceresinde <b>Evet</b>'e tıklayın.</li>
+</ol>
+<p>Komutlar hem Komut İstemi'nde hem PowerShell'de aynı şekilde çalışır.</p>
+<h2 id="b3">Önerilen sıra</h2>
+<p>Microsoft'un da önerdiği yaygın yöntem, önce DISM ile onarım kaynağını sağlamlaştırıp ardından SFC çalıştırmaktır:</p>
+<pre>DISM /Online /Cleanup-Image /CheckHealth
+DISM /Online /Cleanup-Image /ScanHealth
+DISM /Online /Cleanup-Image /RestoreHealth
+sfc /scannow</pre>
+<table>
+<thead><tr><th>Komut</th><th>Ne yapar?</th><th>Süre</th></tr></thead>
+<tbody>
+<tr><td><code>/CheckHealth</code></td><td>Daha önce bozulma kaydedilmiş mi diye hızlıca bakar; onarım yapmaz.</td><td>Saniyeler</td></tr>
+<tr><td><code>/ScanHealth</code></td><td>Bileşen deposunu ayrıntılı tarar; onarım yapmaz.</td><td>Birkaç dakika</td></tr>
+<tr><td><code>/RestoreHealth</code></td><td>Bozulmaları bulur ve Windows Update'ten sağlam dosyaları indirerek onarır. İnternet bağlantısı gerekir.</td><td>10–30 dakika</td></tr>
+<tr><td><code>sfc /scannow</code></td><td>Sistem dosyalarını tarar ve onarır.</td><td>5–20 dakika</td></tr>
+</tbody>
+</table>
+<blockquote>DISM ilerleme çubuğu bazen %20 veya %62 civarında uzun süre takılı kalmış gibi görünür. Bu normaldir; işlemi kesmeden bekleyin.</blockquote>
+<h2 id="b4">SFC sonuçlarını yorumlama</h2>
+<table>
+<thead><tr><th>İleti</th><th>Anlamı</th></tr></thead>
+<tbody>
+<tr><td>Herhangi bir bütünlük ihlali bulmadı</td><td>Sistem dosyaları sağlam; sorun başka bir yerde.</td></tr>
+<tr><td>Bozuk dosyalar buldu ve onardı</td><td>Bilgisayarı yeniden başlatın ve sorunun devam edip etmediğine bakın.</td></tr>
+<tr><td>Bozuk dosyalar buldu ancak bazılarını düzeltemedi</td><td>DISM <code>/RestoreHealth</code> çalıştırıp ardından SFC'yi tekrarlayın. Yine olmazsa yerinde yükseltme yöntemine geçin.</td></tr>
+<tr><td>İstenen işlemi gerçekleştiremedi</td><td>Güvenli modda SFC çalıştırmayı deneyin.</td></tr>
+</tbody>
+</table>
+<p>SFC'nin hangi dosyaları onardığı <code>C:\Windows\Logs\CBS\CBS.log</code> dosyasına yazılır. Yalnızca SFC satırlarını ayıklamak için:</p>
+<pre>findstr /c:"[SR]" %windir%\Logs\CBS\CBS.log &gt; "%userprofile%\Desktop\sfc_sonuc.txt"</pre>
+<h2 id="b5">İnternet yoksa: ISO ile onarım</h2>
+<p>DISM, Windows Update'e ulaşamazsa kurulu sürümle aynı Windows ISO dosyasını kaynak olarak kullanabilir:</p>
+<ol>
+<li>ISO dosyasına çift tıklayarak bağlayın; örneğin <b>E:</b> sürücüsü olarak açılsın.</li>
+<li><code>E:\sources</code> klasöründe <code>install.wim</code> veya <code>install.esd</code> dosyasından hangisinin olduğuna bakın.</li>
+<li>Aşağıdaki komutu dosya türüne göre çalıştırın (<code>:1</code> görüntü numarasıdır; <code>DISM /Get-WimInfo /WimFile:E:\sources\install.wim</code> ile doğru sürümün numarası bulunur):</li>
+</ol>
+<pre>DISM /Online /Cleanup-Image /RestoreHealth /Source:wim:E:\sources\install.wim:1 /LimitAccess
+DISM /Online /Cleanup-Image /RestoreHealth /Source:esd:E:\sources\install.esd:1 /LimitAccess</pre>
+<p><code>/LimitAccess</code>, DISM'in Windows Update'e başvurmasını engeller.</p>
+<h2 id="b6">Diski denetleme: chkdsk</h2>
+<pre>chkdsk C: /scan
+chkdsk C: /f</pre>
+<ul>
+<li><code>/scan</code> çevrimiçi tarama yapar; bilgisayar kullanılırken çalışabilir.</li>
+<li><code>/f</code> hataları düzeltir. Sistem sürücüsü kullanımda olduğu için bir sonraki açılışta çalıştırılmasını onaylamanız (<b>E</b>) istenir.</li>
+<li><code>/r</code> bozuk kesimleri de arar ve çok uzun sürebilir. Disk sağlığından şüpheleniyorsanız önce <a href="ucretsiz-04-crystaldiskinfo.html">CrystalDiskInfo</a> ile SMART durumuna bakın; diski sık sık yormak arızalı diskte veri kaybını hızlandırabilir.</li>
+</ul>
+<h2 id="b7">Hiçbiri işe yaramazsa</h2>
+<ol>
+<li><a href="windows-14-sistem-geri-yukleme-ile-eski-haline-donme.html">Sistem geri yükleme</a> ile sorunun başlamadığı bir tarihe dönün.</li>
+<li><b>Yerinde yükseltme</b>: Aynı Windows sürümünün ISO'sundaki <code>setup.exe</code>'yi Windows içinden çalıştırıp <b>Kişisel dosyaları ve uygulamaları sakla</b> seçeneğiyle kurulum yapın. Güncel Windows 11 sürümlerinde <b>Ayarlar &gt; Sistem &gt; Kurtarma</b> sayfasındaki Windows Update ile sorunları düzeltme (şimdi yeniden yükle) seçeneği aynı işi internetten yapar; seçeneğin adı sürüme göre biraz farklı olabilir.</li>
+<li>Son çare olarak yedek alıp <a href="windows-01-windows-11-format-atma-ve-temiz-kurulum.html">temiz kurulum</a> yapın.</li>
+</ol>
+</div>
+</article>
+</main>
+<!--kalip:alt-->
+</body>
+</html>

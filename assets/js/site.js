@@ -74,8 +74,38 @@ window.SITE = {
     }
   ],
 
+  // Kategori vurgu renkleri: [koyu ton, açık ton]. Ana sayfa kartları ve yazı şablonu (sablon.js) bunu kullanır.
+  // Yeni kategori eklerken buraya da bir satır eklemek yeterlidir; yoksa sitenin kırmızısı kullanılır.
+  colors: {
+    windows: ['#0067c0', '#00a4ef'], windowsos: ['#1f4e8c', '#3d8bd9'], html: ['#e44d26', '#f0a04b'], htmlaraclari: ['#c0392b', '#ff7e5f'],
+    linux: ['#e95420', '#f39c12'], linuxos: ['#e95420', '#f39c12'], linuxgelismis: ['#8e3a12', '#d9822b'], batch: ['#1e8449', '#58d68d'],
+    batchornek: ['#0e6655', '#1abc9c'], sistemaraclari: ['#5b3fa0', '#9b6bd9'], medya: ['#c2185b', '#ff6f91'], ofis: ['#1565c0', '#42a5f5'],
+    guvenlik: ['#b71c1c', '#ef5350'], gelistirici: ['#283593', '#7986cb'], eklentiler: ['#00838f', '#4dd0e1'], araclar: ['#c2410c', '#fb923c']
+  },
+
+  // Ana sayfa vitrini (yalnızca ilk sayfada, arama/kategori seçili değilken görünür)
+  // konular: kutucuklar. grup: site.js > groups/menus içindeki grup kısa adı, cat: tek kategori. ikon: windows, linux, kod, terminal, kutu, eklenti, arac
+  // araclar: "Öne çıkan araçlar" satırında gösterilecek yazıların dosya adları (.html olmadan)
+  vitrin: {
+    baslik: 'Windows, Linux, kodlama ve ücretsiz programlar üzerine Türkçe rehberler',
+    metin: 'Adım adım anlatımlar, tarayıcıda çalışan ücretsiz araçlar ve güvenilir indirme bağlantıları. Kayıt yok, reklam yok; her şey açık ve sade.',
+    konular: [
+      { name: 'Windows', grup: 'windows', ikon: 'windows', desc: 'Kurulum, sorun giderme ve sürümler' },
+      { name: 'Linux', grup: 'linux', ikon: 'linux', desc: 'Terminal, komutlar ve dağıtımlar' },
+      { name: 'HTML ve CSS', grup: 'html', ikon: 'kod', desc: 'Sıfırdan web sayfası yapımı' },
+      { name: 'Batch', grup: 'batch', ikon: 'terminal', desc: 'Komut dosyalarıyla otomasyon' },
+      { name: 'Ücretsiz Programlar', grup: 'ucretsiz', ikon: 'kutu', desc: 'Güvenilir, ücretsiz yazılımlar' },
+      { name: 'Tarayıcı Eklentileri', cat: 'eklentiler', ikon: 'eklenti', desc: 'Gizlilik ve verimlilik eklentileri' },
+      { name: 'Araçlar', cat: 'araclar', ikon: 'arac', desc: 'Tarayıcıda çalışan pratik araçlar' }
+    ],
+    araclar: ['arac-09-online-html-editoru', 'arac-24-komut-karsiliklari-rehberi', 'arac-20-ip-alt-ag-hesaplayici', 'arac-19-chmod-izin-hesaplayici', 'arac-21-cron-ifadesi-olusturucu', 'arac-01-guclu-parola-uretici', 'arac-07-qr-kod-olusturucu', 'arac-10-json-bicimlendirici-dogrulayici']
+  },
+
   // Footer'ın son sütunundaki bağlantılar (istediğin kadar ekleyebilir veya silebilirsin)
   links: [
+    { text: 'Tüm araçlar', url: 'index.html?cat=araclar' },
+    { text: 'Online HTML Editörü', url: 'araclar/html-editor/' },
+    { text: 'RSS akışı', url: 'feed.xml' },
     { text: 'Hakkında ve Gizlilik', url: 'hakkinda.html' }
   ],
 

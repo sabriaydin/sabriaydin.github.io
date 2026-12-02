@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<!--kalip:head-->
+<title>Unix Zaman Damgası (Timestamp) Dönüştürücü</title>
+<meta name="description" content="Unix zaman damgasını (saniye veya milisaniye) okunabilir tarihe, tarihi de zaman damgasına çevirin; yerel saat, UTC ve ISO 8601 biçimlerini görün.">
+<meta name="kategori" content="araclar">
+<meta name="tarih" content="2026-11-24 11:30">
+</head>
+<!--kalip:ust-->
+<main id="app">
+<article class="post">
+<div class="body">
+<p>Unix zaman damgası, <b>1 Ocak 1970 00:00:00 UTC</b> anından bu yana geçen saniye sayısıdır. Günlük (log) dosyalarında, veritabanlarında ve API yanıtlarında sıkça karşılaşılır. JavaScript ve bazı sistemler ise aynı değeri <b>milisaniye</b> olarak tutar. Bu araç iki yönde de dönüştürme yapar.</p>
+<h2 id="b1">Şu anki zaman damgası</h2>
+<div class="arac">
+  <div class="kod"><b>Saniye</b><code id="uz-simdi-s"></code><button type="button" data-kopyala="uz-simdi-s">Kopyala</button></div>
+  <div class="kod"><b>Milisaniye</b><code id="uz-simdi-ms"></code><button type="button" data-kopyala="uz-simdi-ms">Kopyala</button></div>
+</div>
+<h2 id="b2">Zaman damgasından tarihe</h2>
+<div class="arac">
+  <label for="uz-ts">Zaman damgası (saniye veya milisaniye; otomatik algılanır)
+    <input type="text" id="uz-ts" inputmode="numeric" spellcheck="false" autocomplete="off">
+  </label>
+  <table id="uz-sonuc" style="margin:0"><tbody></tbody></table>
+</div>
+<h2 id="b3">Tarihten zaman damgasına</h2>
+<div class="arac">
+  <div class="satir">
+    <label for="uz-tarih">Tarih<input type="date" id="uz-tarih"></label>
+    <label for="uz-saat">Saat<input type="time" id="uz-saat" step="1" value="12:00:00"></label>
+    <label for="uz-dilim">Saat dilimi
+      <select id="uz-dilim"><option value="yerel">Bu cihazın saat dilimi</option><option value="utc">UTC</option></select>
+    </label>
+  </div>
+  <div class="kod"><b>Saniye</b><code id="uz-cikti-s"></code><button type="button" data-kopyala="uz-cikti-s">Kopyala</button></div>
+  <div class="kod"><b>Milisaniye</b><code id="uz-cikti-ms"></code><button type="button" data-kopyala="uz-cikti-ms">Kopyala</button></div>
+</div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const iki=n=>String(n).padStart(2,'0');
+const simdi=()=>{const t=Date.now();$('uz-simdi-s').textContent=Math.floor(t/1000);$('uz-simdi-ms').textContent=t};
+simdi();setInterval(simdi,1000);
+const goreli=ms=>{const f=(ms-Date.now())/1000,a=Math.abs(f);const b=[[31536000,'yıl'],[2592000,'ay'],[86400,'gün'],[3600,'saat'],[60,'dakika'],[1,'saniye']].find(([s])=>a>=s)||[1,'saniye'];const n=Math.floor(a/b[0]);return a<1?'şimdi':n+' '+b[1]+(f<0?' önce':' sonra')};
+const coz=()=>{const v=$('uz-ts').value.trim().replace(/[\s.]/g,'');const tb=$('uz-sonuc').querySelector('tbody');
+if(!/^-?\d{1,16}$/.test(v)){tb.innerHTML=v?'<tr><td>Yalnızca rakam yazın (ör. 1767225600).</td></tr>':'';return}
+const n=+v,ms=Math.abs(n)>=1e11?n:n*1000,birim=Math.abs(n)>=1e11?'milisaniye':'saniye';const d=new Date(ms);
+if(isNaN(d)){tb.innerHTML='<tr><td>Bu değer geçerli bir tarih aralığında değil.</td></tr>';return}
+const sat=[['Algılanan birim',birim],['Yerel saat',d.toLocaleString('tr-TR',{weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'})],['UTC',d.toLocaleString('tr-TR',{timeZone:'UTC',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'})+' UTC'],['ISO 8601',d.toISOString()],['Göreli',goreli(ms)]];
+tb.innerHTML=sat.map(([k,x])=>`<tr><th scope="row" style="text-align:left">${k}</th><td><code>${x}</code></td></tr>`).join('')};
+$('uz-ts').addEventListener('input',coz);$('uz-ts').value=Math.floor(Date.now()/1000);coz();
+const n0=new Date();$('uz-tarih').value=n0.getFullYear()+'-'+iki(n0.getMonth()+1)+'-'+iki(n0.getDate());
+const ters=()=>{const t=$('uz-tarih').value,s=$('uz-saat').value||'00:00';if(!t){$('uz-cikti-s').textContent=$('uz-cikti-ms').textContent='';return}
+const ss=s.length===5?s+':00':s;const d=$('uz-dilim').value==='utc'?new Date(t+'T'+ss+'Z'):new Date(t+'T'+ss);
+if(isNaN(d)){$('uz-cikti-s').textContent='Geçersiz tarih';$('uz-cikti-ms').textContent='';return}
+$('uz-cikti-s').textContent=Math.floor(d.getTime()/1000);$('uz-cikti-ms').textContent=d.getTime()};
+['uz-tarih','uz-saat','uz-dilim'].forEach(i=>$(i).addEventListener('input',ters));ters();
+})();
+</script>
+<h2 id="b4">Saniye mi, milisaniye mi?</h2>
+<ul>
+<li><b>10 haneli</b> değerler (ör. <code>1767225600</code>) genellikle <b>saniyedir</b>. Linux, PHP, Python'un <code>time.time()</code> değeri (tam kısmı) ve çoğu veritabanı bunu kullanır.</li>
+<li><b>13 haneli</b> değerler (ör. <code>1767225600000</code>) genellikle <b>milisaniyedir</b>. JavaScript'teki <code>Date.now()</code> ve Java'daki <code>System.currentTimeMillis()</code> bunu döndürür.</li>
+<li>Araç, 100 milyardan büyük değerleri milisaniye kabul eder; bu sınır 1973 ile 5138 yılları arasındaki tarihler için doğru sonuç verir.</li>
+</ul>
+<h2 id="b5">Komut satırında dönüştürme</h2>
+<pre># Linux: şu anki zaman damgası ve geri dönüşüm
+date +%s
+date -d @1767225600
+
+# PowerShell: şu anki zaman damgası ve geri dönüşüm
+[DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
+[DateTimeOffset]::FromUnixTimeSeconds(1767225600).LocalDateTime</pre>
+<h2 id="b6">2038 sorunu</h2>
+<p>Zaman damgasını <b>32 bitlik işaretli tam sayı</b> olarak saklayan eski sistemler, 19 Ocak 2038 03:14:07 UTC anından sonra taşma yaşar ve tarih 1901'e döner. Güncel işletim sistemleri ve diller 64 bitlik değer kullandığından etkilenmez; ancak eski gömülü cihazlarda ve eski veritabanı şemalarında bu sorun hâlâ dikkate alınmalıdır.</p>
+<script src="../assets/js/arac.js"></script>
+</div>
+</article>
+</main>
+<!--kalip:alt-->
+</body>
+</html>

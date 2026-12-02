@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<!--kalip:head-->
+<title>HTML Rehberi: localStorage ile Tarayıcıda Veri Saklama</title>
+<meta name="description" content="localStorage ve sessionStorage farkı, JSON ile nesne saklama, hata yakalama, depolama sınırları ve güvenlik; adım adım not defteri örneği.">
+<meta name="kategori" content="html">
+<meta name="tarih" content="2026-12-01 10:20">
+</head>
+<!--kalip:ust-->
+<main id="app">
+<article class="post">
+<div class="body">
+<p>Bir web sayfası yenilendiğinde JavaScript değişkenlerindeki her şey silinir. Tema tercihi, yarım kalmış bir form ya da yapılacaklar listesi gibi küçük verileri sunucu kullanmadan saklamak için tarayıcının <b>Web Storage</b> özelliği kullanılır. Bu yazıda <code>localStorage</code>'ı ve kardeşi <code>sessionStorage</code>'ı öğreneceksiniz.</p>
+<h2 id="b1">localStorage ve sessionStorage</h2>
+<table>
+<thead><tr><th></th><th>localStorage</th><th>sessionStorage</th></tr></thead>
+<tbody>
+<tr><td>Ne kadar kalır?</td><td>Silinene kadar (tarayıcı kapansa da)</td><td>Sekme kapanana kadar</td></tr>
+<tr><td>Kimler görebilir?</td><td>Aynı sitenin (aynı köken) tüm sekmeleri</td><td>Yalnızca o sekme</td></tr>
+<tr><td>Kapasite</td><td colspan="2">Tarayıcıya göre değişir; site başına genellikle yaklaşık 5 MB</td></tr>
+<tr><td>Saklanan tür</td><td colspan="2">Yalnızca metin (string)</td></tr>
+</tbody>
+</table>
+<h2 id="b2">Temel komutlar</h2>
+<pre>localStorage.setItem('isim', 'Ayşe');        // kaydet
+const isim = localStorage.getItem('isim');   // oku  → 'Ayşe' (yoksa null)
+localStorage.removeItem('isim');             // tek kaydı sil
+localStorage.clear();                        // bu sitenin tüm kayıtlarını sil
+localStorage.length;                         // kayıt sayısı</pre>
+<p><code>sessionStorage</code> aynı komutlara sahiptir; yalnızca adı değişir.</p>
+<h2 id="b3">Sayı ve nesne saklama: JSON</h2>
+<p>Depolama yalnızca metin tutar. Sayı kaydederseniz geri okurken metin olarak gelir; nesne kaydederseniz <code>"[object Object]"</code> yazılır ve veri kaybolur. Bu yüzden nesneler <b>JSON</b>'a çevrilerek saklanır:</p>
+<pre>const ayarlar = { tema: 'koyu', yaziBoyutu: 18, bildirim: true };
+
+localStorage.setItem('ayarlar', JSON.stringify(ayarlar));     // nesne → metin
+
+const okunan = JSON.parse(localStorage.getItem('ayarlar'));    // metin → nesne
+console.log(okunan.yaziBoyutu + 2);   // 20</pre>
+<h2 id="b4">Hatalara karşı güvenli kullanım</h2>
+<p>Gizli pencerede, tarayıcı ayarlarıyla site verileri engellendiğinde veya depolama dolduğunda <code>localStorage</code> hata fırlatabilir. Bozuk JSON da <code>JSON.parse</code>'ın hata vermesine yol açar. Bu yüzden okuma ve yazma işlemlerini küçük yardımcı fonksiyonlara almak iyi bir uygulamadır:</p>
+<pre>function oku(anahtar, varsayilan) {
+  try {
+    const v = localStorage.getItem(anahtar);
+    return v === null ? varsayilan : JSON.parse(v);
+  } catch (e) {
+    return varsayilan;
+  }
+}
+
+function yaz(anahtar, deger) {
+  try {
+    localStorage.setItem(anahtar, JSON.stringify(deger));
+    return true;
+  } catch (e) {
+    return false;   // depolama dolu veya kapalı
+  }
+}
+
+const sayac = oku('ziyaret', 0) + 1;
+yaz('ziyaret', sayac);</pre>
+<h2 id="b5">Sekmeler arası eşitleme</h2>
+<p>Aynı site iki sekmede açıksa ve birinde <code>localStorage</code> değişirse, diğer sekmede <code>storage</code> olayı tetiklenir. Böylece örneğin tema değişikliği tüm sekmelere anında yansıtılabilir:</p>
+<pre>window.addEventListener('storage', (e) =&gt; {
+  if (e.key === 'tema') {
+    document.documentElement.dataset.tema = e.newValue;
+  }
+});</pre>
+<h2 id="b6">Örnek: Otomatik kaydeden not defteri</h2>
+<p>Aşağıdaki kutuya yazdıklarınız siz yazdıkça bu tarayıcıya kaydedilir. Sayfayı yenileyin veya kapatıp açın; notunuz yerinde olacaktır. Veri hiçbir sunucuya gönderilmez.</p>
+<div class="arac">
+  <label for="ls-not">Notunuz
+    <textarea id="ls-not" placeholder="Bir şeyler yazın…" style="font-family:inherit;min-height:160px"></textarea>
+  </label>
+  <p class="not" id="ls-durum" role="status" aria-live="polite"></p>
+  <div class="dugmeler"><button type="button" class="ikinci" id="ls-sil">Notu sil</button></div>
+</div>
+<script>
+(()=>{
+const A='rehber-ornek-not',t=document.getElementById('ls-not'),d=document.getElementById('ls-durum');let zaman;
+try{t.value=localStorage.getItem(A)||''}catch(e){d.textContent='Bu tarayıcıda depolama kapalı; not kaydedilemez.';return}
+const say=()=>new Blob([t.value]).size;
+d.textContent=t.value?'Kayıtlı not yüklendi ('+say()+' bayt).':'Henüz kayıtlı not yok.';
+t.addEventListener('input',()=>{clearTimeout(zaman);zaman=setTimeout(()=>{try{localStorage.setItem(A,t.value);d.textContent='Kaydedildi: '+new Date().toLocaleTimeString('tr-TR')+' ('+say()+' bayt)'}catch(e){d.textContent='Kaydedilemedi: depolama dolu veya kapalı.'}},400)});
+document.getElementById('ls-sil').addEventListener('click',()=>{try{localStorage.removeItem(A)}catch(e){}t.value='';d.textContent='Not silindi.'});
+})();
+</script>
+<p>Bu örneğin kodu şu kadardır:</p>
+<pre>&lt;textarea id="not"&gt;&lt;/textarea&gt;
+&lt;script&gt;
+  const kutu = document.getElementById('not');
+  kutu.value = localStorage.getItem('not') || '';
+  let zaman;
+  kutu.addEventListener('input', () =&gt; {
+    clearTimeout(zaman);   // her tuşta değil, yazma durunca kaydet
+    zaman = setTimeout(() =&gt; localStorage.setItem('not', kutu.value), 400);
+  });
+&lt;/script&gt;</pre>
+<h2 id="b7">Güvenlik ve gizlilik</h2>
+<ul>
+<li><b>Parola, kimlik numarası veya oturum anahtarı saklamayın.</b> Sayfada çalışan her betik (üçüncü taraf betikler dahil) <code>localStorage</code>'ı okuyabilir; bir XSS açığında bu veriler çalınabilir.</li>
+<li>Kullanıcı verisini sayfaya yazarken <code>innerHTML</code> yerine <code>textContent</code> kullanın.</li>
+<li>Kayıtlar yalnızca o cihazda ve o tarayıcıda durur; kullanıcı site verilerini temizlediğinde silinir. Önemli veriler için "dışa aktar" seçeneği sunmak iyi olur.</li>
+<li>Kayıtları görmek için tarayıcı geliştirici araçlarında <b>Application (Uygulama) &gt; Local Storage</b> bölümüne bakabilirsiniz.</li>
+</ul>
+<p>Önceki konu: <a href="html-26-css-degiskenleri-ve-koyu-tema.html">CSS Değişkenleri ve Koyu Tema</a>. localStorage'ı kullanan daha kapsamlı bir uygulama için <a href="html-23-yapilacaklar-listesi.html">Yapılacaklar Listesi Uygulaması</a> yazısına bakabilirsiniz.</p>
+</div>
+</article>
+</main>
+<!--kalip:alt-->
+</body>
+</html>

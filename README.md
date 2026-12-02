@@ -51,7 +51,9 @@ Kod bloğu içinde `<` ve `>` karakterlerini `&lt;` ve `&gt;` olarak yaz. Görse
 - `categories`: kategoriler (`kısa-ad: 'Görünen Ad'`). Menü, footer, filtre ve arama bundan beslenir. Yeni kategori eklemek için buraya bir satır ekle, yazılarda `kategori` olarak kısa adı kullan.
 - `groups`: menüdeki alt kategori grupları (Kategoriler > Grup > Kategori). Her grup `{ key: 'linux', name: 'Linux', items: ['linux', 'linuxos', 'linuxgelismis'] }` biçimindedir; `items` içine `categories` kısa adları yazılır. Grup adına tıklayınca gruptaki tüm yazılar listelenir (`?grup=linux`). Hiçbir gruba girmeyen kategori menüde tek başına görünür. Yeni alt kategori için önce `categories`'e satır ekle, sonra ilgili grubun `items` listesine ekle.
 - `menus`: ana menüde Kategoriler'in yanında görünen ek menüler. `{ name: 'Araçlar', link: 'araclar' }` biçimi açılır liste olmadan doğrudan o kategoriye giden tek bir bağlantı yapar. Açılır menü örneği: örn. `{ name: 'Programlar', items: ['eklentiler'] }`. Bu menüdeki kategoriler Kategoriler içinde tekrar gösterilmez. Öğe `{ name: 'Proje', url: 'https://...' }` biçiminde yazılırsa kategori değil, doğrudan o adrese giden bir bağlantı olur. Öğe `{ name: 'Oyunlar', items: [{ name, url }] }` biçiminde yazılırsa o başlık altında sağa açılan bir bağlantı listesi olur (Projeler menüsü böyledir). Öğe `{ key: 'ucretsiz', name: 'Ücretsiz Programlar', items: [...] }` biçiminde yazılırsa kendi alt kategorileri olan sağa açılan bir grup olur.
-- `links`: footer bağlantıları (şu an GitHub ve e-posta **örnek adrestir**, kendi bilgilerinle değiştir)
+- `colors`: kategori vurgu renkleri (`kısa-ad: ['#koyu', '#açık']`). Ana sayfa kartlarının sol şeridi, konu kutucukları ve yazı şablonu (`sablon.js`) bunu kullanır. Yeni kategori eklerken buraya da bir satır ekle
+- `vitrin`: ana sayfanın ilk sayfasında (arama/kategori seçili değilken) görünen karşılama alanı. `baslik` ve `metin` karşılama yazısı; `konular` sayıları otomatik hesaplanan konu kutucukları (`{ name, grup | cat, ikon, desc }`, ikonlar: windows, linux, kod, terminal, kutu, eklenti, arac); `araclar` "Öne çıkan araçlar" satırında gösterilecek yazıların dosya adları
+- `links`: footer bağlantıları
 - `analyticsToken`: Cloudflare Web Analytics site token'ı. dash.cloudflare.com > Analytics & Logs > Web Analytics'ten bir site eklenip token kopyalanır, buraya yapıştırılır. Boş bırakılırsa analiz betiği hiç yüklenmez
 
 ## Ortak üst/alt bölüm (kalip/)
@@ -101,7 +103,8 @@ Yazı dosyaları sadedir: yalnızca başlık, özet, kategori, tarih ve içerik 
 - Yeni yazı algılama: tek dosya yükle, liste, sitemap, RSS ve arama güncellensin
 - Ana sayfada sayfalama: 5'erli sayfalar, Önceki/Sonraki düğmeleri, sayfa numaraları; kategori ve arama sonuçlarında da çalışır
 - Arama motoru ve sosyal medya paylaşımı için canonical, Open Graph, Twitter ve `BlogPosting` verisi; `sitemap.xml` (yazılar, araç, oyun ve hakkında sayfası dahil), `feed.xml`, `robots.txt`
-- Sitede arama: başlık, özet ve yazı metni; Türkçe karakterlerden bağımsız (zeka = zekâ), ok tuşlarıyla gezinme
+- Sitede arama: başlık, özet ve yazı metni; Türkçe karakterlerden bağımsız (zeka = zekâ), ok tuşlarıyla gezinme; masaüstünde `/` tuşu arama kutusuna odaklanır
+- Ana sayfa vitrini: karşılama alanı, yazı/araç/kategori sayıları, konu kutucukları ve öne çıkan araçlar; son 21 günde yayımlanan yazılarda "Yeni" rozeti
 - Klavye ve ekran okuyucu desteği (içeriğe geç bağlantısı, açılır menü, odak göstergesi)
 - Yazı sayfalarında okuma çubuğu, önceki/sonraki yazı, benzer yazılar, bağlantıyı kopyalama, yazdırma düzeni
 - Telefon, tablet ve masaüstü uyumlu görünüm

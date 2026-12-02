@@ -15,9 +15,9 @@
 <p>Ortam değişkenleri, Windows ve programların ortak kullandığı adlandırılmış değerlerdir. <code>PATH</code> değişkeni, komutların hangi klasörlerde aranacağını belirler. Batch betiklerinde bunları okumayı, geçici veya kalıcı değiştirmeyi bilmek, betiklerin farklı bilgisayarlarda çalışabilmesi için gereklidir.</p>
 <h2 id="b1">Ortam değişkenlerini görüntüleme</h2>
 <pre>set                    rem tum degiskenleri listeler
-set PATH               rem adi PATH ile baslayanlari listeler
-echo %PATH%            rem PATH'in degerini yazar
-echo %USERPROFILE%     rem C:\Users\kullanici
+set PATH               &amp; rem adi PATH ile baslayanlari listeler
+echo %PATH%            &amp; rem PATH'in degerini yazar
+echo %USERPROFILE%     &amp; rem C:\Users\kullanici
 where notepad          rem bir komutun/programin bulundugu yeri gosterir</pre>
 <p><code>PATH</code> içindeki klasörleri alt alta görmek için:</p>
 <pre>@echo off
@@ -59,7 +59,7 @@ rem Kalici (kullanici duzeyinde)
 setx PROJE "C:\Projeler"
 
 rem setx, MEVCUT pencerede degeri degistirmez:
-echo %PROJE%     rem setx'ten once ne varsa o gorunur
+echo %PROJE%     &amp; rem setx'ten once ne varsa o gorunur
 pause</pre>
 <ul>
 <li><code>setx</code> değeri hemen mevcut pencereye yansıtmaz; yeni açılan pencerelerde görünür.</li>
@@ -84,7 +84,7 @@ setlocal
 set "GECICI=Sadece bu betikte gecerli"
 echo %GECICI%
 endlocal
-echo [%GECICI%]      rem bos: degisken silindi</pre>
+echo [%GECICI%]      &amp; rem bos: degisken silindi</pre>
 <p>Bir alt programın hesapladığı değeri <code>setlocal</code> bloğunun dışına çıkarmak için şu yöntem kullanılır:</p>
 <pre>@echo off
 call :hesapla

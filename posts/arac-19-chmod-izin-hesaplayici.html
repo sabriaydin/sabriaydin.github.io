@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<!--kalip:head-->
+<title>Linux chmod İzin Hesaplayıcı (Sekizli ve Sembolik)</title>
+<meta name="description" content="Kutucukları işaretleyerek Linux dosya izinlerini hesaplayın; 755, 644 gibi sekizli değeri, rwxr-xr-x gösterimini ve hazır chmod komutunu anında alın.">
+<meta name="kategori" content="araclar">
+<meta name="tarih" content="2026-11-18 10:15">
+</head>
+<!--kalip:ust-->
+<main id="app">
+<article class="post">
+<div class="body">
+<p>Linux ve macOS'ta her dosyanın sahibi (<b>u</b>ser), grubu (<b>g</b>roup) ve diğer kullanıcılar (<b>o</b>thers) için ayrı okuma, yazma ve çalıştırma izinleri vardır. Bu araçla izinleri kutucuklardan seçebilir ya da elinizdeki <code>755</code> gibi bir değeri yazıp ne anlama geldiğini görebilirsiniz.</p>
+<h2 id="b1">İzin hesaplayıcı</h2>
+<div class="arac">
+  <table id="ch-tablo" style="margin:0">
+    <thead><tr><th>Kim</th><th>Okuma (r = 4)</th><th>Yazma (w = 2)</th><th>Çalıştırma (x = 1)</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <div class="satir">
+    <label for="ch-sayi">Sekizli değer (ör. 755 veya 4755)
+      <input type="text" id="ch-sayi" inputmode="numeric" maxlength="4" value="755" autocomplete="off">
+    </label>
+    <label for="ch-dosya">Dosya veya klasör adı
+      <input type="text" id="ch-dosya" value="betik.sh" autocomplete="off">
+    </label>
+  </div>
+  <div class="satir">
+    <label class="onay"><input type="checkbox" id="ch-suid"> setuid (4000)</label>
+    <label class="onay"><input type="checkbox" id="ch-sgid"> setgid (2000)</label>
+    <label class="onay"><input type="checkbox" id="ch-sticky"> sticky bit (1000)</label>
+    <label class="onay"><input type="checkbox" id="ch-r"> Alt klasörlere uygula (-R)</label>
+  </div>
+  <div class="kod"><b>Sembolik</b><code id="ch-sembol"></code></div>
+  <div class="kod"><b>ls -l</b><code id="ch-ls"></code></div>
+  <div class="kod"><b>Komut</b><code id="ch-komut"></code><button type="button" data-kopyala="ch-komut">Kopyala</button></div>
+  <div class="kod"><b>Eşdeğer</b><code id="ch-esd"></code></div>
+  <p class="not" id="ch-uyari" role="status" aria-live="polite"></p>
+</div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const KIM=[['u','Sahip (user)'],['g','Grup (group)'],['o','Diğerleri (others)']],BIT=[4,2,1];
+$('ch-tablo').querySelector('tbody').innerHTML=KIM.map(([k,ad])=>`<tr><td><b>${ad}</b></td>${BIT.map(b=>`<td><label class="onay"><input type="checkbox" data-k="${k}" data-b="${b}" aria-label="${ad} ${b===4?'okuma':b===2?'yazma':'çalıştırma'}"></label></td>`).join('')}</tr>`).join('');
+const kutular=[...document.querySelectorAll('#ch-tablo input')];
+const ozel={suid:4,sgid:2,sticky:1};
+const kutudanSayi=()=>{const d=KIM.map(([k])=>kutular.filter(c=>c.dataset.k===k&&c.checked).reduce((t,c)=>t+ +c.dataset.b,0));const s=Object.keys(ozel).reduce((t,k)=>t+($('ch-'+k).checked?ozel[k]:0),0);return(s?String(s):'')+d.join('')};
+const sayidanKutu=v=>{const d=v.padStart(4,'0').slice(-4).split('').map(Number);Object.keys(ozel).forEach(k=>$('ch-'+k).checked=!!(d[0]&ozel[k]));KIM.forEach(([k],i)=>kutular.filter(c=>c.dataset.k===k).forEach(c=>c.checked=!!(d[i+1]&+c.dataset.b)))};
+const sembol=v=>{const d=v.padStart(4,'0').split('').map(Number),s=d[0];let r='';[1,2,3].forEach(i=>{const x=d[i];let a=(x&4?'r':'-')+(x&2?'w':'-');let c=x&1?'x':'-';if(i===1&&s&4)c=x&1?'s':'S';if(i===2&&s&2)c=x&1?'s':'S';if(i===3&&s&1)c=x&1?'t':'T';r+=a+c});return r};
+const esdeger=v=>{const d=v.padStart(4,'0').split('').map(Number);const p=x=>(x&4?'r':'')+(x&2?'w':'')+(x&1?'x':'');return'chmod u='+p(d[1])+',g='+p(d[2])+',o='+p(d[3])};
+const ciz=v=>{const q=s=>s.replace(/(["\\$`])/g,'\\$1');const ad=$('ch-dosya').value.trim()||'dosya';const ar=/[\s'"$`\\]/.test(ad)?'"'+q(ad)+'"':ad;
+const sem=sembol(v);$('ch-sembol').textContent=sem;$('ch-ls').textContent='-'+sem+'  (klasörse d'+sem+')';
+$('ch-komut').textContent='chmod '+($('ch-r').checked?'-R ':'')+v+' '+ar;$('ch-esd').textContent=esdeger(v)+' '+ar;
+const d=v.padStart(4,'0').split('').map(Number);const u=[];
+if(d[3]&2)u.push('Diğer kullanıcılara yazma izni verildi; çoğu durumda bu güvenli değildir (ör. 777 yerine 755 veya 775 tercih edin).');
+if(d[0]&4)u.push('setuid dosyanın sahibin yetkisiyle çalışmasını sağlar; yalnızca bilinçli olarak kullanılmalıdır.');
+if($('ch-r').checked&&(d[1]&1||d[2]&1||d[3]&1))u.push('-R ile çalıştırma izni tüm dosyalara da verilir. Klasörlere ayrı, dosyalara ayrı izin için find kullanılabilir (aşağıya bakın).');
+$('ch-uyari').textContent=u.join(' ')};
+const kutuDegisti=()=>{const v=kutudanSayi();$('ch-sayi').value=v;ciz(v.padStart(3,'0'))};
+kutular.forEach(c=>c.addEventListener('change',kutuDegisti));
+['suid','sgid','sticky'].forEach(k=>$('ch-'+k).addEventListener('change',kutuDegisti));
+$('ch-r').addEventListener('change',()=>ciz($('ch-sayi').value.padStart(3,'0')));
+$('ch-dosya').addEventListener('input',()=>ciz($('ch-sayi').value.padStart(3,'0')));
+$('ch-sayi').addEventListener('input',()=>{const v=$('ch-sayi').value.trim();if(!/^[0-7]{3,4}$/.test(v)){$('ch-uyari').textContent='Sekizli değer 3 veya 4 haneli olmalı ve yalnızca 0-7 rakamlarını içermelidir.';return}sayidanKutu(v);ciz(v)});
+sayidanKutu('755');ciz('755');
+})();
+</script>
+<h2 id="b2">Rakamlar nasıl hesaplanır?</h2>
+<p>Her izin bir sayıya karşılık gelir: <b>okuma = 4</b>, <b>yazma = 2</b>, <b>çalıştırma = 1</b>. Bir kullanıcı sınıfının izinleri toplanarak tek bir rakam elde edilir. Üç rakam sırasıyla sahip, grup ve diğerleri içindir.</p>
+<table>
+<thead><tr><th>Rakam</th><th>Sembol</th><th>Anlamı</th></tr></thead>
+<tbody>
+<tr><td>7</td><td><code>rwx</code></td><td>Okuma + yazma + çalıştırma (4+2+1)</td></tr>
+<tr><td>6</td><td><code>rw-</code></td><td>Okuma + yazma (4+2)</td></tr>
+<tr><td>5</td><td><code>r-x</code></td><td>Okuma + çalıştırma (4+1)</td></tr>
+<tr><td>4</td><td><code>r--</code></td><td>Yalnızca okuma</td></tr>
+<tr><td>0</td><td><code>---</code></td><td>Hiçbir izin yok</td></tr>
+</tbody>
+</table>
+<h2 id="b3">Sık kullanılan değerler</h2>
+<table>
+<thead><tr><th>Değer</th><th>Gösterim</th><th>Nerede kullanılır?</th></tr></thead>
+<tbody>
+<tr><td><code>644</code></td><td><code>rw-r--r--</code></td><td>Sıradan dosyalar, web sitesi dosyaları</td></tr>
+<tr><td><code>755</code></td><td><code>rwxr-xr-x</code></td><td>Klasörler, çalıştırılabilir betikler ve programlar</td></tr>
+<tr><td><code>600</code></td><td><code>rw-------</code></td><td>Özel dosyalar, ör. SSH özel anahtarı (<code>~/.ssh/id_ed25519</code>)</td></tr>
+<tr><td><code>700</code></td><td><code>rwx------</code></td><td>Yalnızca sahibin girebileceği klasörler (ör. <code>~/.ssh</code>)</td></tr>
+<tr><td><code>775</code></td><td><code>rwxrwxr-x</code></td><td>Grup üyelerinin birlikte çalıştığı paylaşımlı klasörler</td></tr>
+<tr><td><code>1777</code></td><td><code>rwxrwxrwt</code></td><td><code>/tmp</code> gibi herkesin yazıp yalnızca kendi dosyasını silebildiği klasörler</td></tr>
+</tbody>
+</table>
+<h2 id="b4">Klasör ve dosyalara ayrı izin vermek</h2>
+<p><code>chmod -R 755</code> tüm dosyalara da çalıştırma izni verir. Klasörlere 755, dosyalara 644 vermek için <code>find</code> kullanılır:</p>
+<pre>find proje/ -type d -exec chmod 755 {} +
+find proje/ -type f -exec chmod 644 {} +</pre>
+<blockquote>Bir sorunu çözmek için <code>chmod 777</code> kullanmak, herkesin dosyayı değiştirmesine izin verdiği için güvenlik açığı oluşturur. Sorunun asıl nedeni çoğunlukla yanlış dosya sahibidir; önce <code>ls -l</code> ile sahibi kontrol edip gerekirse <code>chown</code> kullanın.</blockquote>
+<p>İzin modelinin ayrıntılı anlatımı için <a href="linux-rehber-05-izinler-ve-sahiplik-chmod-chown.html">Dosya izinleri ve sahiplik (chmod, chown)</a> yazısına bakabilirsiniz.</p>
+<script src="../assets/js/arac.js"></script>
+</div>
+</article>
+</main>
+<!--kalip:alt-->
+</body>
+</html>

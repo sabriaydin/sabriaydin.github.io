@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<!--kalip:head-->
+<title>Disk ve bölüm yönetimi (lsblk, df, du, mount, fstab)</title>
+<meta name="description" content="Linux'ta diskleri ve bölümleri görüntüleme, doluluk ve klasör boyutu bulma, USB ve disk bağlama, fstab ile kalıcı bağlama ve disk sağlığını denetleme.">
+<meta name="kategori" content="linux">
+<meta name="tarih" content="2026-11-17 18:20">
+</head>
+<!--kalip:ust-->
+<main id="app">
+<article class="post">
+<div class="body">
+<p>Windows'ta diskler <code>C:</code>, <code>D:</code> gibi harflerle görünür. Linux'ta ise tek bir dosya ağacı vardır; diskler ve bölümler bu ağacın içindeki bir klasöre <b>bağlanarak</b> (mount) kullanılır. Bu yazıda diskleri tanımayı, doluluğu ölçmeyi ve disk bağlamayı öğreneceksiniz.</p>
+<h2 id="b1">Disk ve bölüm adları</h2>
+<table>
+<thead><tr><th>Ad</th><th>Anlamı</th></tr></thead>
+<tbody>
+<tr><td><code>/dev/sda</code>, <code>/dev/sdb</code></td><td>SATA/USB diskler (a: birinci, b: ikinci disk)</td></tr>
+<tr><td><code>/dev/sda1</code>, <code>/dev/sda2</code></td><td>Birinci diskin bölümleri</td></tr>
+<tr><td><code>/dev/nvme0n1</code></td><td>Birinci NVMe SSD</td></tr>
+<tr><td><code>/dev/nvme0n1p1</code></td><td>NVMe diskin birinci bölümü</td></tr>
+<tr><td><code>/dev/mmcblk0</code></td><td>SD kart veya dahili eMMC bellek</td></tr>
+</tbody>
+</table>
+<h2 id="b2">Diskleri listeleme: lsblk</h2>
+<pre>lsblk
+lsblk -f</pre>
+<p><code>lsblk</code> tüm diskleri, bölümleri, boyutlarını ve nereye bağlandıklarını (<b>MOUNTPOINTS</b>) ağaç biçiminde gösterir. <code>-f</code> seçeneği dosya sistemi türünü (ext4, ntfs, vfat), etiketi ve <b>UUID</b> değerini de ekler. Ayrıntılı bölüm tablosu için <code>sudo fdisk -l</code> kullanılabilir.</p>
+<h2 id="b3">Doluluk: df</h2>
+<pre>df -h
+df -h /home</pre>
+<p><code>-h</code> boyutları GB/MB gibi okunabilir birimlerle gösterir. <b>Use%</b> sütunu %90'ı geçen bölümlerde yer açmak gerekir; kök bölüm (<code>/</code>) tamamen dolarsa sistem düzgün çalışmayabilir.</p>
+<h2 id="b4">Neler yer kaplıyor? du</h2>
+<pre>du -sh ~/Downloads
+du -h --max-depth=1 ~ | sort -h
+sudo du -h --max-depth=1 /var 2&gt;/dev/null | sort -h | tail -n 10</pre>
+<ul>
+<li><code>-s</code> yalnızca toplamı, <code>--max-depth=1</code> bir alt düzeydeki klasörlerin toplamını verir.</li>
+<li><code>sort -h</code> "1.2G", "300M" gibi değerleri doğru sıralar.</li>
+<li>Sık şişen yerler: <code>/var/log</code> (günlükler), <code>/var/cache</code> (paket önbelleği), <code>~/.cache</code>.</li>
+</ul>
+<p>Görsel bir araç isterseniz terminalde <code>ncdu</code> (paket yöneticisinden kurulur) klasörler arasında gezinerek boyutları gösterir.</p>
+<h3>Güvenli yer açma</h3>
+<pre>sudo apt clean                       # Debian/Ubuntu paket önbelleği
+sudo dnf clean all                   # Fedora
+sudo journalctl --vacuum-size=200M   # systemd günlüklerini 200 MB'a indir
+flatpak uninstall --unused           # kullanılmayan Flatpak çalışma ortamları</pre>
+<h2 id="b5">USB bellek veya disk bağlama</h2>
+<p>Masaüstü ortamları takılan USB bellekleri genellikle kendiliğinden <code>/media/kullanici/ETIKET</code> altına bağlar. Elle bağlamak için:</p>
+<pre>lsblk                                  # aygıt adını bulun, ör. sdb1
+sudo mkdir -p /mnt/usb
+sudo mount /dev/sdb1 /mnt/usb
+ls /mnt/usb
+sudo umount /mnt/usb                   # çıkarmadan önce ayırın</pre>
+<blockquote>Belleği çekmeden önce mutlaka <code>umount</code> edin veya dosya yöneticisindeki çıkarma simgesine basın. Linux yazma işlemlerini önbellekte bekletebilir; erken çekilen bellekte dosyalar eksik veya bozuk kalabilir. "target is busy" hatası, o klasörde açık bir terminal veya program olduğunu gösterir.</blockquote>
+<h2 id="b6">Kalıcı bağlama: /etc/fstab</h2>
+<p>İkinci bir diskin her açılışta otomatik bağlanması için <code>/etc/fstab</code> dosyasına satır eklenir. Aygıt adları (<code>sdb1</code>) değişebileceği için <b>UUID</b> kullanılır:</p>
+<pre>sudo blkid /dev/sdb1
+# UUID="3f1c...e9" TYPE="ext4"
+
+sudo mkdir -p /mnt/veri
+sudo nano /etc/fstab</pre>
+<p>Dosyanın sonuna şu satırı ekleyin (UUID'yi kendi değerinizle değiştirin):</p>
+<pre>UUID=3f1c...e9  /mnt/veri  ext4  defaults,nofail  0  2</pre>
+<p>Kaydettikten sonra yeniden başlatmadan önce mutlaka deneyin:</p>
+<pre>sudo systemctl daemon-reload
+sudo mount -a
+findmnt /mnt/veri</pre>
+<p><code>mount -a</code> hata vermiyorsa satır doğrudur. <code>nofail</code> seçeneği, disk takılı olmadığında sistemin açılışta takılmasını önler. Hatalı bir fstab satırı sistemi acil durum kipinde açabilir; bu yüzden düzenlemeden önce <code>sudo cp /etc/fstab /etc/fstab.yedek</code> ile yedek almak iyi bir alışkanlıktır.</p>
+<h2 id="b7">Disk sağlığı ve dosya sistemi denetimi</h2>
+<pre>sudo apt install smartmontools        # Fedora: sudo dnf install smartmontools
+sudo smartctl -H /dev/sda             # genel sağlık: PASSED / FAILED
+sudo smartctl -a /dev/nvme0n1         # ayrıntılı rapor</pre>
+<p>Dosya sistemi hatalarını onarmak için <code>fsck</code> kullanılır; ancak <b>bağlı (mount edilmiş) bir bölümde asla çalıştırılmamalıdır</b>:</p>
+<pre>sudo umount /dev/sdb1
+sudo fsck -f /dev/sdb1</pre>
+<p>Kök bölümü denetlemek için canlı USB ile açılıp oradan çalıştırmak gerekir.</p>
+<h2 id="b8">Grafik araçlar</h2>
+<ul>
+<li><b>GNOME Diskler</b> (<code>gnome-disks</code>): Bağlama, biçimlendirme, SMART bilgisi ve disk görüntüsü alma.</li>
+<li><b>GParted</b>: Bölüm oluşturma, boyutlandırma ve taşıma. Bölüm işlemlerinden önce mutlaka yedek alın.</li>
+<li><b>KDE Partition Manager</b>: KDE masaüstlerinde GParted benzeri araç.</li>
+</ul>
+<p>Önceki konu: <a href="linux-rehber-10-metin-isleme-ve-kabuk-betikleri.html">Metin işleme ve kabuk betikleri</a>. Sonraki konu: <a href="linux-rehber-12-arsivleme-ve-sikistirma-tar.html">Arşivleme ve sıkıştırma</a>.</p>
+</div>
+</article>
+</main>
+<!--kalip:alt-->
+</body>
+</html>

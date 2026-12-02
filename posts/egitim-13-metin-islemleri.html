@@ -16,10 +16,10 @@
 <h2 id="b1">Alt metin alma: %değişken:~başlangıç,uzunluk%</h2>
 <pre>@echo off
 set "METIN=Merhaba Dunya"
-echo %METIN:~0,7%      rem Merhaba   (0. karakterden 7 karakter)
-echo %METIN:~8%        rem Dunya     (8. karakterden sona kadar)
-echo %METIN:~-5%       rem Dunya     (sondan 5 karakter)
-echo %METIN:~0,-6%     rem Merhaba   (sondaki 6 karakter atilir)
+echo %METIN:~0,7%      &amp; rem Merhaba   (0. karakterden 7 karakter)
+echo %METIN:~8%        &amp; rem Dunya     (8. karakterden sona kadar)
+echo %METIN:~-5%       &amp; rem Dunya     (sondan 5 karakter)
+echo %METIN:~0,-6%     &amp; rem Merhaba   (sondaki 6 karakter atilir)
 pause</pre>
 <table>
 <thead><tr><th>Biçim</th><th>Anlamı</th></tr></thead>
@@ -34,10 +34,10 @@ pause</pre>
 <h2 id="b2">Bulma ve değiştirme: %değişken:eski=yeni%</h2>
 <pre>@echo off
 set "YOL=C:\Belgeler\Rapor Final.docx"
-echo %YOL: =_%                rem bosluklar alt cizgi olur
-echo %YOL:Final=Taslak%       rem Final yerine Taslak yazilir
-echo %YOL:\=/%                rem ters bolu yerine bolu isareti
-echo %YOL:.docx=%             rem .docx silinir (yeni metin bos)
+echo %YOL: =_%                &amp; rem bosluklar alt cizgi olur
+echo %YOL:Final=Taslak%       &amp; rem Final yerine Taslak yazilir
+echo %YOL:\=/%                &amp; rem ters bolu yerine bolu isareti
+echo %YOL:.docx=%             &amp; rem .docx silinir (yeni metin bos)
 pause</pre>
 <ul>
 <li>Değiştirme <b>büyük/küçük harf ayrımı yapmaz</b>: <code>%X:abc=1%</code> hem <code>abc</code> hem <code>ABC</code> ifadelerini değiştirir.</li>
@@ -45,7 +45,7 @@ pause</pre>
 <li>Aranan metin <code>*</code> ile başlarsa, baştan ilk eşleşmeye kadar olan bölüm silinir: <code>%X:*\=%</code> ilk ters bölüye kadar olan kısmı atar.</li>
 </ul>
 <pre>set "DOSYA=a_b_c.txt"
-echo %DOSYA:*_=%      rem b_c.txt  (ilk alt cizgiye kadar silinir)</pre>
+echo %DOSYA:*_=%      &amp; rem b_c.txt  (ilk alt cizgiye kadar silinir)</pre>
 <h2 id="b3">Metnin uzunluğunu bulma</h2>
 <p>Batch'te uzunluğu veren bir fonksiyon yoktur; metin her seferinde bir karakter kısaltılarak sayılır:</p>
 <pre>@echo off
