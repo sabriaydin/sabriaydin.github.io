@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<!--kalip:head-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Sabri Aydın">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1e1e21">
+<link rel="icon" href="../assets/img/favicon.ico" sizes="32x32">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/sablon.css">
+<link rel="stylesheet" href="../assets/css/yazi.css">
+<script src="../assets/js/site.js"></script>
+<script src="index.js"></script>
+<script src="../assets/js/frame.js"></script>
+<script src="../assets/js/sablon.js"></script>
+<script src="../assets/js/app.js" defer></script>
+<!--/kalip:head-->
+<title>Sistem Envanteri Raporu: Donanım ve Windows Bilgilerini Tek Dosyada Toplama</title>
+<meta name="description" content="İşlemci, bellek, ekran kartı, diskler, anakart, BIOS ve Windows sürümünü tek seferde toplayıp masaüstüne rapor olarak kaydeden Batch uygulaması; kodun açıklaması.">
+<meta name="kategori" content="batchornek">
+<meta name="tarih" content="2026-12-03 16:30">
+</head>
+<!--kalip:ust-->
+<body data-page="post" data-root="../">
+<a class="skip" href="#app">İçeriğe geç</a>
+<div id="hdr"></div>
+<!--/kalip:ust-->
+<main id="app">
+<article class="post">
+<div class="body">
+<p>Bir forumda yardım isterken, ikinci el bilgisayar alırken ya da sürücü ararken ilk sorulan şey "Sistem özelliklerin ne?" olur. Bu uygulama bilgisayarın donanım ve Windows bilgilerini tek seferde toplayıp masaüstüne düzenli bir metin raporu olarak kaydeder. Yönetici yetkisi gerektirmez ve sistemde hiçbir şeyi değiştirmez.</p>
+<h2 id="b1">Ne yapar?</h2>
+<ul>
+<li><b>Windows:</b> Sürüm adı, sürüm numarası (ör. 24H2), derleme numarası, mimari, kurulum tarihi ve son açılış zamanı.</li>
+<li><b>Bilgisayar:</b> Üretici, model, anakart ve BIOS sürümü.</li>
+<li><b>İşlemci:</b> Model, çekirdek ve iş parçacığı sayısı, temel hız.</li>
+<li><b>Bellek:</b> Toplam RAM ve her bellek modülünün boyutu ve hızı.</li>
+<li><b>Ekran kartı:</b> Model ve sürücü sürümü.</li>
+<li><b>Diskler:</b> Fiziksel disklerin modeli, türü (SSD/HDD), boyutu ve sağlık durumu.</li>
+<li>Sonuçları <code>Sistem_Envanteri.txt</code> dosyasına yazar ve ekranda gösterir.</li>
+</ul>
+<h2 id="b2">Nasıl kullanılır?</h2>
+<ol>
+<li>Kodu Not Defteri'ne yapıştırıp <code>sistem_envanteri.bat</code> adıyla kaydedin (<b>Kayıt türü: Tüm dosyalar</b>).</li>
+<li>Dosyaya çift tıklayın. Bilgiler birkaç saniye içinde toplanır.</li>
+<li>Rapor masaüstünüze kaydedilir.</li>
+</ol>
+<pre>@echo off
+setlocal EnableExtensions
+chcp 65001 &gt;nul
+title [ INVENTORY ] Sistem Envanteri Raporu
+color 0B
+set "RAPOR=%USERPROFILE%\Desktop\Sistem_Envanteri.txt"
+set "PS=powershell -NoProfile -ExecutionPolicy Bypass -Command"
+
+cls
+echo.
+echo   ==================================================
+echo    [ INVENTORY ]  Sistem Envanteri Raporu
+echo   ==================================================
+echo.
+echo [*] Bilgiler toplaniyor, lutfen bekleyin...
+
+&gt; "%RAPOR%" echo Sistem Envanteri - %COMPUTERNAME% - %DATE% %TIME:~0,8%
+(
+  echo.
+  echo === WINDOWS ===
+  %PS% "$o=Get-CimInstance Win32_OperatingSystem; $v=(Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion'); 'Surum        : {0}' -f $o.Caption; 'Surum no     : {0}' -f $v.DisplayVersion; 'Derleme      : {0}.{1}' -f $o.BuildNumber,$v.UBR; 'Mimari       : {0}' -f $o.OSArchitecture; 'Kurulum      : {0:yyyy-MM-dd}' -f $o.InstallDate; 'Son acilis   : {0:yyyy-MM-dd HH:mm}' -f $o.LastBootUpTime"
+  echo.
+  echo === BILGISAYAR ===
+  %PS% "$c=Get-CimInstance Win32_ComputerSystem; $b=Get-CimInstance Win32_BaseBoard; $bi=Get-CimInstance Win32_BIOS; 'Uretici      : {0}' -f $c.Manufacturer; 'Model        : {0}' -f $c.Model; 'Anakart      : {0} {1}' -f $b.Manufacturer,$b.Product; 'BIOS         : {0} ({1:yyyy-MM-dd})' -f $bi.SMBIOSBIOSVersion,$bi.ReleaseDate"
+  echo.
+  echo === ISLEMCI ===
+  %PS% "Get-CimInstance Win32_Processor | ForEach-Object { 'Model        : {0}' -f $_.Name.Trim(); 'Cekirdek     : {0} cekirdek / {1} is parcacigi' -f $_.NumberOfCores,$_.NumberOfLogicalProcessors; 'Temel hiz    : {0} MHz' -f $_.MaxClockSpeed }"
+  echo.
+  echo === BELLEK ===
+  %PS% "$t=(Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory; 'Toplam       : {0:N1} GB' -f ($t/1GB); Get-CimInstance Win32_PhysicalMemory | ForEach-Object { 'Modul        : {0,-12} {1,3} GB  {2} MHz' -f $_.DeviceLocator,($_.Capacity/1GB),$_.ConfiguredClockSpeed }"
+  echo.
+  echo === EKRAN KARTI ===
+  %PS% "Get-CimInstance Win32_VideoController | ForEach-Object { 'Model        : {0}' -f $_.Name; 'Surucu       : {0} ({1:yyyy-MM-dd})' -f $_.DriverVersion,$_.DriverDate }"
+  echo.
+  echo === DISKLER ===
+  %PS% "Get-PhysicalDisk | Sort-Object {[int]$_.DeviceId} | ForEach-Object { 'Disk {0}       : {1}  [{2}, {3}]  {4:N0} GB  Saglik: {5}' -f $_.DeviceId,$_.FriendlyName,$_.MediaType,$_.BusType,($_.Size/1GB),$_.HealthStatus }"
+) &gt;&gt; "%RAPOR%" 2&gt;nul
+
+cls
+type "%RAPOR%"
+echo.
+echo [+] Rapor kaydedildi: %RAPOR%
+echo.
+pause</pre>
+<h2 id="b3">Örnek çıktı</h2>
+<pre>=== ISLEMCI ===
+Model        : Intel(R) Core(TM) i5-10400 CPU @ 2.90GHz
+Cekirdek     : 6 cekirdek / 12 is parcacigi
+Temel hiz    : 2904 MHz
+
+=== DISKLER ===
+Disk 0       : Samsung SSD 970 EVO 500GB  [SSD, NVMe]  466 GB  Saglik: Healthy</pre>
+<h2 id="b4">Kod nasıl çalışıyor?</h2>
+<ul>
+<li><b><code>chcp 65001</code>:</b> Konsolun kod sayfasını UTF-8 yapar. Böylece "Görüntü Bağdaştırıcısı" gibi Türkçe karakter içeren donanım adları rapor dosyasında Not Defteri'nde bozulmadan görünür.</li>
+<li><b>CIM sınıfları:</b> <code>Get-CimInstance</code>, Windows'un donanım bilgilerini tutan WMI veritabanını okur. <code>Win32_OperatingSystem</code>, <code>Win32_Processor</code>, <code>Win32_PhysicalMemory</code>, <code>Win32_VideoController</code> gibi sınıfların her biri bir donanım grubunu verir. Eski <code>wmic</code> komutu yeni Windows sürümlerinden kaldırıldığı için PowerShell kullanılır.</li>
+<li><b>Kayıt defteri:</b> "24H2" gibi sürüm adı (<code>DisplayVersion</code>) ve derlemenin son kısmı (<code>UBR</code>) CIM'de bulunmadığı için kayıt defterinden okunur.</li>
+<li><b><code>-f</code> biçimlendirme:</b> <code>'{0,-12}'</code> metni 12 karakterlik alana sola hizalar, <code>{0:N1}</code> sayıyı bir ondalıkla yazar, <code>{0:yyyy-MM-dd}</code> tarihi biçimlendirir.</li>
+<li><b><code>Get-PhysicalDisk</code>:</b> Disklerin SSD/HDD türünü, bağlantı türünü (NVMe, SATA, USB) ve Windows'un bildirdiği sağlık durumunu verir. Ayrıntılı S.M.A.R.T. bilgisi için <a href="ucretsiz-04-crystaldiskinfo.html">CrystalDiskInfo</a> kullanılabilir.</li>
+<li><b>Parantez bloğu:</b> Tüm bölümlerin çıktısı tek seferde rapor dosyasına eklenir; <code>2&gt;nul</code>, bazı sanal makinelerde bulunmayan bilgiler için çıkan hata iletilerini gizler.</li>
+</ul>
+<h2 id="b5">Notlar</h2>
+<ul>
+<li>Bazı hazır sistemlerde (özellikle toplama bilgisayarlarda) üretici ve model alanları "To Be Filled By O.E.M." gibi boş değerler gösterebilir; bu normaldir.</li>
+<li>Sanal makinelerde bellek modülü ve disk bilgileri eksik veya sanal donanım adıyla görünebilir.</li>
+<li>Raporu paylaşmadan önce bilgisayar adını (ilk satır) kaldırmak isteyebilirsiniz. Rapor seri numarası, kullanıcı adı veya ağ bilgisi içermez.</li>
+<li>Disk doluluğu için <a href="program-35-disk-doluluk-raporu.html">disk doluluk raporu</a>, pil durumu için <a href="program-34-pil-ve-enerji-raporu.html">pil ve enerji raporu</a> uygulamalarına bakabilirsiniz.</li>
+</ul>
+<blockquote>Betik yalnızca okuma yapar ve masaüstüne bir metin raporu yazar. Hiçbir ayarı değiştirmez ve internete bağlanmaz.</blockquote>
+</div>
+</article>
+</main>
+<!--kalip:alt-->
+<div id="ftr"></div>
+<!--/kalip:alt-->
+</body>
+</html>

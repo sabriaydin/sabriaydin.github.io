@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<!--kalip:head-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Sabri Aydın">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1e1e21">
+<link rel="icon" href="../assets/img/favicon.ico" sizes="32x32">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/sablon.css">
+<link rel="stylesheet" href="../assets/css/yazi.css">
+<script src="../assets/js/site.js"></script>
+<script src="index.js"></script>
+<script src="../assets/js/frame.js"></script>
+<script src="../assets/js/sablon.js"></script>
+<script src="../assets/js/app.js" defer></script>
+<!--/kalip:head-->
+<title>Windows Güvenlik Duvarı ile bir programın internetini engelleme</title>
+<meta name="description" content="Windows Defender Güvenlik Duvarı'nda giden kural oluşturarak bir programın internete çıkmasını engelleme; arayüzle, netsh ve PowerShell komutlarıyla kural ekleme ve kaldırma.">
+<meta name="kategori" content="windows">
+<meta name="tarih" content="2026-12-02 12:40">
+</head>
+<!--kalip:ust-->
+<body data-page="post" data-root="../">
+<a class="skip" href="#app">İçeriğe geç</a>
+<div id="hdr"></div>
+<!--/kalip:ust-->
+<main id="app">
+<article class="post">
+<div class="body">
+<p>Bazı programlar siz istemeseniz de internete bağlanır: güncelleme kontrol eder, kullanım verisi gönderir ya da çevrimdışı kullanmak istediğiniz bir aracın reklamlarını yükler. Windows'un kendi <b>Windows Defender Güvenlik Duvarı</b>, ek program kurmadan bir uygulamanın internete çıkışını engellemenizi sağlar.</p>
+<h2 id="b1">Gelen ve giden kural farkı</h2>
+<ul>
+<li><b>Gelen kurallar</b>, dışarıdan bilgisayarınıza gelen bağlantıları denetler. Windows varsayılan olarak izin verilmemiş gelen bağlantıları zaten engeller.</li>
+<li><b>Giden kurallar</b>, bilgisayarınızdaki programların dışarıya açtığı bağlantıları denetler. Varsayılan olarak tüm giden bağlantılara izin verilir. Bir programın internetini kesmek için <b>giden kural</b> oluşturulur.</li>
+</ul>
+<h2 id="b2">Arayüzle engelleme</h2>
+<ol>
+<li><b>Win + R</b> tuşlarına basın, <code>wf.msc</code> yazıp Enter'a basın. <b>Gelişmiş Güvenlik Özellikli Windows Defender Güvenlik Duvarı</b> açılır.</li>
+<li>Sol taraftan <b>Giden Kuralları</b>'nı, sağ taraftan <b>Yeni Kural...</b>'ı seçin.</li>
+<li>Kural türü olarak <b>Program</b>'ı seçin ve <b>İleri</b>'ye basın.</li>
+<li><b>Bu program yolu</b> kutusuna <b>Gözat</b> ile programın <code>.exe</code> dosyasını seçin.</li>
+<li>Eylem olarak <b>Bağlantıyı engelle</b>'yi seçin.</li>
+<li>Kuralın geçerli olacağı profilleri (Etki alanı, Özel, Ortak) işaretli bırakın.</li>
+<li>Kurala tanınabilir bir ad verin (ör. <i>Engelle - Program Adı</i>) ve <b>Son</b>'a basın.</li>
+</ol>
+<p>Programın tam yolunu bulmak için masaüstündeki kısayolunun üzerinde sağ tıklayıp <b>Dosya konumunu aç</b>'ı seçebilir ya da Görev Yöneticisi'nde çalışan işleme sağ tıklayıp aynı seçeneği kullanabilirsiniz.</p>
+<h2 id="b3">Komutla engelleme (netsh)</h2>
+<p>Yönetici olarak açılmış Komut İstemi'nde:</p>
+<pre>netsh advfirewall firewall add rule name="Engelle - Ornek" dir=out action=block program="C:\Program Files\Ornek\ornek.exe" enable=yes</pre>
+<p>Kuralı kaldırmak için:</p>
+<pre>netsh advfirewall firewall delete rule name="Engelle - Ornek"</pre>
+<h2 id="b4">PowerShell ile engelleme</h2>
+<p>Yönetici PowerShell'de:</p>
+<pre>New-NetFirewallRule -DisplayName "Engelle - Ornek" -Direction Outbound -Action Block -Program "C:\Program Files\Ornek\ornek.exe"
+
+# Kuralı geçici olarak kapatma / açma
+Disable-NetFirewallRule -DisplayName "Engelle - Ornek"
+Enable-NetFirewallRule -DisplayName "Engelle - Ornek"
+
+# Kuralı silme
+Remove-NetFirewallRule -DisplayName "Engelle - Ornek"</pre>
+<h2 id="b5">Bir klasördeki tüm programları engelleme</h2>
+<p>Bazı uygulamalar birden fazla <code>.exe</code> ile gelir (ör. ayrı bir güncelleyici). Aşağıdaki Batch dosyası, belirtilen klasör ve alt klasörlerindeki her <code>.exe</code> için ayrı bir giden kural ekler. Yönetici olarak çalıştırın:</p>
+<pre>@echo off
+setlocal
+set "KLASOR=C:\Program Files\Ornek"
+set "ETIKET=Engelle - Ornek"
+
+for /r "%KLASOR%" %%F in (*.exe) do (
+    echo Engelleniyor: %%F
+    netsh advfirewall firewall add rule name="%ETIKET% - %%~nxF" dir=out action=block program="%%F" enable=yes &gt;nul
+)
+echo Tamamlandi.
+pause</pre>
+<p>Eklenen kuralların hepsi aynı önekle başladığı için <code>wf.msc</code> içinde ada göre sıralayarak kolayca bulup silebilirsiniz.</p>
+<h2 id="b6">Kuralın çalıştığını doğrulama</h2>
+<ul>
+<li>Programı açıp internet gerektiren bir işlem yapın (ör. güncelleme denetimi); bağlantı hatası vermelidir.</li>
+<li>PowerShell'de kuralın etkin olduğunu görmek için: <code>Get-NetFirewallRule -DisplayName "Engelle - Ornek" | Select DisplayName, Enabled, Action</code></li>
+<li>Program yine de bağlanıyorsa, bağlantıyı başka bir yardımcı işlem (ör. <code>updater.exe</code>) üzerinden kuruyor olabilir. Yukarıdaki klasör betiğini kullanın.</li>
+</ul>
+<blockquote>Güvenlik duvarı kuralları yalnızca Windows Güvenlik Duvarı açıkken çalışır. Üçüncü taraf bir güvenlik paketi kendi güvenlik duvarını kullanıyorsa kuralı o programın ayarlarından eklemeniz gerekir. Windows'un kendi bileşenlerini (ör. Windows Update) engellemek güvenlik güncellemelerini durdurur; bunu yapmayın.</blockquote>
+</div>
+</article>
+</main>
+<!--kalip:alt-->
+<div id="ftr"></div>
+<!--/kalip:alt-->
+</body>
+</html>

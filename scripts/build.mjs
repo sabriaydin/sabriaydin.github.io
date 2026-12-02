@@ -37,11 +37,13 @@ const C = SITE.categories || {};
 
 // Ortak parçalar (kalip/): yazı dosyalarındaki <!--kalip:head-->, <!--kalip:ust-->, <!--kalip:alt--> işaretleri yayın sırasında açılır.
 // Ortak üst/alt bölümü değiştirmek için yalnızca kalip/ klasöründeki dosyalar düzenlenir; tek tek yazıya dokunulmaz.
+// Yazılarda işaret iki biçimde olabilir: tek başına <!--kalip:x--> ya da içi dolu <!--kalip:x--> ... <!--/kalip:x--> bloğu.
+// Dolu blok, sayfa derlenmeden (ör. "Deploy from a branch" ile ya da dosya doğrudan açıldığında) de stil ve betiklerin yüklenmesini sağlar.
+// Her iki durumda da blok, kalip/ klasöründeki güncel içerikle değiştirilir.
 const kalipOku = n => read(path.join(ROOT, 'kalip', n));
-const kalipUygula = (html, kok) => html
-  .replace('<!--kalip:head-->', () => kalipOku('yazi-ust.html').replace(/\{\{kok\}\}/g, kok))
-  .replace('<!--kalip:ust-->', () => kalipOku('yazi-govde-ust.html').replace(/\{\{kok\}\}/g, kok))
-  .replace('<!--kalip:alt-->', () => kalipOku('yazi-alt.html'));
+const KALIP = { head: 'yazi-ust.html', ust: 'yazi-govde-ust.html', alt: 'yazi-alt.html' };
+const kalipUygula = (html, kok) => Object.entries(KALIP).reduce((h, [k, n]) =>
+  h.replace(new RegExp(`<!--kalip:${k}-->(?:[\\s\\S]*?<!--\\/kalip:${k}-->)?`), () => kalipOku(n).replace(/\{\{kok\}\}/g, kok).replace(/\s+$/, '')), html);
 
 // Yazıları oku: her yazının bilgisi kendi .html dosyasının üst kısmında durur
 const POSTS_DIR = path.join(ROOT, 'posts');

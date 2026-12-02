@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<!--kalip:head-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Sabri Aydın">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1e1e21">
+<link rel="icon" href="../assets/img/favicon.ico" sizes="32x32">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/sablon.css">
+<link rel="stylesheet" href="../assets/css/yazi.css">
+<script src="../assets/js/site.js"></script>
+<script src="index.js"></script>
+<script src="../assets/js/frame.js"></script>
+<script src="../assets/js/sablon.js"></script>
+<script src="../assets/js/app.js" defer></script>
+<!--/kalip:head-->
+<title>Windows'ta DNS sunucusu değiştirme ve şifreli DNS (DoH)</title>
+<meta name="description" content="Windows 10 ve 11'de DNS sunucusunu Ayarlar, Denetim Masası ve komutla değiştirme; Windows 11'de DNS over HTTPS açma, DNS önbelleğini temizleme ve eski ayara dönme.">
+<meta name="kategori" content="windows">
+<meta name="tarih" content="2026-12-03 11:20">
+</head>
+<!--kalip:ust-->
+<body data-page="post" data-root="../">
+<a class="skip" href="#app">İçeriğe geç</a>
+<div id="hdr"></div>
+<!--/kalip:ust-->
+<main id="app">
+<article class="post">
+<div class="body">
+<p><b>DNS</b> (Alan Adı Sistemi), <code>ornek.com</code> gibi adları bilgisayarların kullandığı IP adreslerine çevirir. Varsayılan olarak internet servis sağlayıcınızın DNS sunucusu kullanılır. Farklı bir DNS sunucusu seçmek; bazı sitelerin daha hızlı açılmasına, zararlı alan adlarının engellenmesine veya DNS sorgularınızın şifrelenmesine yardımcı olabilir.</p>
+<h2 id="b1">Yaygın ücretsiz DNS sunucuları</h2>
+<table>
+<thead><tr><th>Hizmet</th><th>IPv4</th><th>Özellik</th></tr></thead>
+<tbody>
+<tr><td>Cloudflare</td><td><code>1.1.1.1</code> / <code>1.0.0.1</code></td><td>Hız ve gizlilik odaklı</td></tr>
+<tr><td>Cloudflare (zararlı engelleme)</td><td><code>1.1.1.2</code> / <code>1.0.0.2</code></td><td>Bilinen zararlı alan adlarını engeller</td></tr>
+<tr><td>Google Public DNS</td><td><code>8.8.8.8</code> / <code>8.8.4.4</code></td><td>Yaygın ve kararlı</td></tr>
+<tr><td>Quad9</td><td><code>9.9.9.9</code> / <code>149.112.112.112</code></td><td>Zararlı alan adlarını engeller, kâr amacı gütmeyen kuruluş</td></tr>
+</tbody>
+</table>
+<p>Adresler yazının hazırlandığı tarihte geçerliydi; hizmetlerin güncel adreslerini kendi resmî sayfalarından kontrol edin.</p>
+<h2 id="b2">Windows 11 Ayarlar ile</h2>
+<ol>
+<li><b>Ayarlar &gt; Ağ ve İnternet</b> bölümünde bağlantı türünüzü (<b>Wi-Fi</b> veya <b>Ethernet</b>) seçin. Wi-Fi için ayrıca <b>[Ağ adı] özellikleri</b>'ne tıklayın.</li>
+<li><b>DNS sunucusu ataması</b> satırındaki <b>Düzenle</b>'ye basın ve <b>El ile</b>'yi seçin.</li>
+<li><b>IPv4</b>'ü açın, <b>Tercih edilen DNS</b> ve <b>Alternatif DNS</b> kutularına adresleri yazın.</li>
+<li>İsterseniz <b>DNS over HTTPS</b> seçeneğini <b>Açık (otomatik şablon)</b> yapın (aşağıya bakın) ve <b>Kaydet</b>'e basın.</li>
+</ol>
+<h2 id="b3">Denetim Masası ile (Windows 10 ve 11)</h2>
+<ol>
+<li><b>Win + R</b> &gt; <code>ncpa.cpl</code> ile Ağ Bağlantıları'nı açın.</li>
+<li>Kullandığınız bağdaştırıcıya sağ tıklayıp <b>Özellikler</b>'i seçin.</li>
+<li><b>İnternet Protokolü Sürüm 4 (TCP/IPv4)</b>'e çift tıklayın.</li>
+<li><b>Aşağıdaki DNS sunucu adreslerini kullan</b>'ı seçip adresleri yazın ve <b>Tamam</b>'a basın.</li>
+</ol>
+<h2 id="b4">Komutla değiştirme</h2>
+<p>Önce bağdaştırıcınızın adını öğrenin:</p>
+<pre>netsh interface show interface</pre>
+<p>Ardından yönetici Komut İstemi'nde (<code>Wi-Fi</code> yerine kendi bağdaştırıcı adınızı yazın):</p>
+<pre>netsh interface ipv4 set dnsservers name="Wi-Fi" source=static address=1.1.1.1 validate=no
+netsh interface ipv4 add dnsservers name="Wi-Fi" address=1.0.0.1 index=2 validate=no</pre>
+<p>PowerShell ile aynı işlem:</p>
+<pre>Set-DnsClientServerAddress -InterfaceAlias "Wi-Fi" -ServerAddresses 1.1.1.1, 1.0.0.1</pre>
+<h2 id="b5">Şifreli DNS (DNS over HTTPS)</h2>
+<p>Normal DNS sorguları şifresizdir; aynı ağdaki biri veya servis sağlayıcınız hangi alan adlarını sorguladığınızı görebilir. <b>DNS over HTTPS (DoH)</b>, sorguları HTTPS ile şifreler. Windows 11, yukarıdaki tablodaki hizmetler gibi bilinen sunucular için DoH'u yerleşik olarak destekler:</p>
+<ul>
+<li>Ayarlar'da DNS'i el ile girdikten sonra <b>DNS over HTTPS</b> açılır listesinden <b>Açık (otomatik şablon)</b>'u seçin.</li>
+<li>Windows'un tanıdığı sunucuları görmek için: <code>netsh dns show encryption</code></li>
+<li>Kaydettikten sonra Ayarlar'daki ağ özelliklerinde DNS adreslerinin yanında <b>(Şifrelenmiş)</b> ibaresi görünmelidir.</li>
+</ul>
+<p>Windows 10'da sistem genelinde DoH ayarı yoktur; tarayıcıların kendi ayarlarındaki "Güvenli DNS" seçeneği kullanılabilir.</p>
+<h2 id="b6">Önbelleği temizleme ve doğrulama</h2>
+<pre>ipconfig /flushdns                   &amp; rem DNS önbelleğini temizler
+ipconfig /all | findstr /i "DNS"     &amp; rem kullanılan DNS sunucularını gösterir
+nslookup ornek.com                   &amp; rem sorguyu hangi sunucunun yanıtladığını gösterir</pre>
+<h2 id="b7">Eski ayara dönme</h2>
+<p>Ayarlar'da <b>DNS sunucusu ataması</b>'nı tekrar <b>Otomatik (DHCP)</b> yapın ya da komutla:</p>
+<pre>netsh interface ipv4 set dnsservers name="Wi-Fi" source=dhcp</pre>
+<blockquote>DNS değiştirmek bağlantı hızınızı artırmaz; yalnızca alan adı çözümleme süresini ve hangi sunucunun sorgularınızı gördüğünü değiştirir. Şirket veya okul ağlarında iç sistemlere erişim yerel DNS sunucusuna bağlı olabilir; bu ağlarda ayarı değiştirmeden önce yöneticinize danışın. Bağlantı sorunları için <a href="windows-09-wifi-internet-baglanti-sorunlari.html">Wi-Fi ve internet bağlantı sorunları</a>, hosts dosyası denetimi için <a href="program-13-hosts-dns-denetimi.html">hosts ve DNS denetimi</a> yazılarına bakabilirsiniz.</blockquote>
+</div>
+</article>
+</main>
+<!--kalip:alt-->
+<div id="ftr"></div>
+<!--/kalip:alt-->
+</body>
+</html>

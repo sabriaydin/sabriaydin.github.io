@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<!--kalip:head-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Sabri Aydın">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1e1e21">
+<link rel="icon" href="../assets/img/favicon.ico" sizes="32x32">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/sablon.css">
+<link rel="stylesheet" href="../assets/css/yazi.css">
+<script src="../assets/js/site.js"></script>
+<script src="index.js"></script>
+<script src="../assets/js/frame.js"></script>
+<script src="../assets/js/sablon.js"></script>
+<script src="../assets/js/app.js" defer></script>
+<!--/kalip:head-->
+<title>Linux'ta journalctl ile sistem günlüklerini okuma</title>
+<meta name="description" content="systemd günlüğünü journalctl ile okuma: servise, zamana ve önceliğe göre filtreleme, önceki açılışın hatalarını bulma, canlı izleme ve günlük boyutunu sınırlama.">
+<meta name="kategori" content="linux">
+<meta name="tarih" content="2026-12-02 14:20">
+</head>
+<!--kalip:ust-->
+<body data-page="post" data-root="../">
+<a class="skip" href="#app">İçeriğe geç</a>
+<div id="hdr"></div>
+<!--/kalip:ust-->
+<main id="app">
+<article class="post">
+<div class="body">
+<p>Bir servis başlamıyorsa, sistem açılışta takılıyorsa ya da Wi-Fi sürekli kopuyorsa ilk bakılacak yer <b>sistem günlükleridir</b>. systemd kullanan dağıtımlarda (Ubuntu, Debian, Fedora, Arch, openSUSE ve türevleri) çekirdek, servisler ve uygulamaların iletileri tek bir yerde toplanır ve <code>journalctl</code> komutuyla okunur.</p>
+<h2 id="b1">Temel kullanım</h2>
+<pre>journalctl                 # tüm günlük, en eskiden başlayarak
+journalctl -r              # en yeniden eskiye doğru
+journalctl -e              # sona atla (en yeni kayıtlar)
+journalctl -n 50           # son 50 satır
+journalctl -f              # canlı izle (tail -f gibi), çıkmak için Ctrl+C</pre>
+<p>Çıktı <code>less</code> ile sayfalanır: <b>Boşluk</b> sonraki sayfa, <b>/</b> arama, <b>q</b> çıkış. Bazı sistem kayıtlarını görmek için komutu <code>sudo</code> ile çalıştırmanız ya da kullanıcınızın <code>adm</code> veya <code>systemd-journal</code> grubunda olması gerekir.</p>
+<h2 id="b2">Servise göre filtreleme</h2>
+<pre>journalctl -u ssh                     # yalnızca ssh servisinin kayıtları
+journalctl -u NetworkManager -b       # bu açılıştaki NetworkManager kayıtları
+journalctl -u nginx -u php-fpm        # birden fazla servis
+systemctl status nginx                # servis durumu ve son 10 günlük satırı</pre>
+<p>Servis adlarını <code>systemctl list-units --type=service</code> ile listeleyebilirsiniz. Servis yönetimi için <a href="linux-rehber-08-surec-ve-servis-yonetimi-systemctl.html">süreç ve servis yönetimi</a> yazısına bakın.</p>
+<h2 id="b3">Açılışa göre filtreleme</h2>
+<pre>journalctl --list-boots    # kayıtlı açılışlar (0 = şu anki, -1 = bir önceki)
+journalctl -b              # bu açılışın kayıtları
+journalctl -b -1           # bir önceki açılışın kayıtları
+journalctl -b -1 -e        # bir önceki açılışın son kayıtları</pre>
+<p>Bilgisayar beklenmedik şekilde kapandıysa veya donduysa, nedenini çoğu zaman <code>journalctl -b -1 -e</code> çıktısının son satırlarında bulursunuz.</p>
+<blockquote>Bazı dağıtımlarda günlük yalnızca bellekte tutulur ve yeniden başlatınca silinir. <code>journalctl --list-boots</code> yalnızca tek açılış gösteriyorsa kalıcı günlüğü açmak için <code>sudo mkdir -p /var/log/journal</code> ve ardından <code>sudo systemctl restart systemd-journald</code> çalıştırın.</blockquote>
+<h2 id="b4">Önceliğe göre filtreleme</h2>
+<p>Her kaydın 0 (en ciddi) ile 7 (hata ayıklama) arasında bir önceliği vardır. <code>-p</code> ile belirtilen düzey ve daha ciddi olanlar gösterilir:</p>
+<table>
+<thead><tr><th>Sayı</th><th>Ad</th><th>Anlamı</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>emerg</td><td>Sistem kullanılamaz</td></tr>
+<tr><td>1</td><td>alert</td><td>Hemen müdahale gerekli</td></tr>
+<tr><td>2</td><td>crit</td><td>Kritik durum</td></tr>
+<tr><td>3</td><td>err</td><td>Hata</td></tr>
+<tr><td>4</td><td>warning</td><td>Uyarı</td></tr>
+<tr><td>5</td><td>notice</td><td>Normal ama dikkat çekici</td></tr>
+<tr><td>6</td><td>info</td><td>Bilgi</td></tr>
+<tr><td>7</td><td>debug</td><td>Hata ayıklama</td></tr>
+</tbody>
+</table>
+<pre>journalctl -p err -b       # bu açılıştaki hatalar ve daha ciddileri
+journalctl -p warning..err # yalnızca uyarı, hata arası</pre>
+<h2 id="b5">Zamana göre filtreleme</h2>
+<pre>journalctl --since "1 hour ago"
+journalctl --since today
+journalctl --since yesterday --until today
+journalctl --since "2026-12-01 09:00" --until "2026-12-01 12:00"</pre>
+<h2 id="b6">Çekirdek iletileri ve arama</h2>
+<pre>journalctl -k                    # yalnızca çekirdek iletileri (dmesg benzeri)
+journalctl -k -b | grep -i usb   # bu açılıştaki USB ile ilgili çekirdek iletileri
+journalctl -b -g "failed"        # iletide "failed" geçen kayıtlar (-g: grep)
+journalctl _PID=1234             # belirli bir süreç kimliğinin kayıtları
+journalctl /usr/bin/sudo         # belirli bir programın kayıtları</pre>
+<h2 id="b7">Çıktı biçimleri</h2>
+<pre>journalctl -u ssh -o short-iso   # ISO tarih biçimi
+journalctl -u ssh -o cat         # yalnızca ileti metni
+journalctl -u ssh -o json-pretty -n 1   # tüm alanlarıyla tek kayıt
+journalctl -b -p err --no-pager &gt; hatalar.txt   # dosyaya kaydet</pre>
+<p>Bir forumda yardım isterken <code>--no-pager</code> ile kaydettiğiniz çıktıyı paylaşabilirsiniz. Paylaşmadan önce içinde kullanıcı adı, IP adresi veya ağ adı gibi kişisel bilgiler olup olmadığını kontrol edin.</p>
+<h2 id="b8">Günlük boyutunu sınırlama</h2>
+<pre>journalctl --disk-usage                  # günlüğün kapladığı alan
+sudo journalctl --vacuum-size=500M       # 500 MB'a kadar küçült
+sudo journalctl --vacuum-time=2weeks     # 2 haftadan eski kayıtları sil</pre>
+<p>Kalıcı bir sınır için <code>/etc/systemd/journald.conf</code> dosyasında <code>SystemMaxUse=500M</code> satırını etkinleştirip <code>sudo systemctl restart systemd-journald</code> çalıştırın. Disk alanı sorunları için <a href="linux-rehber-11-disk-ve-bolum-yonetimi.html">disk ve bölüm yönetimi</a> yazısına da göz atabilirsiniz.</p>
+</div>
+</article>
+</main>
+<!--kalip:alt-->
+<div id="ftr"></div>
+<!--/kalip:alt-->
+</body>
+</html>

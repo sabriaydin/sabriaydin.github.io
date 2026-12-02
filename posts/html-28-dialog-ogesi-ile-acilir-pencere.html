@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<!--kalip:head-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Sabri Aydın">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1e1e21">
+<link rel="icon" href="../assets/img/favicon.ico" sizes="32x32">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/sablon.css">
+<link rel="stylesheet" href="../assets/css/yazi.css">
+<script src="../assets/js/site.js"></script>
+<script src="index.js"></script>
+<script src="../assets/js/frame.js"></script>
+<script src="../assets/js/sablon.js"></script>
+<script src="../assets/js/app.js" defer></script>
+<!--/kalip:head-->
+<title>HTML dialog öğesi ile açılır pencere (modal) yapma</title>
+<meta name="description" content="HTML dialog öğesiyle kütüphane kullanmadan erişilebilir açılır pencere yapma: showModal, close, form method=dialog, ::backdrop stili ve dışarı tıklayınca kapatma.">
+<meta name="kategori" content="html">
+<meta name="tarih" content="2026-12-02 16:05">
+</head>
+<!--kalip:ust-->
+<body data-page="post" data-root="../">
+<a class="skip" href="#app">İçeriğe geç</a>
+<div id="hdr"></div>
+<!--/kalip:ust-->
+<main id="app">
+<article class="post">
+<div class="body">
+<p>Onay kutuları, ayar pencereleri ve bildirimler için eskiden ya bir JavaScript kütüphanesi kullanılır ya da <code>div</code>'lerle uzun kodlar yazılırdı. Günümüzdeki tüm tarayıcılar, bu iş için hazır bir öğe sunar: <code>&lt;dialog&gt;</code>. Odak yönetimi, <b>Esc</b> ile kapatma ve arka planı karartma gibi özellikler kendiliğinden gelir.</p>
+<h2 id="b1">En basit örnek</h2>
+<pre>&lt;button id="ac"&gt;Pencereyi aç&lt;/button&gt;
+
+&lt;dialog id="pencere"&gt;
+  &lt;h2&gt;Merhaba&lt;/h2&gt;
+  &lt;p&gt;Bu bir açılır penceredir.&lt;/p&gt;
+  &lt;button id="kapat"&gt;Kapat&lt;/button&gt;
+&lt;/dialog&gt;
+
+&lt;script&gt;
+  const pencere = document.getElementById('pencere');
+  document.getElementById('ac').addEventListener('click', () =&gt; pencere.showModal());
+  document.getElementById('kapat').addEventListener('click', () =&gt; pencere.close());
+&lt;/script&gt;</pre>
+<h2 id="b2">Canlı deneme</h2>
+<div class="arac">
+  <div class="dugmeler"><button type="button" id="dlg-ac">Ayarlar penceresini aç</button></div>
+  <p id="dlg-sonuc" style="margin:0">Henüz bir seçim yapılmadı.</p>
+</div>
+<dialog id="dlg-ornek" aria-labelledby="dlg-baslik" style="max-width:min(420px,calc(100vw - 32px));border:1px solid #ccc;border-radius:12px;padding:0;margin:auto;background:#fff;color:#1c1c1e;box-shadow:0 20px 50px rgba(0,0,0,.4)">
+  <form method="dialog" style="padding:20px">
+    <h3 id="dlg-baslik" style="margin-top:0">Görünüm ayarı</h3>
+    <p>Hangi temayı kullanmak istersiniz?</p>
+    <label style="display:block;margin:6px 0"><input type="radio" name="tema" value="Koyu" checked> Koyu</label>
+    <label style="display:block;margin:6px 0"><input type="radio" name="tema" value="Açık"> Açık</label>
+    <div class="dugmeler" style="margin-top:16px">
+      <button value="iptal" formnovalidate>Vazgeç</button>
+      <button value="kaydet">Kaydet</button>
+    </div>
+  </form>
+</dialog>
+<style>#dlg-ornek::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(2px)}</style>
+<script>
+(()=>{
+const d=document.getElementById('dlg-ornek'),s=document.getElementById('dlg-sonuc');
+document.getElementById('dlg-ac').addEventListener('click',()=>{d.returnValue='';d.showModal()});
+d.addEventListener('close',()=>{const t=d.querySelector('input[name=tema]:checked').value;s.textContent=d.returnValue==='kaydet'?'Kaydedildi: '+t+' tema':'Pencere değişiklik yapılmadan kapatıldı.'});
+d.addEventListener('click',e=>{if(e.target===d)d.close('iptal')});
+})();
+</script>
+<p>Pencere açıkken sayfanın geri kalanına tıklanamaz, <b>Tab</b> tuşu odağı pencere içinde tutar ve <b>Esc</b> pencereyi kapatır. Pencerenin dışındaki karartılmış alana tıklamak da pencereyi kapatır (bu davranış aşağıda anlatılan kısa bir kodla eklendi).</p>
+<h2 id="b3">show() ve showModal() farkı</h2>
+<table>
+<thead><tr><th>Yöntem</th><th>Davranış</th></tr></thead>
+<tbody>
+<tr><td><code>showModal()</code></td><td>Pencereyi en üst katmanda açar, arka planı (<code>::backdrop</code>) gösterir, sayfanın geri kalanını etkileşime kapatır, Esc ile kapanır.</td></tr>
+<tr><td><code>show()</code></td><td>Pencereyi sayfanın akışı içinde, modal olmadan açar. Sayfanın geri kalanı kullanılabilir kalır; küçük bilgi kutuları için uygundur.</td></tr>
+<tr><td><code>close(deger)</code></td><td>Pencereyi kapatır; verilen değer <code>returnValue</code> özelliğine yazılır.</td></tr>
+</tbody>
+</table>
+<h2 id="b4">form method="dialog" ile sonuç alma</h2>
+<p>Pencerenin içindeki bir <code>&lt;form method="dialog"&gt;</code> gönderildiğinde sayfa yenilenmez; pencere kapanır ve gönderen düğmenin <code>value</code> değeri <code>returnValue</code>'ya yazılır. Böylece "Kaydet" ve "Vazgeç" düğmeleri için ayrı ayrı JavaScript yazmanız gerekmez:</p>
+<pre>&lt;dialog id="onay"&gt;
+  &lt;form method="dialog"&gt;
+    &lt;p&gt;Dosya silinsin mi?&lt;/p&gt;
+    &lt;button value="hayir"&gt;Vazgeç&lt;/button&gt;
+    &lt;button value="evet"&gt;Sil&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/dialog&gt;
+
+&lt;script&gt;
+  const onay = document.getElementById('onay');
+  onay.addEventListener('close', () =&gt; {
+    if (onay.returnValue === 'evet') console.log('Silme işlemi onaylandı');
+  });
+&lt;/script&gt;</pre>
+<h2 id="b5">Arka planı ve pencereyi biçimlendirme</h2>
+<pre>dialog {
+  border: none;
+  border-radius: 12px;
+  padding: 24px;
+  max-width: min(480px, calc(100vw - 32px));
+  margin: auto; /* bazı CSS sıfırlamaları * { margin: 0 } ile ortalamayı bozar */
+}
+dialog::backdrop {
+  background: rgb(0 0 0 / .6);
+  backdrop-filter: blur(2px);
+}</pre>
+<p><code>::backdrop</code>, yalnızca <code>showModal()</code> ile açılan pencerelerde görünür. Renkleri sitenizin değişkenlerinden almak için <a href="html-26-css-degiskenleri-ve-koyu-tema.html">CSS değişkenleri</a> yazısına bakabilirsiniz.</p>
+<h2 id="b6">Dışarı tıklayınca kapatma</h2>
+<p>Karartılmış alana yapılan tıklamalar <code>dialog</code> öğesinin kendisine gelir. Pencerenin içeriği bir iç kapsayıcıda (ör. <code>form</code>) durduğunda, tıklamanın hedefi doğrudan <code>dialog</code> ise kullanıcı dışarı tıklamış demektir:</p>
+<pre>pencere.addEventListener('click', e =&gt; {
+  if (e.target === pencere) pencere.close();
+});</pre>
+<p>Bunun doğru çalışması için pencerenin içindeki her şeyi bir kapsayıcıya koyun ve <code>dialog</code>'a doğrudan iç boşluk vermek yerine boşluğu o kapsayıcıya verin; aksi hâlde pencere kenarındaki boşluğa tıklamak da pencereyi kapatır.</p>
+<h2 id="b7">Erişilebilirlik ipuçları</h2>
+<ul>
+<li>Pencereye bir başlık koyun ve <code>aria-labelledby</code> ile bağlayın; ekran okuyucular pencereyi bu adla duyurur.</li>
+<li>Pencere açıldığında odak ilk odaklanabilir öğeye gider. Farklı bir öğenin odaklanmasını istiyorsanız ona <code>autofocus</code> ekleyin.</li>
+<li>Pencere kapandığında tarayıcı odağı onu açan düğmeye geri verir; bu davranışı bozmayın.</li>
+<li>Her pencerede görünür bir kapatma düğmesi bulunsun; yalnızca Esc tuşuna güvenmeyin.</li>
+</ul>
+<p>Erişilebilirlik konusunun geneli için <a href="html-20-erisilebilirlik.html">erişilebilirlik</a> yazısını okuyabilirsiniz.</p>
+</div>
+</article>
+</main>
+<!--kalip:alt-->
+<div id="ftr"></div>
+<!--/kalip:alt-->
+</body>
+</html>

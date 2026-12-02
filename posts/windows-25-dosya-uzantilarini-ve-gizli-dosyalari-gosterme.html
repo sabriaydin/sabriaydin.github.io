@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<!--kalip:head-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Sabri Aydın">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1e1e21">
+<link rel="icon" href="../assets/img/favicon.ico" sizes="32x32">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/sablon.css">
+<link rel="stylesheet" href="../assets/css/yazi.css">
+<script src="../assets/js/site.js"></script>
+<script src="index.js"></script>
+<script src="../assets/js/frame.js"></script>
+<script src="../assets/js/sablon.js"></script>
+<script src="../assets/js/app.js" defer></script>
+<!--/kalip:head-->
+<title>Windows'ta dosya uzantılarını ve gizli dosyaları gösterme</title>
+<meta name="description" content="Windows 10 ve 11'de Dosya Gezgini'nden, komutla ve kayıt defteriyle dosya uzantılarını ve gizli dosyaları gösterme; çift uzantılı zararlı dosyalara karşı neden önemli olduğu.">
+<meta name="kategori" content="windows">
+<meta name="tarih" content="2026-12-02 10:15">
+</head>
+<!--kalip:ust-->
+<body data-page="post" data-root="../">
+<a class="skip" href="#app">İçeriğe geç</a>
+<div id="hdr"></div>
+<!--/kalip:ust-->
+<main id="app">
+<article class="post">
+<div class="body">
+<p>Windows, varsayılan olarak bilinen dosya türlerinin <b>uzantılarını</b> (ör. <code>.exe</code>, <code>.pdf</code>, <code>.txt</code>) ve <b>gizli</b> olarak işaretlenmiş dosyaları gizler. Bu, ekranı sade tutar ama hem sorun giderirken hem de güvenlik açısından işinizi zorlaştırır. Bu yazıda her iki ayarı farklı yollarla açmayı ve neden açık tutmanız gerektiğini anlatıyoruz.</p>
+<h2 id="b1">Uzantılar neden görünmeli?</h2>
+<p>Zararlı dosyalar sıklıkla <b>çift uzantı</b> hilesi kullanır. Örneğin <code>fatura.pdf.exe</code> adlı bir dosya, uzantılar gizliyken <code>fatura.pdf</code> olarak görünür ve kullanıcı onu belge sanıp çalıştırabilir. Uzantılar açıkken dosyanın gerçekte bir program olduğu hemen anlaşılır.</p>
+<table>
+<thead><tr><th>Görünen ad (uzantılar gizli)</th><th>Gerçek ad</th><th>Gerçek tür</th></tr></thead>
+<tbody>
+<tr><td>fatura.pdf</td><td>fatura.pdf<b>.exe</b></td><td>Program</td></tr>
+<tr><td>foto.jpg</td><td>foto.jpg<b>.scr</b></td><td>Ekran koruyucu (çalıştırılabilir)</td></tr>
+<tr><td>rapor.docx</td><td>rapor.docx<b>.lnk</b></td><td>Kısayol (bir komut çalıştırabilir)</td></tr>
+</tbody>
+</table>
+<h2 id="b2">Windows 11'de Dosya Gezgini'nden</h2>
+<ol>
+<li>Dosya Gezgini'ni açın (<b>Win + E</b>).</li>
+<li>Üst çubuktaki <b>Görüntüle</b> menüsüne tıklayın, ardından <b>Göster</b>'in üzerine gelin.</li>
+<li><b>Dosya adı uzantıları</b> ve <b>Gizli öğeler</b> seçeneklerini işaretleyin.</li>
+</ol>
+<h2 id="b3">Windows 10'da Dosya Gezgini'nden</h2>
+<ol>
+<li>Dosya Gezgini'nde üstteki <b>Görünüm</b> sekmesine geçin.</li>
+<li><b>Göster/gizle</b> bölümünde <b>Dosya adı uzantıları</b> ve <b>Gizli öğeler</b> kutularını işaretleyin.</li>
+</ol>
+<h2 id="b4">Klasör Seçenekleri ile (tüm sürümler)</h2>
+<ol>
+<li><b>Win + R</b> tuşlarına basın, <code>control folders</code> yazıp Enter'a basın.</li>
+<li><b>Görünüm</b> sekmesine geçin.</li>
+<li><b>Bilinen dosya türleri için uzantıları gizle</b> kutusunun işaretini kaldırın.</li>
+<li><b>Gizli dosyaları, klasörleri ve sürücüleri göster</b> seçeneğini işaretleyin.</li>
+<li><b>Tamam</b>'a basın.</li>
+</ol>
+<p>Aynı pencerede bir de <b>Korunan işletim sistemi dosyalarını gizle (Önerilen)</b> seçeneği vardır. Bunu yalnızca gerçekten gerekiyorsa ve geçici olarak kaldırın; bu dosyaların yanlışlıkla silinmesi Windows'u bozabilir.</p>
+<h2 id="b5">Komutla açma</h2>
+<p>Ayarlar kullanıcıya özeldir ve kayıt defterinde tutulur. Aşağıdaki komutlar yönetici yetkisi gerektirmez; Komut İstemi'nde çalıştırıldıktan sonra Dosya Gezgini'ni yeniden açmak yeterlidir.</p>
+<pre>rem Dosya uzantılarını göster
+reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" /v HideFileExt /t REG_DWORD /d 0 /f
+
+rem Gizli dosyaları göster (1 = göster, 2 = gizle)
+reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" /v Hidden /t REG_DWORD /d 1 /f</pre>
+<p>Eski hâline döndürmek için <code>HideFileExt</code> değerini <code>1</code>, <code>Hidden</code> değerini <code>2</code> yapın. Kayıt defteri hakkında daha fazlası için <a href="egitim-18-kayit-defteri.html">Batch ile kayıt defteri işlemleri</a> yazısına bakabilirsiniz.</p>
+<h2 id="b6">Bir dosyayı gizlemek veya göstermek</h2>
+<p>Tek bir dosyanın gizli özniteliğini <code>attrib</code> komutuyla değiştirebilirsiniz:</p>
+<pre>attrib +h "C:\Users\Ad\Belgeler\notlar.txt"   &amp; rem gizle
+attrib -h "C:\Users\Ad\Belgeler\notlar.txt"   &amp; rem gizliliği kaldır
+attrib "C:\Users\Ad\Belgeler\*"               &amp; rem öznitelikleri listele</pre>
+<blockquote>Bir dosyayı gizlemek onu korumaz; gizli öğeleri gösteren herkes dosyayı görebilir. Gerçekten gizli kalması gereken dosyalar için <a href="windows-23-bitlocker-ile-disk-sifreleme.html">BitLocker</a> veya <a href="ucretsiz-34-veracrypt.html">VeraCrypt</a> gibi şifreleme yöntemleri kullanın.</blockquote>
+<h2 id="b7">USB bellekte dosyalar kayboldu mu?</h2>
+<p>Bazı USB virüsleri bellekteki dosyaları gizleyip yerlerine aynı adlı kısayollar koyar. Böyle bir durumda önce belleği <a href="windows-12-windows-defender-ile-virus-taramasi.html">Windows Defender ile tarayın</a>, ardından bellekteki öznitelikleri toplu olarak temizleyin (<code>E:</code> yerine kendi bellek harfinizi yazın):</p>
+<pre>attrib -h -s -r /s /d E:\*</pre>
+<p>Sonra bellekteki şüpheli <code>.lnk</code> kısayollarını ve tanımadığınız <code>.exe</code>, <code>.vbs</code>, <code>.js</code> dosyalarını silin.</p>
+</div>
+</article>
+</main>
+<!--kalip:alt-->
+<div id="ftr"></div>
+<!--/kalip:alt-->
+</body>
+</html>

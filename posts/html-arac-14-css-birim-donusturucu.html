@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<!--kalip:head-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Sabri Aydın">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1e1e21">
+<link rel="icon" href="../assets/img/favicon.ico" sizes="32x32">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/sablon.css">
+<link rel="stylesheet" href="../assets/css/yazi.css">
+<script src="../assets/js/site.js"></script>
+<script src="index.js"></script>
+<script src="../assets/js/frame.js"></script>
+<script src="../assets/js/sablon.js"></script>
+<script src="../assets/js/app.js" defer></script>
+<!--/kalip:head-->
+<title>CSS Birim Dönüştürücü (px, rem, em, %, pt, vw)</title>
+<meta name="description" content="CSS birimlerini birbirine çevirin: px, rem, em, yüzde, pt, vw ve vh değerlerini kök ve üst öğe yazı boyutuna, ekran genişliğine göre anında hesaplayın.">
+<meta name="kategori" content="htmlaraclari">
+<meta name="tarih" content="2026-12-02 17:30">
+</head>
+<!--kalip:ust-->
+<body data-page="post" data-root="../">
+<a class="skip" href="#app">İçeriğe geç</a>
+<div id="hdr"></div>
+<!--/kalip:ust-->
+<main id="app">
+<article class="post">
+<div class="body">
+<p>Tasarım dosyalarındaki ölçüler genellikle <b>piksel</b> olarak gelir; erişilebilir ve ölçeklenebilir bir site için ise <b>rem</b> ve <b>em</b> gibi göreli birimler tercih edilir. Bu araç bir değeri tüm yaygın CSS birimlerine çevirir. Hesaplama tamamen tarayıcınızda yapılır.</p>
+<h2 id="b1">Dönüştürücü</h2>
+<div class="arac">
+  <div class="satir">
+    <label for="cb-deger">Değer<input type="number" id="cb-deger" value="24" step="any"></label>
+    <label for="cb-birim">Birim
+      <select id="cb-birim"><option>px</option><option>rem</option><option>em</option><option>%</option><option>pt</option><option>vw</option><option>vh</option></select>
+    </label>
+  </div>
+  <div class="satir">
+    <label for="cb-kok">Kök yazı boyutu (html, px)<input type="number" id="cb-kok" value="16" min="1" step="any"></label>
+    <label for="cb-ust">Üst öğe yazı boyutu (em ve %, px)<input type="number" id="cb-ust" value="16" min="1" step="any"></label>
+  </div>
+  <div class="satir">
+    <label for="cb-gen">Ekran genişliği (vw, px)<input type="number" id="cb-gen" value="1440" min="1" step="any"></label>
+    <label for="cb-yuk">Ekran yüksekliği (vh, px)<input type="number" id="cb-yuk" value="900" min="1" step="any"></label>
+  </div>
+  <table id="cb-sonuc" style="margin:0"><thead><tr><th>Birim</th><th>Değer</th><th></th></tr></thead><tbody></tbody></table>
+</div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const num=id=>{const v=parseFloat($(id).value);return isFinite(v)&&v>0?v:NaN};
+const yuv=n=>String(Math.round(n*10000)/10000);
+const ciz=()=>{const v=parseFloat($('cb-deger').value),b=$('cb-birim').value,k=num('cb-kok'),u=num('cb-ust'),w=num('cb-gen'),h=num('cb-yuk');
+const tb=$('cb-sonuc').querySelector('tbody');
+if(!isFinite(v)||[k,u,w,h].some(isNaN)){tb.innerHTML='<tr><td colspan="3">Tüm alanlara sıfırdan büyük sayılar yazın.</td></tr>';return}
+const px={px:v,rem:v*k,em:v*u,'%':v*u/100,pt:v*96/72,vw:v*w/100,vh:v*h/100}[b];
+const sat=[['px',px],['rem',px/k],['em',px/u],['%',px/u*100],['pt',px*72/96],['vw',px/w*100],['vh',px/h*100]];
+tb.innerHTML=sat.map(([n,x],i)=>`<tr${n===b?' style="font-weight:700"':''}><td>${n}</td><td><code id="cb-o${i}">${yuv(x)}${n}</code></td><td><button type="button" data-kopyala="cb-o${i}">Kopyala</button></td></tr>`).join('')};
+['cb-deger','cb-birim','cb-kok','cb-ust','cb-gen','cb-yuk'].forEach(i=>$(i).addEventListener('input',ciz));ciz();
+})();
+</script>
+<h2 id="b2">Hızlı px → rem tablosu</h2>
+<p>Kök yazı boyutu tarayıcı varsayılanı olan <b>16px</b> iken:</p>
+<table>
+<thead><tr><th>px</th><th>rem</th><th>px</th><th>rem</th></tr></thead>
+<tbody>
+<tr><td>10</td><td>0.625</td><td>24</td><td>1.5</td></tr>
+<tr><td>12</td><td>0.75</td><td>28</td><td>1.75</td></tr>
+<tr><td>14</td><td>0.875</td><td>32</td><td>2</td></tr>
+<tr><td>16</td><td>1</td><td>40</td><td>2.5</td></tr>
+<tr><td>18</td><td>1.125</td><td>48</td><td>3</td></tr>
+<tr><td>20</td><td>1.25</td><td>64</td><td>4</td></tr>
+</tbody>
+</table>
+<h2 id="b3">Hangi birim ne zaman?</h2>
+<table>
+<thead><tr><th>Birim</th><th>Neye göre?</th><th>Nerede kullanılır?</th></tr></thead>
+<tbody>
+<tr><td><code>px</code></td><td>Sabit (CSS pikseli)</td><td>Kenarlık kalınlığı, gölge, ince ayrıntılar</td></tr>
+<tr><td><code>rem</code></td><td>Kök öğenin (<code>html</code>) yazı boyutu</td><td>Yazı boyutları, boşluklar; kullanıcının tarayıcı yazı boyutu ayarına uyar</td></tr>
+<tr><td><code>em</code></td><td>Öğenin kendi (veya <code>font-size</code> içinde üst öğenin) yazı boyutu</td><td>Düğme iç boşlukları, simge boyutu gibi yazıyla birlikte büyümesi gerekenler</td></tr>
+<tr><td><code>%</code></td><td>Üst öğenin ilgili ölçüsü</td><td>Genişlikler; <code>font-size</code> içinde üst öğenin yazı boyutu</td></tr>
+<tr><td><code>vw</code> / <code>vh</code></td><td>Görünür alanın genişliği / yüksekliği</td><td>Tam ekran bölümler, ekranla ölçeklenen başlıklar</td></tr>
+<tr><td><code>pt</code></td><td>1pt = 1/72 inç = 1.333px</td><td>Baskı (<code>@media print</code>) stilleri</td></tr>
+</tbody>
+</table>
+<blockquote><code>em</code> iç içe öğelerde katlanır: <code>font-size: 1.2em</code> olan bir öğenin içinde yine <code>1.2em</code> kullanılırsa yazı 1.44 katına çıkar. Bu araç, <code>em</code> ve <code>%</code> hesabında yukarıda girdiğiniz <b>üst öğe yazı boyutunu</b> kullanır. Mobil tarayıcılarda adres çubuğu yüzünden <code>100vh</code> beklenenden uzun olabilir; bunun için <code>100dvh</code> birimi kullanılabilir.</blockquote>
+<h2 id="b4">clamp() ile akışkan yazı boyutu</h2>
+<p>Göreli birimleri birleştirerek ekran genişliğine göre büyüyen ama belirli sınırların dışına çıkmayan bir başlık yazılabilir:</p>
+<pre>h1 {
+  /* en az 1.75rem (28px), en çok 3rem (48px), arada ekran genişliğiyle büyür */
+  font-size: clamp(1.75rem, 1rem + 3vw, 3rem);
+}</pre>
+<p>Duyarlı tasarımın geneli için <a href="html-17-duyarli-tasarim.html">duyarlı tasarım</a> yazısına bakabilirsiniz.</p>
+<script src="../assets/js/arac.js"></script>
+</div>
+</article>
+</main>
+<!--kalip:alt-->
+<div id="ftr"></div>
+<!--/kalip:alt-->
+</body>
+</html>

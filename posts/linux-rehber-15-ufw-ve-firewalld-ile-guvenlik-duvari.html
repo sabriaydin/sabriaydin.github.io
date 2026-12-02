@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<!--kalip:head-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Sabri Aydın">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1e1e21">
+<link rel="icon" href="../assets/img/favicon.ico" sizes="32x32">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/sablon.css">
+<link rel="stylesheet" href="../assets/css/yazi.css">
+<script src="../assets/js/site.js"></script>
+<script src="index.js"></script>
+<script src="../assets/js/frame.js"></script>
+<script src="../assets/js/sablon.js"></script>
+<script src="../assets/js/app.js" defer></script>
+<!--/kalip:head-->
+<title>Linux'ta ufw ve firewalld ile güvenlik duvarı yönetimi</title>
+<meta name="description" content="Ubuntu ve Debian'da ufw, Fedora ve RHEL tabanlı sistemlerde firewalld ile port açma, kapatma, IP'ye göre izin verme, kural silme ve SSH bağlantısını kaybetmeden güvenlik duvarını etkinleştirme.">
+<meta name="kategori" content="linux">
+<meta name="tarih" content="2026-12-03 13:15">
+</head>
+<!--kalip:ust-->
+<body data-page="post" data-root="../">
+<a class="skip" href="#app">İçeriğe geç</a>
+<div id="hdr"></div>
+<!--/kalip:ust-->
+<main id="app">
+<article class="post">
+<div class="body">
+<p>Linux çekirdeği ağ trafiğini <b>netfilter</b> altyapısıyla süzer. Bu altyapıyı doğrudan <code>nftables</code> veya <code>iptables</code> komutlarıyla yönetmek karmaşık olduğundan dağıtımlar daha kolay araçlar sunar: Ubuntu ve türevlerinde <b>ufw</b> (Uncomplicated Firewall), Fedora, RHEL, Rocky, AlmaLinux ve openSUSE'de <b>firewalld</b>. Bu yazı ikisinin de günlük kullanımını anlatır.</p>
+<h2 id="b1">Hangisi yüklü?</h2>
+<pre>command -v ufw &amp;&amp; sudo ufw status
+command -v firewall-cmd &amp;&amp; sudo firewall-cmd --state</pre>
+<p>Aynı sistemde ikisini birden etkin kullanmayın; kurallar birbirini etkileyebilir.</p>
+<blockquote><b>Uzak sunucuda önce SSH'a izin verin.</b> SSH ile bağlı olduğunuz bir sunucuda SSH portuna izin vermeden güvenlik duvarını açarsanız bağlantınız kopar ve sunucuya yalnızca sağlayıcınızın konsolundan erişebilirsiniz.</blockquote>
+<h2 id="b2">ufw: temel kurulum</h2>
+<pre>sudo apt install ufw            # yüklü değilse
+sudo ufw default deny incoming  # gelen bağlantıları varsayılan olarak engelle
+sudo ufw default allow outgoing # giden bağlantılara izin ver
+sudo ufw allow OpenSSH          # SSH'a izin ver (önce bu!)
+sudo ufw enable                 # etkinleştir
+sudo ufw status verbose         # durumu ve kuralları göster</pre>
+<h2 id="b3">ufw: kural ekleme</h2>
+<pre>sudo ufw allow 80/tcp                         # web (HTTP)
+sudo ufw allow 443/tcp                        # web (HTTPS)
+sudo ufw allow 6000:6010/tcp                  # port aralığı
+sudo ufw allow from 192.168.1.0/24            # yerel ağdan her şeye izin
+sudo ufw allow from 192.168.1.50 to any port 22 proto tcp   # yalnızca bir IP'den SSH
+sudo ufw deny from 203.0.113.7                # bir IP'yi engelle
+sudo ufw limit OpenSSH                        # kısa sürede çok deneme yapan IP'leri sınırla
+sudo ufw app list                             # hazır uygulama profilleri</pre>
+<h2 id="b4">ufw: kural silme ve kapatma</h2>
+<pre>sudo ufw status numbered    # kuralları numarasıyla listele
+sudo ufw delete 3           # 3 numaralı kuralı sil
+sudo ufw delete allow 80/tcp
+sudo ufw disable            # güvenlik duvarını kapat (kurallar silinmez)
+sudo ufw reset              # tüm kuralları sil ve kapat</pre>
+<p>Masaüstünde komut satırı yerine grafik arayüz isteyenler için <b>gufw</b> paketi vardır: <code>sudo apt install gufw</code>.</p>
+<h2 id="b5">firewalld: bölge (zone) mantığı</h2>
+<p>firewalld, ağ bağdaştırıcılarını <b>bölgelere</b> atar; her bölgenin kendi kuralları vardır. Varsayılan bölge çoğu sistemde <code>public</code>'tir.</p>
+<pre>sudo firewall-cmd --get-active-zones      # etkin bölgeler ve bağdaştırıcılar
+sudo firewall-cmd --list-all              # varsayılan bölgenin kuralları
+sudo firewall-cmd --get-services          # hazır servis tanımları</pre>
+<h2 id="b6">firewalld: kural ekleme ve silme</h2>
+<p>firewalld'de kurallar varsayılan olarak <b>geçicidir</b> ve yeniden başlatınca kaybolur. Kalıcı olması için <code>--permanent</code> eklenir ve ardından ayarlar yeniden yüklenir:</p>
+<pre>sudo firewall-cmd --permanent --add-service=http
+sudo firewall-cmd --permanent --add-service=https
+sudo firewall-cmd --permanent --add-port=8080/tcp
+sudo firewall-cmd --permanent --remove-port=8080/tcp
+sudo firewall-cmd --permanent --add-rich-rule='rule family="ipv4" source address="192.168.1.50" service name="ssh" accept'
+sudo firewall-cmd --reload</pre>
+<p>Önce geçici olarak deneyip her şey çalışıyorsa kalıcı yapmak da güvenli bir yöntemdir: kuralı <code>--permanent</code> olmadan ekleyin, test edin, sonra <code>sudo firewall-cmd --runtime-to-permanent</code> çalıştırın.</p>
+<h2 id="b7">Karşılaştırma</h2>
+<table>
+<thead><tr><th>İşlem</th><th>ufw</th><th>firewalld</th></tr></thead>
+<tbody>
+<tr><td>Durum</td><td><code>ufw status verbose</code></td><td><code>firewall-cmd --list-all</code></td></tr>
+<tr><td>Port açma</td><td><code>ufw allow 8080/tcp</code></td><td><code>firewall-cmd --permanent --add-port=8080/tcp</code></td></tr>
+<tr><td>Servis açma</td><td><code>ufw allow OpenSSH</code></td><td><code>firewall-cmd --permanent --add-service=ssh</code></td></tr>
+<tr><td>Kural silme</td><td><code>ufw delete allow 8080/tcp</code></td><td><code>firewall-cmd --permanent --remove-port=8080/tcp</code></td></tr>
+<tr><td>Uygulama</td><td>Anında</td><td><code>firewall-cmd --reload</code></td></tr>
+</tbody>
+</table>
+<h2 id="b8">Hangi portlar dinleniyor?</h2>
+<p>Güvenlik duvarında hangi portu açacağınıza karar vermeden önce sistemde hangi servislerin dinlediğine bakın:</p>
+<pre>sudo ss -tulpn</pre>
+<p>Kullanmadığınız bir servis dinliyorsa portu kapatmak yerine servisi durdurmak daha iyi bir çözümdür. Servis yönetimi için <a href="linux-rehber-08-surec-ve-servis-yonetimi-systemctl.html">süreç ve servis yönetimi</a>, SSH ayarları için <a href="linux-rehber-09-ag-yapilandirma-ve-ssh.html">ağ yapılandırma ve SSH</a> yazılarına; engellenen bağlantıların kayıtları için <a href="linux-rehber-14-journalctl-ile-sistem-gunluklerini-okuma.html">journalctl</a> yazısına bakabilirsiniz. Windows tarafı için <a href="windows-26-guvenlik-duvari-ile-programin-internetini-engelleme.html">Windows Güvenlik Duvarı</a> yazısı da var.</p>
+</div>
+</article>
+</main>
+<!--kalip:alt-->
+<div id="ftr"></div>
+<!--/kalip:alt-->
+</body>
+</html>

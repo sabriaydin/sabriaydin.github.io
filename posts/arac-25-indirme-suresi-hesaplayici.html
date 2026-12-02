@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<!--kalip:head-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Sabri Aydın">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1e1e21">
+<link rel="icon" href="../assets/img/favicon.ico" sizes="32x32">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/sablon.css">
+<link rel="stylesheet" href="../assets/css/yazi.css">
+<script src="../assets/js/site.js"></script>
+<script src="index.js"></script>
+<script src="../assets/js/frame.js"></script>
+<script src="../assets/js/sablon.js"></script>
+<script src="../assets/js/app.js" defer></script>
+<!--/kalip:head-->
+<title>İndirme Süresi ve Mbps / MB/s Hesaplayıcı</title>
+<meta name="description" content="Dosya boyutu ve internet hızına göre indirme veya yükleme süresini hesaplayın; Mbps ile MB/s farkını öğrenin ve hız birimlerini birbirine çevirin.">
+<meta name="kategori" content="araclar">
+<meta name="tarih" content="2026-12-02 18:10">
+</head>
+<!--kalip:ust-->
+<body data-page="post" data-root="../">
+<a class="skip" href="#app">İçeriğe geç</a>
+<div id="hdr"></div>
+<!--/kalip:ust-->
+<main id="app">
+<article class="post">
+<div class="body">
+<p>İnternet paketleri hızı <b>megabit</b> (Mbps) ile, tarayıcılar ve indirme programları ise genellikle <b>megabayt</b> (MB/s) ile gösterir. 100 Mbps bir bağlantıda indirme hızının yaklaşık 12 MB/s görünmesi bu yüzdendir. Bu araçla bir dosyanın ne kadar sürede ineceğini hesaplayabilir ve hız birimlerini birbirine çevirebilirsiniz.</p>
+<h2 id="b1">İndirme süresi</h2>
+<div class="arac">
+  <div class="satir">
+    <label for="is-boyut">Dosya boyutu<input type="number" id="is-boyut" value="5" min="0" step="any"></label>
+    <label for="is-bbirim">Birim
+      <select id="is-bbirim"><option value="1e6">MB</option><option value="1e9" selected>GB</option><option value="1e12">TB</option><option value="1048576">MiB</option><option value="1073741824">GiB</option></select>
+    </label>
+  </div>
+  <div class="satir">
+    <label for="is-hiz">Bağlantı hızı<input type="number" id="is-hiz" value="100" min="0" step="any"></label>
+    <label for="is-hbirim">Birim
+      <select id="is-hbirim"><option value="1e6" selected>Mbps</option><option value="1e9">Gbps</option><option value="1e3">Kbps</option><option value="8e6">MB/s</option></select>
+    </label>
+    <label for="is-verim">Gerçekçi verim (%)<input type="number" id="is-verim" value="90" min="1" max="100" step="1"></label>
+  </div>
+  <table id="is-sonuc" style="margin:0"><tbody></tbody></table>
+</div>
+<h2 id="b2">Hız birimi dönüştürücü</h2>
+<div class="arac">
+  <div class="satir">
+    <label for="hd-deger">Hız<input type="number" id="hd-deger" value="100" min="0" step="any"></label>
+    <label for="hd-birim">Birim
+      <select id="hd-birim"><option value="1e3">Kbps</option><option value="1e6" selected>Mbps</option><option value="1e9">Gbps</option><option value="8e3">KB/s</option><option value="8e6">MB/s</option><option value="8e9">GB/s</option></select>
+    </label>
+  </div>
+  <table id="hd-sonuc" style="margin:0"><tbody></tbody></table>
+</div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const f=(n,d=2)=>n.toLocaleString('tr-TR',{maximumFractionDigits:d});
+const sure=s=>{if(!isFinite(s))return '-';if(s<1)return '1 saniyeden kısa';const p=[[86400,'gün'],[3600,'saat'],[60,'dakika'],[1,'saniye']];let k=Math.round(s);const o=[];for(const[x,a]of p){const n=Math.floor(k/x);if(n){o.push(n+' '+a);k-=n*x}}return o.slice(0,3).join(' ')};
+const hesap=()=>{const b=parseFloat($('is-boyut').value)*+$('is-bbirim').value*8,h=parseFloat($('is-hiz').value)*+$('is-hbirim').value,v=Math.min(100,Math.max(1,parseFloat($('is-verim').value)||100))/100;
+const tb=$('is-sonuc').querySelector('tbody');
+if(!(b>=0)||!(h>0)){tb.innerHTML='<tr><td>Boyut ve hız için sıfırdan büyük değerler yazın.</td></tr>';return}
+tb.innerHTML=[['Teorik süre (%100 verim)',sure(b/h)],['Tahmini gerçek süre (%'+Math.round(v*100)+' verim)',sure(b/(h*v))],['Beklenen indirme hızı',f(h*v/8e6)+' MB/s']].map(([k,x])=>`<tr><th scope="row" style="text-align:left">${k}</th><td><b>${x}</b></td></tr>`).join('')};
+const donustur=()=>{const bit=parseFloat($('hd-deger').value)*+$('hd-birim').value;const tb=$('hd-sonuc').querySelector('tbody');
+if(!(bit>=0)){tb.innerHTML='';return}
+tb.innerHTML=[['Kbps',1e3],['Mbps',1e6],['Gbps',1e9],['KB/s',8e3],['MB/s',8e6],['GB/s',8e9]].map(([n,x])=>`<tr><th scope="row" style="text-align:left">${n}</th><td><code>${f(bit/x,4)}</code></td></tr>`).join('')};
+['is-boyut','is-bbirim','is-hiz','is-hbirim','is-verim'].forEach(i=>$(i).addEventListener('input',hesap));
+['hd-deger','hd-birim'].forEach(i=>$(i).addEventListener('input',donustur));hesap();donustur();
+})();
+</script>
+<h2 id="b3">Mbps ile MB/s farkı</h2>
+<ul>
+<li><b>1 bayt = 8 bit</b>. Küçük <b>b</b> bit, büyük <b>B</b> bayt anlamına gelir.</li>
+<li>Bu yüzden <b>Mbps ÷ 8 = MB/s</b>. Örneğin 100 Mbps = 12,5 MB/s, 1000 Mbps (1 Gbps) = 125 MB/s.</li>
+<li>Gerçek indirme hızı; Wi-Fi sinyali, sunucunun hızı, protokol ek yükü ve aynı anda bağlantıyı kullanan diğer cihazlar nedeniyle genellikle paket hızının %80 ile %95'i arasındadır. Araçtaki <b>verim</b> alanı bunu hesaba katar.</li>
+</ul>
+<h2 id="b4">GB mı, GiB mı?</h2>
+<p>Depolama üreticileri ve ağ hızları <b>ondalık</b> birimler kullanır (1 GB = 1.000.000.000 bayt). Windows ise boyutları <b>ikili</b> birimlerle hesaplar (1 GiB = 1.073.741.824 bayt) ama "GB" olarak gösterir. Bu yüzden 1 TB'lık bir disk Windows'ta yaklaşık 931 GB görünür. Dosya boyutunu Windows'tan okuduysanız araçta <b>GiB</b> seçmek daha doğru sonuç verir.</p>
+<h2 id="b5">Gerçek hızınızı ölçmek</h2>
+<p>Bağlantı hızınızı ölçmek için bir hız testi sitesini kablolu bağlantıyla ve başka indirme yokken kullanın. Bilgisayarınızın ağ bağdaştırıcısının anlaşma hızını Windows'ta şu komutla görebilirsiniz:</p>
+<pre>netsh wlan show interfaces          &amp; rem Wi-Fi: "Alım hızı" ve "İletim hızı" satırları
+powershell -c "Get-NetAdapter | Select Name, LinkSpeed"</pre>
+<p>Bağlantı sorunları için <a href="windows-09-wifi-internet-baglanti-sorunlari.html">Wi-Fi ve internet bağlantı sorunları</a> yazısına, ağ komutları için <a href="arac-05-ag-komutlari-olusturucu.html">ağ komutları oluşturucu</a> aracına bakabilirsiniz.</p>
+</div>
+</article>
+</main>
+<!--kalip:alt-->
+<div id="ftr"></div>
+<!--/kalip:alt-->
+</body>
+</html>

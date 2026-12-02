@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<!--kalip:head-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Sabri Aydın">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1e1e21">
+<link rel="icon" href="../assets/img/favicon.ico" sizes="32x32">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/sablon.css">
+<link rel="stylesheet" href="../assets/css/yazi.css">
+<script src="../assets/js/site.js"></script>
+<script src="index.js"></script>
+<script src="../assets/js/frame.js"></script>
+<script src="../assets/js/sablon.js"></script>
+<script src="../assets/js/app.js" defer></script>
+<!--/kalip:head-->
+<title>details ve summary ile JavaScript'siz açılır içerik (SSS, akordeon)</title>
+<meta name="description" content="HTML details ve summary öğeleriyle JavaScript kullanmadan açılıp kapanan içerik yapma: varsayılan açık bölüm, name özelliğiyle akordeon, ok simgesini biçimlendirme ve SSS sayfası örneği.">
+<meta name="kategori" content="html">
+<meta name="tarih" content="2026-12-03 19:00">
+</head>
+<!--kalip:ust-->
+<body data-page="post" data-root="../">
+<a class="skip" href="#app">İçeriğe geç</a>
+<div id="hdr"></div>
+<!--/kalip:ust-->
+<main id="app">
+<article class="post">
+<div class="body">
+<p>Sıkça Sorulan Sorular sayfaları, uzun kod örnekleri veya "Ayrıntıları göster" bağlantıları için açılıp kapanan bir alan gerekir. HTML'deki <code>&lt;details&gt;</code> ve <code>&lt;summary&gt;</code> öğeleri bunu <b>tek satır JavaScript yazmadan</b> yapar; klavyeyle ve ekran okuyucularla da kendiliğinden çalışır.</p>
+<h2 id="b1">Temel kullanım</h2>
+<pre>&lt;details&gt;
+  &lt;summary&gt;Windows 11 Home'da BitLocker var mı?&lt;/summary&gt;
+  &lt;p&gt;Home sürümünde tam BitLocker yoktur; desteklenen
+  donanımlarda "Cihaz şifrelemesi" bulunur.&lt;/p&gt;
+&lt;/details&gt;</pre>
+<p><code>summary</code>, her zaman görünen başlıktır. Ona tıklanınca (veya klavyeyle odaklanıp Enter/Boşluk tuşuna basılınca) <code>details</code>'in geri kalan içeriği açılır.</p>
+<h2 id="b2">Canlı örnek: SSS</h2>
+<div class="arac sss-ornek">
+<details name="sss" open>
+  <summary>Bu öğeler hangi tarayıcılarda çalışır?</summary>
+  <p>Güncel tüm tarayıcılarda (Chrome, Edge, Firefox, Safari) çalışır. Açılıp kapanma davranışı için JavaScript gerekmez.</p>
+</details>
+<details name="sss">
+  <summary>Aynı anda yalnızca biri açık kalabilir mi?</summary>
+  <p>Evet. Aynı <code>name</code> değerine sahip <code>details</code> öğeleri bir grup oluşturur; biri açılınca diğerleri kapanır. Bu örnekteki üç soru böyle çalışır.</p>
+</details>
+<details name="sss">
+  <summary>Sayfadaki arama (Ctrl+F) kapalı içeriği bulur mu?</summary>
+  <p>Güncel Chromium tabanlı tarayıcılarda bulur ve eşleşmeyi içeren bölümü otomatik açar. Bazı tarayıcılar bunu henüz yapmayabilir.</p>
+</details>
+</div>
+<style>
+.sss-ornek details{border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:0 14px;margin:8px 0}
+.sss-ornek summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.sss-ornek summary::-webkit-details-marker{display:none}
+.sss-ornek summary::after{content:"+";font-size:1.3em;line-height:1;transition:transform .2s}
+.sss-ornek details[open] summary::after{transform:rotate(45deg)}
+.sss-ornek details p{margin:0 0 12px}
+</style>
+<h2 id="b3">Varsayılan olarak açık başlatma</h2>
+<p><code>open</code> özelliği eklenen bölüm sayfa yüklendiğinde açık gelir. JavaScript ile durumu okumak veya değiştirmek için de aynı özellik kullanılır:</p>
+<pre>&lt;details open&gt; ... &lt;/details&gt;
+
+&lt;script&gt;
+  const d = document.querySelector('details');
+  d.open = false;                       // kapat
+  d.addEventListener('toggle', () =&gt; {  // açılınca veya kapanınca
+    console.log(d.open ? 'açıldı' : 'kapandı');
+  });
+&lt;/script&gt;</pre>
+<h2 id="b4">Akordeon: name özelliği</h2>
+<pre>&lt;details name="sss"&gt;&lt;summary&gt;Soru 1&lt;/summary&gt;&lt;p&gt;Cevap 1&lt;/p&gt;&lt;/details&gt;
+&lt;details name="sss"&gt;&lt;summary&gt;Soru 2&lt;/summary&gt;&lt;p&gt;Cevap 2&lt;/p&gt;&lt;/details&gt;
+&lt;details name="sss"&gt;&lt;summary&gt;Soru 3&lt;/summary&gt;&lt;p&gt;Cevap 3&lt;/p&gt;&lt;/details&gt;</pre>
+<p>Aynı <code>name</code> değerini taşıyan bölümlerden aynı anda yalnızca biri açık kalır. Bu özelliği desteklemeyen eski tarayıcılarda bölümler yine çalışır, yalnızca birden fazlası aynı anda açık kalabilir.</p>
+<h2 id="b5">Ok simgesini biçimlendirme</h2>
+<p>Varsayılan üçgen işaret, <code>summary</code>'nin <code>list-style</code> özelliğinden gelir. Kaldırıp yerine kendi simgenizi koymak için:</p>
+<pre>summary {
+  list-style: none;          /* varsayılan üçgeni kaldır */
+  cursor: pointer;
+}
+summary::-webkit-details-marker { display: none; }  /* eski Safari için */
+
+summary::after { content: "+"; }
+details[open] summary::after { content: "−"; }</pre>
+<p>Yukarıdaki canlı örnekte <code>+</code> işareti, bölüm açıldığında 45 derece döndürülerek çarpıya dönüştürülür. Geçiş efektleri için <a href="html-18-gecisler-animasyonlar.html">geçişler ve animasyonlar</a> yazısına bakabilirsiniz.</p>
+<h2 id="b6">Ne zaman kullanmamalı?</h2>
+<ul>
+<li><b>Sayfanın ana içeriği için:</b> Okuyucunun mutlaka görmesi gereken bilgileri gizlemeyin. <code>details</code>, isteğe bağlı ayrıntılar için uygundur.</li>
+<li><b>Menüler ve sekmeler için:</b> Açılır gezinme menüleri ve sekmeli arayüzler farklı klavye davranışları bekler; bunlar için uygun ARIA kalıpları kullanılmalıdır.</li>
+<li><b>Onay pencereleri için:</b> Kullanıcının yanıt vermesi gereken durumlarda <a href="html-28-dialog-ogesi-ile-acilir-pencere.html">dialog öğesi</a> daha uygundur.</li>
+<li><code>summary</code> içine bağlantı veya düğme gibi etkileşimli öğeler koymayın; tıklama hem öğeyi hem bölümü tetikleyerek kafa karıştırır.</li>
+</ul>
+</div>
+</article>
+</main>
+<!--kalip:alt-->
+<div id="ftr"></div>
+<!--/kalip:alt-->
+</body>
+</html>

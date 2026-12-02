@@ -57,10 +57,12 @@ Kod bloğu içinde `<` ve `>` karakterlerini `&lt;` ve `&gt;` olarak yaz. Görse
 - `analyticsToken`: Cloudflare Web Analytics site token'ı. dash.cloudflare.com > Analytics & Logs > Web Analytics'ten bir site eklenip token kopyalanır, buraya yapıştırılır. Boş bırakılırsa analiz betiği hiç yüklenmez
 
 ## Ortak üst/alt bölüm (kalip/)
-Yazı dosyaları sadedir: yalnızca başlık, özet, kategori, tarih ve içerik taşır. Her yazıdaki `<!--kalip:head-->`, `<!--kalip:ust-->` ve `<!--kalip:alt-->` işaretleri yayın sırasında `kalip/` klasöründeki parçalarla (yazı sayfasının ortak `<head>` satırları, üst çubuk ve alt bilgi) değiştirilir. Bu yüzden:
-- Ortak bir şeyi (stil dosyası, betik, yazı tipi, meta etiketi) değiştirmek için yalnızca `kalip/yazi-ust.html` düzenlenir; 260'tan fazla yazıya tek tek dokunulmaz.
-- Yazı dosyası tek başına tarayıcıda açılırsa tasarımsız görünür; doğru görünüm için siteyi yayınlamak veya `node scripts/build.mjs --deploy _site` çalıştırmak gerekir.
-- Yazıya özel ek stil gerekiyorsa (ör. Linux yazılarındaki `linux.css`) o satır yazının `<head>` kısmında işaretin altında kalır.
+Her yazıda `<!--kalip:head-->` … `<!--/kalip:head-->`, `<!--kalip:ust-->` … `<!--/kalip:ust-->` ve `<!--kalip:alt-->` … `<!--/kalip:alt-->` blokları bulunur. Bu bloklar `kalip/` klasöründeki ortak parçaların (yazı sayfasının ortak `<head>` satırları, üst çubuk ve alt bilgi) kopyasıdır. Böylece yazılar derleme adımı olmadan da, yani dosya doğrudan açıldığında veya Pages "Deploy from a branch" ile yayınlandığında da stil ve betiklerle birlikte görünür.
+- Ortak bir şeyi (stil dosyası, betik, yazı tipi, meta etiketi) değiştirmek için yalnızca `kalip/yazi-ust.html` düzenlenir. Ardından `node scripts/kalip-guncelle.mjs` bir kez çalıştırılır ve tüm yazılardaki bloklar yenilenir. Yayın sırasında `build.mjs` blokları zaten `kalip/` içeriğiyle yeniler; komut çalıştırılmasa bile yayınlanan site güncel olur.
+- Blokların içi elle düzenlenmez; değişiklik bir sonraki güncellemede silinir.
+- Yeni yazıda blok yerine tek başına `<!--kalip:head-->` gibi bir işaret de yazılabilir; `kalip-guncelle.mjs` ve `build.mjs` bunu da doldurur. `posts/_sablon.html` dolu bloklarla gelir; kopyalamak yeterlidir.
+- Yazıya özel ek stil gerekiyorsa (ör. Linux yazılarındaki `linux.css`) o satır yazının `<head>` kısmında, bloğun dışında kalır.
+- **Önemli:** Sitemap, RSS, paylaşım etiketleri, ilgili yazılar ve önbellek yenileme yalnızca GitHub Actions ile yayınlanırken üretilir. Bu yüzden Settings > Pages > Source ayarının **GitHub Actions** olması gerekir. Ayar "Deploy from a branch" ise depo olduğu gibi yayınlanır ve bunlar çalışmaz.
 
 ## Yayın sırasında otomatik yapılanlar
 - **Yazı tipleri siteden sunulur:** `assets/fonts/` ve `assets/css/fonts.css` (Google Fonts kullanılmaz).
@@ -81,7 +83,7 @@ Yazı dosyaları sadedir: yalnızca başlık, özet, kategori, tarih ve içerik 
 - `index.html`: ana sayfa
 - `araclar/html-editor/`: Online HTML Editörü; blog şablonundan bağımsız, tam sayfa tek başına çalışan araç (`index.html`, `editor.css`, `editor.js`, `templates.js`)
 - `kalip/`: yazı sayfalarının ortak üst ve alt parçaları
-- `scripts/`: `build.mjs` (yayın paketi), `denetle.mjs` (kalite denetimi), `check-links.mjs` (dış bağlantı kontrolü), `sadelestir.mjs` (tek seferlik dönüştürme, yeniden çalıştırmak gerekmez)
+- `scripts/`: `build.mjs` (yayın paketi), `denetle.mjs` (kalite denetimi), `check-links.mjs` (dış bağlantı kontrolü), `kalip-guncelle.mjs` (kalip/ değişince yazılardaki ortak blokları yeniler), `sadelestir.mjs` (tek seferlik dönüştürme, yeniden çalıştırmak gerekmez)
 - `posts/`: her yazı kendi `.html` dosyasında; `posts/index.js` otomatik üretilir, elle düzenlenmez
 - `posts/_sablon.html`: yeni yazı şablonu (yayınlanmaz)
 - `404.html`: bulunamadı sayfası

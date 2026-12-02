@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<!--kalip:head-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Sabri Aydın">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1e1e21">
+<link rel="icon" href="../assets/img/favicon.ico" sizes="32x32">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/sablon.css">
+<link rel="stylesheet" href="../assets/css/yazi.css">
+<script src="../assets/js/site.js"></script>
+<script src="index.js"></script>
+<script src="../assets/js/frame.js"></script>
+<script src="../assets/js/sablon.js"></script>
+<script src="../assets/js/app.js" defer></script>
+<!--/kalip:head-->
+<title>Windows'ta kayıtlı Wi-Fi şifresini görme</title>
+<meta name="description" content="Bilgisayarınızın daha önce bağlandığı Wi-Fi ağlarının şifresini Ayarlar, Denetim Masası ve netsh komutuyla görme; kayıtlı ağları listeleme ve silme.">
+<meta name="kategori" content="windows">
+<meta name="tarih" content="2026-12-03 09:40">
+</head>
+<!--kalip:ust-->
+<body data-page="post" data-root="../">
+<a class="skip" href="#app">İçeriğe geç</a>
+<div id="hdr"></div>
+<!--/kalip:ust-->
+<main id="app">
+<article class="post">
+<div class="body">
+<p>Evdeki Wi-Fi şifresini unuttunuz ama dizüstü bilgisayarınız ağa zaten bağlanıyor mu? Windows, bağlandığı her kablosuz ağın şifresini bir <b>profil</b> olarak saklar. Bu yazıda kendi bilgisayarınızdaki kayıtlı şifreyi görmenin üç yolunu anlatıyoruz.</p>
+<blockquote>Bu yöntemler yalnızca <b>sizin bilgisayarınızın daha önce bağlandığı</b> ağların şifresini gösterir; başka ağların şifresini öğrenmeye yaramaz. Kayıtlı şifreyi görmek için yönetici yetkisi gerekebilir. Başkasına ait bir bilgisayarda bu işlemleri sahibinin izni olmadan yapmayın.</blockquote>
+<h2 id="b1">Windows 11 Ayarlar uygulamasıyla</h2>
+<ol>
+<li><b>Ayarlar &gt; Ağ ve İnternet &gt; Wi-Fi</b> bölümüne gidin.</li>
+<li>Şu an bağlı olduğunuz ağ için <b>[Ağ adı] özellikleri</b>'ne tıklayın.</li>
+<li><b>Wi-Fi güvenlik anahtarını görüntüle</b> satırındaki <b>Görüntüle</b> düğmesine basın.</li>
+</ol>
+<p>Kayıtlı ama şu an bağlı olmadığınız ağlar için: <b>Wi-Fi &gt; Bilinen ağları yönet</b> bölümünden ağı seçin ve aynı düğmeyi kullanın. Bu düğme Windows 11'in güncel sürümlerinde bulunur; göremiyorsanız aşağıdaki yöntemleri kullanın.</p>
+<h2 id="b2">Denetim Masası ile (Windows 10 ve 11)</h2>
+<ol>
+<li><b>Win + R</b> tuşlarına basın, <code>ncpa.cpl</code> yazıp Enter'a basın.</li>
+<li>Wi-Fi bağdaştırıcısına çift tıklayın ve <b>Kablosuz Özellikleri</b>'ne basın.</li>
+<li><b>Güvenlik</b> sekmesinde <b>Karakterleri göster</b> kutusunu işaretleyin.</li>
+</ol>
+<p>Bu yöntem yalnızca şu anda bağlı olduğunuz ağ için çalışır.</p>
+<h2 id="b3">Komutla (tüm kayıtlı ağlar)</h2>
+<p>Komut İstemi'ni açın. Önce kayıtlı ağları listeleyin:</p>
+<pre>netsh wlan show profiles</pre>
+<p>Ardından istediğiniz ağın şifresini görün (<code>EvAgi</code> yerine listedeki adı yazın):</p>
+<pre>netsh wlan show profile name="EvAgi" key=clear</pre>
+<p>Çıktıdaki <b>Güvenlik ayarları</b> bölümünde yer alan <b>Anahtar İçeriği</b> (İngilizce sistemde <i>Key Content</i>) satırı şifredir. Satır görünmüyorsa komut istemini <b>yönetici olarak</b> açıp tekrar deneyin.</p>
+<p>Yalnızca şifre satırını görmek için:</p>
+<pre>netsh wlan show profile name="EvAgi" key=clear | findstr /i "Anahtar Key"</pre>
+<h2 id="b4">Kayıtlı ağları yönetme</h2>
+<table>
+<thead><tr><th>İşlem</th><th>Komut</th></tr></thead>
+<tbody>
+<tr><td>Kayıtlı bir ağı silme (unutma)</td><td><code>netsh wlan delete profile name="EskiAg"</code></td></tr>
+<tr><td>Otomatik bağlanmayı kapatma</td><td><code>netsh wlan set profileparameter name="KafeAgi" connectionmode=manual</code></td></tr>
+<tr><td>Şu anki bağlantının ayrıntıları</td><td><code>netsh wlan show interfaces</code></td></tr>
+<tr><td>Çevredeki ağları listeleme</td><td><code>netsh wlan show networks mode=bssid</code></td></tr>
+</tbody>
+</table>
+<h2 id="b5">Güvenlik önerileri</h2>
+<ul>
+<li>Kafe, otel, havalimanı gibi bir kez kullandığınız ağları kayıtlı ağlardan silin. Cihazınız bu adla yayın yapan sahte bir ağa otomatik bağlanabilir.</li>
+<li>Şifreyi gördükten sonra ekran görüntüsünü veya kopyasını ortada bırakmayın. Gerekirse bir parola yöneticisine (ör. <a href="ucretsiz-15-keepassxc.html">KeePassXC</a> veya <a href="ucretsiz-16-bitwarden.html">Bitwarden</a>) kaydedin.</li>
+<li>Kayıtlı ağlarınızın güvenlik türünü (WPA2/WPA3) toplu olarak görmek için <a href="program-11-wifi-guvenlik-denetimi.html">Wi-Fi güvenlik denetimi</a> betiğine bakabilirsiniz.</li>
+<li>Modem şifreniz kısa veya tahmin edilebilir ise <a href="arac-01-guclu-parola-uretici.html">güçlü parola üretici</a> ile yeni bir şifre oluşturup modem arayüzünden değiştirin.</li>
+</ul>
+</div>
+</article>
+</main>
+<!--kalip:alt-->
+<div id="ftr"></div>
+<!--/kalip:alt-->
+</body>
+</html>

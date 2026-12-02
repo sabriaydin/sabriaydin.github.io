@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<!--kalip:head-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Sabri Aydın">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1e1e21">
+<link rel="icon" href="../assets/img/favicon.ico" sizes="32x32">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/sablon.css">
+<link rel="stylesheet" href="../assets/css/yazi.css">
+<script src="../assets/js/site.js"></script>
+<script src="index.js"></script>
+<script src="../assets/js/frame.js"></script>
+<script src="../assets/js/sablon.js"></script>
+<script src="../assets/js/app.js" defer></script>
+<!--/kalip:head-->
+<title>Batch ile günlük (log) dosyası tutma</title>
+<meta name="description" content="Batch betiklerinde zaman damgalı log dosyası tutma: tarih-saat biçimlendirme, log alt programı, komut çıktısını ve hataları dosyaya yazma, log döndürme ve eski günlükleri silme.">
+<meta name="kategori" content="batch">
+<meta name="tarih" content="2026-12-03 15:00">
+</head>
+<!--kalip:ust-->
+<body data-page="post" data-root="../">
+<a class="skip" href="#app">İçeriğe geç</a>
+<div id="hdr"></div>
+<!--/kalip:ust-->
+<main id="app">
+<article class="post">
+<div class="body">
+<p>Görev Zamanlayıcı ile gece çalışan bir yedekleme betiği hata verdiğinde ekranda kimse yoktur. Ne olduğunu sonradan anlamanın yolu, betiğin yaptığı her adımı <b>zaman damgasıyla</b> bir dosyaya yazmasıdır. Bu derste düzenli, okunabilir ve kendini temizleyen bir log sistemi kuruyoruz.</p>
+<h2 id="b1">En basit hâli: echo ve &gt;&gt;</h2>
+<pre>@echo off
+set "LOG=%~dp0islem.log"
+echo Betik basladi &gt;&gt; "%LOG%"
+echo Yedekleme yapiliyor &gt;&gt; "%LOG%"</pre>
+<p><code>&gt;</code> dosyayı sıfırdan yazar, <code>&gt;&gt;</code> sonuna ekler. <code>%~dp0</code>, betiğin bulunduğu klasördür; böylece log, betik nereden çalıştırılırsa çalıştırılsın aynı yere yazılır. Yönlendirme operatörlerinin ayrıntıları için <a href="egitim-12-yonlendirme-filtreleme.html">yönlendirme ve filtreleme</a> dersine bakın.</p>
+<h2 id="b2">Bölgeden bağımsız zaman damgası</h2>
+<p><code>%DATE%</code> ve <code>%TIME%</code> değişkenlerinin biçimi Windows'un bölge ayarına göre değişir (ör. <code>03.12.2026</code> veya <code>12/03/2026</code>). Her bilgisayarda aynı biçimi elde etmek için tarihi PowerShell'den almak en güvenilir yoldur:</p>
+<pre>for /f %%T in ('powershell -NoProfile -Command "Get-Date -Format yyyy-MM-dd_HH-mm-ss"') do set "DAMGA=%%T"
+echo %DAMGA%</pre>
+<p>Çıktı her sistemde <code>2026-12-03_15-00-42</code> biçimindedir; dosya adında da güvenle kullanılabilir. Tarih işlemlerinin ayrıntıları <a href="egitim-15-tarih-saat.html">tarih ve saat</a> dersinde.</p>
+<h2 id="b3">Log alt programı</h2>
+<p>Her satıra zaman damgası ve düzey (BILGI, UYARI, HATA) eklemek için bir alt program yazıp <code>call</code> ile çağırırız:</p>
+<pre>@echo off
+setlocal EnableExtensions
+set "LOG=%~dp0islem.log"
+
+call :log BILGI "Betik basladi"
+call :log UYARI "Hedef klasor bulunamadi, olusturuluyor"
+call :log HATA  "Kopyalama basarisiz"
+exit /b 0
+
+:log
+rem %1 = duzey, %2 = mesaj (tirnakli)
+set "SAAT=%TIME: =0%"
+&gt;&gt; "%LOG%" echo [%DATE% %SAAT:~0,8%] [%~1] %~2
+echo [%~1] %~2
+exit /b 0</pre>
+<ul>
+<li><code>%TIME: =0%</code>, saat 10'dan küçükken başta oluşan boşluğu sıfıra çevirir (<code>9:05</code> yerine <code>09:05</code>).</li>
+<li><code>%~2</code>, tırnaklı mesajın tırnaklarını kaldırır; böylece boşluk içeren mesajlar tek parametre olarak gelir.</li>
+<li>Yönlendirmenin satırın başına yazılması (<code>&gt;&gt; "%LOG%" echo ...</code>), mesaj bir rakamla bitse bile (ör. <code>... 2</code>) bunun yanlışlıkla akış numarası sanılmasını önler.</li>
+<li>Alt program hem dosyaya hem ekrana yazar; betik elle çalıştırıldığında da ne olduğu görülür.</li>
+</ul>
+<h2 id="b4">Komut çıktısını ve hataları loga ekleme</h2>
+<pre>robocopy "C:\Belgeler" "D:\Yedek" /MIR /NP &gt;&gt; "%LOG%" 2&gt;&amp;1
+if errorlevel 8 (
+    call :log HATA "robocopy hata kodu: %ERRORLEVEL%"
+) else (
+    call :log BILGI "Yedekleme tamamlandi"
+)</pre>
+<p><code>2&gt;&amp;1</code>, hata akışını da aynı dosyaya yönlendirir. robocopy'de 8 ve üzeri çıkış kodları hata anlamına gelir; diğer komutlarda genellikle 0 başarı, 0 dışı hata demektir. Hata kontrolü için <a href="egitim-08-hata-yonetimi.html">hata yönetimi</a> dersine bakabilirsiniz.</p>
+<h2 id="b5">Her çalıştırmaya ayrı dosya ve eski logları silme</h2>
+<p>Tek bir log dosyası zamanla çok büyür. Her çalıştırmada ayrı dosya açıp belirli bir günden eski olanları silmek düzenli bir yöntemdir:</p>
+<pre>@echo off
+setlocal EnableExtensions
+set "LOGDIR=%~dp0loglar"
+if not exist "%LOGDIR%" md "%LOGDIR%"
+for /f %%T in ('powershell -NoProfile -Command "Get-Date -Format yyyy-MM-dd_HH-mm-ss"') do set "LOG=%LOGDIR%\calisma_%%T.log"
+
+call :log BILGI "Betik basladi"
+rem ... asil isler burada ...
+call :log BILGI "Betik bitti"
+
+rem 30 gunden eski log dosyalarini sil
+forfiles /p "%LOGDIR%" /m *.log /d -30 /c "cmd /c del @path" 2&gt;nul
+exit /b 0
+
+:log
+set "SAAT=%TIME: =0%"
+&gt;&gt; "%LOG%" echo [%DATE% %SAAT:~0,8%] [%~1] %~2
+echo [%~1] %~2
+exit /b 0</pre>
+<p><code>forfiles /d -30</code>, son değiştirilme tarihi 30 günden eski dosyaları seçer. Eşleşen dosya yoksa forfiles bir hata iletisi yazar; <code>2&gt;nul</code> bunu gizler.</p>
+<h2 id="b6">Log dosyasını okuma</h2>
+<pre>type "%LOG%"                          &amp; rem tamamini goster
+findstr /c:"[HATA]" "%LOG%"           &amp; rem yalnizca hata satirlari
+powershell -c "Get-Content '%LOG%' -Tail 20"   &amp; rem son 20 satir</pre>
+<blockquote>Log dosyalarına parola, erişim anahtarı veya kişisel veri yazmayın. Betiğin çalıştırdığı komutların çıktısında bu tür bilgiler varsa, o çıktıyı loga yönlendirmek yerine yalnızca sonucunu (başarılı/başarısız) yazın.</blockquote>
+<p>Betiği her gün otomatik çalıştırmak için <a href="egitim-19-zamanlama-otomasyon.html">zamanlama ve otomasyon</a> dersine, hazır bir örnek için <a href="program-01-yedekleme-araci.html">yedekleme aracı</a> uygulamasına bakabilirsiniz.</p>
+</div>
+</article>
+</main>
+<!--kalip:alt-->
+<div id="ftr"></div>
+<!--/kalip:alt-->
+</body>
+</html>

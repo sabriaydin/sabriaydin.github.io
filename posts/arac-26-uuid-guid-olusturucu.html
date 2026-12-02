@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<!--kalip:head-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Sabri Aydın">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1e1e21">
+<link rel="icon" href="../assets/img/favicon.ico" sizes="32x32">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/sablon.css">
+<link rel="stylesheet" href="../assets/css/yazi.css">
+<script src="../assets/js/site.js"></script>
+<script src="index.js"></script>
+<script src="../assets/js/frame.js"></script>
+<script src="../assets/js/sablon.js"></script>
+<script src="../assets/js/app.js" defer></script>
+<!--/kalip:head-->
+<title>UUID / GUID Oluşturucu ve Doğrulayıcı</title>
+<meta name="description" content="Tarayıcınızda güvenli rastgele UUID v4 ve zaman sıralı UUID v7 üretin, toplu oluşturun, büyük harf ve süslü parantez seçenekleriyle kopyalayın; bir UUID'nin sürümünü doğrulayın.">
+<meta name="kategori" content="araclar">
+<meta name="tarih" content="2026-12-03 17:45">
+</head>
+<!--kalip:ust-->
+<body data-page="post" data-root="../">
+<a class="skip" href="#app">İçeriğe geç</a>
+<div id="hdr"></div>
+<!--/kalip:ust-->
+<main id="app">
+<article class="post">
+<div class="body">
+<p><b>UUID</b> (Universally Unique Identifier), Windows dünyasında <b>GUID</b> olarak da bilinen 128 bitlik bir kimliktir. Veritabanı kayıtlarında, dosya adlarında, kayıt defteri anahtarlarında ve API'lerde, merkezi bir sayaç gerekmeden benzersiz kimlik üretmek için kullanılır. Bu araç kimlikleri tarayıcınızın güvenli rastgele sayı üreticisiyle (<code>crypto.getRandomValues</code>) oluşturur; hiçbir değer bir sunucuya gönderilmez.</p>
+<h2 id="b1">Oluşturucu</h2>
+<div class="arac">
+  <div class="satir">
+    <label for="uu-surum">Sürüm
+      <select id="uu-surum"><option value="4">v4 (rastgele)</option><option value="7">v7 (zaman sıralı)</option></select>
+    </label>
+    <label for="uu-adet">Adet<input type="number" id="uu-adet" value="5" min="1" max="500"></label>
+  </div>
+  <div class="satir">
+    <label><input type="checkbox" id="uu-buyuk"> Büyük harf</label>
+    <label><input type="checkbox" id="uu-parantez"> Süslü parantez <code>{...}</code></label>
+    <label><input type="checkbox" id="uu-tiresiz"> Tiresiz</label>
+  </div>
+  <div class="dugmeler"><button type="button" id="uu-uret">Yeniden oluştur</button><button type="button" data-kopyala="uu-cikti">Tümünü kopyala</button></div>
+  <textarea id="uu-cikti" rows="6" readonly spellcheck="false" style="font-family:monospace"></textarea>
+</div>
+<h2 id="b2">Doğrulayıcı</h2>
+<div class="arac">
+  <label for="uu-giris">UUID<input type="text" id="uu-giris" spellcheck="false" autocomplete="off" placeholder="ör. 550e8400-e29b-41d4-a716-446655440000"></label>
+  <p id="uu-durum" style="margin:0"></p>
+</div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const hex=b=>[...b].map(x=>x.toString(16).padStart(2,'0')).join('');
+const bicim=h=>h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20);
+const v4=()=>{const b=crypto.getRandomValues(new Uint8Array(16));b[6]=(b[6]&15)|64;b[8]=(b[8]&63)|128;return bicim(hex(b))};
+let sonMs=0,sayac=0;
+const v7=()=>{const b=crypto.getRandomValues(new Uint8Array(16));let ms=Date.now();
+if(ms<=sonMs){ms=sonMs;sayac++}else{sonMs=ms;sayac=0}
+let t=ms;for(let i=5;i>=0;i--){b[i]=t%256;t=Math.floor(t/256)}
+b[6]=112|((sayac>>8)&15);b[7]=sayac&255;b[8]=(b[8]&63)|128;return bicim(hex(b))};
+const uret=()=>{const n=Math.min(500,Math.max(1,parseInt($('uu-adet').value)||1)),f=$('uu-surum').value==='7'?v7:v4;
+const o=[];for(let i=0;i<n;i++){let u=f();if($('uu-tiresiz').checked)u=u.replace(/-/g,'');if($('uu-buyuk').checked)u=u.toUpperCase();if($('uu-parantez').checked)u='{'+u+'}';o.push(u)}
+$('uu-cikti').value=o.join('\n');$('uu-cikti').rows=Math.min(12,Math.max(3,n))};
+['uu-surum','uu-adet','uu-buyuk','uu-parantez','uu-tiresiz'].forEach(i=>$(i).addEventListener('input',uret));$('uu-uret').addEventListener('click',uret);uret();
+const ADLAR={1:'v1 (zaman ve MAC adresi tabanlı)',2:'v2 (DCE güvenlik)',3:'v3 (ad tabanlı, MD5)',4:'v4 (rastgele)',5:'v5 (ad tabanlı, SHA-1)',6:'v6 (yeniden sıralanmış zaman)',7:'v7 (Unix zaman damgası tabanlı)',8:'v8 (özel)'};
+const dogrula=()=>{const g=$('uu-giris').value.trim(),d=$('uu-durum');if(!g){d.textContent='';return}
+const h=g.replace(/^\{|\}$/g,'').replace(/^urn:uuid:/i,'');
+if(!/^[0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{12}$/i.test(h)){d.innerHTML='<b>Geçersiz:</b> UUID 32 onaltılık karakterden (0-9, a-f) oluşmalı, isteğe bağlı olarak 8-4-4-4-12 düzeninde tirelerle ayrılmalıdır.';return}
+const z=h.replace(/-/g,'').toLowerCase();
+if(/^0+$/.test(z)){d.innerHTML='<b>Geçerli:</b> Boş (nil) UUID; tüm bitleri sıfırdır.';return}
+if(/^f+$/.test(z)){d.innerHTML='<b>Geçerli:</b> En büyük (max) UUID; tüm bitleri birdir.';return}
+const s=parseInt(z[12],16),v=parseInt(z[16],16);const varyant=v>=8&&v<=11?'RFC 9562 (standart)':v>=12&&v<=13?'Microsoft (eski)':v<8?'NCS (eski)':'ayrılmış';
+let ek='';if(s===7&&v>=8&&v<=11){const ms=parseInt(z.slice(0,12),16);ek=' Oluşturulma zamanı: <code>'+new Date(ms).toLocaleString('tr-TR')+'</code>.'}
+d.innerHTML='<b>Geçerli biçim.</b> Sürüm: <b>'+(ADLAR[s]||('bilinmeyen ('+s+')'))+'</b>, varyant: '+varyant+'.'+ek};
+$('uu-giris').addEventListener('input',dogrula);
+})();
+</script>
+<h2 id="b3">v4 mü, v7 mi?</h2>
+<table>
+<thead><tr><th></th><th>UUID v4</th><th>UUID v7</th></tr></thead>
+<tbody>
+<tr><td>İçerik</td><td>122 bit rastgele</td><td>48 bit milisaniye zaman damgası + rastgele bitler</td></tr>
+<tr><td>Sıralanabilir mi?</td><td>Hayır</td><td>Evet, oluşturulma sırasına göre sıralanır</td></tr>
+<tr><td>Veritabanı birincil anahtarı</td><td>Dizinlerde dağınık yazma yapar</td><td>Ardışık eklendiği için dizinler için daha verimlidir</td></tr>
+<tr><td>Bilgi sızdırır mı?</td><td>Hayır</td><td>Oluşturulma zamanı UUID'den okunabilir</td></tr>
+</tbody>
+</table>
+<p>Genel amaçlı kullanım için v4 yeterlidir. Kimlikler bir veritabanında birincil anahtar olacaksa ve sıralama önemliyse v7 tercih edilebilir. v7, 2024'te yayımlanan RFC 9562 standardında tanımlanmıştır.</p>
+<h2 id="b4">Komut satırında UUID üretme</h2>
+<pre># PowerShell (Windows)
+[guid]::NewGuid()
+New-Guid
+
+# Linux
+uuidgen
+cat /proc/sys/kernel/random/uuid
+
+# Python
+python -c "import uuid; print(uuid.uuid4())"</pre>
+<p>Batch betiklerinde bir GUID gerekiyorsa PowerShell'den alınabilir: <code>for /f %%G in ('powershell -NoProfile -Command "[guid]::NewGuid()"') do set "GUID=%%G"</code></p>
+<blockquote>UUID'ler benzersizdir ama <b>gizli değildir</b>. v4 tahmin edilmesi çok zor olsa da bir UUID'yi parola, oturum anahtarı veya erişim izni yerine kullanmayın. Parola için <a href="arac-01-guclu-parola-uretici.html">güçlü parola üretici</a> aracını kullanın.</blockquote>
+<script src="../assets/js/arac.js"></script>
+</div>
+</article>
+</main>
+<!--kalip:alt-->
+<div id="ftr"></div>
+<!--/kalip:alt-->
+</body>
+</html>
