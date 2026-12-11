@@ -86,14 +86,18 @@ a.th-cat:hover{text-decoration:underline;text-underline-offset:3px}
 @media(hover:none){.t .body h2 .h-link{opacity:.5}}
 
 /* Not kutusu */
-.t .body blockquote{display:grid;grid-template-columns:26px minmax(0,1fr);gap:14px;margin-left:0;margin-right:0;padding:18px 22px;border:1px solid color-mix(in srgb,var(--ac) 28%,var(--line));border-radius:14px;background:color-mix(in srgb,var(--ac) 7%,var(--bg2));color:var(--tx2);font:400 1.02rem/1.65 var(--h);font-style:normal}
-.t .body blockquote::before{content:"i";display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ac);color:#06110c;font:800 .85rem/1 var(--m)}
-.t .body blockquote>*{grid-column:2;margin:0}
+.t .body blockquote{position:relative;margin-left:0;margin-right:0;padding:18px 22px 18px 60px;border:1px solid color-mix(in srgb,var(--ac) 28%,var(--line));border-radius:14px;background:color-mix(in srgb,var(--ac) 7%,var(--bg2));color:var(--tx2);font:400 1.02rem/1.65 var(--h);font-style:normal}
+.t .body blockquote::before{content:"i";position:absolute;left:20px;top:19px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ac);color:#06110c;font:800 .85rem/1 var(--m)}
+.t .body blockquote>*{margin:0}
 .t .body blockquote>*+*{margin-top:.6em}
 
 /* Tablolar */
 .t .body table{display:block;width:100%;overflow-x:auto;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:14px;background:none;font:.98rem/1.5 var(--h)}
 @media(min-width:700px){.t .body table{display:table}}
+/* Telefonda sütunlar kelime kelime dökülmesin: hücreye en az genişlik ver, tablo yatay kaysın */
+@media(max-width:699px){.t .body :is(td,th){min-width:9.5em}.t .body tr:has(>:nth-child(3))>:is(td,th){min-width:14em}}
+/* Uzun adres ve komutlar satırı taşırmasın */
+.t .body{overflow-wrap:break-word}
 .t .body th,.t .body td{padding:13px 18px;border:0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 .t .body thead th,.t .body tr:first-child>th{background:var(--bg2);color:var(--mu2);font:500 .76rem/1.4 var(--m);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
 .t .body thead tr:first-child th:first-child{border-top-left-radius:13px}
