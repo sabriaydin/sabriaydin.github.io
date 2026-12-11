@@ -1,0 +1,15 @@
+{
+  "name": "Sabri Aydın: Teknoloji ve kodlama",
+  "short_name": "Sabri Aydın",
+  "description": "Windows, Linux, HTML/CSS, Batch rehberleri, ücretsiz programlar ve tarayıcıda çalışan araçlar.",
+  "lang": "tr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a0c0f",
+  "theme_color": "#0a0c0f",
+  "icons": [
+    { "src": "assets/img/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "assets/img/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

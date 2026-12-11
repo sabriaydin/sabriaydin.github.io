@@ -1,5 +1,5 @@
 /* Yazı sayfası şablonu.
-   Tüm kategoriler sitenin ortak temasını kullanır: koyu sayfa, açık içerik kartı, sağda "Bu yazıda" içindekiler.
+   Tüm kategoriler sitenin ortak temasını kullanır: koyu sayfa, geniş başlık, solda "Bu yazıda" içindekiler.
    Kategoriler yalnızca vurgu rengiyle (assets/js/app.js içindeki PAL ya da yazının kendi --a/--b değerleri) ayrışır.
    Yazı dosyalarının içeriği (başlıklar, paragraflar, tablolar, kod blokları, araçlar) taşınır, değiştirilmez.
    Görünüm assets/css/sablon.css içindedir. */
@@ -19,7 +19,7 @@
     batchornek: ['#0e6655', '#1abc9c'], sistemaraclari: ['#5b3fa0', '#9b6bd9'], medya: ['#c2185b', '#ff6f91'], ofis: ['#1565c0', '#42a5f5'],
     guvenlik: ['#b71c1c', '#ef5350'], gelistirici: ['#283593', '#7986cb'], eklentiler: ['#00838f', '#4dd0e1'], araclar: ['#c2410c', '#fb923c']
   }, (g.SITE && g.SITE.colors) || {});
-  const SURF_DARK = '#2a2a2e', SURF_LIGHT = '#e7e4df';
+  const SURF_DARK = '#0f1318';
 
   /* ---- Renk yardımcıları: vurgu rengini zemine göre okunaklı tona getirir (WCAG 4.5:1) ---- */
   const rgb = h => { h = String(h || '').trim(); const m = h.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i); if (!m) return null; let x = m[1]; if (x.length === 3) x = x.replace(/./g, c => c + c); return [0, 2, 4].map(i => parseInt(x.slice(i, i + 2), 16)); };
@@ -59,6 +59,54 @@
     });
     return out;
   }
+  /* Gövdedeki okunur kelime sayısı (script, style ve araç arayüzleri hariç) */
+  function words(root) {
+    let n = 0;
+    const w = D.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: t => t.parentElement && t.parentElement.closest('script,style,textarea,select,.arac') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+    while (w.nextNode()) { const m = w.currentNode.nodeValue.match(/[\p{L}\p{N}]+/gu); if (m) n += m.length; }
+    return n;
+  }
+  /* Panoya kopyalama (eski tarayıcılar için yedek yöntemle) */
+  async function copy(t) {
+    try { await navigator.clipboard.writeText(t); return true; } catch (e) {
+      const a = D.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0'; D.body.appendChild(a); a.select();
+      let ok = false; try { ok = D.execCommand('copy'); } catch (e2) { } a.remove(); return ok;
+    }
+  }
+  const say = m => { if (g.toast) g.toast(m); };
+
+  /* Bölüm başlıklarına bağlantı simgesi: tıklayınca o bölümün adresi kopyalanır */
+  function anchors(x) {
+    x.secs.forEach(s => {
+      const a = el('a', 'h-link', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg>');
+      a.href = '#' + s.id;
+      a.setAttribute('aria-label', '“' + s.title + '” bölümünün bağlantısını kopyala');
+      a.addEventListener('click', async e => {
+        e.preventDefault();
+        try { history.replaceState(null, '', '#' + s.id); } catch (e2) { }
+        const ok = await copy(location.href);
+        say(ok ? 'Bölüm bağlantısı kopyalandı' : 'Bağlantı kopyalanamadı');
+      });
+      s.h.append(a);
+    });
+  }
+
+  /* Yazı sonu: kategoriye dön, başa dön, bağlantıyı paylaş */
+  function son(x, cat) {
+    const root = (D.body && D.body.dataset.root) || '';
+    const box = el('div', 't-end');
+    box.innerHTML = `<p class="te-t">Okuduğun için teşekkürler.</p><div class="te-a"><a class="te-b" href="${root}index.html?cat=${encodeURIComponent(cat)}">Tüm ${esc(x.catName)} yazıları</a><button type="button" class="te-b alt" data-act="top">Başa dön ↑</button><button type="button" class="te-b alt" data-act="share">${navigator.share ? 'Paylaş' : 'Bağlantıyı kopyala'}</button></div>`;
+    box.addEventListener('click', async e => {
+      const b = e.target.closest('button[data-act]');
+      if (!b) return;
+      if (b.dataset.act === 'top') { g.scrollTo({ top: 0, behavior: g.matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); return; }
+      const u = location.href.split('#')[0];
+      if (navigator.share) { try { await navigator.share({ title: D.title, url: u }); } catch (e2) { } return; }
+      say(await copy(u) ? 'Yazının bağlantısı kopyalandı' : 'Bağlantı kopyalanamadı');
+    });
+    x.body.append(box);
+  }
+
   const find = (x, re) => x.secs.find(s => re.test(s.title));
   const dl = x => { const d = find(x, /[iİ]ndir|mağaza|bağlantı/i); return d ? links(d) : []; };
 
@@ -69,7 +117,7 @@
     const h = el('header', 't-head');
     const crumb = el('div', 'th-crumb');
     if (x.head.back) crumb.append(x.head.back);
-    crumb.append(el('span', 'th-cat', esc(x.catName)));
+    const ca = el('a', 'th-cat', esc(x.catName)); ca.href = ((D.body && D.body.dataset.root) || '') + 'index.html?cat=' + encodeURIComponent(x.cat); crumb.append(ca);
     h.append(crumb);
     const row = el('div', 'th-row');
     let ic = x.icon;
@@ -84,7 +132,17 @@
       ls.forEach((l, i) => { const a = el('a', 'th-btn' + (i ? ' alt' : ''), esc(ls.length > 1 ? l.ad : (/[iİ]ndir|mağaza|bağlantı/i.test(l.ad) ? l.ad : 'Resmi indirme sayfası'))); a.href = l.href; a.rel = 'noopener'; cta.append(a); });
       txt.append(cta);
     }
-    if (x.head.meta) txt.append(x.head.meta);
+    if (x.head.meta) {
+      /* Okuma süresi: dakikada yaklaşık 200 kelime; betik ve stil içerikleri sayılmaz */
+      const n = words(x.body);
+      if (n > 80) {
+        const rt = el('span', 'th-rt', `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>${Math.max(1, Math.round(n / 200))} dk okuma`);
+        rt.title = n.toLocaleString('tr-TR') + ' kelime';
+        const tm = x.head.meta.querySelector('time');
+        if (tm) tm.after(rt); else x.head.meta.prepend(rt);
+      }
+      txt.append(x.head.meta);
+    }
     row.append(ic, txt);
     h.append(row);
 
@@ -155,20 +213,22 @@
     body.replaceChildren();
     if (introEl.childNodes.length) body.append(introEl);
     body.append(...wrapped);
-    const x = { art, body, head, secs, intro: introEl, desc: o.desc || '', catName: o.catName || cat, icon, chips };
+    const x = { art, body, head, secs, intro: introEl, desc: o.desc || '', catName: o.catName || cat, cat, icon, chips };
     const r = tpl(x);
+    anchors(x);
+    son(x, cat);
     const ilgili = art.querySelector(':scope > .ilgili');
     art.replaceChildren();
     art.className = 'post t t-' + cat;
     art.dataset.tpl = cat;
-    /* Vurgu renkleri: --a/--b ham renk, --ac koyu zemin için açık ton, --ad açık kart için koyu ton */
+    /* Vurgu renkleri: --a/--b ham renk, --ac koyu zeminde okunur ton (--ad aynı tonu kullanır) */
     const pal = PAL[cat] || ['#b72a25', '#ec6a63'];
     cA = (cA || '').trim() || pal[0]; cB = (cB || '').trim() || pal[1];
     art.style.setProperty('--a', cA);
     art.style.setProperty('--b', cB);
     art.style.setProperty('--ac', tone(cB, SURF_DARK, 4.7, 'white') === cB ? cB : tone(cB, SURF_DARK, 4.7, 'white'));
     art.style.setProperty('--ac2', tone(cA, SURF_DARK, 4.7, 'white'));
-    art.style.setProperty('--ad', tone(cA, SURF_LIGHT, 5, 'black'));
+    art.style.setProperty('--ad', tone(cB, SURF_DARK, 4.7, 'white'));
     art.append(r.head);
     const grid = el('div', 't-grid' + (r.aside ? '' : ' solo'));
     if (r.aside) grid.append(r.aside);

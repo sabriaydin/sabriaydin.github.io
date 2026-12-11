@@ -87,8 +87,10 @@ window.SITE = {
   // konular: kutucuklar. grup: site.js > groups/menus içindeki grup kısa adı, cat: tek kategori. ikon: windows, linux, kod, terminal, kutu, eklenti, arac
   // araclar: "Öne çıkan araçlar" satırında gösterilecek yazıların dosya adları (.html olmadan)
   vitrin: {
-    baslik: 'Windows, Linux, kodlama ve ücretsiz programlar üzerine Türkçe rehberler',
-    metin: 'Adım adım anlatımlar, tarayıcıda çalışan ücretsiz araçlar ve güvenilir indirme bağlantıları. Kayıt yok, reklam yok; her şey açık ve sade.',
+    baslik: 'Bilgisayarın için\nnet cevaplar.',
+    metin: 'Windows, Linux ve kodlama üzerine adım adım, denenmiş rehberler. Tarayıcıda çalışan ücretsiz araçlar ve yalnızca resmî indirme bağlantıları.',
+    // aramalar: karşılama alanındaki "Sık arananlar" bağlantıları (sitede arama yapar)
+    aramalar: ['format', 'winget', 'mavi ekran', 'chmod'],
     konular: [
       { name: 'Windows', grup: 'windows', ikon: 'windows', desc: 'Kurulum, sorun giderme ve sürümler' },
       { name: 'Linux', grup: 'linux', ikon: 'linux', desc: 'Terminal, komutlar ve dağıtımlar' },

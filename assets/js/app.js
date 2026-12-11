@@ -11,6 +11,14 @@ const home=root+'index.html',url=p=>`${root}posts/${p.id}.html`;
 // Arama için: küçük harfe çevir, Türkçe karakterleri ve vurguları yok say (zeka = zekâ, ogrenmek = öğrenmek)
 const fold=s=>String(s).toLocaleLowerCase('tr').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ı/g,'i');
 const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* Kısa bildirim (ör. "Kopyalandı"): ekranın altında 2 saniye görünür, ekran okuyuculara da duyurulur */
+const toastEl=document.createElement('div');toastEl.className='toast';toastEl.setAttribute('role','status');toastEl.setAttribute('aria-live','polite');document.body.appendChild(toastEl);
+let toastT=0;window.toast=m=>{toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>toastEl.classList.remove('on'),2000)};
+/* Arama vurgusu: Türkçe karakter ve büyük/küçük harf farkı gözetmeden eşleşen kısmı <mark> ile işaretler */
+let HL='';
+const hl=s=>{s=String(s);if(!HL)return esc(s);let f='';const map=[];for(let i=0;i<s.length;i++){const x=fold(s[i]);for(let k=0;k<x.length;k++)map.push(i);f+=x}
+const rs=[];let a=f.indexOf(HL);while(a>-1){const st=map[a],en=map[a+HL.length-1]+1;if(rs.length&&st<=rs[rs.length-1][1])rs[rs.length-1][1]=Math.max(rs[rs.length-1][1],en);else rs.push([st,en]);a=f.indexOf(HL,a+HL.length)}
+if(!rs.length)return esc(s);let o='',p=0;rs.forEach(([x,y])=>{o+=esc(s.slice(p,x))+'<mark>'+esc(s.slice(x,y))+'</mark>';p=y});return o+esc(s.slice(p))};
 
 /* Yazı metinleri (yalnızca http/https üzerinde, arama ilk kullanıldığında yüklenir) */
 const full={};let fullState=0;
@@ -21,9 +29,11 @@ const find=t=>{t=fold(t.trim());return t?P.filter(p=>(fold(p.title+' '+p.excerpt
 /* Sabit yazı (yazıdaki <meta name="sabit">): kategori = kategori/grup sayfasında, ana = ana sayfada, hepsi = ikisinde en üstte */
 let pinCtx=0;const pinOn=p=>pinCtx&&p.pin&&(p.pin==='hepsi'||p.pin===(pinCtx===2?'kategori':'ana'));
 /* Kategori rengi (site.js > colors) ve "Yeni" rozeti (son 21 gün içinde yayımlanan yazılar) */
-const CL=S.colors||{},cc=c=>(CL[c]||['#b72a25'])[0];
+/* Koyu zeminde okunur ton: kategori renginin açık tonu ([1]) */
+const CL=S.colors||{},cc=c=>(CL[c]||[,'#3ddc97'])[1]||'#3ddc97';
+const LOGO=`<span class="lp">~/</span>${esc(String(S.name||'').toLocaleLowerCase('tr').replace(/\s+/g,'.'))}`;
 const isNew=p=>{const d=new Date(p.date+'T12:00:00');return Date.now()-d<21*864e5&&Date.now()>=d-864e5};
-const card=(p,h='h2')=>`<a class="card tilt${p.pin?' pinned':''}" href="${url(p)}" style="--c:${cc(p.cat)}"><div class="side"><span class="tag">${esc(C[p.cat]||p.cat)}</span><small><time datetime="${p.date}">${fmt(p.date)}</time></small>${isNew(p)?'<span class="yeni">Yeni</span>':''}${pinOn(p)?'<span class="pin">📌 Sabitlenmiş</span>':''}</div><div class="main"><${h} class="ct">${esc(p.title)}</${h}><p>${esc(p.excerpt)}</p></div></a>`;
+const card=(p,h='h2')=>`<a class="card${p.pin?' pinned':''}" href="${url(p)}" style="--c:${cc(p.cat)}"><div class="side"><span class="tag">${esc(C[p.cat]||p.cat)}</span><small><time datetime="${p.date}">${fmt(p.date)}</time></small>${isNew(p)?'<span class="yeni">Yeni</span>':''}${pinOn(p)?'<span class="pin">Sabitlenmiş</span>':''}</div><div class="main"><${h} class="ct">${hl(p.title)}</${h}><p>${hl(p.excerpt)}</p></div></a>`;
 const tilt=()=>{if(reduced)return;document.querySelectorAll('.tilt').forEach(el=>{if(el._t)return;el._t=1;const t=el,k=6;t.addEventListener('mousemove',e=>{const r=t.getBoundingClientRect();el.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*k+'deg');el.style.setProperty('--rx',-((e.clientY-r.top)/r.height-.5)*k+'deg')});t.addEventListener('mouseleave',()=>{el.style.removeProperty('--rx');el.style.removeProperty('--ry')})})};
 
 /* Header ve footer */
@@ -49,9 +59,11 @@ const ca=k=>`<a href="${home}?cat=${k}">${esc(C[k])}</a>`;
 const ri=it=>typeof it==='string'?ca(it).replace('<a ','<a class="sub" '):it.key?sg(it):it.url?lk(it).replace('<a ','<a class="sub" '):su(it);
 function sg(g){return `<div class="sg"><a class="mg" href="${home}?grup=${g.key}" aria-haspopup="true">${esc(g.name)}<span class="ar" aria-hidden="true">▸</span></a><div class="sm"><div>${g.items.map(ri).join('')}</div></div></div>`}
 const catHtml=G.map(sg).concat(Object.keys(C).filter(k=>!inG.has(k)).map(ca));
-$('#hdr').innerHTML=`<header class="top"><div class="wrap bar"><a class="logo" href="${home}">Sabri <b>Aydın</b></a><nav id="nav" aria-label="Ana menü"><a href="${home}"${page==='home'?' aria-current="page"':''}>Ana Sayfa</a><div class="dd"><button type="button" id="ddb" aria-haspopup="true" aria-expanded="false">Kategoriler ▾</button><div class="menu">${catHtml.join('')}</div></div>${M.map(m=>m.link?`<a href="${home}?cat=${m.link}">${esc(m.name)}</a>`:`<div class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">${esc(m.name)} ▾</button><div class="menu">${m.items.map(it=>typeof it==='string'?ca(it):it.url?`<a href="${/^(?:[a-z][a-z0-9+.-]*:|\/)/i.test(it.url)?'':root}${esc(it.url)}"${/^https?:/.test(it.url)?' target="_blank" rel="noopener"':''}>${esc(it.name)}</a>`:it.links?su(it):sg(it)).join('')}</div></div>`).join('')}</nav><div class="search" role="search"><input id="s" type="search" placeholder="Sitede ara" aria-label="Sitede ara" autocomplete="off"><div id="res" hidden></div></div><button type="button" class="ib burger" id="bg" aria-label="Menüyü aç" aria-expanded="false" aria-controls="nav">☰</button></div></header>`;
+$('#hdr').innerHTML=`<header class="top"><div class="wrap bar"><a class="logo" href="${home}" aria-label="${esc(S.name)}: ana sayfa">${LOGO}</a><nav id="nav" aria-label="Ana menü"><a href="${home}"${page==='home'?' aria-current="page"':''}>Ana Sayfa</a><div class="dd"><button type="button" id="ddb" aria-haspopup="true" aria-expanded="false">Kategoriler ▾</button><div class="menu">${catHtml.join('')}</div></div>${M.map(m=>m.link?`<a href="${home}?cat=${m.link}">${esc(m.name)}</a>`:`<div class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">${esc(m.name)} ▾</button><div class="menu">${m.items.map(it=>typeof it==='string'?ca(it):it.url?`<a href="${/^(?:[a-z][a-z0-9+.-]*:|\/)/i.test(it.url)?'':root}${esc(it.url)}"${/^https?:/.test(it.url)?' target="_blank" rel="noopener"':''}>${esc(it.name)}</a>`:it.links?su(it):sg(it)).join('')}</div></div>`).join('')}</nav><div class="search" role="search"><input id="s" type="search" placeholder="Sitede ara" aria-label="Sitede ara" autocomplete="off"><div id="res" hidden></div></div><button type="button" class="ib burger" id="bg" aria-label="Menüyü aç" aria-expanded="false" aria-controls="nav">☰</button></div></header>`;
 const links=(S.links||[]).map(l=>`<li><a href="${/^(?:[a-z][a-z0-9+.-]*:|\/)/i.test(l.url)?'':root}${l.url}"${/^https?:/.test(l.url)?' target="_blank" rel="noopener"':''}>${l.text}</a></li>`).join('');
-$('#ftr').innerHTML=`<footer class="foot"><div class="wrap"><div class="cols"><div><h2>${S.name}</h2><p>${S.about}</p></div><div><h2>Son Yazılar</h2><ul>${P.slice(0,4).map(p=>`<li><a href="${url(p)}">${esc(p.title)}</a></li>`).join('')}</ul></div><div><h2>Bağlantılar</h2><ul>${links}</ul></div></div><p class="copy">© ${new Date().getFullYear()} ${S.name}. Tüm hakları saklıdır.</p></div></footer>`;
+/* Footer "Konular" sütunu: site.js > vitrin > konular listesinden */
+const fkon=((S.vitrin&&S.vitrin.konular)||[]).filter(t=>t.cat?C[t.cat]:AG.some(g=>g.key===t.grup)).map(t=>`<li><a href="${home}?${t.cat?'cat='+t.cat:'grup='+t.grup}">${esc(t.name)}</a></li>`).join('');
+$('#ftr').innerHTML=`<footer class="foot"><div class="wrap"><div class="cols${fkon?' c4':''}"><div><a class="logo flogo" href="${home}">${LOGO}</a><p>${S.about}</p><p class="fstat">${P.length} yazı · ${P.filter(p=>p.cat==='araclar'||p.cat==='htmlaraclari').length} araç · ${Object.keys(C).length} kategori</p></div>${fkon?`<div><h2>Konular</h2><ul>${fkon}</ul></div>`:''}<div><h2>Son Yazılar</h2><ul>${P.slice(0,4).map(p=>`<li><a href="${url(p)}">${esc(p.title)}</a></li>`).join('')}</ul></div><div><h2>Bağlantılar</h2><ul>${links}</ul></div></div><div class="copy"><span>© ${new Date().getFullYear()} ${S.name}. Tüm hakları saklıdır.</span><span>Üçüncü taraf programlar için yalnızca resmî kaynaklara bağlantı verilir.</span></div></div></footer>`;
 
 /* Menü */
 const s=$('#s'),res=$('#res'),app=$('#app'),bg=$('#bg'),nav=$('#nav'),dds=[...document.querySelectorAll('.dd')];
@@ -80,20 +92,20 @@ if(matchMedia('(min-width:1041px) and (pointer:fine)').matches)s.placeholder='Si
 if(page==='home'){
 /* Vitrin: karşılama alanı, sayılar, konu kutucukları ve öne çıkan araçlar (site.js > vitrin) */
 const V=S.vitrin||null;
-const IK={windows:'<path d="M3 5.5 10.5 4.4v7.1H3zM12 4.2 21 3v8.5h-9zM3 12.9h7.5v7.1L3 18.9zM12 12.9h9V21l-9-1.3z"/>',linux:'<path d="M12 3c-2.2 0-3.4 1.9-3.4 4.4 0 1.6.4 2.6-.6 4.2-1.2 1.9-2.5 3.6-2.5 5.6 0 .9.4 1.6 1.1 2"/><path d="M12 3c2.2 0 3.4 1.9 3.4 4.4 0 1.6-.4 2.6.6 4.2 1.2 1.9 2.5 3.6 2.5 5.6 0 .9-.4 1.6-1.1 2"/><path d="M8 20.5c1.2.6 2.5.9 4 .9s2.8-.3 4-.9"/><circle cx="10.4" cy="7.6" r=".6"/><circle cx="13.6" cy="7.6" r=".6"/><path d="M11 10h2l-1 1.2z"/>',kod:'<path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>',terminal:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M12.5 15H17"/>',kutu:'<path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/>',eklenti:'<path d="M10 4a2 2 0 1 1 4 0v2h4v4h-2a2 2 0 1 0 0 4h2v4h-4v-2a2 2 0 1 0-4 0v2H6v-4H4a2 2 0 1 1 0-4h2V6h4z"/>',arac:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L4 16.8V20h3.2l5.3-5.3a4 4 0 0 0 5.2-5.4l-2.4 2.4-2.6-.6-.6-2.6z"/>'};
-const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IK[k]||IK.kutu}</svg>`;
+/* Vitrin (A+ tasarımı): büyük karşılama + arama, numaralı konu satırları, araçlar bloğu */
 const vitrin=()=>{if(!V)return'';
 const catsOf=t=>t.cat?[t.cat]:(()=>{const g=AG.find(x=>x.key===t.grup);return g?leafCats(g.items):[]})();
 const hrefOf=t=>t.cat?`${home}?cat=${t.cat}`:`${home}?grup=${t.grup}`;
 const tools=P.filter(p=>p.cat==='araclar'||p.cat==='htmlaraclari').length;
-const stat=(n,l)=>`<div class="st"><b>${n}</b><span>${l}</span></div>`;
-const tiles=(V.konular||[]).map(t=>{const cs=catsOf(t),n=P.filter(p=>cs.includes(p.cat)).length;if(!n)return'';return`<a class="tile" href="${hrefOf(t)}" style="--c:${cc(cs[0])};--c2:${(CL[cs[0]]||[,'#ec6a63'])[1]}"><span class="ti">${svg(t.ikon)}</span><span class="tt"><b>${esc(t.name)}</b><small>${esc(t.desc||'')}</small></span><span class="tn">${n}</span></a>`}).join('');
-const fa=(V.araclar||[]).map(id=>P.find(p=>p.id===id)).filter(Boolean).map(p=>`<a class="chip" href="${url(p)}">${esc(p.title.split(/[:(]/)[0].trim())}</a>`).join('');
-return`<section class="hero" aria-labelledby="heroB"><div class="hero-t"><p class="eyebrow">${esc((S.description||'').replace(/\.$/,''))}</p><h2 id="heroB">${esc(V.baslik||'')}</h2><p class="lead">${esc(V.metin||'')}</p><div class="hero-cta"><a class="btn" href="${home}?cat=araclar">Araçları keşfet</a><a class="btn ghost" href="#son">Son yazılar ↓</a></div></div><div class="hero-s">${stat(P.length,'yazı ve rehber')}${stat(tools,'tarayıcı aracı')}${stat(Object.keys(C).length,'kategori')}${P[0]?stat(fmt(P[0].date).replace(/ \d{4}$/,''),'son güncelleme'):''}</div></section>`+
-(tiles?`<section class="konular" aria-labelledby="konB"><h2 id="konB" class="sh">Konular</h2><div class="tiles">${tiles}</div></section>`:'')+
-(fa?`<section class="oneri" aria-labelledby="araB"><h2 id="araB" class="sh">Öne çıkan araçlar</h2><div class="chips">${fa}</div></section>`:'')+
-`<h2 class="sh" id="son">Son yazılar</h2>`};
-app.innerHTML=`<div class="wrap pg"><h1 class="sr">${S.name}: ${esc(S.description||'')}</h1><div id="vitrin">${vitrin()}</div><p class="status" id="cnt" hidden><span id="cntt"></span><a href="${home}">Tüm yazılara dön</a></p><div class="grid list" id="list"></div><nav class="pager" id="pager" aria-label="Sayfalama" hidden></nav><p class="sr" id="pgs" aria-live="polite"></p></div>`;
+const baslik=esc(V.baslik||S.name).replace(/\n/g,'<br>');
+const ara=(V.aramalar||[]).map(t=>`<a href="${home}?q=${encodeURIComponent(t)}">${esc(t)}</a>`).join('');
+let no=0;
+const rows=(V.konular||[]).map(t=>{const cs=catsOf(t),n=P.filter(p=>cs.includes(p.cat)).length;if(!n)return'';no++;return`<a class="kr" href="${hrefOf(t)}" style="--c:${cc(cs[0])}"><span class="kn">${String(no).padStart(2,'0')}</span><b>${esc(t.name)}</b><span class="kd">${esc(t.desc||'')}</span><span class="kc">${n} →</span></a>`}).join('');
+const fa=(V.araclar||[]).map(id=>P.find(p=>p.id===id)).filter(Boolean).slice(0,4).map(p=>`<a href="${url(p)}">${esc(p.title.replace(/\s*\([^)]*\)/g,'').split(':')[0].trim())}</a>`).join('');
+return`<section class="hx" aria-labelledby="heroB"><div class="wrap"><p class="kicker">$ ${P.length} rehber · ${tools} araç · reklam yok</p><h1 class="hx-t" id="heroB">${baslik}</h1><p class="hx-l">${esc(V.metin||'')}</p><form class="hx-s" action="${home}" method="get" role="search"><span aria-hidden="true">&gt;</span><input name="q" type="search" placeholder="${esc(V.ipucu||'format, winget, chmod, mavi ekran…')}" aria-label="Rehberlerde ara" autocomplete="off" enterkeyhint="search"><button class="btn" type="submit">Ara</button></form>${ara?`<p class="hx-p"><span>Sık arananlar:</span>${ara}</p>`:''}</div></section>`+
+(rows?`<section class="wrap kp" aria-labelledby="konB"><h2 id="konB" class="sh">Nereden başlamak istersin?</h2><div class="krs">${rows}</div></section>`:'')+
+(fa?`<section class="wrap" aria-labelledby="araB"><div class="tb"><div><p class="kicker">./araclar</p><h2 id="araB">Kurulum yok.<br>Tarayıcında çalışır.</h2><p>${tools} ücretsiz araç; kayıt ve kurulum gerekmez.</p><a class="btn ghost" href="${home}?cat=araclar">Tüm araçlar →</a></div><div class="tb-l">${fa}</div></div></section>`:'')};
+app.innerHTML=`${V?'':`<h1 class="sr">${esc(S.name)}: ${esc(S.description||'')}</h1>`}<div id="vitrin">${vitrin()}</div><div class="wrap pg"><h2 class="sh" id="son">Son yazılar</h2><p class="status" id="cnt" hidden><span id="cntt"></span><a href="${home}">Tüm yazılara dön</a></p><div class="grid list" id="list"></div><nav class="pager" id="pager" aria-label="Sayfalama" hidden></nav><p class="sr" id="pgs" aria-live="polite"></p></div>`;
 const PER=7; // sayfa başına yazı sayısı
 const gk=v=>AG.some(g=>g.key===v)?v:'';
 let tot=1,cat=C[q.get('cat')]?q.get('cat'):'',grp=cat?'':gk(q.get('grup')),pg=Math.max(1,parseInt(q.get('sayfa'),10)||1),last=s.value.trim();
@@ -103,10 +115,10 @@ const href=n=>home+(qs(n)?'?'+qs(n):'');
 const nums=(n,c)=>{let a=[];if(n<=9)for(let i=1;i<=n;i++)a.push(i);else if(c<=4)a=[1,2,3,4,5,n];else if(c>=n-3)a=[1,n-4,n-3,n-2,n-1,n];else a=[1,c-1,c,c+1,n];const o=[];a.forEach((v,i)=>{if(i&&v-a[i-1]>1)o.push(0);o.push(v)});return o};
 const pb=(n,t,rel,off)=>off?`<span class="pgb off" aria-hidden="true">${t}</span>`:`<a class="pgb" rel="${rel}" href="${href(n)}" data-p="${n}">${t}</a>`;
 const pager=(n,c)=>`${pb(c-1,'‹ Önceki','prev',c<=1)}<ul>${nums(n,c).map(v=>v?`<li><a class="pgn" href="${href(v)}" data-p="${v}" aria-label="Sayfa ${v}"${v===c?' aria-current="page"':''}>${v}</a></li>`:'<li><button type="button" class="gap" data-gap aria-label="Sayfa numarası yaz ve git">…</button></li>').join('')}</ul>${pb(c+1,'Sonraki ›','next',c>=n)}`;
-const draw=()=>{window.lxMount&&lxMount(cat,grp);const term=s.value.trim(),gi=grp?AG.find(g=>g.key===grp):null,f=!!(term||cat||gi);let r=find(term).filter(p=>cat?p.cat===cat:gi?leafCats(gi.items).includes(p.cat):true).filter(p=>!window.LXF||LXF.pass(p));pinCtx=term?0:(cat||gi?2:1);if(pinCtx)r=r.filter(pinOn).concat(r.filter(p=>!pinOn(p)));
+const draw=()=>{window.lxMount&&lxMount(cat,grp);HL=fold(s.value.trim());const term=s.value.trim(),gi=grp?AG.find(g=>g.key===grp):null,f=!!(term||cat||gi);let r=find(term).filter(p=>cat?p.cat===cat:gi?leafCats(gi.items).includes(p.cat):true).filter(p=>!window.LXF||LXF.pass(p));pinCtx=term?0:(cat||gi?2:1);if(pinCtx)r=r.filter(pinOn).concat(r.filter(p=>!pinOn(p)));
 if(term!==last){pg=1;last=term}
 const n=Math.max(1,Math.ceil(r.length/PER));pg=Math.min(pg,n);tot=n;
-$('#vitrin').hidden=f||pg>1;
+$('#vitrin').hidden=f||pg>1;$('#son').hidden=f;
 $('#cnt').hidden=!f;$('#cntt').textContent=[cat&&C[cat]+' kategorisi',gi&&gi.name+' kategorisi',term&&'“'+term+'” araması'].filter(Boolean).join(' ve ')+': '+r.length+' yazı';
 $('#list').innerHTML=r.length?r.slice((pg-1)*PER,pg*PER).map(p=>card(p)).join(''):`<p class="mu">${term?'Eşleşen yazı yok. Başka bir kelime dene.':(window.LXF&&LXF.active?'Seçtiğin ölçütlere uyan dağıtım yok. Ölçütleri gevşetmeyi dene.':'Bu kategoride henüz yazı yok.')}</p>`;
 const pn=$('#pager');pn.hidden=n<2;pn.innerHTML=n>1?pager(n,pg):'';$('#pgs').textContent=n>1?`Sayfa ${pg} / ${n}`:'';
@@ -190,7 +202,10 @@ updateProgress()}
 /* Yukarı çık düğmesi + kaydırma */
 const tt=document.createElement('button');tt.type='button';tt.className='totop';tt.setAttribute('aria-label','Yukarı çık');tt.textContent='↑';
 tt.onclick=()=>scrollTo({top:0,behavior:reduced?'auto':'smooth'});document.body.appendChild(tt);
-let tick=false;addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;tt.classList.toggle('on',scrollY>=400);window.updateProgress&&updateProgress()})},{passive:true});
+/* Sayfa kaydırılınca üst çubuk hafif gölge alır */
+const topBar=$('.top');
+let tick=false;const onScroll=()=>{tick=false;tt.classList.toggle('on',scrollY>=400);topBar&&topBar.classList.toggle('sc',scrollY>8);window.updateProgress&&updateProgress()};
+addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(onScroll)},{passive:true});onScroll();
 
 /* Harici bağlantılar: önce yönlendirme sayfasına git (uyarı + adres + 10 sn geri sayım) */
 document.addEventListener('click',e=>{

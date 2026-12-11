@@ -65,7 +65,7 @@ Her yazıda `<!--kalip:head-->` … `<!--/kalip:head-->`, `<!--kalip:ust-->` …
 - **Önemli:** Sitemap, RSS, paylaşım etiketleri, ilgili yazılar ve önbellek yenileme yalnızca GitHub Actions ile yayınlanırken üretilir. Bu yüzden Settings > Pages > Source ayarının **GitHub Actions** olması gerekir. Ayar "Deploy from a branch" ise depo olduğu gibi yayınlanır ve bunlar çalışmaz.
 
 ## Yayın sırasında otomatik yapılanlar
-- **Yazı tipleri siteden sunulur:** `assets/fonts/` ve `assets/css/fonts.css` (Google Fonts kullanılmaz).
+- **Yazı tipleri sistemden gelir:** tema (A+ "geniş hatlı terminal") Inter / Segoe UI ve JetBrains Mono / Cascadia Code / Consolas yığınlarını kullanır; dışarıdan yazı tipi indirilmez. Eski `assets/fonts/` ve `assets/css/fonts.css` dosyaları yalnızca yedek olarak durur.
 - **CSS/JS küçültülür:** `assets/` altındaki dosyalar yayın klasöründe küçültülür; kaynak dosyalar olduğu gibi kalır. İş akışı `esbuild`'i kendisi kurar.
 - **Paylaşım görseli:** Her yazı kendi kategorisinin görselini (`assets/img/og/<kategori>.png`) kullanır; yeni kategori eklerseniz bu klasöre aynı adla 1200x630 bir görsel koyun, yoksa `og.png` kullanılır.
 - **İlgili yazılar:** Her yazının sonuna aynı kategoriden en benzer 3 yazı eklenir. Yazı görselleri gecikmeli yüklenir (`loading="lazy"`). Yazılara BreadcrumbList (konum yolu) yapısal verisi eklenir.
@@ -83,7 +83,7 @@ Her yazıda `<!--kalip:head-->` … `<!--/kalip:head-->`, `<!--kalip:ust-->` …
 - `index.html`: ana sayfa
 - `araclar/html-editor/`: Online HTML Editörü; blog şablonundan bağımsız, tam sayfa tek başına çalışan araç (`index.html`, `editor.css`, `editor.js`, `templates.js`)
 - `kalip/`: yazı sayfalarının ortak üst ve alt parçaları
-- `scripts/`: `build.mjs` (yayın paketi), `denetle.mjs` (kalite denetimi), `check-links.mjs` (dış bağlantı kontrolü), `kalip-guncelle.mjs` (kalip/ değişince yazılardaki ortak blokları yeniler), `sadelestir.mjs` (tek seferlik dönüştürme, yeniden çalıştırmak gerekmez)
+- `scripts/`: `build.mjs` (yayın paketi), `denetle.mjs` (kalite denetimi), `check-links.mjs` (dış bağlantı kontrolü), `kalip-guncelle.mjs` (kalip/ değişince yazılardaki ortak blokları yeniler), `gorseller.ps1` (favicon ve paylaşım görsellerini yeniden çizer; Node gerekmez, Windows PowerShell ile çalışır: `powershell -ExecutionPolicy Bypass -File scripts\gorseller.ps1`), `sadelestir.mjs` (tek seferlik dönüştürme, yeniden çalıştırmak gerekmez)
 - `posts/`: her yazı kendi `.html` dosyasında; `posts/index.js` otomatik üretilir, elle düzenlenmez
 - `posts/_sablon.html`: yeni yazı şablonu (yayınlanmaz)
 - `404.html`: bulunamadı sayfası

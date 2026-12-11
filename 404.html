@@ -5,29 +5,56 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#1e1e21">
+<meta name="theme-color" content="#0a0c0f">
 <title>Sayfa bulunamadı | Sabri Aydın</title>
 <meta name="description" content="Aradığınız sayfa bulunamadı. Ana sayfaya dönerek yazılara, programlara ve araçlara ulaşabilirsiniz.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23b72a25'/%3E%3Crect x='9' y='9' width='14' height='14' rx='3' fill='%23efede9'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0c0f'/%3E%3Cpath d='M8.5 10.5 14 16l-5.5 5.5' fill='none' stroke='%233ddc97' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M16.5 22h7' stroke='%23e8edf2' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <!-- Bu sayfa her adreste çalışsın diye tek başına yeterlidir: dış CSS/JS dosyası kullanmaz. -->
 <style>
 *{box-sizing:border-box;margin:0}
-body{min-height:100vh;display:grid;place-items:center;padding:24px;background:#1e1e21;color:#e9e6e1;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{width:100%;max-width:520px;padding:44px 40px;background:#e7e4df;color:#1c1c1e;border-radius:10px;border-left:6px solid #a8231f;text-align:left}
-.code{font-size:3.5rem;font-weight:800;line-height:1;color:#b72a25;letter-spacing:-.02em}
-h1{font-size:1.8rem;line-height:1.2;margin:14px 0 10px;letter-spacing:-.01em}
-p{color:#5b5853;margin-bottom:26px}
-.code{margin-bottom:0}
-a{display:inline-block;padding:11px 20px;border-radius:10px;background:#b72a25;color:#fff;font-weight:700;text-decoration:none}
-a:hover{background:#9a211d}a:focus-visible{outline:2px solid #ec6a63;outline-offset:2px}
+body{min-height:100vh;display:grid;place-items:center;padding:32px 20px;background:#0a0c0f radial-gradient(#1a2028 1px,transparent 1px) -1px -1px/28px 28px;color:#e8edf2;font:16px/1.6 'Inter','Segoe UI Variable Text','Segoe UI',system-ui,-apple-system,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+main{width:100%;max-width:720px}
+.mono{font-family:'JetBrains Mono','Cascadia Code',Consolas,ui-monospace,monospace}
+.code{color:#3ddc97;font-size:.9rem}
+h1{margin:22px 0 0;font-size:clamp(2.4rem,7vw,4.4rem);line-height:1;font-weight:800;letter-spacing:-.045em}
+p.d{max-width:34em;margin-top:20px;color:#a9b4bf;font-size:1.1rem;line-height:1.55}
+form{display:flex;align-items:center;gap:12px;height:64px;margin:36px 0 18px;padding:0 10px 0 20px;border:1px solid #2a323d;border-radius:14px;background:#0f1318}
+form:focus-within{border-color:#3ddc97;box-shadow:0 0 0 4px rgba(61,220,151,.12)}
+form>span{color:#3ddc97;font-weight:700}
+input{flex:1;min-width:0;height:100%;border:0;background:none;color:#e8edf2;font:1rem 'JetBrains Mono','Cascadia Code',Consolas,ui-monospace,monospace;outline:none}
+input::placeholder{color:#93a0ad}
+button,.btn{display:inline-flex;align-items:center;height:44px;padding:0 18px;border:1px solid #3ddc97;border-radius:10px;background:#3ddc97;color:#04140c;font:700 .95rem/1 inherit;font-family:inherit;text-decoration:none;cursor:pointer}
+button:hover,.btn:hover{filter:brightness(1.08)}
+.btn.g{background:transparent;border-color:#2a323d;color:#e8edf2}
+.btn.g:hover{border-color:#93a0ad;filter:none}
+:focus-visible{outline:2px solid #3ddc97;outline-offset:3px}
+.hiz{margin-top:8px;color:#93a0ad;font-size:.85rem}
+ul{display:flex;flex-wrap:wrap;gap:8px 22px;margin:10px 0 36px;padding:0;list-style:none}
+ul a{color:#c9d2db;text-decoration:none;border-bottom:1px solid #2a323d}
+ul a:hover{color:#e8edf2;border-color:#3ddc97}
+@media(max-width:480px){form{height:auto;flex-wrap:wrap;padding:10px 10px 10px 16px}form button{width:100%;justify-content:center}}
 </style>
 </head>
 <body>
 <main>
-<p class="code" aria-hidden="true">404</p>
-<h1>Sayfa bulunamadı</h1>
-<p>Aradığın sayfa yok ya da taşınmış.</p>
-<a id="home" href="/">Ana sayfaya dön</a>
+<p class="code mono" aria-hidden="true">$ 404 · sayfa yok</p>
+<h1>Aradığın sayfa bulunamadı</h1>
+<p class="d">Bağlantı eski olabilir ya da yazının adı değişmiş olabilir. Aradığın konuyu sitede aratmayı dene.</p>
+<form id="ara" action="/index.html" method="get" role="search">
+  <label for="q" style="position:absolute;left:-9999px">Sitede ara</label>
+  <span class="mono" aria-hidden="true">&gt;</span>
+  <input id="q" name="q" type="search" placeholder="Örn. format, winget, Batch" autocomplete="off">
+  <button type="submit">Ara</button>
+</form>
+<p class="hiz mono">Hızlı bağlantılar</p>
+<ul>
+  <li><a data-yol="index.html?grup=windows" href="/index.html?grup=windows">Windows</a></li>
+  <li><a data-yol="index.html?grup=linux" href="/index.html?grup=linux">Linux</a></li>
+  <li><a data-yol="index.html?grup=batch" href="/index.html?grup=batch">Batch</a></li>
+  <li><a data-yol="index.html?cat=araclar" href="/index.html?cat=araclar">Araçlar</a></li>
+  <li><a data-yol="hakkinda.html" href="/hakkinda.html">Hakkında</a></li>
+</ul>
+<a class="btn g" id="home" href="/">← Ana sayfaya dön</a>
 </main>
 <script>
 // GitHub Pages proje sitelerinde ana sayfa /depo-adi/ altındadır; kullanıcı sitelerinde ve özel alan adlarında kökte.
@@ -36,7 +63,13 @@ function siteBase(host,path){
   if(/\.github\.io$/.test(host)&&seg.length>2&&seg[1]!=='posts'&&seg[1]!=='assets')return '/'+seg[1]+'/';
   return '/';
 }
-document.getElementById('home').href=siteBase(location.hostname,location.pathname);
+var b=siteBase(location.hostname,location.pathname);
+document.getElementById('home').href=b;
+document.getElementById('ara').action=b+'index.html';
+[].forEach.call(document.querySelectorAll('a[data-yol]'),function(a){a.href=b+a.getAttribute('data-yol')});
+// Adresteki son parçayı arama kutusuna öneri olarak yaz (ör. /posts/windows-format.html -> "windows format")
+var son=decodeURIComponent(location.pathname.split('/').pop()||'').replace(/\.html?$/,'').replace(/^[a-z-]*\d+-/,'').replace(/[-_]+/g,' ').trim();
+if(son&&son.length<60)document.getElementById('q').value=son;
 </script>
 </body>
 </html>
