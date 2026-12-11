@@ -123,17 +123,6 @@ copyTree(ROOT, OUT);
 fs.writeFileSync(path.join(OUT, 'posts', 'index.js'), manifest);
 if (!BASE) warn('--base verilmedi: sitemap.xml, feed.xml, canonical bağlantılar ve paylaşım görseli üretilmedi.');
 
-// İlgili yazı seçimi
-const STOP = new Set('ve ile için bir bu da de ki mi nedir nasıl olarak olan gibi daha en çok veya ya ise ne her'.split(' '));
-const words = p => new Set((p.title + ' ' + p.excerpt).toLocaleLowerCase('tr').split(/[^a-zçğıöşü0-9]+/).filter(w => w.length > 2 && !STOP.has(w)));
-const WORDS = new Map(posts.map(p => [p.id, words(p)]));
-const related = p => {
-  const mine = WORDS.get(p.id);
-  return posts.filter(q => q.id !== p.id && q.cat === p.cat)
-    .map(q => { const w = WORDS.get(q.id); let c = 0; for (const x of w) if (mine.has(x)) c++; return { q, sc: c / Math.sqrt(mine.size * w.size || 1), d: Math.abs(new Date(q.date) - new Date(p.date)) }; })
-    .sort((a, b) => b.sc - a.sc || a.d - b.d || a.q.id.localeCompare(b.q.id)).slice(0, 3).map(x => x.q);
-};
-
 // Her yazıya arama motoru ve paylaşım etiketleri ile üst bölümü ekle
 for (const p of posts) {
   const file = path.join(OUT, 'posts', p.id + '.html');
@@ -167,12 +156,6 @@ for (const p of posts) {
   if (!/<h1[\s>]/.test(html.replace(/<(script|style)[\s\S]*?<\/\1>/gi, ''))) html = html.replace('<article class="post">', () => '<article class="post">\n' + Frame.frame(p, C, '../'));
   // Görseller sayfa açılışını geciktirmesin
   html = html.replace(/<img\b(?![^>]*\bloading=)([^>]*?)(\/?)>/gi, (m, a, c) => `<img loading="lazy" decoding="async"${a}${c}>`);
-  // İlgili yazılar: aynı kategoriden, başlık ve özetteki ortak sözcüklere göre en yakın 3 yazı (eşitlikte tarihe yakın olan)
-  const rel = related(p);
-  if (rel.length && !/class="ilgili"/.test(html)) {
-    const li = rel.map(r => `<li><a href="${r.id}.html"><b>${xml(r.title)}</b><span>${xml(r.excerpt)}</span></a></li>`).join('');
-    html = html.replace('</article>', () => `<aside class="ilgili" aria-labelledby="ilgiliB"><h2 id="ilgiliB">İlgili yazılar</h2><ul>${li}</ul></aside>\n</article>`);
-  }
   fs.writeFileSync(file, html);
 }
 

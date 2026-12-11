@@ -213,8 +213,6 @@ pre{padding:18px 20px;border:1px solid var(--line);border-radius:14px;background
 .pn-item b{font-size:clamp(1.1rem,1.8vw,1.4rem);line-height:1.3;letter-spacing:-.02em}
 .pn-item:hover{background:var(--bg2)}
 .pn-item:hover b{color:#fff}
-.rel{padding-top:clamp(56px,7vw,88px)}
-.rel h2{margin:0 0 30px;font-size:clamp(1.5rem,2.6vw,2rem)}
 
 /* Okuma ilerlemesi ve yukarı çık */
 .progress{position:fixed;left:0;top:0;right:0;height:3px;z-index:40;background:var(--ac);transform:scaleX(0);transform-origin:left;box-shadow:0 0 12px rgba(61,220,151,.5)}
@@ -320,7 +318,7 @@ pre{padding:18px 20px;border:1px solid var(--line);border-radius:14px;background
 
 /* ---------------------------------------------------------------- Yazdırma */
 @media print{
-#hdr,#ftr,.progress,.totop,.toast,.pn,.rel,.skip,.back,.copy-link,.pager,.hx,.kp,.tb{display:none!important}
+#hdr,#ftr,.progress,.totop,.toast,.pn,.skip,.back,.copy-link,.pager,.hx,.kp,.tb{display:none!important}
 body{background:#fff;color:#000;display:block}
 .post{max-width:none;padding:0}
 .post .body,.body h2,.body h3,.body strong,.meta,.body blockquote{color:#000}

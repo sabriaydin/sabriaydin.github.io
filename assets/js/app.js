@@ -165,9 +165,6 @@ const prev=P[i-1],next=P[i+1];
 const pn=(p,l,c)=>p?`<a class="pn-item ${c}" href="${url(p)}"><small>${l}</small><b>${esc(p.title)}</b></a>`:'<span></span>';
 let h='';
 if(prev||next)h+=`<nav class="wrap pn" aria-label="Yazılar arası gezinme"><div class="pn-grid">${pn(prev,'‹ Önceki yazı','l')}${pn(next,'Sonraki yazı ›','r')}</div></nav>`;
-/* İlgili yazılar: aynı kategoride, listede yakın olanlar */
-const rel=P.map((x,j)=>({x,d:Math.abs(j-i)})).filter(o=>o.x.cat===P[i].cat&&o.x.id!==id&&o.x!==prev&&o.x!==next).sort((a,b)=>a.d-b.d).slice(0,2).map(o=>o.x);
-if(rel.length)h+=`<section class="wrap rel"><h2>Bunlar da ilgini çekebilir</h2><div class="grid">${rel.map(p=>card(p,'h3')).join('')}</div></section>`;
 app.insertAdjacentHTML('beforeend',h)}
 /* Yana kaydırılabilen kod blokları klavyeyle de kaydırılabilsin */
 const prePin=()=>art.querySelectorAll('pre,table').forEach(e=>{e.scrollWidth>e.clientWidth?e.tabIndex=0:e.removeAttribute('tabindex')});prePin();addEventListener('resize',prePin);

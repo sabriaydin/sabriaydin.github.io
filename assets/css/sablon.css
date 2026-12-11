@@ -139,15 +139,6 @@ a.th-cat:hover{text-decoration:underline;text-underline-offset:3px}
 .t .t-end .te-b.alt{border-color:var(--line2);background:transparent;color:var(--tx)}
 .t .t-end .te-b.alt:hover{border-color:var(--mu2);filter:none;color:var(--tx)}
 
-/* İlgili yazılar (yayın sırasında eklenir) */
-.post.t .ilgili{max-width:calc(var(--w) + 2*var(--gut));margin:clamp(56px,7vw,88px) auto 0;padding:0 var(--gut);border:0;border-radius:0;background:none;color:var(--tx)}
-.post.t .ilgili h2{margin:0 0 26px;color:var(--tx);font:700 clamp(1.5rem,2.6vw,2rem)/1.2 var(--h);letter-spacing:-.025em}
-.post.t .ilgili ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:36px}
-.post.t .ilgili a{height:auto;padding:20px 0 0;border:0;border-top:2px solid var(--ac);border-radius:0;background:none;color:var(--tx);transform:none}
-.post.t .ilgili a:hover{transform:none}
-.post.t .ilgili a:hover b{text-decoration:underline;text-decoration-color:var(--ac);text-underline-offset:4px}
-.post.t .ilgili b{font:700 1.15rem/1.35 var(--h);color:var(--tx);letter-spacing:-.015em}
-.post.t .ilgili span{margin-top:8px;color:var(--mu);font:400 .95rem/1.55 var(--h)}
 
 /* =========================================================================
    Eski, açık zeminli yazı bileşenlerinin koyu temaya uyarlanması

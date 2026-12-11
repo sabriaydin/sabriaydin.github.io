@@ -62,13 +62,13 @@ Her yazıda `<!--kalip:head-->` … `<!--/kalip:head-->`, `<!--kalip:ust-->` …
 - Blokların içi elle düzenlenmez; değişiklik bir sonraki güncellemede silinir.
 - Yeni yazıda blok yerine tek başına `<!--kalip:head-->` gibi bir işaret de yazılabilir; `kalip-guncelle.mjs` ve `build.mjs` bunu da doldurur. `posts/_sablon.html` dolu bloklarla gelir; kopyalamak yeterlidir.
 - Yazıya özel ek stil gerekiyorsa (ör. Linux yazılarındaki `linux.css`) o satır yazının `<head>` kısmında, bloğun dışında kalır.
-- **Önemli:** Sitemap, RSS, paylaşım etiketleri, ilgili yazılar ve önbellek yenileme yalnızca GitHub Actions ile yayınlanırken üretilir. Bu yüzden Settings > Pages > Source ayarının **GitHub Actions** olması gerekir. Ayar "Deploy from a branch" ise depo olduğu gibi yayınlanır ve bunlar çalışmaz.
+- **Önemli:** Sitemap, RSS, paylaşım etiketleri ve önbellek yenileme yalnızca GitHub Actions ile yayınlanırken üretilir. Bu yüzden Settings > Pages > Source ayarının **GitHub Actions** olması gerekir. Ayar "Deploy from a branch" ise depo olduğu gibi yayınlanır ve bunlar çalışmaz.
 
 ## Yayın sırasında otomatik yapılanlar
 - **Yazı tipleri sistemden gelir:** tema (A+ "geniş hatlı terminal") Inter / Segoe UI ve JetBrains Mono / Cascadia Code / Consolas yığınlarını kullanır; dışarıdan yazı tipi indirilmez. Eski `assets/fonts/` ve `assets/css/fonts.css` dosyaları yalnızca yedek olarak durur.
 - **CSS/JS küçültülür:** `assets/` altındaki dosyalar yayın klasöründe küçültülür; kaynak dosyalar olduğu gibi kalır. İş akışı `esbuild`'i kendisi kurar.
 - **Paylaşım görseli:** Her yazı kendi kategorisinin görselini (`assets/img/og/<kategori>.png`) kullanır; yeni kategori eklerseniz bu klasöre aynı adla 1200x630 bir görsel koyun, yoksa `og.png` kullanılır.
-- **İlgili yazılar:** Her yazının sonuna aynı kategoriden en benzer 3 yazı eklenir. Yazı görselleri gecikmeli yüklenir (`loading="lazy"`). Yazılara BreadcrumbList (konum yolu) yapısal verisi eklenir.
+- **Görseller ve yapısal veri:** Yazı görselleri gecikmeli yüklenir (`loading="lazy"`). Yazılara BreadcrumbList (konum yolu) yapısal verisi eklenir.
 
 ## Kalite denetimi
 `node scripts/build.mjs --deploy _site --base https://...` ardından `node scripts/denetle.mjs _site`: kırık bağlantı ve görsel, eksik veya yinelenen başlık/özet, h1 sayısı, kırık içindekiler bağlantısı, alt metni olmayan görsel gibi sorunları listeler. GitHub Actions bunu her yayında çalıştırır; sonuç Actions sayfasında görünür ve yayını durdurmaz.
