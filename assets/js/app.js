@@ -90,21 +90,13 @@ if(matchMedia('(min-width:1041px) and (pointer:fine)').matches)s.placeholder='Si
 
 /* Ana sayfa */
 if(page==='home'){
-/* Vitrin: karşılama alanı, sayılar, konu kutucukları ve öne çıkan araçlar (site.js > vitrin) */
+/* Vitrin (site.js > vitrin): sade karşılama; başlık, arama ve sık arananlar. Hemen ardından son yazılar gelir. */
 const V=S.vitrin||null;
-/* Vitrin (A+ tasarımı): büyük karşılama + arama, numaralı konu satırları, araçlar bloğu */
 const vitrin=()=>{if(!V)return'';
-const catsOf=t=>t.cat?[t.cat]:(()=>{const g=AG.find(x=>x.key===t.grup);return g?leafCats(g.items):[]})();
-const hrefOf=t=>t.cat?`${home}?cat=${t.cat}`:`${home}?grup=${t.grup}`;
 const tools=P.filter(p=>p.cat==='araclar'||p.cat==='htmlaraclari').length;
-const baslik=esc(V.baslik||S.name).replace(/\n/g,'<br>');
+const baslik=esc((V.baslik||S.name).replace(/\n/g,' '));
 const ara=(V.aramalar||[]).map(t=>`<a href="${home}?q=${encodeURIComponent(t)}">${esc(t)}</a>`).join('');
-let no=0;
-const rows=(V.konular||[]).map(t=>{const cs=catsOf(t),n=P.filter(p=>cs.includes(p.cat)).length;if(!n)return'';no++;return`<a class="kr" href="${hrefOf(t)}" style="--c:${cc(cs[0])}"><span class="kn">${String(no).padStart(2,'0')}</span><b>${esc(t.name)}</b><span class="kd">${esc(t.desc||'')}</span><span class="kc">${n} →</span></a>`}).join('');
-const fa=(V.araclar||[]).map(id=>P.find(p=>p.id===id)).filter(Boolean).slice(0,4).map(p=>`<a href="${url(p)}">${esc(p.title.replace(/\s*\([^)]*\)/g,'').split(':')[0].trim())}</a>`).join('');
-return`<section class="hx" aria-labelledby="heroB"><div class="wrap"><p class="kicker">$ ${P.length} rehber · ${tools} araç · reklam yok</p><h1 class="hx-t" id="heroB">${baslik}</h1><p class="hx-l">${esc(V.metin||'')}</p><form class="hx-s" action="${home}" method="get" role="search"><span aria-hidden="true">&gt;</span><input name="q" type="search" placeholder="${esc(V.ipucu||'format, winget, chmod, mavi ekran…')}" aria-label="Rehberlerde ara" autocomplete="off" enterkeyhint="search"><button class="btn" type="submit">Ara</button></form>${ara?`<p class="hx-p"><span>Sık arananlar:</span>${ara}</p>`:''}</div></section>`+
-(rows?`<section class="wrap kp" aria-labelledby="konB"><h2 id="konB" class="sh">Nereden başlamak istersin?</h2><div class="krs">${rows}</div></section>`:'')+
-(fa?`<section class="wrap" aria-labelledby="araB"><div class="tb"><div><p class="kicker">./araclar</p><h2 id="araB">Kurulum yok.<br>Tarayıcında çalışır.</h2><p>${tools} ücretsiz araç; kayıt ve kurulum gerekmez.</p><a class="btn ghost" href="${home}?cat=araclar">Tüm araçlar →</a></div><div class="tb-l">${fa}</div></div></section>`:'')};
+return`<section class="hx" aria-labelledby="heroB"><div class="wrap"><p class="kicker">$ ${P.length} rehber · ${tools} araç · reklam yok</p><h1 class="hx-t" id="heroB">${baslik}</h1><form class="hx-s" action="${home}" method="get" role="search"><span aria-hidden="true">&gt;</span><input name="q" type="search" placeholder="${esc(V.ipucu||'format, winget, chmod, mavi ekran…')}" aria-label="Rehberlerde ara" autocomplete="off" enterkeyhint="search"><button class="btn" type="submit">Ara</button></form>${ara?`<p class="hx-p"><span>Sık arananlar:</span>${ara}</p>`:''}</div></section>`};
 app.innerHTML=`${V?'':`<h1 class="sr">${esc(S.name)}: ${esc(S.description||'')}</h1>`}<div id="vitrin">${vitrin()}</div><div class="wrap pg"><h2 class="sh" id="son">Son yazılar</h2><p class="status" id="cnt" hidden><span id="cntt"></span><a href="${home}">Tüm yazılara dön</a></p><div class="grid list" id="list"></div><nav class="pager" id="pager" aria-label="Sayfalama" hidden></nav><p class="sr" id="pgs" aria-live="polite"></p></div>`;
 const PER=7; // sayfa başına yazı sayısı
 const gk=v=>AG.some(g=>g.key===v)?v:'';

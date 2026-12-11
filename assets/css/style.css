@@ -87,11 +87,11 @@ mark{padding:0 .12em;border-radius:3px;background:rgba(227,179,65,.32);color:#ff
 
 /* ---------------------------------------------------------------- Ana sayfa: karşılama */
 .hx{border-bottom:1px solid var(--line);background-image:radial-gradient(#1a2028 1px,transparent 1px);background-size:28px 28px;background-position:-1px -1px}
-.hx .wrap{padding-top:clamp(64px,10vw,128px);padding-bottom:clamp(56px,8vw,112px)}
-.hx .kicker{margin-bottom:26px}
-.hx-t{max-width:14ch;font-size:clamp(2.9rem,7.4vw,5.75rem);line-height:.98;letter-spacing:-.045em;font-weight:800}
+.hx .wrap{padding-top:clamp(40px,6vw,72px);padding-bottom:clamp(36px,5vw,60px)}
+.hx .kicker{margin-bottom:16px}
+.hx-t{font-size:clamp(2rem,4.4vw,3.5rem);line-height:1.05;letter-spacing:-.04em;font-weight:800;text-wrap:balance}
 .hx-l{max-width:36em;margin-top:28px;color:var(--mu);font-size:clamp(1.05rem,1.6vw,1.3rem);line-height:1.55}
-.hx-s{display:flex;align-items:center;gap:14px;width:min(100%,760px);height:72px;margin-top:44px;padding:0 12px 0 22px;border:1px solid var(--line2);border-radius:16px;background:var(--bg2);transition:border-color .15s,box-shadow .15s}
+.hx-s{display:flex;align-items:center;gap:14px;width:min(100%,760px);height:64px;margin-top:28px;padding:0 12px 0 22px;border:1px solid var(--line2);border-radius:16px;background:var(--bg2);transition:border-color .15s,box-shadow .15s}
 .hx-s:focus-within{border-color:var(--ac);box-shadow:0 0 0 4px var(--ac-soft)}
 .hx-s>span{color:var(--ac);font:700 1.1rem var(--m)}
 .hx-s input{flex:1;min-width:0;height:100%;border:0;background:none;color:var(--tx);font:400 1.1rem var(--m);outline:none}
@@ -128,7 +128,7 @@ mark{padding:0 .12em;border-radius:3px;background:rgba(227,179,65,.32);color:#ff
 .tb-l a:hover::after{color:var(--ac);transform:translateX(4px)}
 
 /* Liste alanı */
-.pg{padding-top:clamp(64px,8vw,104px);padding-bottom:24px}
+.pg{padding-top:clamp(40px,5vw,64px);padding-bottom:24px}
 .pg>.sh:first-child{margin-top:0}
 .status{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-bottom:22px;color:var(--mu);font:500 .92rem var(--m)}
 .status a{color:var(--ac);border-bottom:1px solid currentColor}
