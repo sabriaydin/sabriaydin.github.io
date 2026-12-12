@@ -6,7 +6,7 @@
 /* YENİ SÜRÜM ÇIKARIRKEN: README.md dosyasındaki adımları izleyin. */
 window.SITE={
   indir:"indir/GaleriX-1.0.0.rar",
-  boyut:"",
-  sha256:"",
-  virustotal:""
+  boyut:"78 MB",
+  sha256:"6af9a1d16f22268b09087e07692d0e563e14ffe1d93534f6c14eb130fb15ec9a",
+  virustotal:"https://www.virustotal.com/gui/file/6af9a1d16f22268b09087e07692d0e563e14ffe1d93534f6c14eb130fb15ec9a?nocache=1"
 };
