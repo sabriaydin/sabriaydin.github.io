@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<!--kalip:head-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Sabri Aydın">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0c0f">
+<link rel="icon" href="../assets/img/favicon.ico" sizes="32x32">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/sablon.css">
+<link rel="stylesheet" href="../assets/css/yazi.css">
+<script src="../assets/js/site.js"></script>
+<script src="index.js"></script>
+<script src="../assets/js/frame.js"></script>
+<script src="../assets/js/sablon.js"></script>
+<script src="../assets/js/app.js" defer></script>
+<!--/kalip:head-->
+<title>Bulk Crap Uninstaller: Toplu Program Kaldırma ve Artık Temizleme Aracı</title>
+<meta name="description" content="Bulk Crap Uninstaller (BCUninstaller) nedir; birden fazla programı tek seferde kaldırma, sessiz kaldırma, artık dosya ve kayıt defteri girdilerini temizleme, güvenli kullanım ipuçları ve resmi indirme bağlantıları.">
+<meta name="kategori" content="sistemaraclari">
+<meta name="tarih" content="2026-12-12 13:20">
+</head>
+<!--kalip:ust-->
+<body data-page="post" data-root="../">
+<a class="skip" href="#app">İçeriğe geç</a>
+<div id="hdr"></div>
+<!--/kalip:ust-->
+<main id="app">
+<article class="post">
+<div class="body">
+<p><b>Bulk Crap Uninstaller</b> (kısaca BCUninstaller veya BCU), Windows'ta yüklü programları listeleyip <b>birden fazlasını tek seferde</b> kaldırmanızı sağlayan ücretsiz ve açık kaynaklı bir araçtır. Yeni alınmış bir bilgisayardaki hazır yüklü yazılımları ya da yıllar içinde biriken onlarca programı Windows Ayarlar'dan tek tek kaldırmak yerine, listeden seçip tek işlemde temizleyebilirsiniz. Kaldırma sonrasında geride kalan klasör ve kayıt defteri girdilerini de bulabilir.</p>
+<h2 id="b1">Ne işe yarar?</h2>
+<ul>
+<li><b>Toplu kaldırma:</b> Seçilen programları sıraya koyar ve art arda kaldırır.</li>
+<li><b>Sessiz kaldırma:</b> Programın kaldırıcısı destekliyorsa, her biri için ayrı pencere ve "İleri" tıklaması gerektirmeden kaldırır.</li>
+<li><b>Artık temizleme:</b> Kaldırma sonrası kalan klasörleri, kısayolları ve kayıt defteri girdilerini listeler; her birine ne kadar güvenle silinebileceğini gösteren bir derece verir.</li>
+<li><b>Gizli ve sahipsiz kayıtlar:</b> Ayarlar'da görünmeyen programları, kaldırıcısı bozuk veya silinmiş kayıtları da gösterir.</li>
+<li><b>Farklı kaynaklar:</b> Klasik masaüstü programlarının yanında Microsoft Store uygulamaları, Steam oyunları ve bazı Windows bileşenleri de listede görünür.</li>
+<li><b>Başlangıç yöneticisi:</b> Windows ile açılan programları görüntüleyip devre dışı bırakabilir.</li>
+<li>Taşınabilir (kurulum gerektirmeyen) sürümü vardır.</li>
+</ul>
+<h2 id="b2">Desteklenen platformlar</h2>
+<p>Yalnızca Windows. Windows 10 ve Windows 11'de çalışır.</p>
+<h2 id="b3">Resmi indirme bağlantıları</h2>
+<table>
+<thead><tr><th>Seçenek</th><th>Bağlantı</th></tr></thead>
+<tbody>
+<tr><td>Resmî site</td><td><a href="https://www.bcuninstaller.com/">bcuninstaller.com</a></td></tr>
+<tr><td>Kaynak kodu ve sürümler (GitHub)</td><td><a href="https://github.com/Klocman/Bulk-Crap-Uninstaller/releases">github.com/Klocman/Bulk-Crap-Uninstaller</a></td></tr>
+</tbody>
+</table>
+<p>winget ile kurmak için: <code>winget install --id Klocman.BulkCrapUninstaller -e</code>. winget kullanımı için <a href="windows-21-winget-ile-program-kurma-ve-guncelleme.html">winget rehberine</a> bakabilirsiniz.</p>
+<h2 id="b4">Kullanım</h2>
+<ol>
+<li>Önce bir <b>sistem geri yükleme noktası</b> oluşturun (BCU kaldırma öncesinde bunu kendisi de önerir). Ayrıntılar: <a href="windows-14-sistem-geri-yukleme-ile-eski-haline-donme.html">sistem geri yükleme</a>.</li>
+<li>BCU'yu açın; ilk açılışta yüklü programları taraması birkaç saniye sürer.</li>
+<li>Kaldırmak istediğiniz programların yanındaki kutuları işaretleyin. Üstteki arama kutusu ve sol paneldeki filtrelerle listeyi daraltabilirsiniz.</li>
+<li><b>Kaldır</b> (veya mümkünse <b>Sessiz kaldır</b>) düğmesine basın. Açılan özet penceresinde seçimleri ve sıralamayı kontrol edip işlemi başlatın.</li>
+<li>Kaldırmalar bittiğinde BCU artıkları arar. Listede yalnızca <b>yüksek güven</b> derecesine sahip öğeleri seçip silin.</li>
+</ol>
+<h2 id="b5">Dikkat edilmesi gerekenler</h2>
+<ul>
+<li><b>Ne olduğunu bilmediğiniz programı kaldırmayın.</b> "Microsoft Visual C++ Redistributable", ".NET", ses ve ekran kartı sürücüleri gibi bileşenler başka programların çalışması için gereklidir.</li>
+<li>BCU, Windows için kritik bileşenleri ve onaylı yayıncıları renk ve simgelerle ayırt eder; bu işaretlere dikkat edin.</li>
+<li><b>Artık temizliğinde</b> düşük güven dereceli öğeleri silmeyin; başka bir programın paylaştığı bir klasör veya kayıt olabilir.</li>
+<li>Kayıt defteri temizliği bilgisayarı hızlandırmaz; artık temizleme yalnızca disk düzeni ve yeniden kurulum sorunlarını gidermek için yararlıdır.</li>
+<li>Yalnızca resmî siteden veya GitHub sürüm sayfasından indirin. Adında "uninstaller" geçen ama reklam veya ek yazılım yükleyen benzer adlı programlara dikkat edin.</li>
+</ul>
+<h2 id="b6">Benzer işler için</h2>
+<ul>
+<li>Tek bir programı kaldırmak için Windows'un kendi <b>Ayarlar &gt; Uygulamalar &gt; Yüklü uygulamalar</b> sayfası yeterlidir.</li>
+<li>Komut satırından kaldırma için: <code>winget uninstall --id Program.Kimligi</code></li>
+<li>Açılışı yavaşlatan programlar için <a href="windows-06-baslangic-programlarini-kapatma.html">başlangıç programlarını kapatma</a>, disk alanı için <a href="windows-04-disk-temizleme-ve-depolama-duyarliligi.html">disk temizleme</a> yazılarına bakabilirsiniz.</li>
+</ul>
+<h2 id="b7">Güvenlik Geçmişi</h2>
+<div class="sec-card sec-ok"><span class="sec-pill ok">Bilinen önemli bir güvenlik olayı yok</span><p>Bulk Crap Uninstaller, kaynak kodu GitHub'da Apache 2.0 lisansıyla herkese açık olarak geliştirilen bir projedir. Yazının hazırlandığı tarihte programı etkileyen yaygın istismar edilmiş bir güvenlik açığı veya kötü niyetli el değiştirme kaydı bulunmamaktadır.</p><p class="sec-note"><b>Not:</b> Program yönetici yetkisiyle çalıştığı ve sistemden yazılım sildiği için asıl risk yanlış seçimdir. Kaldırma öncesinde geri yükleme noktası oluşturmak, hatalı bir kaldırmayı geri almanın en kolay yoludur.</p></div>
+<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır.</blockquote>
+</div>
+</article>
+</main>
+<!--kalip:alt-->
+<div id="ftr"></div>
+<!--/kalip:alt-->
+</body>
+</html>

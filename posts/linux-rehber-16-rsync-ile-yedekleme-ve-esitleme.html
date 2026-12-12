@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<!--kalip:head-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Sabri Aydın">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0c0f">
+<link rel="icon" href="../assets/img/favicon.ico" sizes="32x32">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/sablon.css">
+<link rel="stylesheet" href="../assets/css/yazi.css">
+<script src="../assets/js/site.js"></script>
+<script src="index.js"></script>
+<script src="../assets/js/frame.js"></script>
+<script src="../assets/js/sablon.js"></script>
+<script src="../assets/js/app.js" defer></script>
+<!--/kalip:head-->
+<title>Linux'ta rsync ile yedekleme ve klasör eşitleme</title>
+<meta name="description" content="rsync ile yerel ve SSH üzerinden uzak yedekleme; sondaki eğik çizginin anlamı, deneme çalıştırması, --delete, dışlama kuralları, sabit bağlantılı tarihli anlık yedekler ve cron ile otomatikleştirme.">
+<meta name="kategori" content="linux">
+<meta name="tarih" content="2026-12-12 11:20">
+</head>
+<!--kalip:ust-->
+<body data-page="post" data-root="../">
+<a class="skip" href="#app">İçeriğe geç</a>
+<div id="hdr"></div>
+<!--/kalip:ust-->
+<main id="app">
+<article class="post">
+<div class="body">
+<p><b>rsync</b>, dosya ve klasörleri bir konumdan diğerine kopyalayan, ama yalnızca <b>değişen kısımları</b> aktaran bir araçtır. İlk çalıştırmada her şeyi kopyalar; sonraki çalıştırmalarda yalnızca yeni ve değişmiş dosyaları gönderir. Bu yüzden düzenli yedekleme, harici diske eşitleme ve sunucuya dosya gönderme için Linux'ta en yaygın kullanılan araçtır.</p>
+<h2 id="b1">Kurulum</h2>
+<p>Çoğu dağıtımda yüklü gelir. Değilse:</p>
+<pre>sudo apt install rsync      # Debian, Ubuntu, Linux Mint
+sudo dnf install rsync      # Fedora, RHEL, Rocky, AlmaLinux
+sudo pacman -S rsync        # Arch, Manjaro</pre>
+<p>SSH üzerinden kullanmak için rsync'in <b>her iki bilgisayarda da</b> kurulu olması gerekir.</p>
+<h2 id="b2">Temel kullanım</h2>
+<pre>rsync -av --progress ~/Belgeler/ /media/yedek/Belgeler/</pre>
+<table>
+<thead><tr><th>Seçenek</th><th>Anlamı</th></tr></thead>
+<tbody>
+<tr><td><code>-a</code></td><td>Arşiv kipi: alt klasörler, izinler, sahiplik, zaman damgaları ve sembolik bağlantılar korunur</td></tr>
+<tr><td><code>-v</code></td><td>Kopyalanan dosyaları listeler</td></tr>
+<tr><td><code>-h</code></td><td>Boyutları okunabilir biçimde (K, M, G) gösterir</td></tr>
+<tr><td><code>--progress</code></td><td>Her dosyanın aktarım ilerlemesini gösterir</td></tr>
+<tr><td><code>-P</code></td><td><code>--progress</code> ve <code>--partial</code> birlikte: yarım kalan büyük dosyalar sonraki çalıştırmada devam eder</td></tr>
+<tr><td><code>-z</code></td><td>Aktarım sırasında sıkıştırır; yavaş ağ bağlantılarında yararlıdır, yerel kopyalamada gereksizdir</td></tr>
+<tr><td><code>-n</code></td><td>Deneme çalıştırması (<code>--dry-run</code>): hiçbir şeyi değiştirmeden ne yapılacağını gösterir</td></tr>
+</tbody>
+</table>
+<h2 id="b3">Sondaki eğik çizgi (/) önemlidir</h2>
+<p>rsync'te en sık yapılan hata, kaynak yolunun sonundaki <code>/</code> işaretidir:</p>
+<pre>rsync -av Belgeler  /yedek/   # sonuç: /yedek/Belgeler/... (klasörün kendisi kopyalanır)
+rsync -av Belgeler/ /yedek/   # sonuç: /yedek/...          (yalnızca klasörün İÇERİĞİ kopyalanır)</pre>
+<p>Hedef yolun sonundaki eğik çizgi sonucu değiştirmez; yalnızca <b>kaynaktaki</b> eğik çizgi önemlidir. Emin değilseniz önce <code>-n</code> ile deneyin.</p>
+<h2 id="b4">Tam eşitleme: --delete</h2>
+<p>Varsayılan olarak rsync kaynakta silinen dosyaları hedefte silmez. Hedefin kaynağın birebir kopyası olmasını istiyorsanız <code>--delete</code> ekleyin:</p>
+<pre>rsync -avn --delete ~/Belgeler/ /media/yedek/Belgeler/   # önce dene: "deleting" satırlarına bakın
+rsync -av  --delete ~/Belgeler/ /media/yedek/Belgeler/   # sonra gerçekten çalıştırın</pre>
+<blockquote><b>Dikkat:</b> <code>--delete</code> ile kaynak ve hedefi yanlışlıkla ters yazarsanız, yedeğinizdeki dosyalar asıl klasörünüze göre "eşitlenir" ve yedekte olup asılda olmayan her şey silinir. Bu seçeneği kullanmadan önce her zaman <code>-n</code> ile deneme çalıştırması yapın. Ayrıca tek başına eşitleme, yanlışlıkla silinen bir dosyayı bir sonraki çalıştırmada yedekten de siler; geçmişe dönük kopya için aşağıdaki anlık yedek yöntemini kullanın.</blockquote>
+<h2 id="b5">Dosyaları dışlama</h2>
+<pre>rsync -av --exclude='.cache/' --exclude='*.tmp' --exclude='node_modules/' ~/ /media/yedek/ev/</pre>
+<p>Çok sayıda kural için her satırda bir desen bulunan bir dosya kullanabilirsiniz:</p>
+<pre># ~/.yedek-haric
+.cache/
+.local/share/Trash/
+Downloads/
+*.iso</pre>
+<pre>rsync -av --exclude-from="$HOME/.yedek-haric" ~/ /media/yedek/ev/</pre>
+<h2 id="b6">SSH ile uzak bilgisayara yedekleme</h2>
+<pre>rsync -avz -P ~/Belgeler/ kullanici@192.168.1.20:/yedek/Belgeler/   # göndermek
+rsync -avz -P kullanici@sunucu:/var/www/ ~/site-yedek/              # almak
+rsync -avz -e "ssh -p 2222" ~/Belgeler/ kullanici@sunucu:/yedek/    # farklı SSH portu</pre>
+<p>Otomatik yedeklemede parola sorulmaması için SSH anahtarı kullanın. Anahtar oluşturma ve sunucuya ekleme adımları için <a href="linux-rehber-09-ag-yapilandirma-ve-ssh.html">ağ yapılandırma ve SSH</a> yazısına bakın.</p>
+<h2 id="b7">Tarihli anlık yedekler (--link-dest)</h2>
+<p><code>--link-dest</code>, her çalıştırmada tarihli yeni bir klasör oluşturur. Değişmeyen dosyalar bir önceki yedeğe <b>sabit bağlantı</b> (hard link) olarak eklenir, yani diskte tekrar yer kaplamaz. Böylece her gün tam bir yedek görünümü elde edersiniz, ama yalnızca değişen dosyalar kadar yer harcarsınız:</p>
+<pre>#!/bin/bash
+# ~/bin/anlik-yedek.sh
+KAYNAK="$HOME/Belgeler/"
+HEDEF="/media/yedek/anlik"
+BUGUN="$(date +%F)"
+
+mkdir -p "$HEDEF"
+rsync -a --delete --link-dest="$HEDEF/son" "$KAYNAK" "$HEDEF/$BUGUN" \
+  &amp;&amp; ln -sfn "$HEDEF/$BUGUN" "$HEDEF/son"</pre>
+<p>İlk çalıştırmada <code>son</code> bağlantısı olmadığı için rsync bir uyarı verir ve tam kopya alır; sonraki çalıştırmalar artımlı olur. Eski yedekleri silmek, diğer tarihlerdeki dosyaları etkilemez. Bu yöntem hedef diskin sabit bağlantıları desteklemesini gerektirir (ext4, Btrfs, XFS gibi Linux dosya sistemleri; exFAT ve FAT32 desteklemez).</p>
+<h2 id="b8">Otomatikleştirme</h2>
+<p>Betiği çalıştırılabilir yapın ve cron ile her gece çalıştırın:</p>
+<pre>chmod +x ~/bin/anlik-yedek.sh
+crontab -e
+# her gün 02:30'da çalıştır, çıktıyı günlüğe yaz:
+30 2 * * * $HOME/bin/anlik-yedek.sh &gt;&gt; $HOME/anlik-yedek.log 2&gt;&amp;1</pre>
+<p>Zamanlama ifadesini hazırlamak için <a href="arac-21-cron-ifadesi-olusturucu.html">cron ifadesi oluşturucu</a> aracını, systemd timer alternatifi için <a href="linux-rehber-13-cron-ve-systemd-timer.html">cron ve systemd timer</a> yazısını kullanabilirsiniz.</p>
+<h2 id="b9">Yedeği geri yükleme</h2>
+<p>Geri yükleme, kaynak ve hedefin yer değiştirdiği bir rsync komutudur. Önce mutlaka deneme çalıştırması yapın:</p>
+<pre>rsync -avn /media/yedek/anlik/2026-12-10/ ~/Belgeler/
+rsync -av  /media/yedek/anlik/2026-12-10/ ~/Belgeler/</pre>
+<blockquote>Bir yedek, geri yüklenebildiği sürece yedektir. Ara sıra yedekten birkaç dosyayı geri alarak yedeğinizin çalıştığını doğrulayın; önemli verilerin bir kopyasını da farklı bir fiziksel konumda saklayın. Klasörü tek dosyada arşivlemek için <a href="linux-rehber-12-arsivleme-ve-sikistirma-tar.html">tar ile arşivleme</a>, Windows tarafında benzer iş için <a href="program-01-yedekleme-araci.html">Batch yedekleme aracı</a> yazılarına bakabilirsiniz.</blockquote>
+</div>
+</article>
+</main>
+<!--kalip:alt-->
+<div id="ftr"></div>
+<!--/kalip:alt-->
+</body>
+</html>

@@ -85,7 +85,7 @@ Node.js kurulu değilse `powershell -ExecutionPolicy Bypass -File scripts\denetl
 - `index.html`: ana sayfa
 - `araclar/html-editor/`: Online HTML Editörü; blog şablonundan bağımsız, tam sayfa tek başına çalışan araç (`index.html`, `editor.css`, `editor.js`, `templates.js`)
 - `kalip/`: yazı sayfalarının ortak üst ve alt parçaları
-- `scripts/`: `build.mjs` (yayın paketi), `denetle.mjs` (kalite denetimi), `denetle.ps1` (Node gerektirmeyen kaynak denetimi; bkz. Kalite denetimi), `check-links.mjs` (dış bağlantı kontrolü), `kalip-guncelle.mjs` (kalip/ değişince yazılardaki ortak blokları yeniler), `gorseller.ps1` (favicon ve paylaşım görsellerini yeniden çizer; Node gerekmez, Windows PowerShell ile çalışır: `powershell -ExecutionPolicy Bypass -File scripts\gorseller.ps1`), `sadelestir.mjs` (tek seferlik dönüştürme, yeniden çalıştırmak gerekmez)
+- `scripts/`: `build.mjs` (yayın paketi), `denetle.mjs` (kalite denetimi), `denetle.ps1` (Node gerektirmeyen kaynak denetimi; bkz. Kalite denetimi), `liste-guncelle.ps1` (Node gerektirmeden `posts/index.js` yazı listesini yeniden üretir), `check-links.mjs` (dış bağlantı kontrolü), `kalip-guncelle.mjs` (kalip/ değişince yazılardaki ortak blokları yeniler), `gorseller.ps1` (favicon ve paylaşım görsellerini yeniden çizer; Node gerekmez, Windows PowerShell ile çalışır: `powershell -ExecutionPolicy Bypass -File scripts\gorseller.ps1`), `sadelestir.mjs` (tek seferlik dönüştürme, yeniden çalıştırmak gerekmez)
 - `posts/`: her yazı kendi `.html` dosyasında; `posts/index.js` otomatik üretilir, elle düzenlenmez
 - `posts/_sablon.html`: yeni yazı şablonu (yayınlanmaz)
 - `404.html`: bulunamadı sayfası
@@ -101,7 +101,7 @@ Node.js kurulu değilse `powershell -ExecutionPolicy Bypass -File scripts\denetl
 - `.github/workflows/link-kontrolu.yml`: dış bağlantıları haftalık kontrol eder, kırık bağlantı bulunursa Actions sekmesinde uyarı verir (elle de çalıştırılabilir)
 
 ## Bilgisayarında önizleme
-`index.html` dosyasını tarayıcıda açabilirsin. Yeni yazıyı listede görmek için bir kez `node scripts/build.mjs` çalıştırman gerekir (Node.js kuruluysa); yazı sayfasının kendisi build'siz de açılır. Online sitede bu işi GitHub otomatik yapar.
+`index.html` dosyasını tarayıcıda açabilirsin. Yeni yazıyı listede görmek için bir kez `node scripts/build.mjs` çalıştırman gerekir (Node.js kuruluysa). Node yoksa aynı listeyi `powershell -ExecutionPolicy Bypass -File scripts\liste-guncelle.ps1` üretir. Yazı sayfasının kendisi build'siz de açılır. Online sitede bu işi GitHub otomatik yapar.
 
 ## Neler hazır
 - Yeni yazı algılama: tek dosya yükle, liste, sitemap, RSS ve arama güncellensin

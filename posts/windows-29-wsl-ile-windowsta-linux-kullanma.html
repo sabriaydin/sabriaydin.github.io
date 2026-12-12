@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<!--kalip:head-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Sabri Aydın">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0c0f">
+<link rel="icon" href="../assets/img/favicon.ico" sizes="32x32">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/sablon.css">
+<link rel="stylesheet" href="../assets/css/yazi.css">
+<script src="../assets/js/site.js"></script>
+<script src="index.js"></script>
+<script src="../assets/js/frame.js"></script>
+<script src="../assets/js/sablon.js"></script>
+<script src="../assets/js/app.js" defer></script>
+<!--/kalip:head-->
+<title>WSL ile Windows'ta Linux kullanma: kurulum ve temel komutlar</title>
+<meta name="description" content="Windows Subsystem for Linux (WSL) ile sanal makine kurmadan Ubuntu ve diğer dağıtımları çalıştırma; wsl --install, dağıtım seçme, dosyalara erişim, bellek sınırı, yedekleme ve kaldırma.">
+<meta name="kategori" content="windows">
+<meta name="tarih" content="2026-12-12 10:00">
+</head>
+<!--kalip:ust-->
+<body data-page="post" data-root="../">
+<a class="skip" href="#app">İçeriğe geç</a>
+<div id="hdr"></div>
+<!--/kalip:ust-->
+<main id="app">
+<article class="post">
+<div class="body">
+<p><b>WSL</b> (Windows Subsystem for Linux), Windows içinde gerçek bir Linux ortamı çalıştırmanızı sağlayan Microsoft bileşenidir. Ayrı bir sanal makine programı kurmanız, bilgisayarı yeniden bölümlemeniz veya çift önyükleme yapmanız gerekmez. Ubuntu, Debian, openSUSE gibi dağıtımları birkaç dakikada kurup <code>bash</code>, <code>apt</code>, <code>grep</code> gibi Linux komutlarını Windows dosyalarınız üzerinde kullanabilirsiniz.</p>
+<h2 id="b1">Gereksinimler</h2>
+<ul>
+<li><b>Windows 11</b> veya <b>Windows 10 sürüm 2004</b> (derleme 19041) ve üzeri. Sürümünüzü <code>winver</code> komutuyla görebilirsiniz.</li>
+<li>İşlemcide <b>sanallaştırma</b> desteği ve BIOS/UEFI ayarlarında açık olması (Intel VT-x veya AMD-V/SVM). Görev Yöneticisi &gt; Performans &gt; CPU sekmesinde <b>Sanallaştırma: Etkin</b> yazmalıdır.</li>
+<li>Kurulum için yönetici yetkisi ve internet bağlantısı.</li>
+</ul>
+<h2 id="b2">Tek komutla kurulum</h2>
+<p>PowerShell'i veya Windows Terminal'i <b>yönetici olarak</b> açıp şu komutu çalıştırın:</p>
+<pre>wsl --install</pre>
+<p>Bu komut gerekli Windows bileşenlerini açar, WSL'in güncel sürümünü indirir ve varsayılan olarak <b>Ubuntu</b>'yu kurar. Bilgisayarı yeniden başlattıktan sonra Ubuntu ilk kez açıldığında sizden bir <b>Linux kullanıcı adı ve parolası</b> ister. Bu hesap Windows hesabınızdan bağımsızdır; <code>sudo</code> komutlarında bu parola sorulur.</p>
+<h2 id="b3">Başka bir dağıtım seçme</h2>
+<pre>wsl --list --online          # kurulabilecek dağıtımları listeler
+wsl --install -d Debian      # belirli bir dağıtımı kurar
+wsl --list --verbose         # kurulu dağıtımlar, durumları ve WSL sürümleri (kısaca: wsl -l -v)
+wsl --set-default Debian     # "wsl" yazınca açılacak varsayılan dağıtım</pre>
+<p>Dağıtımlar Microsoft Store üzerinden de kurulabilir. Hangi dağıtımı seçeceğinize karar veremiyorsanız <a href="linux-02-ubuntu.html">Ubuntu</a> veya <a href="linux-04-debian.html">Debian</a> başlangıç için uygundur.</p>
+<h2 id="b4">WSL 1 ve WSL 2</h2>
+<table>
+<thead><tr><th></th><th>WSL 2 (varsayılan)</th><th>WSL 1</th></tr></thead>
+<tbody>
+<tr><td>Çalışma şekli</td><td>Hafif bir sanal makinede gerçek Linux çekirdeği</td><td>Linux sistem çağrılarını Windows'a çevirir</td></tr>
+<tr><td>Linux dosya sisteminde hız</td><td>Çok hızlı</td><td>Daha yavaş</td></tr>
+<tr><td>Windows dosyalarında (<code>/mnt/c</code>) hız</td><td>Daha yavaş</td><td>Daha hızlı</td></tr>
+<tr><td>Docker, systemd, tam sistem çağrısı desteği</td><td>Var</td><td>Yok veya sınırlı</td></tr>
+</tbody>
+</table>
+<p>Çoğu kullanıcı için WSL 2 doğru seçimdir. Bir dağıtımın sürümünü değiştirmek için: <code>wsl --set-version Ubuntu 2</code></p>
+<h2 id="b5">Windows ve Linux arasında dosyalar</h2>
+<ul>
+<li><b>Linux'tan Windows dosyalarına:</b> Windows sürücüleri <code>/mnt/c</code>, <code>/mnt/d</code> altında görünür. Örneğin masaüstünüz: <code>/mnt/c/Users/KullaniciAdi/Desktop</code></li>
+<li><b>Windows'tan Linux dosyalarına:</b> Dosya Gezgini'nin sol panelindeki <b>Linux</b> öğesini kullanın veya adres çubuğuna <code>\\wsl.localhost\Ubuntu</code> yazın.</li>
+<li>Linux terminalindeyken bulunduğunuz klasörü Dosya Gezgini'nde açmak için: <code>explorer.exe .</code></li>
+<li>Windows programlarını Linux'tan çağırabilirsiniz (<code>notepad.exe dosya.txt</code>), Linux komutlarını da Windows'tan: <code>wsl ls -la</code></li>
+</ul>
+<blockquote><b>Performans için:</b> Linux araçlarıyla çok sayıda dosya üzerinde çalışacaksanız (ör. bir kod projesi), dosyaları Linux tarafında, örneğin <code>~/projeler</code> altında tutun. WSL 2'de <code>/mnt/c</code> üzerinden yapılan işlemler belirgin şekilde yavaştır.</blockquote>
+<h2 id="b6">Günlük kullanım komutları</h2>
+<pre>wsl                     # varsayılan dağıtımı açar
+wsl -d Debian           # belirli dağıtımı açar
+wsl --shutdown          # tüm dağıtımları ve WSL sanal makinesini kapatır
+wsl --terminate Ubuntu  # yalnızca bir dağıtımı kapatır
+wsl --update            # WSL'i günceller
+wsl --status            # varsayılan dağıtım ve sürüm bilgisi</pre>
+<p>Dağıtımın içindeki paketleri ayrıca güncellemeniz gerekir (Ubuntu ve Debian'da): <code>sudo apt update &amp;&amp; sudo apt upgrade</code>. Paket yönetimi için <a href="linux-rehber-07-paket-yonetimi-apt-dnf-pacman.html">paket yönetimi rehberine</a> bakabilirsiniz.</p>
+<h2 id="b7">Bellek ve işlemci sınırı</h2>
+<p>WSL 2 varsayılan olarak bilgisayardaki belleğin büyük bölümünü kullanabilir. Sınır koymak için <code>%UserProfile%\.wslconfig</code> dosyasını oluşturun (ör. <code>C:\Users\KullaniciAdi\.wslconfig</code>):</p>
+<pre>[wsl2]
+memory=4GB
+processors=2</pre>
+<p>Değişikliğin geçerli olması için <code>wsl --shutdown</code> çalıştırıp dağıtımı yeniden açın.</p>
+<h2 id="b8">Yedekleme, taşıma ve kaldırma</h2>
+<pre>wsl --export Ubuntu D:\Yedek\ubuntu.tar               # dağıtımı tek dosyaya yedekler
+wsl --import Ubuntu2 D:\WSL\Ubuntu2 D:\Yedek\ubuntu.tar # yedeği başka konuma yeni ad ile kurar
+wsl --unregister Ubuntu                               # dağıtımı ve İÇİNDEKİ TÜM DOSYALARI siler</pre>
+<p><code>--import</code> ile kurulan dağıtımlar varsayılan olarak <code>root</code> kullanıcısıyla açılır. Normal kullanıcınızla açılması için dağıtımın içinde <code>/etc/wsl.conf</code> dosyasına şunu ekleyin:</p>
+<pre>[user]
+default=kullaniciadi</pre>
+<h2 id="b9">Sık karşılaşılan hatalar</h2>
+<ul>
+<li><b>0x80370102 veya "sanallaştırma etkin değil":</b> BIOS/UEFI'de Intel VT-x ya da AMD SVM seçeneğini açın.</li>
+<li><b>"Sanal Makine Platformu" bileşeni eksik:</b> Yönetici PowerShell'de <code>wsl --install --no-distribution</code> çalıştırıp bilgisayarı yeniden başlatın.</li>
+<li><b>İnternet çalışmıyor:</b> VPN veya kurumsal güvenlik yazılımları WSL ağını etkileyebilir. Önce <code>wsl --shutdown</code> ile yeniden başlatmayı, ardından VPN'i kapatmayı deneyin.</li>
+<li><b>Linux parolasını unuttum:</b> Windows'ta <code>wsl -u root</code> ile root olarak açıp <code>passwd kullaniciadi</code> komutuyla yeni parola belirleyin.</li>
+</ul>
+<blockquote>WSL bir güvenlik sınırı değildir: Linux tarafında çalışan programlar Windows dosyalarınıza erişebilir. Güvenilmeyen programları denemek için <a href="windows-24-windows-sandbox-ile-guvenli-test.html">Windows Sandbox</a> daha uygundur. Linux komutlarına yeniyseniz <a href="linux-rehber-02-terminal-ve-kabuk-temelleri.html">terminal ve kabuk temelleri</a> ile başlayabilir, CMD ve PowerShell karşılıkları için <a href="arac-24-komut-karsiliklari-rehberi.html">komut karşılıkları rehberine</a> bakabilirsiniz.</blockquote>
+</div>
+</article>
+</main>
+<!--kalip:alt-->
+<div id="ftr"></div>
+<!--/kalip:alt-->
+</body>
+</html>

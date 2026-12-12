@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<!--kalip:head-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Sabri Aydın">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0c0f">
+<link rel="icon" href="../assets/img/favicon.ico" sizes="32x32">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/sablon.css">
+<link rel="stylesheet" href="../assets/css/yazi.css">
+<script src="../assets/js/site.js"></script>
+<script src="index.js"></script>
+<script src="../assets/js/frame.js"></script>
+<script src="../assets/js/sablon.js"></script>
+<script src="../assets/js/app.js" defer></script>
+<!--/kalip:head-->
+<title>URL Kodlayıcı, Çözücü ve Adres Ayrıştırıcı</title>
+<meta name="description" content="Türkçe karakter ve boşluk içeren metinleri URL kodlamasına (yüzde kodlama) çevirin veya çözün; bir web adresini protokol, alan adı, yol ve sorgu parametrelerine ayırın, takip parametrelerini temizleyin.">
+<meta name="kategori" content="araclar">
+<meta name="tarih" content="2026-12-12 12:40">
+</head>
+<!--kalip:ust-->
+<body data-page="post" data-root="../">
+<a class="skip" href="#app">İçeriğe geç</a>
+<div id="hdr"></div>
+<!--/kalip:ust-->
+<main id="app">
+<article class="post">
+<div class="body">
+<p>Web adreslerinde yalnızca belirli karakterler doğrudan kullanılabilir. Boşluk, Türkçe harfler (ç, ğ, ı, ö, ş, ü) ve <code>&amp;</code>, <code>?</code>, <code>#</code> gibi özel anlamı olan karakterler, adrese eklenmeden önce <b>yüzde kodlaması</b> (percent-encoding) ile dönüştürülür: <code>ş</code> → <code>%C5%9F</code>, boşluk → <code>%20</code>. Bu araç metni kodlar ve çözer, ayrıca bir adresi parçalarına ayırır. Tüm işlemler tarayıcınızda yapılır.</p>
+<h2 id="b1">Kodlayıcı ve çözücü</h2>
+<div class="arac">
+  <label for="uk-giris">Metin veya kodlanmış adres<textarea id="uk-giris" rows="4" spellcheck="false" style="min-height:110px">arama?q=Türkçe karakter &amp; boşluk</textarea></label>
+  <label for="uk-kip">Kip
+    <select id="uk-kip">
+      <option value="bilesen">Parametre değeri (encodeURIComponent): / ? &amp; = # dahil hepsini kodlar</option>
+      <option value="tam">Tam adres (encodeURI): adresin yapısını bozmaz</option>
+      <option value="form">Form verisi: boşluk yerine + kullanır</option>
+    </select>
+  </label>
+  <div class="dugmeler"><button type="button" id="uk-kodla">Kodla</button><button type="button" id="uk-coz">Çöz</button><button type="button" class="ikinci" id="uk-takas">Sonucu girişe taşı</button><button type="button" class="ikinci" data-kopyala="uk-cikti">Sonucu kopyala</button></div>
+  <p id="uk-hata" class="not" role="status" style="margin:0"></p>
+  <label for="uk-cikti">Sonuç<textarea id="uk-cikti" rows="4" readonly spellcheck="false" style="min-height:110px"></textarea></label>
+</div>
+<h2 id="b2">Adres ayrıştırıcı</h2>
+<div class="arac">
+  <label for="ua-giris">Web adresi<input type="url" id="ua-giris" spellcheck="false" autocomplete="off" value="https://örnek.com.tr:8080/belgeler/yıllık%20rapor.pdf?sayfa=2&amp;dil=tr&amp;utm_source=bulten&amp;fbclid=abc123#ozet"></label>
+  <p id="ua-hata" class="not" role="status" style="margin:0"></p>
+  <table id="ua-tablo"><thead><tr><th>Parça</th><th>Değer</th></tr></thead><tbody></tbody></table>
+  <h3>Sorgu parametreleri</h3>
+  <table id="ua-param"><thead><tr><th>Ad</th><th>Değer (çözülmüş)</th></tr></thead><tbody></tbody></table>
+  <h3>Takip parametreleri temizlenmiş adres</h3>
+  <div class="kod"><code id="ua-temiz"></code><button type="button" class="ikinci" data-kopyala="ua-temiz">Kopyala</button></div>
+  <p class="not" id="ua-silinen" style="margin:0"></p>
+</div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const kodla=(s,k)=>k==='tam'?encodeURI(s):k==='form'?encodeURIComponent(s).replace(/%20/g,'+'):encodeURIComponent(s);
+const coz=(s,k)=>k==='tam'?decodeURI(s):decodeURIComponent(k==='form'?s.replace(/\+/g,' '):s);
+const calistir=yon=>{const k=$('uk-kip').value;$('uk-hata').textContent='';
+  try{$('uk-cikti').value=yon==='kodla'?kodla($('uk-giris').value,k):coz($('uk-giris').value,k)}
+  catch(e){$('uk-cikti').value='';$('uk-hata').textContent='Çözülemedi: metinde geçersiz bir yüzde dizisi var (ör. tek başına "%" veya "%E" gibi eksik bir kod). Kodlanmamış bir metni çözmeye çalışıyor olabilirsiniz.'}};
+$('uk-kodla').addEventListener('click',()=>calistir('kodla'));
+$('uk-coz').addEventListener('click',()=>calistir('coz'));
+$('uk-takas').addEventListener('click',()=>{if($('uk-cikti').value){$('uk-giris').value=$('uk-cikti').value;$('uk-cikti').value=''}});
+calistir('kodla');
+
+const TAKIP=/^(utm_[a-z]+|fbclid|gclid|gbraid|wbraid|dclid|msclkid|mc_eid|mc_cid|igshid|yclid|_hsenc|_hsmi)$/i;
+const satir=(tb,a,b)=>{const tr=document.createElement('tr');[a,b].forEach(x=>{const td=document.createElement('td');td.textContent=x;tr.appendChild(td)});tb.appendChild(tr)};
+const guvenliCoz=s=>{try{return decodeURIComponent(s)}catch(e){return s}};
+const ayristir=()=>{
+  const tb=$('ua-tablo').tBodies[0],tp=$('ua-param').tBodies[0];tb.textContent='';tp.textContent='';$('ua-temiz').textContent='';$('ua-silinen').textContent='';$('ua-hata').textContent='';
+  const g=$('ua-giris').value.trim();if(!g)return;
+  let u;try{u=new URL(g)}catch(e){$('ua-hata').textContent='Geçerli bir adres değil. Adresin başında https:// gibi bir protokol bulunmalı.';return}
+  const varsay={'http:':'80','https:':'443','ftp:':'21'}[u.protocol];
+  satir(tb,'Protokol',u.protocol.replace(/:$/,''));
+  if(u.username)satir(tb,'Kullanıcı adı',guvenliCoz(u.username));
+  if(u.password)satir(tb,'Parola','(adreste parola var; paylaşmayın)');
+  let ad=u.hostname;
+  if(ad.includes('xn--')){let gorunen=g.replace(/^[a-z][a-z0-9+.-]*:\/\/(?:[^@/?#]*@)?/i,'').split(/[/:?#]/)[0];satir(tb,'Alan adı',gorunen.toLowerCase());satir(tb,'Alan adı (punycode)',ad)}else satir(tb,'Alan adı',ad);
+  satir(tb,'Port',u.port||(varsay?varsay+' (varsayılan)':'(yok)'));
+  satir(tb,'Yol',guvenliCoz(u.pathname));
+  if(u.search)satir(tb,'Sorgu',u.search);
+  if(u.hash)satir(tb,'Parça (#)',guvenliCoz(u.hash.slice(1)));
+  satir(tb,'Köken (origin)',u.origin);
+  let n=0;u.searchParams.forEach((v,k)=>{satir(tp,k,v);n++});
+  if(!n)satir(tp,'(parametre yok)','');
+  const sil=[];[...u.searchParams.keys()].forEach(k=>{if(TAKIP.test(k)){sil.push(k)}});
+  sil.forEach(k=>u.searchParams.delete(k));
+  $('ua-temiz').textContent=u.href;
+  $('ua-silinen').textContent=sil.length?'Kaldırılan: '+[...new Set(sil)].join(', '):'Bilinen bir takip parametresi bulunmadı.';
+};
+$('ua-giris').addEventListener('input',ayristir);ayristir();
+})();
+</script>
+<h2 id="b3">Hangi kip ne zaman?</h2>
+<table>
+<thead><tr><th>Kip</th><th>Kodlamadığı karakterler</th><th>Kullanım</th></tr></thead>
+<tbody>
+<tr><td>Parametre değeri</td><td><code>A-Z a-z 0-9 - _ . ! ~ * ' ( )</code></td><td>Adrese eklenecek tek bir değer, örneğin arama kelimesi: <code>?q=</code> sonrası</td></tr>
+<tr><td>Tam adres</td><td>Yukarıdakiler ve <code>; , / ? : @ &amp; = + $ #</code></td><td>Boşluk veya Türkçe karakter içeren hazır bir adresi düzeltmek</td></tr>
+<tr><td>Form verisi</td><td>Parametre değeri ile aynı, boşluk <code>+</code> olur</td><td>HTML formlarının gönderdiği <code>application/x-www-form-urlencoded</code> biçimi</td></tr>
+</tbody>
+</table>
+<p>Sık yapılan hata, bir parametre değerini "tam adres" kipiyle kodlamaktır. Değerin içinde <code>&amp;</code> varsa kodlanmaz ve adres <code>?q=a&amp;b</code> gibi iki ayrı parametreye bölünür. Tek bir değeri kodlarken her zaman "parametre değeri" kipini kullanın.</p>
+<h2 id="b4">Türkçe alan adları ve punycode</h2>
+<p>Alan adlarında Türkçe karakter kullanılabilir (ör. <code>örnek.com.tr</code>), ancak DNS bunları doğrudan desteklemez. Tarayıcı bu adları <b>punycode</b> adı verilen ve <code>xn--</code> ile başlayan bir biçime çevirir. Ayrıştırıcı bir adresin punycode karşılığını da gösterir. Bu bilgi kimlik avı (phishing) adreslerini fark etmek için de yararlıdır: başka bir alfabeden benzer görünen harflerle yazılmış sahte bir alan adı, punycode biçiminde tamamen farklı görünür.</p>
+<h2 id="b5">Takip parametreleri</h2>
+<p>Paylaşılan bağlantılara sıklıkla <code>utm_source</code>, <code>utm_campaign</code>, <code>fbclid</code>, <code>gclid</code> gibi, tıklamanın nereden geldiğini ölçmeye yarayan parametreler eklenir. Bunlar sayfanın içeriğini değiştirmez; bağlantıyı paylaşmadan önce temizlemek adresi kısaltır ve kaynağınızı gizler. Araç yalnızca yaygın, bilinen takip parametrelerini siler. Silme sonrası sayfa beklendiği gibi açılmazsa özgün adresi kullanın. Sayfalardaki izleyicileri engellemek için <a href="eklenti-20-ublock-origin.html">uBlock Origin</a> ve <a href="eklenti-04-privacy-badger.html">Privacy Badger</a> eklentilerine bakabilirsiniz.</p>
+<h2 id="b6">Komut satırında</h2>
+<pre># PowerShell
+[uri]::EscapeDataString('Türkçe karakter')      # T%C3%BCrk%C3%A7e%20karakter
+[uri]::UnescapeDataString('T%C3%BCrk%C3%A7e')   # Türkçe
+
+# Linux (python3 ile)
+python3 -c "import urllib.parse,sys; print(urllib.parse.quote(sys.argv[1]))" 'Türkçe karakter'
+python3 -c "import urllib.parse,sys; print(urllib.parse.unquote(sys.argv[1]))" 'T%C3%BCrk%C3%A7e'</pre>
+<blockquote>URL kodlaması bir <b>şifreleme değildir</b>; kodlanmış metin herkes tarafından kolayca çözülebilir. Adreste parola, kimlik numarası gibi bilgileri göndermeyin: adresler tarayıcı geçmişinde, sunucu günlüklerinde ve paylaşılan ekran görüntülerinde açıkça görünür. İkili veriyi metne çevirmek için <a href="arac-16-base64-kodlayici-cozucu.html">Base64 kodlayıcı</a>, JSON verisini düzenlemek için <a href="arac-10-json-bicimlendirici-dogrulayici.html">JSON biçimlendirici</a> aracını kullanabilirsiniz.</blockquote>
+<script src="../assets/js/arac.js"></script>
+</div>
+</article>
+</main>
+<!--kalip:alt-->
+<div id="ftr"></div>
+<!--/kalip:alt-->
+</body>
+</html>

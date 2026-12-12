@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<!--kalip:head-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Sabri Aydın">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0c0f">
+<link rel="icon" href="../assets/img/favicon.ico" sizes="32x32">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/sablon.css">
+<link rel="stylesheet" href="../assets/css/yazi.css">
+<script src="../assets/js/site.js"></script>
+<script src="index.js"></script>
+<script src="../assets/js/frame.js"></script>
+<script src="../assets/js/sablon.js"></script>
+<script src="../assets/js/app.js" defer></script>
+<!--/kalip:head-->
+<title>Sayı Tabanı Dönüştürücü: İkili, Sekizli, Onluk, Onaltılık</title>
+<meta name="description" content="Sayıları ikili (binary), sekizli (octal), onluk (decimal), onaltılık (hex) ve 2-36 arası her tabana dönüştürün; 8-128 bit ikiye tümleyen gösterimi, işaretli ve işaretsiz değer, sınırsız büyüklükte sayı desteği.">
+<meta name="kategori" content="araclar">
+<meta name="tarih" content="2026-12-12 12:00">
+</head>
+<!--kalip:ust-->
+<body data-page="post" data-root="../">
+<a class="skip" href="#app">İçeriğe geç</a>
+<div id="hdr"></div>
+<!--/kalip:ust-->
+<main id="app">
+<article class="post">
+<div class="body">
+<p>Bilgisayarlar sayıları ikili (2 tabanında) saklar; programcılar bu değerleri daha kısa yazmak için onaltılık (16 tabanı), Linux dosya izinleri ise sekizli (8 tabanı) gösterimi kullanır. Bu araç bir sayıyı yazdığınız anda tüm tabanlara çevirir. Hesaplama tarayıcınızda <code>BigInt</code> ile yapılır; bu yüzden çok büyük sayılarda da hassasiyet kaybı olmaz.</p>
+<h2 id="b1">Dönüştürücü</h2>
+<div class="arac">
+  <div class="satir">
+    <label for="st-giris">Sayı<input type="text" id="st-giris" value="255" spellcheck="false" autocomplete="off" inputmode="text" placeholder="ör. 255, FF, 0b1010, -42"></label>
+    <label for="st-taban">Girilen sayının tabanı
+      <select id="st-taban"><option value="2">2 (ikili)</option><option value="8">8 (sekizli)</option><option value="10" selected>10 (onluk)</option><option value="16">16 (onaltılık)</option></select>
+    </label>
+    <label for="st-genislik">Bit genişliği
+      <select id="st-genislik"><option value="0">Otomatik</option><option value="8">8 bit</option><option value="16">16 bit</option><option value="32">32 bit</option><option value="64">64 bit</option><option value="128">128 bit</option></select>
+    </label>
+  </div>
+  <label class="onay"><input type="checkbox" id="st-grup" checked> Basamakları gruplandır (ikili ve onaltılıkta 4'lü, onlukta 3'lü)</label>
+  <p id="st-hata" class="not" role="status" style="margin:0"></p>
+  <div class="kod"><b>İkili</b><code id="st-2"></code><button type="button" class="ikinci" data-kopyala="st-2">Kopyala</button></div>
+  <div class="kod"><b>Sekizli</b><code id="st-8"></code><button type="button" class="ikinci" data-kopyala="st-8">Kopyala</button></div>
+  <div class="kod"><b>Onluk</b><code id="st-10"></code><button type="button" class="ikinci" data-kopyala="st-10">Kopyala</button></div>
+  <div class="kod"><b>Onaltılık</b><code id="st-16"></code><button type="button" class="ikinci" data-kopyala="st-16">Kopyala</button></div>
+  <div class="kod"><label for="st-ozel" style="display:flex;align-items:center;gap:8px">Taban<input type="number" id="st-ozel" value="36" min="2" max="36" style="width:5.5em"></label><code id="st-n"></code><button type="button" class="ikinci" data-kopyala="st-n">Kopyala</button></div>
+  <h3>Bit görünümü</h3>
+  <p id="st-bit" style="margin:0"></p>
+</div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const R='0123456789abcdefghijklmnopqrstuvwxyz';
+const ON={'0x':16,'0b':2,'0o':8};
+const grup=(s,n,ayr)=>{let o='';for(let i=s.length;i>0;i-=n)o=s.slice(Math.max(0,i-n),i)+(o?ayr+o:'');return o};
+const yaz=(v,b)=>{const neg=v<0n;let s=(neg?-v:v).toString(b);if(b===16)s=s.toUpperCase();
+  if($('st-grup').checked){if(b===2||b===16)s=grup(s,4,' ');else if(b===10)s=grup(s,3,'.')}return (neg?'-':'')+s};
+const coz=(ham,b,onekOku)=>{let s=ham.trim().toLowerCase().replace(/[\s_'.]/g,'');let neg=false;
+  if(s[0]==='-'){neg=true;s=s.slice(1)}else if(s[0]==='+')s=s.slice(1);
+  const on=s.slice(0,2);if(ON[on]&&(ON[on]===b||onekOku&&!(b===16&&on==='0b'))){b=ON[on];s=s.slice(2);$('st-taban').value=String(b)}
+  if(!s)throw new Error('Sayı girin.');
+  let v=0n;const B=BigInt(b);
+  for(const c of s){const d=R.indexOf(c);if(d<0||d>=b)throw new Error('"'+c+'" karakteri '+b+' tabanında geçerli bir rakam değil.');v=v*B+BigInt(d)}
+  return neg?-v:v};
+const temizle=()=>{['st-2','st-8','st-10','st-16','st-n'].forEach(i=>$(i).textContent='');$('st-bit').textContent=''};
+const hesapla=ev=>{
+  const g=$('st-giris').value;$('st-hata').textContent='';
+  if(!g.trim()){temizle();return}
+  // 0x, 0b, 0o önekleri yalnızca sayı yazılırken tabanı değiştirir; taban elle seçildiyse seçim geçerlidir
+  let v;try{v=coz(g,parseInt($('st-taban').value),!ev||ev.target.id==='st-giris')}catch(e){temizle();$('st-hata').textContent=e.message;return}
+  $('st-2').textContent=yaz(v,2);$('st-8').textContent=yaz(v,8);$('st-10').textContent=yaz(v,10);$('st-16').textContent=yaz(v,16);
+  let n=parseInt($('st-ozel').value);if(!(n>=2&&n<=36))n=36;$('st-n').textContent=yaz(v,n);
+  // bit görünümü
+  let W=parseInt($('st-genislik').value);const sig=x=>1n<<BigInt(x);
+  if(!W){W=[8,16,32,64,128].find(w=>v<0n?v>=-sig(w-1):v<sig(w))||0}
+  const p=$('st-bit');
+  if(!W){p.textContent='Sayı 128 bite sığmayacak kadar büyük.';return}
+  if(v<0n?v<-sig(W-1):v>=sig(W)){p.innerHTML='Sayı <b>'+W+' bite sığmıyor</b>. '+W+' bit ile işaretsiz en fazla '+(sig(W)-1n).toString()+', işaretli '+(-sig(W-1)).toString()+' ile '+(sig(W-1)-1n).toString()+' arası yazılabilir.';return}
+  const u=v<0n?sig(W)+v:v,s=u>=sig(W-1)?u-sig(W):u;
+  const bin=grup(u.toString(2).padStart(W,'0'),4,' '),hex=grup(u.toString(16).toUpperCase().padStart(W/4,'0'),2,' ');
+  let kar='';if(v>=32n&&v<=0x10FFFFn&&v!==127n&&!(v>=0xD800n&&v<=0xDFFFn)&&!(v>=0x7Fn&&v<=0x9Fn)){const c=String.fromCodePoint(Number(v));kar='<br>Unicode karakteri: <b>'+c.replace(/[&<>]/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[x]))+'</b> (U+'+v.toString(16).toUpperCase().padStart(4,'0')+')'}
+  p.innerHTML=W+' bit: <code>'+bin+'</code><br>Bayt olarak: <code>'+hex+'</code><br>İşaretsiz değer: <b>'+u.toString()+'</b> · İşaretli (ikiye tümleyen) değer: <b>'+s.toString()+'</b>'+kar};
+['st-giris','st-taban','st-genislik','st-grup','st-ozel'].forEach(i=>$(i).addEventListener('input',hesapla));
+hesapla();
+})();
+</script>
+<h2 id="b2">0'dan 15'e karşılık tablosu</h2>
+<table>
+<thead><tr><th>Onluk</th><th>İkili</th><th>Sekizli</th><th>Onaltılık</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0000</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>0001</td><td>1</td><td>1</td></tr>
+<tr><td>2</td><td>0010</td><td>2</td><td>2</td></tr>
+<tr><td>3</td><td>0011</td><td>3</td><td>3</td></tr>
+<tr><td>4</td><td>0100</td><td>4</td><td>4</td></tr>
+<tr><td>5</td><td>0101</td><td>5</td><td>5</td></tr>
+<tr><td>6</td><td>0110</td><td>6</td><td>6</td></tr>
+<tr><td>7</td><td>0111</td><td>7</td><td>7</td></tr>
+<tr><td>8</td><td>1000</td><td>10</td><td>8</td></tr>
+<tr><td>9</td><td>1001</td><td>11</td><td>9</td></tr>
+<tr><td>10</td><td>1010</td><td>12</td><td>A</td></tr>
+<tr><td>11</td><td>1011</td><td>13</td><td>B</td></tr>
+<tr><td>12</td><td>1100</td><td>14</td><td>C</td></tr>
+<tr><td>13</td><td>1101</td><td>15</td><td>D</td></tr>
+<tr><td>14</td><td>1110</td><td>16</td><td>E</td></tr>
+<tr><td>15</td><td>1111</td><td>17</td><td>F</td></tr>
+</tbody>
+</table>
+<p>Her onaltılık basamak tam olarak 4 ikili basamağa, her sekizli basamak 3 ikili basamağa karşılık gelir. Bu yüzden ikiliden onaltılığa çevirmek için sayıyı sağdan 4'lü gruplara ayırıp her grubu tablodan okumak yeterlidir: <code>1111 1010</code> = <code>FA</code>.</p>
+<h2 id="b3">Elle dönüştürme</h2>
+<p><b>Onluktan başka tabana:</b> Sayıyı sürekli hedef tabana bölün ve kalanları aşağıdan yukarı okuyun. 13'ü ikiliye çevirelim:</p>
+<pre>13 ÷ 2 = 6  kalan 1
+ 6 ÷ 2 = 3  kalan 0
+ 3 ÷ 2 = 1  kalan 1
+ 1 ÷ 2 = 0  kalan 1   →  aşağıdan yukarı: 1101</pre>
+<p><b>Başka tabandan onluğa:</b> Her basamağı, tabanın basamak konumu kadar kuvvetiyle çarpıp toplayın: <code>2F</code> (16'lık) = 2 × 16 + 15 × 1 = <b>47</b>.</p>
+<h2 id="b4">İkiye tümleyen (negatif sayılar)</h2>
+<p>Bilgisayarlar negatif tamsayıları çoğunlukla <b>ikiye tümleyen</b> yöntemiyle saklar: sayının tüm bitleri ters çevrilir ve 1 eklenir. Örneğin 8 bitte 5 = <code>0000 0101</code>, −5 = <code>1111 1011</code> (onaltılık <code>FB</code>). Aynı bit dizisi işaretsiz okunursa 251, işaretli okunursa −5 anlamına gelir. Araçtaki "Bit görünümü" bölümü bu iki yorumu birlikte gösterir; bir hata kodunu veya bellek değerini çözümlerken işe yarar. Örneğin Windows hata kodu <code>0x80070005</code> 32 bit işaretli okunduğunda <code>-2147024891</code> olur ve bazı programlar hatayı bu biçimde gösterir.</p>
+<h2 id="b5">Komut satırında dönüştürme</h2>
+<pre># PowerShell
+[Convert]::ToString(255, 2)      # 11111111
+[Convert]::ToInt64('ff', 16)     # 255
+'{0:X}' -f 255                   # FF
+0xFF; 0b1010                     # 255 ve 10 (PowerShell 7+ için 0b)
+
+:: Batch (CMD)
+set /a x=0xFF                    &amp; rem 255
+set /a y=010                     &amp; rem DİKKAT: başında 0 olan sayı sekizli sayılır, sonuç 8
+
+# Linux (bash)
+echo $((16#ff))                  # 255
+echo $((2#1010))                 # 10
+printf '%x\n' 255                # ff
+echo "obase=2; 255" | bc         # 11111111</pre>
+<p>Batch'te <code>set /a</code> ile yapılan hesaplamalar ve başında sıfır olan sayıların tuzağı için <a href="egitim-14-aritmetik-rastgele.html">aritmetik işlemler</a> yazısına, Linux dosya izinlerindeki sekizli sayılar için <a href="arac-19-chmod-izin-hesaplayici.html">chmod izin hesaplayıcı</a> aracına bakabilirsiniz.</p>
+<blockquote>Bu araç yalnızca <b>tamsayıları</b> dönüştürür. Ondalıklı sayılar (ör. 0.1) ikili sistemde çoğu zaman tam olarak gösterilemez ve kayan nokta (IEEE 754) biçiminde saklanır; bu ayrı bir konudur. Metni Base64'e çevirmek için <a href="arac-16-base64-kodlayici-cozucu.html">Base64 kodlayıcı</a> aracını kullanın.</blockquote>
+<script src="../assets/js/arac.js"></script>
+</div>
+</article>
+</main>
+<!--kalip:alt-->
+<div id="ftr"></div>
+<!--/kalip:alt-->
+</body>
+</html>

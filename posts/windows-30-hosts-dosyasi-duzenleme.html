@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<!--kalip:head-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Sabri Aydın">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0c0f">
+<link rel="icon" href="../assets/img/favicon.ico" sizes="32x32">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/sablon.css">
+<link rel="stylesheet" href="../assets/css/yazi.css">
+<script src="../assets/js/site.js"></script>
+<script src="index.js"></script>
+<script src="../assets/js/frame.js"></script>
+<script src="../assets/js/sablon.js"></script>
+<script src="../assets/js/app.js" defer></script>
+<!--/kalip:head-->
+<title>Windows'ta hosts dosyasını düzenleme: site engelleme ve yerel alan adı</title>
+<meta name="description" content="Windows hosts dosyasının konumu, yönetici olarak düzenleme, bir siteyi engelleme, yerel geliştirme için alan adı yönlendirme, değişikliği doğrulama ve dosyayı varsayılan haline döndürme.">
+<meta name="kategori" content="windows">
+<meta name="tarih" content="2026-12-12 10:40">
+</head>
+<!--kalip:ust-->
+<body data-page="post" data-root="../">
+<a class="skip" href="#app">İçeriğe geç</a>
+<div id="hdr"></div>
+<!--/kalip:ust-->
+<main id="app">
+<article class="post">
+<div class="body">
+<p><b>hosts</b> dosyası, alan adlarını IP adreslerine elle eşlemenizi sağlayan düz bir metin dosyasıdır. Windows bir alan adını çözerken önce bu dosyaya bakar; burada bir kayıt varsa DNS sunucusuna sormadan o adresi kullanır. Bu sayede bir siteyi bilgisayar genelinde engelleyebilir veya geliştirme yaparken bir alan adını kendi bilgisayarınıza yönlendirebilirsiniz.</p>
+<h2 id="b1">Dosyanın konumu</h2>
+<pre>C:\Windows\System32\drivers\etc\hosts</pre>
+<p>Dosyanın <b>uzantısı yoktur</b>; adı yalnızca <code>hosts</code>'tur. Dosya Gezgini'nde uzantılar gizliyse ve yanlışlıkla <code>hosts.txt</code> olarak kaydederseniz Windows bu dosyayı okumaz. Uzantıları görünür yapmak için <a href="windows-25-dosya-uzantilarini-ve-gizli-dosyalari-gosterme.html">dosya uzantılarını gösterme</a> yazısına bakın.</p>
+<h2 id="b2">Yönetici olarak açma</h2>
+<p>Dosya sistem klasöründe olduğu için normal yetkiyle kaydedilemez.</p>
+<ol>
+<li>Başlat menüsünde <b>Not Defteri</b>'ni aratın, sağ tıklayıp <b>Yönetici olarak çalıştır</b>'ı seçin.</li>
+<li><b>Dosya &gt; Aç</b> penceresinin adres kutusuna <code>C:\Windows\System32\drivers\etc\hosts</code> yazıp Enter'a basın. (Dosya listede görünmüyorsa sağ alttaki türü <b>Tüm dosyalar</b> yapın.)</li>
+<li>Düzenlemeyi yapıp <b>Ctrl + S</b> ile kaydedin.</li>
+</ol>
+<p>Komut satırından açmak için yönetici Komut İstemi'nde: <code>notepad %WINDIR%\System32\drivers\etc\hosts</code></p>
+<p>Değişiklik yapmadan önce bir yedek almak iyi bir alışkanlıktır:</p>
+<pre>copy %WINDIR%\System32\drivers\etc\hosts %USERPROFILE%\Desktop\hosts.yedek</pre>
+<h2 id="b3">Satır biçimi</h2>
+<p>Her satıra önce IP adresi, ardından en az bir boşluk veya sekme ve alan adı yazılır. <code>#</code> ile başlayan satırlar açıklamadır ve dikkate alınmaz.</p>
+<pre># IP adresi     alan adı
+127.0.0.1       projem.test
+192.168.1.20    nas.ev
+0.0.0.0         reklam.ornek.com</pre>
+<ul>
+<li>Joker karakter desteklenmez: <code>*.ornek.com</code> yazılamaz; her alt alan adı ayrı satıra yazılır.</li>
+<li><code>ornek.com</code> ile <code>www.ornek.com</code> farklı adlardır; ikisini de engellemek için iki satır gerekir.</li>
+<li>Port yazılamaz; hosts yalnızca adı adrese eşler.</li>
+</ul>
+<h2 id="b4">Bir siteyi engelleme</h2>
+<p>Siteyi var olmayan bir adrese yönlendirmek, bilgisayardaki tüm tarayıcı ve programlarda o alan adına erişimi keser:</p>
+<pre>0.0.0.0 ornek-site.com
+0.0.0.0 www.ornek-site.com</pre>
+<p><code>0.0.0.0</code>, bağlantının hemen başarısız olmasını sağladığı için engelleme amacıyla genellikle <code>127.0.0.1</code>'den daha hızlı sonuç verir. Bu yöntem siteyi yalnızca bu bilgisayarda ve yalnızca adıyla engeller; aynı siteye IP adresiyle veya bir VPN ve proxy üzerinden erişilebilir.</p>
+<h2 id="b5">Yerel geliştirme için alan adı</h2>
+<p>Kendi bilgisayarınızda çalışan bir web sunucusuna gerçek bir alan adı gibi erişmek için:</p>
+<pre>127.0.0.1 projem.test
+::1       projem.test</pre>
+<p>Yerel kullanım için <code>.test</code> veya <code>.localhost</code> gibi gerçek internette kullanılmayan ayrılmış uzantıları tercih edin. Gerçek bir alan adını (ör. bir bankanın adresini) yönlendirmek, o siteye erişemeyip kafa karışıklığı yaşamanıza yol açar.</p>
+<h2 id="b6">Değişikliği doğrulama</h2>
+<pre>ipconfig /flushdns         &amp; rem DNS önbelleğini temizler
+ping projem.test           &amp; rem hangi IP'ye gidildiğini gösterir</pre>
+<p><code>nslookup</code> komutu hosts dosyasını <b>okumaz</b>, doğrudan DNS sunucusuna sorar; bu yüzden doğrulama için <code>ping</code> veya PowerShell'de <code>Resolve-DnsName projem.test</code> kullanın. Tarayıcılar kendi önbelleklerini tuttuğu için değişikliğin tarayıcıda görünmesi için tarayıcıyı kapatıp açmanız gerekebilir.</p>
+<h2 id="b7">Varsayılan haline döndürme</h2>
+<p>Windows'un varsayılan hosts dosyasında etkin bir kayıt yoktur; yalnızca <code>#</code> ile başlayan açıklama satırları bulunur. Eklediğiniz satırları silmeniz ya da başına <code>#</code> koymanız yeterlidir. Dosya bozulduysa yedeğinizi geri kopyalayabilir veya içeriği tamamen boşaltıp kaydedebilirsiniz; boş bir hosts dosyası da sorunsuz çalışır.</p>
+<blockquote><b>Güvenlik notu:</b> Kötü amaçlı yazılımlar hosts dosyasını değiştirerek sizi sahte sitelere veya güvenlik güncellemelerinin engellenmesine yönlendirebilir. Windows Defender bazı şüpheli hosts kayıtlarını tehdit olarak bildirebilir. Kendi eklemediğiniz kayıtlar görürseniz <a href="windows-12-windows-defender-ile-virus-taramasi.html">virüs taraması</a> yapın. Dosyayı otomatik denetlemek için <a href="program-13-hosts-dns-denetimi.html">hosts, DNS ve proxy bütünlük denetimi</a> betiğini, DNS sunucusunu değiştirmek için <a href="windows-28-dns-sunucusu-degistirme-ve-sifreli-dns.html">DNS sunucusu değiştirme</a> yazısını kullanabilirsiniz.</blockquote>
+</div>
+</article>
+</main>
+<!--kalip:alt-->
+<div id="ftr"></div>
+<!--/kalip:alt-->
+</body>
+</html>
