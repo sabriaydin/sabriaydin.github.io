@@ -97,8 +97,28 @@ else if((x=/^\*(\d+)/.exec(rest)))n=Math.min(+x[1],50);
 else return null;
 rest=rest.slice(x[0].length)}
 if(!tag&&!mods)return null;
-if(tag&&!TAGS[tag.toLowerCase()])return null;
-return{tag:(tag||'div').toLowerCase(),mods:mods,attr:attr,text:text,n:n}}
+if(tag){tag=tag.toLowerCase();tag=ALIAS[tag]||tag;if(!TAGS[tag])return null}
+return{tag:tag,mods:mods,attr:attr,text:text,n:n,children:[]}}
+/* Kısaltmayı ağaca çevirir: > (içine), + (yanına), ^ (bir üst seviyeye), ( ) gruplama, *N tekrar */
+function emmetTree(s){
+var i=0;
+function seq(){
+var top=[],ctx=[top],last=null;
+while(i<s.length&&s.charAt(i)!==')'){
+var ch=s.charAt(i),node;
+if(ch==='>'){if(!last||last.group)return null;ctx.push(last.children);last=null;i++;continue}
+if(ch==='+'){i++;continue}
+if(ch==='^'){if(ctx.length>1)ctx.pop();i++;continue}
+if(ch==='('){i++;var kids=seq();if(kids===null||s.charAt(i)!==')')return null;i++;node={group:kids,n:1};
+var mm=/^\*(\d+)/.exec(s.slice(i));if(mm){node.n=Math.min(+mm[1],50);i+=mm[0].length}}
+else{var j=i,dp=0;
+while(j<s.length){var c=s.charAt(j);if(c==='{'||c==='[')dp++;else if(c==='}'||c===']')dp--;else if(dp<=0&&'>+^()'.indexOf(c)>-1)break;j++}
+node=emmetParse(s.slice(i,j));if(!node)return null;i=j}
+ctx[ctx.length-1].push(node);last=node}
+return top}
+var t=seq();return t&&i===s.length&&t.length?t:null}
+/* Etiketi yazılmamış öğe (.kutu) bulunduğu yere göre tamamlanır: ul>.x → li, tr>.x → td, p>.x → span */
+function implicitTag(parent){return/^(ul|ol|menu)$/.test(parent)?'li':/^(table|tbody|thead|tfoot)$/.test(parent)?'tr':parent==='tr'?'td':/^(select|optgroup|datalist)$/.test(parent)?'option':/^(p|span|a|em|strong|b|i|label|button|h[1-6])$/.test(parent)?'span':'div'}
 function emmetAttrs(e,r){
 var cls=[],id='',out=[];
 e.mods.replace(/([.#])([\w$-]+)/g,function(_,k,v){v=v.replace(/\$/g,r);if(k==='.')cls.push(v);else id=v});
@@ -110,18 +130,18 @@ var d={a:['href'],img:['src','alt'],input:['type'],link:['rel','href'],script:['
 return out.length?' '+out.join(' '):''}
 function emmet(ab){
 if(ab==='!')return'<!DOCTYPE html>\n<html lang="tr">\n<head>\n'+IND+'<meta charset="utf-8">\n'+IND+'<meta name="viewport" content="width=device-width,initial-scale=1">\n'+IND+'<title>Belge</title>\n</head>\n<body>\n'+IND+'\u0001\n</body>\n</html>';
-var lv=ab.split('>').map(function(l){return l.split('+').map(emmetParse)}),bad=false;
-lv.forEach(function(l){l.forEach(function(e){if(!e)bad=true})});
-if(bad)return null;
-function gen(k,ind){var out=[];
-lv[k].forEach(function(e,idx){for(var r=1;r<=e.n;r++){
-var kids=(idx===lv[k].length-1&&k+1<lv.length)?gen(k+1,ind+IND):null;
-var open='<'+e.tag+emmetAttrs(e,r)+'>',tx=e.text===null?null:e.text.replace(/\$/g,r);
-if(VOID[e.tag])out.push(ind+open);
-else if(kids&&kids.length){out.push(ind+open);Array.prototype.push.apply(out,kids);out.push(ind+'</'+e.tag+'>')}
-else out.push(ind+open+(tx===null?'\u0001':tx)+'</'+e.tag+'>');
+var tree=emmetTree(ab);if(!tree)return null;
+function gen(nodes,ind,parent,rr){var out=[];
+nodes.forEach(function(e){for(var r=1;r<=e.n;r++){var num=e.n>1?r:(rr||1);
+if(e.group){Array.prototype.push.apply(out,gen(e.group,ind,parent,num));continue}
+var x={tag:e.tag||implicitTag(parent),mods:e.mods,attr:e.attr};
+var kids=e.children.length?gen(e.children,ind+IND,x.tag,num):null;
+var open='<'+x.tag+emmetAttrs(x,num)+'>',tx=e.text===null?null:e.text.replace(/\$/g,num);
+if(VOID[x.tag])out.push(ind+open);
+else if(kids&&kids.length){out.push(ind+open);if(tx!==null)out.push(ind+IND+tx);Array.prototype.push.apply(out,kids);out.push(ind+'</'+x.tag+'>')}
+else out.push(ind+open+(tx===null?'\u0001':tx)+'</'+x.tag+'>');
 }});return out}
-return gen(0,'').join('\n')}
+return gen(tree,'','',0).join('\n')}
 /* ---------- Girintileme ---------- */
 function reindentHTML(src){
 var lines=src.split('\n'),d=0,out=[],raw=null;
@@ -271,14 +291,16 @@ var cp=txt.indexOf('\u0001');txt=txt.replace(/\u0001/g,'');
 E.replaceRange(i,a,txt);if(cp>-1)ta.setSelectionRange(i+cp,i+cp);return true}
 var PAIR={'(':')','[':']','{':'}'},QUOTE={'"':1,"'":1,'`':1};
 ta.addEventListener('keydown',function(e){
-var k=e.key,mod=e.ctrlKey||e.metaKey,v=ta.value,a=ta.selectionStart,b=ta.selectionEnd;
+/* AltGr (Türkçe klavyede { } [ ] @ gibi karakterler) tarayıcıda Ctrl+Alt olarak gelir; kısayol değil, normal yazı sayılır */
+var ag=!!(e.getModifierState&&e.getModifierState('AltGraph'))||(e.ctrlKey&&e.altKey&&e.key.length===1);
+var k=e.key,mod=(e.ctrlKey||e.metaKey)&&!ag,v=ta.value,a=ta.selectionStart,b=ta.selectionEnd;
 if(mod&&k==='Enter'){e.preventDefault();E.onRun&&E.onRun();return}
 if(mod&&(k==='s'||k==='S')){e.preventDefault();E.onSave&&E.onSave();return}
 if(mod&&(k==='f'||k==='F')){e.preventDefault();E.onFind&&E.onFind();return}
 if(mod&&k==='/'){e.preventDefault();toggleComment();return}
 if(mod&&(k==='d'||k==='D')){e.preventDefault();dupLines();return}
-if(e.altKey&&(k==='ArrowUp'||k==='ArrowDown')){e.preventDefault();moveLines(k==='ArrowUp'?-1:1);return}
-if(mod||e.altKey)return;
+if(e.altKey&&!ag&&(k==='ArrowUp'||k==='ArrowDown')){e.preventDefault();moveLines(k==='ArrowUp'?-1:1);return}
+if(mod||(e.altKey&&!ag))return;
 if(k==='Tab'){e.preventDefault();
 if(e.shiftKey){indentLines(true);return}
 if(a!==b&&v.slice(a,b).indexOf('\n')>-1){indentLines(false);return}
@@ -432,8 +454,11 @@ spl.addEventListener('pointerup',endDrag);spl.addEventListener('pointercancel',e
 spl.addEventListener('dblclick',function(){root.style.removeProperty('--sp')});
 spl.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'||e.key==='ArrowUp'||e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();var cs2=parseFloat(getComputedStyle(root).getPropertyValue('--sp'))||50,d=(e.key==='ArrowLeft'||e.key==='ArrowUp')?-5:5;root.style.setProperty('--sp',Math.max(15,Math.min(85,cs2+d))+'%')}});
 document.addEventListener('keydown',function(e){
-if(e.key==='Escape'&&!hp.hidden){hp.hidden=true}
-if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&root.contains(document.activeElement)){e.preventDefault();run()}});
+if(e.key==='Escape'&&!hp.hidden){hp.hidden=true;eds[cur].ta.focus()}
+/* Kod alanı kısayolu zaten işlediyse (defaultPrevented) ikinci kez çalıştırılmaz */
+if(e.defaultPrevented||!(e.ctrlKey||e.metaKey)||e.altKey)return;
+if(e.key==='Enter'){e.preventDefault();run()}
+else if(e.key==='s'||e.key==='S'){e.preventDefault();download()}});
 window.addEventListener('resize',function(){for(var k in eds)eds[k].sync()});
 /* Başlat */
 root.style.setProperty('--fs',st.fs+'px');setTheme(st.theme);setLay(st.lay);setDev(st.dev);setTab(st.tab||'html');
