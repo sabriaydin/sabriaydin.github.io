@@ -58,9 +58,13 @@
 <tr><td><code>!</code></td><td>Boş HTML5 belge iskeleti</td></tr>
 <tr><td><code>ul&gt;li*3</code></td><td>Üç öğeli liste</td></tr>
 <tr><td><code>div.kutu&gt;h1{Başlık}+p</code></td><td><code>kutu</code> sınıflı div içinde başlık ve paragraf</td></tr>
-<tr><td><code>a[href=#].btn{Tıkla}</code></td><td>Bağlantı: <code>&lt;a href="#" class="btn"&gt;Tıkla&lt;/a&gt;</code></td></tr>
+<tr><td><code>a[href=#].btn{Tıkla}</code></td><td>Bağlantı: <code>&lt;a class="btn" href="#"&gt;Tıkla&lt;/a&gt;</code></td></tr>
 <tr><td><code>li.oge$*4</code></td><td><code>oge1</code>, <code>oge2</code>, <code>oge3</code>, <code>oge4</code> sınıflı dört öğe</td></tr>
 <tr><td><code>img</code></td><td><code>&lt;img src="" alt=""&gt;</code></td></tr>
+<tr><td><code>nav&gt;(a{Link $})*3</code></td><td>Parantez içi grup üç kez tekrarlanır: Link 1, Link 2, Link 3</td></tr>
+<tr><td><code>header&gt;h1^main</code></td><td><code>^</code> bir üst seviyeye çıkar: başlıklı bir header ve yanında main</td></tr>
+<tr><td><code>ul&gt;.oge*2</code></td><td>Etiket yazılmazsa yerine göre tamamlanır: listede <code>li</code>, tabloda <code>tr</code>/<code>td</code></td></tr>
+<tr><td><code>btn{Gönder}</code></td><td>Kısa adlar: <code>btn</code> → button, <code>bq</code> → blockquote, <code>sect</code> → section</td></tr>
 </table>
 <h2 id="b4">Klavye kısayolları</h2>
 <table>
@@ -77,7 +81,10 @@
 <h2 id="b5">İpuçları ve sınırlar</h2>
 <blockquote>Kodunuz yalnızca tarayıcınızda çalışır ve saklanır; hiçbir yere gönderilmez. Önizleme, ana sayfadan yalıtılmış (sandbox) bir çerçevede çalışır. Başka bir tarayıcıda veya cihazda aynı koda ulaşmak için <b>İndir</b> düğmesini kullanın.</blockquote>
 <ul>
-<li>Önizleme varsayılan olarak <b>Çalıştır</b> düğmesi veya <b>Ctrl + Enter</b> ile güncellenir. <b>Otomatik</b> seçeneğini açarsanız yazdıkça güncellenir.</li>
+<li><b>Otomatik</b> seçeneği açıkken önizleme siz yazdıkça güncellenir; kapatırsanız yalnızca <b>Çalıştır</b> düğmesi veya <b>Ctrl + Enter</b> ile güncellenir. Seçiminiz hatırlanır.</li>
+<li>Önizlemede 2,5 saniyeden uzun süren döngüler (ör. yanlışlıkla yazılmış <code>while(true){}</code>) otomatik olarak durdurulur ve konsolda uyarı görünür; böylece sayfa donmaz. İndirilen ve kopyalanan koda bu koruma eklenmez.</li>
+<li>Konsoldaki hata satırları hangi bölümde olduğunu gösterir: <b>JS satır 3</b> JS sekmesindeki, <b>HTML satır 7</b> HTML sekmesindeki satırdır.</li>
+<li><b>İndir</b> dosyayı sayfadaki <code>&lt;title&gt;</code> adıyla kaydeder (ör. "Kişisel Portföy" → <code>kisisel-portfoy.html</code>).</li>
 <li>Önizlemede dış kaynaklar (görsel, yazı tipi, kütüphane) internet bağlantısı varken yüklenir.</li>
 <li><b>Girintile</b> düğmesi yalnızca boşlukları düzenler, kodun içeriğini değiştirmez.</li>
 <li>Otomatik kayıt tarayıcının yerel depolamasını kullanır. Tarayıcı verilerini (çerezler ve site verileri) temizlediğinizde veya gizli pencerede çalıştığınızda kod silinir; önemli çalışmaları <b>İndir</b> ile dosya olarak saklayın.</li>

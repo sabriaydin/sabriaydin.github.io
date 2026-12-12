@@ -213,7 +213,7 @@ var lines=0;
 function lh(){return parseFloat(getComputedStyle(ta).lineHeight)||22}
 function cw(){var s=document.createElement('span');s.style.cssText='position:absolute;visibility:hidden;white-space:pre;font:'+getComputedStyle(ta).font;s.textContent='0000000000';W.appendChild(s);var w=s.getBoundingClientRect().width/10;s.remove();return w||8}
 E.render=function(){
-var v=ta.value;hl.innerHTML=HL[lang](v)+'\n';
+var v=ta.value;hl.innerHTML=HL[lang](v)+'\n';hlIdx=null;
 var n=v.split('\n').length;
 if(n!==lines){lines=n;var a=[];for(var i=1;i<=n;i++)a.push(i);gi.textContent=a.join('\n')}
 E.sync();E.line();E.marks()};
@@ -236,17 +236,30 @@ for(var j=0;j<ms.length;j++){if(ms[j]>=p){E.cur=j;break}}
 if(E.cur<0&&ms.length)E.cur=0};
 function lineOf(idx){var lo=0,hi=E.starts.length-1;while(lo<hi){var mid=(lo+hi+1)>>1;if(E.starts[mid]<=idx)lo=mid;else hi=mid-1}return lo}
 function vcol(line,idx){var s=ta.value.substring(E.starts[line],idx),c=0;for(var i=0;i<s.length;i++){c=s.charAt(i)==='\t'?c+(2-c%2):c+1}return c}
+/* Satır başından idx'e kadar olan metnin piksel genişliği. Yalnız ASCII ise karakter sayısı × genişlik yeterli.
+   Emoji, Türkçe harf ve bunlardan sonra gelen sekmeler farklı genişlikte çizilebildiği için bu satırlarda konum,
+   ekranda görünen renkli metin katmanından (hl) doğrudan ölçülür; vurgu böylece harfin tam üstüne oturur. */
+var hlIdx=null,rng=document.createRange();
+function hlNodes(){if(hlIdx)return hlIdx;var tw=document.createTreeWalker(hl,NodeFilter.SHOW_TEXT),n,o=0,a=[];while((n=tw.nextNode())){a.push([n,o]);o+=n.data.length}return hlIdx=a}
+function px(line,idx,w){var s=ta.value.substring(E.starts[line],idx);
+if(/^[\x20-\x7e\t]*$/.test(s))return vcol(line,idx)*w;
+var a=hlNodes();if(!a.length)return vcol(line,idx)*w;
+var lo=0,hi=a.length-1;while(lo<hi){var mid=(lo+hi+1)>>1;if(a[mid][1]<=idx)lo=mid;else hi=mid-1}
+var nd=a[lo][0],off=Math.min(idx-a[lo][1],nd.data.length);rng.setStart(nd,off);rng.setEnd(nd,off);
+var hr=hl.getBoundingClientRect();if(!hr.width)return vcol(line,idx)*w;
+/* hl kaydırma kadar ötelenmiş durur; hl'nin sol kenarına göre ölçülünce kaydırmadan bağımsız içerik konumu elde edilir (14 = iç boşluk) */
+return rng.getBoundingClientRect().left-hr.left-14}
 E.marks=function(){
 fm.innerHTML='';if(!E.matches.length)return;
 var h=lh(),w=cw(),top=ta.scrollTop,sl=ta.scrollLeft,first=Math.floor(top/h)-1,last=Math.ceil((top+ta.clientHeight)/h)+1,html='';
 for(var i=0;i<E.matches.length;i++){var idx=E.matches[i],ln=lineOf(idx);if(ln<first||ln>last)continue;
-var c=vcol(ln,idx),len=E.term.length;
-html+='<i'+(i===E.cur?' class="cur"':'')+' style="left:'+(14+c*w-sl)+'px;top:'+(12+ln*h-top)+'px;width:'+(len*w)+'px;height:'+h+'px"></i>'}
+var x0=px(ln,idx,w),x1=px(ln,idx+E.term.length,w);
+html+='<i'+(i===E.cur?' class="cur"':'')+' style="left:'+(14+x0-sl)+'px;top:'+(12+ln*h-top)+'px;width:'+(x1-x0)+'px;height:'+h+'px"></i>'}
 fm.innerHTML=html};
 E.reveal=function(a,b){
 var ln=lineOf(a),h=lh(),w=cw(),y=12+ln*h;
 if(y<ta.scrollTop+h||y>ta.scrollTop+ta.clientHeight-h*2)ta.scrollTop=Math.max(0,y-ta.clientHeight/2);
-var x=14+vcol(ln,a)*w;
+var x=14+px(ln,a,w);
 if(x<ta.scrollLeft+20||x>ta.scrollLeft+ta.clientWidth-80)ta.scrollLeft=Math.max(0,x-ta.clientWidth/2);
 E.sync()};
 E.goto=function(i){
