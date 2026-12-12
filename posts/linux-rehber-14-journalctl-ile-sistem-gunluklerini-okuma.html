@@ -93,6 +93,7 @@ journalctl -b -p err --no-pager &gt; hatalar.txt   # dosyaya kaydet</pre>
 sudo journalctl --vacuum-size=500M       # 500 MB'a kadar küçült
 sudo journalctl --vacuum-time=2weeks     # 2 haftadan eski kayıtları sil</pre>
 <p>Kalıcı bir sınır için <code>/etc/systemd/journald.conf</code> dosyasında <code>SystemMaxUse=500M</code> satırını etkinleştirip <code>sudo systemctl restart systemd-journald</code> çalıştırın. Disk alanı sorunları için <a href="linux-rehber-11-disk-ve-bolum-yonetimi.html">disk ve bölüm yönetimi</a> yazısına da göz atabilirsiniz.</p>
+<p>Önceki konu: <a href="linux-rehber-13-cron-ve-systemd-timer.html">Zamanlanmış görevler: cron ve systemd timer</a> (kullanıcı zamanlayıcılarının çıktısı <code>journalctl --user</code> ile okunur). Sonraki konu: <a href="linux-rehber-15-ufw-ve-firewalld-ile-guvenlik-duvari.html">ufw ve firewalld ile güvenlik duvarı yönetimi</a>.</p>
 </div>
 </article>
 </main>

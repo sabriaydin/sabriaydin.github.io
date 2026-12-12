@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Kullanıcı, grup ve sudo yönetimi</title>
-<meta name="description" content="Kullanıcı ve grup ekleme/silme, parola işlemleri, sudo yetkisi, sudoers dosyası ve ilgili sistem dosyaları.">
+<meta name="description" content="Linux'ta kullanıcı ve grup ekleme, silme ve düzenleme, parola işlemleri, sudo yetkisi verme, sudoers dosyasını visudo ile güvenle düzenleme ve ilgili sistem dosyaları.">
 <meta name="kategori" content="linux">
 <meta name="tarih" content="2026-07-14 13:48">
 <link rel="stylesheet" href="../assets/css/linux.css">
@@ -60,7 +60,7 @@ sudo usermod -aG proje ayse         # üye ekle
 sudo gpasswd -d ayse proje          # üyelikten çıkar
 sudo groupdel proje                 # grubu sil
 getent group proje                  # üyeleri göster
-newgrp proje                        # oturumu yeniden açmadan grubu etkinleştir</pre><p>Grup üyeliği değişikliği, kullanıcı oturumu kapatıp yeniden açana kadar geçerli olmaz.</p>
+newgrp proje                        # oturumu yeniden açmadan grubu etkinleştir</pre><p>Grup üyeliği değişikliği, kullanıcı oturumu kapatıp yeniden açana kadar geçerli olmaz. Grubun dosyalar üzerindeki yetkisi <code>chgrp</code> ve <code>chmod</code> ile ayarlanır; ayrıntılar <a href="linux-rehber-05-izinler-ve-sahiplik-chmod-chown.html">Dosya izinleri ve sahiplik</a> yazısında.</p>
 <h2 id="b6">Parola işlemleri</h2>
 <pre>passwd                   # kendi parolanı değiştir
 sudo passwd mehmet       # başkasının parolası
@@ -85,7 +85,7 @@ ayse   ALL=(ALL) NOPASSWD: /sbin/reboot       # parola sormadan yeniden başlat<
 su -                   # root (root parolası gerekir)
 exit                   # önceki kullanıcıya dön</pre>
 <h2 id="b10">Güvenlik önerileri</h2>
-<ul><li>Günlük çalışma için normal kullanıcı kullanın; yönetici işlemlerinde <code>sudo</code> tercih edin.</li><li>Kullanılmayan hesapları kilitleyin veya silin.</li><li>Güçlü, benzersiz parolalar kullanın; sunucularda SSH anahtarı tercih edin.</li><li><code>NOPASSWD</code> kuralını yalnızca gerekli ve sınırlı komutlar için verin.</li><li>Kimin sudo yetkisi olduğunu düzenli kontrol edin: <code>getent group sudo</code></li></ul>
+<ul><li>Günlük çalışma için normal kullanıcı kullanın; yönetici işlemlerinde <code>sudo</code> tercih edin.</li><li>Kullanılmayan hesapları kilitleyin veya silin.</li><li>Güçlü, benzersiz parolalar kullanın (<a href="arac-01-guclu-parola-uretici.html">Güçlü Parola Üretici</a> işinizi kolaylaştırır); sunucularda SSH anahtarı tercih edin ve root ile doğrudan SSH girişini kapatın (bkz. <a href="linux-rehber-09-ag-yapilandirma-ve-ssh.html">Ağ komutları ve SSH</a>).</li><li><code>NOPASSWD</code> kuralını yalnızca gerekli ve sınırlı komutlar için verin.</li><li>Kimin sudo yetkisi olduğunu düzenli kontrol edin: <code>getent group sudo</code></li></ul>
 <h2 id="b11">Özet</h2>
 <ul><li>Kullanıcılar <code>/etc/passwd</code>, gruplar <code>/etc/group</code> dosyasında tutulur.</li><li><code>adduser/useradd</code>, <code>usermod</code>, <code>userdel</code> hesap yönetimini sağlar.</li><li><code>usermod -aG</code> ile gruba eklerken <code>-a</code> unutulmamalıdır.</li><li><code>sudo</code> yetkisi sudo veya wheel grubuyla verilir; ayarlar <code>visudo</code> ile düzenlenir.</li></ul>
 </div>

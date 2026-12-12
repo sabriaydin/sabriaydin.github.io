@@ -51,15 +51,15 @@ echo.
 echo SELECT * FROM kayitlar WHERE durum = aktif;
 echo.
 for /l %%i in (1,1,10) do (
-  set /a "id=!random! %% 90000 + 10000"
-  call echo Kayit #%%id%% bulundu - eslesme: basarili
+  set /a "kayit=!random! %% 90000 + 10000"
+  echo Kayit #!kayit! bulundu - eslesme: basarili
   timeout /t 0 >nul
 )
 echo.
 echo SORGU TAMAMLANDI: 10 KAYIT BULUNDU.
 pause >nul</pre>
 <h2 id="b2">Kod nasıl çalışıyor?</h2>
-<p>Ekrana yazılan <code>SELECT * FROM...</code> satırı yalnızca metindir; gerçek bir veri tabanı sorgusu çalıştırmaz. Döngü, <code>%random% %% 90000 + 10000</code> hesabıyla beş haneli "kayıt numaraları" üretip listeler. <code>%random%</code> en fazla 32767 olduğundan sonuç pratikte 10000-42767 arasında kalır.</p>
+<p>Ekrana yazılan <code>SELECT * FROM...</code> satırı yalnızca metindir; gerçek bir veri tabanı sorgusu çalıştırmaz. Döngü, <code>!random! %% 90000 + 10000</code> hesabıyla beş haneli "kayıt numaraları" üretip listeler. <code>%random%</code> en fazla 32767 olduğundan sonuç pratikte 10000-42767 arasında kalır.</p>
 <p>Döngü içinde her turda yeni bir rastgele sayı almak için <code>!random!</code> kullanılır. Parantez içindeki <code>for</code> bloğu çalışmadan önce tek seferde okunduğundan, <code>%random%</code> yazılsaydı bloğun bütün turlarında aynı değer çıkardı. <code>!...!</code> biçimi, dosyanın başındaki <code>setlocal enabledelayedexpansion</code> satırı sayesinde değeri her turda yeniden okur.</p>
 <h2 id="b3">Özelleştirme</h2>
 <p><code>for /l %%i in (1,1,10)</code> satırındaki <code>10</code> listelenecek kayıt sayısıdır; değiştirirseniz sondaki <code>10 KAYIT BULUNDU</code> yazısını da güncelleyin. Ekrandaki sorgu metnini <code>echo SELECT ...</code> satırından değiştirebilirsiniz; metinde <code>&lt;</code>, <code>&gt;</code>, <code>|</code> veya <code>&amp;</code> kullanacaksanız önüne <code>^</code> koyun. <code>color 0a</code> komutundaki ilk rakam zemin, ikinci rakam yazı rengidir (0: siyah, a: açık yeşil, b: açık camgöbeği, c: açık kırmızı, e: sarı, f: beyaz).</p>

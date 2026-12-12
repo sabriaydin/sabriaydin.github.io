@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>openSUSE</title>
-<meta name="description" content="Tumbleweed ve Leap. openSUSE nedir, Tumbleweed (rolling) ile Leap (kararlı) farkı, resmi indirme bağlantısı.">
+<meta name="description" content="openSUSE nedir, Tumbleweed (rolling) ile Leap (sabit) farkı, zypper ile güncelleme, Btrfs anlık görüntüleriyle geri alma, kimlere uygun olduğu ve resmi indirme.">
 <meta name="kategori" content="linuxos">
 <meta name="tarih" content="2026-07-14 17:31">
 <link rel="stylesheet" href="../assets/css/linux.css">
@@ -34,16 +34,29 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#e95420;--b:#f39c12">
-<!--px--><div class="lx-hero"><div class="lx-bar"><i></i><i></i><i></i><span>terminal</span></div><div class="lx-scr"><p><b>$</b> whoami</p><p class="o">openSUSE</p><p><b>$</b> cat hakkinda.txt</p><p class="o">Tumbleweed ve Leap</p><p><b>$</b> <span class="cur"></span></p></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">openSUSE kimler için uygun?</a></li><li><a href="#b2">Öne çıkan özellikler</a></li><li><a href="#b3">Sistem gereksinimleri (yaklaşık)</a></li><li><a href="#b4">Resmi indirme bağlantısı</a></li><li><a href="#b5">İndirdikten sonra</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><div class="lx-spec"><div><small>Taban</small><b>Bağımsız</b></div><div><small>Paket yöneticisi</small><b>zypper</b></div><div><small>Masaüstü</small><b>KDE Plasma, GNOME</b></div><div><small>Yayın modeli</small><b>Tumbleweed: rolling, Leap: sabit</b></div><div><small>Zorluk</small><b><span class="lx-meter" role="img" aria-label="Zorluk: Orta"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><small>Orta</small></b></div></div><div class="lx-tags"><span>Geliştirme</span><span>Esneklik</span></div><!--/px-->
+<!--px--><div class="lx-hero"><div class="lx-bar"><i></i><i></i><i></i><span>terminal</span></div><div class="lx-scr"><p><b>$</b> whoami</p><p class="o">openSUSE</p><p><b>$</b> cat hakkinda.txt</p><p class="o">Tumbleweed ve Leap</p><p><b>$</b> <span class="cur"></span></p></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">openSUSE kimler için uygun?</a></li><li><a href="#b2">Öne çıkan özellikler</a></li><li><a href="#b3">Sistem gereksinimleri (yaklaşık)</a></li><li><a href="#b4">Resmi indirme bağlantısı</a></li><li><a href="#b5">İndirdikten sonra</a></li><li><a href="#b6">Kurulumdan sonra ilk adımlar</a></li><li><a href="#b7">Güvenlik Geçmişi</a></li></ol></nav><div class="lx-spec"><div><small>Taban</small><b>Bağımsız</b></div><div><small>Paket yöneticisi</small><b>zypper</b></div><div><small>Masaüstü</small><b>KDE Plasma, GNOME</b></div><div><small>Yayın modeli</small><b>Tumbleweed: rolling, Leap: sabit</b></div><div><small>Zorluk</small><b><span class="lx-meter" role="img" aria-label="Zorluk: Orta"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><small>Orta</small></b></div></div><div class="lx-tags"><span>Geliştirme</span><span>Esneklik</span></div><!--/px-->
 <p>openSUSE, Almanya kökenli SUSE ile ilişkili topluluk dağıtımıdır. Güçlü yönetim araçları ve geri alınabilir sistem anlık görüntüleri (snapshot) ile tanınır.</p>
 <h2 id="b1">openSUSE kimler için uygun?</h2>
 <p>Kararlı ve araç zengini bir sistem isteyenler, sistem yöneticileri ve geliştiriciler.</p>
+<h3>Uygun olduğu durumlar</h3>
+<ul>
+<li>Güncel yazılım isteyen ama bozulan bir güncellemeyi tek adımda geri alabilmek isteyenler (Tumbleweed).</li>
+<li>Kurumsal SUSE Linux Enterprise ile aynı temeli paylaşan, öngörülebilir bir sistem arayanlar (Leap).</li>
+<li>KDE Plasma’yı özenle paketlenmiş haliyle kullanmak isteyenler.</li>
+</ul>
+<h3>Uygun olmayabileceği durumlar</h3>
+<ul>
+<li>Hiç Linux kullanmamış olanlar; topluluk belgeleri Ubuntu ailesine göre daha azdır. İlk deneyim için <a href="linux-02-ubuntu.html">Ubuntu</a> daha kolay olabilir.</li>
+<li>Kutudan çıktığı gibi tüm medya codec’lerini bekleyenler; bunlar ek depo gerektirir.</li>
+</ul>
 <h2 id="b2">Öne çıkan özellikler</h2>
 <ul>
 <li><b>Masaüstü ortamı</b>: KDE Plasma, GNOME, Xfce ve diğerleri.</li>
-<li><b>Tumbleweed</b>: Sürekli güncellenen rolling sürümdür, yazılımlar günceldir.</li>
+<li><b>Paket yönetimi ve yazılım kaynakları</b>: RPM paketleri ve <b>zypper</b>. Resmi depoların yanında <b>Open Build Service</b> (OBS) üzerinde topluluk paketleri bulunur; Flatpak de kullanılabilir.</li>
+<li><b>Güncelleme modeli</b>: Seçtiğiniz dağıtıma bağlıdır; Tumbleweed sürekli güncel (rolling), Leap ise sabit sürümdür. Leap’in ana sürümleri kurumsal SUSE Linux Enterprise ile ortak temele dayanır.</li>
+<li><b>Tumbleweed</b>: Sürekli güncellenen rolling sürümdür, yazılımlar günceldir. Paketler yayımlanmadan önce otomatik test sisteminden (openQA) geçer.</li>
 <li><b>Leap</b>: Sabit sürüm mantığıyla ilerleyen, daha öngörülebilir seçenektir.</li>
-<li><b>YaST</b> yönetim aracı ve Btrfs anlık görüntüleri sayesinde bozulan bir güncellemeyi geri alabilirsiniz.</li>
+<li><b>YaST</b> yönetim aracı ve Btrfs anlık görüntüleri (Snapper) sayesinde bozulan bir güncellemeyi geri alabilirsiniz; önyükleme menüsünden eski bir anlık görüntüyle açılmak mümkündür. YaST yeni Leap sürümlerinde yerini Cockpit gibi araçlara ve yeni kurulum programı Agama’ya bırakmaya başlamıştır; güncel durumu sürüm notlarından kontrol edin.</li>
 </ul>
 <h2 id="b3">Sistem gereksinimleri (yaklaşık)</h2>
 <p>Masaüstü kullanımı için 4 GB RAM ve 40 GB civarı disk alanı rahat eder; kesin gereksinimler sürüme göre değişir.</p>
@@ -56,11 +69,22 @@
 </table>
 <h2 id="b5">İndirdikten sonra</h2>
 <ol>
-<li>İndirdiğiniz dosya bir <b>ISO</b> imajıdır; bunu doğrudan çalıştıramazsınız, USB belleğe yazman gerekir.</li>
+<li>İndirdiğiniz dosya bir <b>ISO</b> imajıdır; bunu doğrudan çalıştıramazsınız, USB belleğe yazmanız gerekir. Bunun için <a href="ucretsiz-05-rufus.html">Rufus</a> veya birden fazla ISO’yu tek bellekte tutmanızı sağlayan <a href="ucretsiz-60-ventoy.html">Ventoy</a> kullanabilirsiniz.</li>
 <li>Resmi sayfadaki <b>sağlama (checksum)</b> değeriyle dosyanızı karşılaştırın. Nasıl yapılacağı <a href="linux-01-linux-dagitimi-secme-ve-kurulum-usb.html">giriş yazısında</a> anlatılıyor.</li>
 <li>USB'yi hazırlayıp bilgisayarı ondan başlatın; önce <b>canlı modda</b> deneyip beğenirseniz kurun.</li>
 </ol>
-<h2 id="b6">Güvenlik Geçmişi</h2>
+<h2 id="b6">Kurulumdan sonra ilk adımlar</h2>
+<ol>
+<li>Sistemi güncelleyin. Tumbleweed’de tam dağıtım güncellemesi kullanılır:
+<pre>sudo zypper dup</pre>
+Leap’te ise:
+<pre>sudo zypper refresh
+sudo zypper update</pre></li>
+<li>Ek codec’ler gerekiyorsa openSUSE’nin <code>opi</code> aracıyla kurabilirsiniz: <code>sudo zypper install opi</code> ardından <code>opi codecs</code>.</li>
+<li>Bir güncelleme sorun çıkarırsa önyükleme menüsünden önceki anlık görüntüyü seçip sistemi açın, ardından <code>sudo snapper rollback</code> ile kalıcı olarak geri dönün.</li>
+</ol>
+<p>Paket yöneticilerinin karşılaştırması için <a href="linux-rehber-07-paket-yonetimi-apt-dnf-pacman.html">paket yönetimi rehberine</a> bakabilirsiniz.</p>
+<h2 id="b7">Güvenlik Geçmişi</h2>
 <p>Aşağıdaki olaylar kamuya açık haber ve güvenlik kaynaklarından derlenmiştir. Bu bilgiler yazının hazırlandığı tarihe göredir; güncel durum için ilgili kaynak ve resmi sayfa kontrol edilmelidir.</p>
 <table>
 <thead><tr><th style="min-width:108px">Tarih</th><th>Olay</th><th>Etkisi ve alınacak önlem</th></tr></thead>

@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Kali Linux</title>
-<meta name="description" content="Güvenlik testleri için. Kali Linux nedir, kimler için uygun, günlük kullanım için neden önerilmez, resmi indirme bağlantısı.">
+<meta name="description" content="Kali Linux nedir, kimlere uygun ve günlük kullanımda neden önerilmez: metapaketler, rolling güncelleme, sanal makine ve WSL seçenekleri, ilk adımlar ve resmi indirme.">
 <meta name="kategori" content="linuxgelismis">
 <meta name="tarih" content="2026-09-10 10:17">
 <link rel="stylesheet" href="../assets/css/linux.css">
@@ -34,15 +34,30 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#e95420;--b:#f39c12">
-<!--px--><div class="lx-hero"><div class="lx-bar"><i></i><i></i><i></i><span>terminal</span></div><div class="lx-scr"><p><b>$</b> whoami</p><p class="o">Kali Linux</p><p><b>$</b> cat hakkinda.txt</p><p class="o">Güvenlik testleri için</p><p><b>$</b> <span class="cur"></span></p></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Kali Linux kimler için uygun?</a></li><li><a href="#b2">Öne çıkan özellikler</a></li><li><a href="#b3">Sistem gereksinimleri (yaklaşık)</a></li><li><a href="#b4">Resmi indirme bağlantısı</a></li><li><a href="#b5">İndirdikten sonra</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><div class="lx-spec"><div><small>Taban</small><b>Debian</b></div><div><small>Paket yöneticisi</small><b>APT</b></div><div><small>Masaüstü</small><b>Xfce (KDE, GNOME seçilebilir)</b></div><div><small>Yayın modeli</small><b>Sürekli güncel (rolling)</b></div><div><small>Zorluk</small><b><span class="lx-meter" role="img" aria-label="Zorluk: Orta"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><small>Orta</small></b></div></div><div class="lx-tags"><span>Güvenlik testleri</span><span>Uzman kullanım</span></div><!--/px-->
+<!--px--><div class="lx-hero"><div class="lx-bar"><i></i><i></i><i></i><span>terminal</span></div><div class="lx-scr"><p><b>$</b> whoami</p><p class="o">Kali Linux</p><p><b>$</b> cat hakkinda.txt</p><p class="o">Güvenlik testleri için</p><p><b>$</b> <span class="cur"></span></p></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Kali Linux kimler için uygun?</a></li><li><a href="#b2">Öne çıkan özellikler</a></li><li><a href="#b3">Sistem gereksinimleri (yaklaşık)</a></li><li><a href="#b4">Resmi indirme bağlantısı</a></li><li><a href="#b5">İndirdikten sonra</a></li><li><a href="#b6">Kurulumdan sonra ilk adımlar</a></li><li><a href="#b7">Güvenlik Geçmişi</a></li></ol></nav><div class="lx-spec"><div><small>Taban</small><b>Debian</b></div><div><small>Paket yöneticisi</small><b>APT</b></div><div><small>Masaüstü</small><b>Xfce (KDE, GNOME seçilebilir)</b></div><div><small>Yayın modeli</small><b>Sürekli güncel (rolling)</b></div><div><small>Zorluk</small><b><span class="lx-meter" role="img" aria-label="Zorluk: Orta"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><small>Orta</small></b></div></div><div class="lx-tags"><span>Güvenlik testleri</span><span>Uzman kullanım</span></div><!--/px-->
 <p>Kali Linux, Debian tabanlı ve sızma testi ile güvenlik araştırması için hazırlanmış bir dağıtımdır. İçinde yüzlerce güvenlik aracı hazır gelir.</p>
 <h2 id="b1">Kali Linux kimler için uygun?</h2>
 <p>Siber güvenlik öğrenenler ve yetkili güvenlik testi yapan uzmanlar.</p>
+<h3>Uygun olduğu durumlar</h3>
+<ul>
+<li>Sızma testi, ağ güvenliği ve adli bilişim araçlarını tek yerde, hazır kurulu olarak isteyenler.</li>
+<li>Siber güvenlik eğitimlerine ve CTF yarışmalarına hazırlananlar (genellikle sanal makinede).</li>
+<li>Kendi ağını veya izin aldığı sistemleri test eden uzmanlar.</li>
+</ul>
+<h3>Uygun olmayabileceği durumlar</h3>
+<ul>
+<li>Linux’a yeni başlayanlar ve günlük bilgisayar kullanımı; bunun için <a href="linux-02-ubuntu.html">Ubuntu</a> gibi genel amaçlı bir dağıtım daha uygundur.</li>
+<li>Kararlı, sürprizsiz çalışması gereken iş bilgisayarları; Kali rolling yapıdadır.</li>
+</ul>
 <h2 id="b2">Öne çıkan özellikler</h2>
 <ul>
 <li><b>Masaüstü ortamı</b>: Xfce (varsayılan), ayrıca GNOME ve KDE seçenekleri.</li>
+<li><b>Paket yönetimi ve yazılım kaynakları</b>: APT ve Kali’nin kendi deposu. Araçlar <b>metapaketler</b> halinde gruplanır; örneğin <code>kali-linux-default</code> standart araç setini, <code>kali-linux-large</code> daha geniş bir seti kurar.</li>
+<li><b>Güncelleme modeli</b>: Sürekli güncel (<b>kali-rolling</b>); Debian’ın test dalını temel alır. Yeni kurulum imajları yılda birkaç kez yayımlanır, kurulu sistem ise komutla sürekli güncellenir.</li>
 <li><b>Yalnızca izin aldığınız sistemlerde</b> kullanın; izinsiz test yasa dışıdır.</li>
-<li>Günlük kullanım için tasarlanmamıştır. Ana bilgisayarınıza değil, <b>sanal makineye</b> kurman daha güvenlidir.</li>
+<li>Günlük kullanım için tasarlanmamıştır. Ana bilgisayarınıza değil, <b>sanal makineye</b> kurmanız daha güvenlidir.</li>
+<li>Varsayılan olarak root yerine normal bir kullanıcıyla çalışır; yönetici gerektiren işlemler <code>sudo</code> ile yapılır.</li>
+<li>Windows’ta <a href="windows-29-wsl-ile-windowsta-linux-kullanma.html">WSL</a> üzerinden de kurulabilir; bu yöntem araçları denemek için pratiktir.</li>
 <li>İndirme sayfasında doğrudan kurulum imajlarının yanında hazır <b>sanal makine</b> imajları da bulunur.</li>
 </ul>
 <h2 id="b3">Sistem gereksinimleri (yaklaşık)</h2>
@@ -56,11 +71,20 @@
 </table>
 <h2 id="b5">İndirdikten sonra</h2>
 <ol>
-<li>İndirdiğiniz dosya bir <b>ISO</b> imajıdır; bunu doğrudan çalıştıramazsınız, USB belleğe yazman gerekir.</li>
+<li>İndirdiğiniz dosya bir <b>ISO</b> imajıdır; bunu doğrudan çalıştıramazsınız, USB belleğe yazmanız gerekir. Bunun için <a href="ucretsiz-05-rufus.html">Rufus</a> veya birden fazla ISO’yu tek bellekte tutmanızı sağlayan <a href="ucretsiz-60-ventoy.html">Ventoy</a> kullanabilirsiniz. Sanal makine imajı indirdiyseniz USB’ye gerek yoktur; dosyayı VirtualBox veya VMware’de açmanız yeterlidir.</li>
 <li>Resmi sayfadaki <b>sağlama (checksum)</b> değeriyle dosyanızı karşılaştırın. Nasıl yapılacağı <a href="linux-01-linux-dagitimi-secme-ve-kurulum-usb.html">giriş yazısında</a> anlatılıyor.</li>
 <li>USB'yi hazırlayıp bilgisayarı ondan başlatın; önce <b>canlı modda</b> deneyip beğenirseniz kurun.</li>
 </ol>
-<h2 id="b6">Güvenlik Geçmişi</h2>
+<h2 id="b6">Kurulumdan sonra ilk adımlar</h2>
+<ol>
+<li>Hazır sanal makine imajı kullanıyorsanız, resmi belgelerde yazan varsayılan parolayı ilk iş <code>passwd</code> komutuyla değiştirin.</li>
+<li>Sistemi güncelleyin; Kali için tam yükseltme önerilir:
+<pre>sudo apt update &amp;&amp; sudo apt full-upgrade</pre></li>
+<li>İhtiyacınız olan araç setini metapaketlerle kurun (ör. <code>sudo apt install kali-linux-large</code>); her şeyi kurmak çok fazla disk alanı kaplar.</li>
+<li>Sanal makinede çalışmaya başlamadan önce bir anlık görüntü (snapshot) alın; bir şey bozulursa hızla geri dönersiniz.</li>
+</ol>
+<p>Terminal kullanımına yabancıysanız <a href="linux-rehber-02-terminal-ve-kabuk-temelleri.html">terminal ve kabuk temelleri rehberiyle</a> başlayabilirsiniz.</p>
+<h2 id="b7">Güvenlik Geçmişi</h2>
 <p>Aşağıdaki olaylar kamuya açık haber ve güvenlik kaynaklarından derlenmiştir. Bu bilgiler yazının hazırlandığı tarihe göredir; güncel durum için ilgili kaynak ve resmi sayfa kontrol edilmelidir.</p>
 <table>
 <thead><tr><th style="min-width:108px">Tarih</th><th>Olay</th><th>Etkisi ve alınacak önlem</th></tr></thead>

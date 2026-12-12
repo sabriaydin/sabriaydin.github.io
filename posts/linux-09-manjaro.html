@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Manjaro</title>
-<meta name="description" content="Arch'ın kolaylaştırılmış hali. Manjaro nedir, Arch Linux ile farkı, KDE Plasma, GNOME ve Xfce sürümleri, resmi indirme bağlantısı.">
+<meta name="description" content="Manjaro nedir, Arch Linux ile farkı: kendi depoları ve kararlı dalı, Pamac ile paket yönetimi, KDE Plasma, GNOME ve Xfce sürümleri, güncelleme adımları ve indirme.">
 <meta name="kategori" content="linuxos">
 <meta name="tarih" content="2026-09-05 11:30">
 <link rel="stylesheet" href="../assets/css/linux.css">
@@ -34,15 +34,27 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#e95420;--b:#f39c12">
-<!--px--><div class="lx-hero"><div class="lx-bar"><i></i><i></i><i></i><span>terminal</span></div><div class="lx-scr"><p><b>$</b> whoami</p><p class="o">Manjaro</p><p><b>$</b> cat hakkinda.txt</p><p class="o">Arch'ın kolaylaştırılmış hali</p><p><b>$</b> <span class="cur"></span></p></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Manjaro kimler için uygun?</a></li><li><a href="#b2">Öne çıkan özellikler</a></li><li><a href="#b3">Sistem gereksinimleri (yaklaşık)</a></li><li><a href="#b4">Resmi indirme bağlantısı</a></li><li><a href="#b5">İndirdikten sonra</a></li></ol></nav><div class="lx-spec"><div><small>Taban</small><b>Arch</b></div><div><small>Paket yöneticisi</small><b>pacman</b></div><div><small>Masaüstü</small><b>KDE Plasma, GNOME, Xfce</b></div><div><small>Yayın modeli</small><b>Sürekli güncel (rolling)</b></div><div><small>Zorluk</small><b><span class="lx-meter" role="img" aria-label="Zorluk: Orta"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><small>Orta</small></b></div></div><div class="lx-tags"><span>Arch’a kolay giriş</span><span>Güncel yazılım</span></div><!--/px-->
+<!--px--><div class="lx-hero"><div class="lx-bar"><i></i><i></i><i></i><span>terminal</span></div><div class="lx-scr"><p><b>$</b> whoami</p><p class="o">Manjaro</p><p><b>$</b> cat hakkinda.txt</p><p class="o">Arch'ın kolaylaştırılmış hali</p><p><b>$</b> <span class="cur"></span></p></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Manjaro kimler için uygun?</a></li><li><a href="#b2">Öne çıkan özellikler</a></li><li><a href="#b3">Sistem gereksinimleri (yaklaşık)</a></li><li><a href="#b4">Resmi indirme bağlantısı</a></li><li><a href="#b5">İndirdikten sonra</a></li><li><a href="#b6">Kurulumdan sonra ilk adımlar</a></li></ol></nav><div class="lx-spec"><div><small>Taban</small><b>Arch</b></div><div><small>Paket yöneticisi</small><b>pacman</b></div><div><small>Masaüstü</small><b>KDE Plasma, GNOME, Xfce</b></div><div><small>Yayın modeli</small><b>Sürekli güncel (rolling)</b></div><div><small>Zorluk</small><b><span class="lx-meter" role="img" aria-label="Zorluk: Orta"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><small>Orta</small></b></div></div><div class="lx-tags"><span>Arch’a kolay giriş</span><span>Güncel yazılım</span></div><!--/px-->
 <p>Manjaro, Arch Linux tabanlı ama kurulumu ve kullanımı çok daha kolay olan bir dağıtımdır. Grafik kurulum aracı, sürücü yönetimi ve hazır masaüstü ile gelir.</p>
 <h2 id="b1">Manjaro kimler için uygun?</h2>
 <p>Arch'ın güncel yazılım yelpazesini isteyip kurulum zahmetinden kaçınanlar.</p>
+<h3>Uygun olduğu durumlar</h3>
+<ul>
+<li>Güncel yazılım isteyen ama terminalden elle kurulum yapmak istemeyenler.</li>
+<li>Sürücü ve çekirdek seçimini grafik araçlarla yapmak isteyenler.</li>
+<li>Rolling bir sisteme, güncellemelerin kısa bir bekleme süresinden geçmesiyle biraz daha temkinli başlamak isteyenler.</li>
+</ul>
+<h3>Uygun olmayabileceği durumlar</h3>
+<ul>
+<li>AUR’u yoğun kullananlar: Manjaro depoları Arch’ın biraz gerisinden geldiği için AUR paketleriyle uyumsuzluk yaşanabilir. Saf Arch deposuna daha yakın bir seçenek için <a href="linux-14-endeavouros.html">EndeavourOS</a>’a bakabilirsiniz.</li>
+<li>Uzun süre güncellenmeden bırakılacak bilgisayarlar ve hiç bakım yapmak istemeyen yeni başlayanlar.</li>
+</ul>
 <h2 id="b2">Öne çıkan özellikler</h2>
 <ul>
 <li><b>Masaüstü ortamı</b>: KDE Plasma, GNOME ve Xfce resmi sürümleri.</li>
-<li>Arch deposundan paketleri bir süre test ederek sunar; bu yüzden biraz daha ihtiyatlıdır.</li>
-<li>Donanım sürücülerini otomatik algılayıp kuran bir araç içerir.</li>
+<li><b>Paket yönetimi ve yazılım kaynakları</b>: Komut satırında <b>pacman</b>, grafik arayüzde <b>Pamac</b> (Yazılım Ekle/Kaldır) kullanılır. Manjaro, Arch depolarını doğrudan değil kendi depoları üzerinden sunar; Pamac’ta isteğe bağlı olarak AUR ve Flatpak desteği açılabilir.</li>
+<li><b>Güncelleme modeli</b>: Sürekli güncel (rolling), ancak paketler <b>unstable</b>, <b>testing</b> ve <b>stable</b> dallarından geçerek gelir. Varsayılan stable dalı, Arch deposundaki paketleri bir süre test ederek toplu güncellemeler halinde sunar; bu yüzden biraz daha ihtiyatlıdır.</li>
+<li>Donanım sürücülerini otomatik algılayıp kuran bir araç içerir; <b>Manjaro Ayarlar Yöneticisi</b> ile birden fazla çekirdek sürümü kurup aralarında seçim yapabilirsiniz.</li>
 <li>Rolling release olduğu için güncellemeleri düzenli yapmak gerekir.</li>
 </ul>
 <h2 id="b3">Sistem gereksinimleri (yaklaşık)</h2>
@@ -57,10 +69,19 @@
 <blockquote>Bağlantı, yazının hazırlandığı tarihte geçerliydi. Sayfa adresi veya sürüm numarası zamanla değişebilir; sürüm bilgilerini her zaman resmi sayfadan kontrol edin. Üçüncü taraf "indirme" sitelerinden uzak durun.</blockquote>
 <h2 id="b5">İndirdikten sonra</h2>
 <ol>
-<li>İndirdiğiniz dosya bir <b>ISO</b> imajıdır; bunu doğrudan çalıştıramazsınız, USB belleğe yazman gerekir.</li>
+<li>İndirdiğiniz dosya bir <b>ISO</b> imajıdır; bunu doğrudan çalıştıramazsınız, USB belleğe yazmanız gerekir. Bunun için <a href="ucretsiz-05-rufus.html">Rufus</a> veya birden fazla ISO’yu tek bellekte tutmanızı sağlayan <a href="ucretsiz-60-ventoy.html">Ventoy</a> kullanabilirsiniz.</li>
 <li>Resmi sayfadaki <b>sağlama (checksum)</b> değeriyle dosyanızı karşılaştırın. Nasıl yapılacağı <a href="linux-01-linux-dagitimi-secme-ve-kurulum-usb.html">giriş yazısında</a> anlatılıyor.</li>
 <li>USB'yi hazırlayıp bilgisayarı ondan başlatın; önce <b>canlı modda</b> deneyip beğenirseniz kurun.</li>
 </ol>
+<h2 id="b6">Kurulumdan sonra ilk adımlar</h2>
+<ol>
+<li>Sistemi güncelleyin; Pamac’taki güncellemeler sekmesini veya terminali kullanabilirsiniz:
+<pre>sudo pacman -Syu</pre></li>
+<li>Büyük güncellemelerden önce Manjaro forumundaki kararlı güncelleme duyurularına göz atın; bilinen sorunlar ve çözümleri orada paylaşılır.</li>
+<li>NVIDIA veya başka bir kapalı sürücü gerekiyorsa <b>Manjaro Ayarlar Yöneticisi</b>’ndeki donanım yapılandırma bölümünü kullanın.</li>
+<li>Bozulan bir güncellemeye karşı Timeshift gibi bir anlık görüntü aracı kurun.</li>
+</ol>
+<p>pacman komutlarının ayrıntıları için <a href="linux-rehber-07-paket-yonetimi-apt-dnf-pacman.html">paket yönetimi rehberine</a> bakabilirsiniz.</p>
 <p>Diğer dağıtımlara göz atmak için <a href="linux-01-linux-dagitimi-secme-ve-kurulum-usb.html">dağıtım seçme rehberine</a> bakabilirsiniz.</p>
 </div>
 </article>

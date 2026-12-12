@@ -51,7 +51,7 @@
 reg query "HKCU\Control Panel\Desktop" /v WallPaper
 reg query "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion" /v ProductName
 reg query "HKCU\Software\Microsoft\Windows\CurrentVersion\Run"
-reg query "HKCU\Software" /f "Sample" /s       rem alt anahtarlarda arama</pre>
+reg query "HKCU\Software" /f "Sample" /s     &amp; rem alt anahtarlarda arama</pre>
 <p>Bir değerin batch değişkenine alınması:</p>
 <pre>@echo off
 for /f "tokens=2,*" %%a in ('reg query "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion" /v ProductName 2^&gt;nul ^| find "ProductName"') do set "SURUM=%%b"
@@ -82,8 +82,8 @@ reg add "HKCU\Software\Denemem" /ve /d "varsayilan" /f</pre>
 </tbody>
 </table>
 <h2 id="b4">Silme: reg delete</h2>
-<pre>reg delete "HKCU\Software\Denemem" /v Ad /f      rem yalnizca bir deger
-reg delete "HKCU\Software\Denemem" /f             rem anahtar ve icindeki her sey</pre>
+<pre>reg delete "HKCU\Software\Denemem" /v Ad /f    &amp; rem yalnizca bir deger
+reg delete "HKCU\Software\Denemem" /f           &amp; rem anahtar ve icindeki her sey</pre>
 <blockquote>Anahtar silme işlemi geri alınamaz. Silmeden önce yedek alınmalı, yol dikkatle denetlenmelidir. Yalnızca <code>HKCU\Software\Denemem</code> gibi kendi oluşturulan anahtarlarla deneme yapılması önerilir.</blockquote>
 <h2 id="b5">Yedekleme ve geri yükleme</h2>
 <pre>rem yedek al

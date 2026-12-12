@@ -85,6 +85,7 @@ $('fm-t').addEventListener('input',sec);
 $('fm-ekle').onclick=()=>{
   const a=$('fm-a').value.trim().replace(/[^a-zA-Z0-9_-]/g,'');
   if(!a||!$('fm-e').value.trim()){$('fm-bilgi').textContent='Etiket ve alan adı boş olamaz. Alan adında yalnızca harf, rakam, _ ve - kullanılır.';return}
+  if(al.some(x=>x.a===a)){$('fm-bilgi').textContent='"'+a+'" adında bir alan zaten var. Her alanın adı farklı olmalıdır (aynı ad, sayfada aynı id\'yi iki kez üretir).';return}
   al.push({t:$('fm-t').value,e:$('fm-e').value.trim(),a,z:$('fm-z').checked,s:$('fm-s').value});ciz()};
 $('fm-son').onclick=()=>{al.pop();ciz()};
 $('fm-temiz').onclick=()=>{al.length=0;ciz()};

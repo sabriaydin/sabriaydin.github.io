@@ -55,7 +55,7 @@ vmstat 2 5     # 2 saniye aralıkla 5 ölçüm</pre>
 kill -9 1234            # zorla
 killall firefox         # ada göre tümünü kapat
 pkill -f "python betik" # komut satırına göre
-xkill                   # fareyle pencere seç (masaüstü)</pre>
+xkill                   # fareyle pencere seç (masaüstü)</pre><p><code>xkill</code> yalnızca X11 oturumlarında çalışır. Ubuntu ve Fedora gibi varsayılan olarak Wayland kullanan masaüstlerinde takılan pencereyi kapatmak için <code>pkill</code> veya masaüstünün sistem izleyicisi kullanılır.</p>
 <h2 id="b5">Ön plan ve arka plan işleri</h2>
 <pre>uzun-komut &amp;          # arka planda başlat
 jobs                   # bu terminaldeki işler
@@ -86,7 +86,7 @@ sudo systemctl enable --now benim.service</pre>
 <h2 id="b9">Günlükler: journalctl</h2>
 <table><thead><tr><th>Komut</th><th>Açıklama</th></tr></thead><tbody><tr><td><code>journalctl -e</code></td><td>Son kayıtlara git</td></tr><tr><td><code>journalctl -u ssh</code></td><td>Tek servisin kayıtları</td></tr><tr><td><code>journalctl -f</code></td><td>Canlı izle</td></tr><tr><td><code>journalctl -b</code></td><td>Bu açılıştan itibaren</td></tr><tr><td><code>journalctl -b -1</code></td><td>Bir önceki açılış</td></tr><tr><td><code>journalctl --since "1 hour ago"</code></td><td>Zaman aralığı</td></tr><tr><td><code>journalctl -p err</code></td><td>Yalnızca hata ve üstü</td></tr></tbody></table><pre>sudo journalctl -u nginx --since today -p warning
 dmesg | tail            # çekirdek iletileri
-tail -f /var/log/syslog # klasik günlük dosyası</pre>
+tail -f /var/log/syslog # klasik günlük dosyası</pre><p><code>/var/log/syslog</code> yalnızca rsyslog kurulu sistemlerde (ör. Ubuntu) bulunur; Fedora ve Arch gibi dağıtımlarda günlüklerin tamamı <code>journalctl</code> ile okunur. Filtreleme, önceki açılışın hatalarını bulma ve günlük boyutunu sınırlama <a href="linux-rehber-14-journalctl-ile-sistem-gunluklerini-okuma.html">journalctl ile sistem günlüklerini okuma</a> yazısında ayrıntılı anlatılır.</p>
 <h2 id="b10">Zamanlanmış görevler: cron</h2>
 <p><code>crontab -e</code> ile kullanıcıya özel görev tanımlanır. Her satırda beş zaman alanı ve komut bulunur.</p><pre># dk  saat  gün  ay  haftanın-günü  komut
   30  2     *    *   *             /home/ayse/yedek.sh      # her gün 02:30
@@ -94,7 +94,7 @@ tail -f /var/log/syslog # klasik günlük dosyası</pre>
   0   9     *    *   1-5           /home/ayse/rapor.sh      # hafta içi 09:00
   @reboot                         /home/ayse/baslat.sh     # açılışta</pre><pre>crontab -l       # görevleri listele
 crontab -e       # düzenle
-systemctl list-timers   # systemd zamanlayıcıları</pre><p>Cron ortamında <code>PATH</code> sınırlıdır; betiklerde komutların tam yolu yazılması hata riskini azaltır.</p>
+systemctl list-timers   # systemd zamanlayıcıları</pre><p>Cron ortamında <code>PATH</code> sınırlıdır; betiklerde komutların tam yolu yazılması hata riskini azaltır. Zaman alanlarını doğru yazdığınızdan emin olmak için <a href="arac-21-cron-ifadesi-olusturucu.html">Cron İfadesi Oluşturucu</a> aracını kullanabilirsiniz. Cron ortamının tuzakları ve systemd timer ile zamanlama <a href="linux-rehber-13-cron-ve-systemd-timer.html">Zamanlanmış görevler: cron ve systemd timer</a> yazısında anlatılır.</p>
 <h2 id="b11">Özet</h2>
 <ul><li><code>ps</code> ve <code>top</code> süreçleri gösterir; <code>kill</code> sinyal gönderir.</li><li>Önce <code>kill</code> (SIGTERM), gerekirse <code>kill -9</code> denenir.</li><li><code>systemctl</code> servisleri başlatır, durdurur ve açılışa ekler.</li><li><code>journalctl</code> servis ve sistem günlüklerini okur.</li><li><code>cron</code> görevleri zamanlar.</li></ul>
 </div>

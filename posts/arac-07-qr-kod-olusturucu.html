@@ -113,8 +113,8 @@
 const $=id=>document.getElementById(id);
 qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];
 const TURLER=['metin','wifi','eposta','tel','sms','vcard'];
-const wesc=s=>s.replace(/([\;,:"])/g,'\\$1');
-const vesc=s=>s.replace(/([\;,])/g,'\\$1').replace(/\r?\n/g,'\\n');
+const wesc=s=>s.replace(/([\\;,:"])/g,'\\$1');
+const vesc=s=>s.replace(/([\\;,])/g,'\\$1').replace(/\r?\n/g,'\\n');
 const veri=()=>{
   const t=$('qr-t').value,v=id=>$(id).value.trim();
   switch(t){

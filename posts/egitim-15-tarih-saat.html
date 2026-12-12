@@ -90,10 +90,10 @@ exit /b</pre>
 <li>Gece yarısı geçilirse fark negatif çıkar; bu durumda bir günün yüzde saniye değeri (8640000) eklenir.</li>
 </ul>
 <h2 id="b4">Bekleme</h2>
-<pre>timeout /t 10                 rem 10 saniye bekler, tusa basilirsa erken biter
-timeout /t 10 /nobreak        rem tus basimini yok sayar (Ctrl+C ile iptal edilir)
-timeout /t -1                 rem tusa basilana kadar bekler
-ping -n 6 127.0.0.1 &gt; nul     rem ~5 saniye bekler (timeout calismayan ortamlarda)</pre>
+<pre>timeout /t 10               &amp; rem 10 saniye bekler, tusa basilirsa erken biter
+timeout /t 10 /nobreak      &amp; rem tus basimini yok sayar (Ctrl+C ile iptal edilir)
+timeout /t -1               &amp; rem tusa basilana kadar bekler
+ping -n 6 127.0.0.1 &gt; nul   &amp; rem ~5 saniye bekler (timeout calismayan ortamlarda)</pre>
 <p><code>timeout</code>, girdi yönlendirilen durumlarda (örneğin zamanlanmış görevler) hata verebilir; bu durumda <code>ping</code> yöntemi kullanılır. Zamanlama ile ilgili ayrıntılar için bkz. <a href="egitim-19-zamanlama-otomasyon.html">Zamanlama ve Otomasyon</a>.</p>
 <h2 id="b5">Eski dosyaları tarihe göre silme: forfiles</h2>
 <p><code>forfiles</code> komutu, dosyaları son değiştirilme tarihine göre seçer. <code>/d -30</code> ifadesi "30 günden eski" anlamına gelir:</p>

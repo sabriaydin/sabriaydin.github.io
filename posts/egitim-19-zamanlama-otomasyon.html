@@ -75,13 +75,13 @@ schtasks /create /tn "Kontrol" /tr "C:\Betikler\kontrol.bat" /sc minute /mo 30</
 </tbody>
 </table>
 <h2 id="b4">Görevleri yönetme</h2>
-<pre>schtasks /query /tn "GunlukYedek"        rem gorev durumunu goster
-schtasks /query /fo list /v               rem tum gorevler (ayrintili, uzun)
-schtasks /run /tn "GunlukYedek"           rem simdi calistir
-schtasks /end /tn "GunlukYedek"           rem calisiyorsa durdur
+<pre>schtasks /query /tn "GunlukYedek"      &amp; rem gorev durumunu goster
+schtasks /query /fo list /v             &amp; rem tum gorevler (ayrintili, uzun)
+schtasks /run /tn "GunlukYedek"         &amp; rem simdi calistir
+schtasks /end /tn "GunlukYedek"         &amp; rem calisiyorsa durdur
 schtasks /change /tn "GunlukYedek" /disable
 schtasks /change /tn "GunlukYedek" /enable
-schtasks /delete /tn "GunlukYedek" /f     rem sil</pre>
+schtasks /delete /tn "GunlukYedek" /f   &amp; rem sil</pre>
 <blockquote><code>/ru</code> verilmeden oluşturulan görev, yalnızca kullanıcı oturumu açıkken ve o kullanıcının masaüstünde çalışır; bu durumda komut penceresi görünür. <code>/ru SYSTEM</code> ile ya da oturum açık olmasa da çalışacak biçimde oluşturulan görevler ise görünür bir pencere açmadan arka planda çalışır. Her iki durumda da betikte <code>pause</code> veya kullanıcıdan girdi bekleyen komutlar bulunmamalıdır; görünmeyen bir pencerede girdi bekleyen görev, Görev Zamanlayıcı'nın süre sınırına kadar takılı kalır.</blockquote>
 <h2 id="b5">Zamanlanmış betik için kurallar</h2>
 <ul>

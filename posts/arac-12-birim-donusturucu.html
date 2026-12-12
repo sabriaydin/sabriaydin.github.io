@@ -87,7 +87,7 @@ const cToK=(v,birim)=>birim==='c'?v:birim==='f'?(v-32)*5/9:v-273.15; // önce sa
 const kFromC=(c,birim)=>birim==='c'?c:birim==='f'?c*9/5+32:c+273.15; // santigraddan hedefe çevir
 const hesapla=()=>{
   const kat=$('bd-kategori').value,deger=+$('bd-deger').value,k=$('bd-kaynak').value,h=$('bd-hedef').value;
-  if(Number.isNaN(deger)){$('bd-sonuc').textContent='Geçerli bir sayı gir.';return}
+  if(Number.isNaN(deger)){$('bd-sonuc').textContent='Geçerli bir sayı girin.';return}
   let sonuc;
   if(kat==='sicaklik'){const c=cToK(deger,k);sonuc=kFromC(c,h)}
   else{const b=BIRIM[kat].birimler;sonuc=deger*b[k]/b[h]}

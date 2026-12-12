@@ -47,7 +47,7 @@
   </label>
   <p class="not">veya aşağıya doğrudan metin yapıştırın:</p>
   <label for="hs-metin">Metin
-    <textarea id="hs-metin" placeholder="Hash'i hesaplanacak metni buraya yapıştır"></textarea>
+    <textarea id="hs-metin" placeholder="Hash'i hesaplanacak metni buraya yapıştırın"></textarea>
   </label>
   <div class="dugmeler">
     <button type="button" id="hs-hesapla">Hesapla</button>
@@ -76,7 +76,7 @@ $('hs-hesapla').onclick=async()=>{
   const dosya=$('hs-dosya').files[0];
   if(dosya){await hesaplaBuf(await dosya.arrayBuffer());return}
   const metin=$('hs-metin').value;
-  if(!metin){$('hs-durum').textContent='Bir dosya seç veya metin yapıştır.';return}
+  if(!metin){$('hs-durum').textContent='Bir dosya seçin veya metin yapıştırın.';return}
   await hesaplaBuf(new TextEncoder().encode(metin))};
 $('hs-temizle').onclick=()=>{$('hs-dosya').value='';$('hs-metin').value='';$('hs-durum').textContent='';$('hs-sonuc-kutusu').style.display='none'};
 $('hs-kopyala').onclick=()=>Arac.kopyala($('hs-sonuc').textContent,$('hs-kopyala'));

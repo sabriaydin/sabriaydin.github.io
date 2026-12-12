@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Pop!_OS</title>
-<meta name="description" content="Geliştiriciler ve oyuncular için. Pop!_OS nedir, NVIDIA sürücü seçeneği, System76 ve resmi indirme bağlantısı.">
+<meta name="description" content="System76’nın Pop!_OS dağıtımı: COSMIC masaüstü, NVIDIA imajı, döşeme pencere yönetimi, APT ve Flatpak, kimlere uygun olduğu, ilk adımlar ve resmi indirme.">
 <meta name="kategori" content="linuxos">
 <meta name="tarih" content="2026-08-10 15:44">
 <link rel="stylesheet" href="../assets/css/linux.css">
@@ -34,14 +34,27 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#e95420;--b:#f39c12">
-<!--px--><div class="lx-hero"><div class="lx-bar"><i></i><i></i><i></i><span>terminal</span></div><div class="lx-scr"><p><b>$</b> whoami</p><p class="o">Pop!_OS</p><p><b>$</b> cat hakkinda.txt</p><p class="o">Geliştiriciler ve oyuncular için</p><p><b>$</b> <span class="cur"></span></p></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Pop!_OS kimler için uygun?</a></li><li><a href="#b2">Öne çıkan özellikler</a></li><li><a href="#b3">Sistem gereksinimleri (yaklaşık)</a></li><li><a href="#b4">Resmi indirme bağlantısı</a></li><li><a href="#b5">İndirdikten sonra</a></li></ol></nav><div class="lx-spec"><div><small>Taban</small><b>Ubuntu</b></div><div><small>Paket yöneticisi</small><b>APT</b></div><div><small>Masaüstü</small><b>Sürüme göre değişir</b></div><div><small>Yayın modeli</small><b>Sabit</b></div><div><small>Zorluk</small><b><span class="lx-meter" role="img" aria-label="Zorluk: Kolay"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><small>Kolay</small></b></div></div><div class="lx-tags"><span>Geliştirici</span><span>Oyuncu</span></div><!--/px-->
+<!--px--><div class="lx-hero"><div class="lx-bar"><i></i><i></i><i></i><span>terminal</span></div><div class="lx-scr"><p><b>$</b> whoami</p><p class="o">Pop!_OS</p><p><b>$</b> cat hakkinda.txt</p><p class="o">Geliştiriciler ve oyuncular için</p><p><b>$</b> <span class="cur"></span></p></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Pop!_OS kimler için uygun?</a></li><li><a href="#b2">Öne çıkan özellikler</a></li><li><a href="#b3">Sistem gereksinimleri (yaklaşık)</a></li><li><a href="#b4">Resmi indirme bağlantısı</a></li><li><a href="#b5">İndirdikten sonra</a></li><li><a href="#b6">Kurulumdan sonra ilk adımlar</a></li></ol></nav><div class="lx-spec"><div><small>Taban</small><b>Ubuntu</b></div><div><small>Paket yöneticisi</small><b>APT</b></div><div><small>Masaüstü</small><b>COSMIC</b></div><div><small>Yayın modeli</small><b>Sabit</b></div><div><small>Zorluk</small><b><span class="lx-meter" role="img" aria-label="Zorluk: Kolay"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><small>Kolay</small></b></div></div><div class="lx-tags"><span>Geliştirici</span><span>Oyuncu</span></div><!--/px-->
 <p>Pop!_OS, Linux bilgisayar üreticisi System76'nın Ubuntu tabanlı dağıtımıdır. Geliştirici, bilim insanı ve oyuncular için uyarlanmıştır.</p>
 <h2 id="b1">Pop!_OS kimler için uygun?</h2>
 <p>Geliştiriciler, oyuncular ve NVIDIA ekran kartı sahipleri.</p>
+<h3>Uygun olduğu durumlar</h3>
+<ul>
+<li>NVIDIA ekran kartı olan ve sürücüyle uğraşmak istemeyenler; ayrı NVIDIA imajında sürücü hazır gelir.</li>
+<li>Klavyeyle çalışmayı seven, pencereleri otomatik döşeme (tiling) özelliğinden yararlanmak isteyen geliştiriciler.</li>
+<li>Ubuntu’nun geniş yazılım desteğini daha sade, oyun dostu bir masaüstüyle isteyenler.</li>
+</ul>
+<h3>Uygun olmayabileceği durumlar</h3>
+<ul>
+<li>Çok eski veya düşük RAM’li bilgisayarlar; bunlar için <a href="linux-20-xubuntu.html">Xubuntu</a> gibi hafif bir seçenek daha uygundur.</li>
+<li>Klasik GNOME uzantılarına ve görünümüne alışkın olanlar; COSMIC farklı bir masaüstüdür ve GNOME uzantılarını desteklemez.</li>
+</ul>
 <h2 id="b2">Öne çıkan özellikler</h2>
 <ul>
-<li><b>Masaüstü ortamı</b>: COSMIC (System76'nın kendi masaüstü ortamı; sürüme göre GNOME tabanlı eski görünüm de olabilir).</li>
-<li>İndirme sayfasında genellikle <b>NVIDIA ekran kartlı</b> ve diğer bilgisayarlar için ayrı imajlar sunulur; kendi donanımına uygununu seçin.</li>
+<li><b>Masaüstü ortamı</b>: COSMIC (System76'nın Rust diliyle sıfırdan yazdığı kendi masaüstü ortamı; sürüme göre GNOME tabanlı eski görünüm de olabilir).</li>
+<li><b>Paket yönetimi ve yazılım kaynakları</b>: APT ve Ubuntu depolarının yanında System76’nın kendi deposu kullanılır. Uygulama mağazası hem depo paketlerini hem de Flathub’daki Flatpak uygulamalarını sunar.</li>
+<li><b>Güncelleme modeli</b>: Sabit sürüm. Ubuntu LTS sürümlerini temel alır; güncellemeler mağaza veya terminal üzerinden gelir.</li>
+<li>İndirme sayfasında genellikle <b>NVIDIA ekran kartlı</b> ve diğer bilgisayarlar için ayrı imajlar sunulur; kendi donanımınıza uygununu seçin.</li>
 <li>Pencereleri otomatik döşeyen (tiling) özellik klavyeyle düzenli çalışmaya olanak verir.</li>
 <li>Disk şifreleme seçeneği kurulumda hazır gelir.</li>
 </ul>
@@ -57,10 +70,19 @@
 <blockquote>Bağlantı, yazının hazırlandığı tarihte geçerliydi. Sayfa adresi veya sürüm numarası zamanla değişebilir; sürüm bilgilerini her zaman resmi sayfadan kontrol edin. Üçüncü taraf "indirme" sitelerinden uzak durun.</blockquote>
 <h2 id="b5">İndirdikten sonra</h2>
 <ol>
-<li>İndirdiğiniz dosya bir <b>ISO</b> imajıdır; bunu doğrudan çalıştıramazsınız, USB belleğe yazman gerekir.</li>
+<li>İndirdiğiniz dosya bir <b>ISO</b> imajıdır; bunu doğrudan çalıştıramazsınız, USB belleğe yazmanız gerekir. Bunun için <a href="ucretsiz-05-rufus.html">Rufus</a> veya birden fazla ISO’yu tek bellekte tutmanızı sağlayan <a href="ucretsiz-60-ventoy.html">Ventoy</a> kullanabilirsiniz.</li>
 <li>Resmi sayfadaki <b>sağlama (checksum)</b> değeriyle dosyanızı karşılaştırın. Nasıl yapılacağı <a href="linux-01-linux-dagitimi-secme-ve-kurulum-usb.html">giriş yazısında</a> anlatılıyor.</li>
 <li>USB'yi hazırlayıp bilgisayarı ondan başlatın; önce <b>canlı modda</b> deneyip beğenirseniz kurun.</li>
 </ol>
+<h2 id="b6">Kurulumdan sonra ilk adımlar</h2>
+<ol>
+<li>Sistemi ve uygulamaları güncelleyin; mağazadan yapabileceğiniz gibi terminalden de çalıştırabilirsiniz:
+<pre>sudo apt update &amp;&amp; sudo apt full-upgrade
+flatpak update</pre></li>
+<li>NVIDIA imajını kullanmadıysanız ama NVIDIA kartınız varsa sürücüyü mağazadan veya <code>sudo apt install system76-driver-nvidia</code> komutuyla kurun.</li>
+<li>Steam gibi oyun araçlarını mağazadan kurun; Windows oyunları için Steam’in Proton özelliğini ayarlardan etkinleştirebilirsiniz.</li>
+</ol>
+<p>APT ve Flatpak komutları için <a href="linux-rehber-07-paket-yonetimi-apt-dnf-pacman.html">paket yönetimi rehberine</a> bakabilirsiniz.</p>
 <p>Diğer dağıtımlara göz atmak için <a href="linux-01-linux-dagitimi-secme-ve-kurulum-usb.html">dağıtım seçme rehberine</a> bakabilirsiniz.</p>
 </div>
 </article>

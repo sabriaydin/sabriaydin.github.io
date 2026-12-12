@@ -68,6 +68,7 @@ sudo du -h --max-depth=1 /var 2&gt;/dev/null | sort -h | tail -n 10</pre>
 sudo dnf clean all                   # Fedora
 sudo journalctl --vacuum-size=200M   # systemd günlüklerini 200 MB'a indir
 flatpak uninstall --unused           # kullanılmayan Flatpak çalışma ortamları</pre>
+<p>Günlüklerin kalıcı olarak belirli bir boyutu aşmaması için yapılacak ayar <a href="linux-rehber-14-journalctl-ile-sistem-gunluklerini-okuma.html">journalctl ile sistem günlüklerini okuma</a> yazısında anlatılır.</p>
 <h2 id="b5">USB bellek veya disk bağlama</h2>
 <p>Masaüstü ortamları takılan USB bellekleri genellikle kendiliğinden <code>/media/kullanici/ETIKET</code> altına bağlar. Elle bağlamak için:</p>
 <pre>lsblk                                  # aygıt adını bulun, ör. sdb1

@@ -91,7 +91,7 @@ ping -n 1 sunucu &gt; nul || echo Sunucuya ulasilamiyor</pre>
 </tbody>
 </table>
 <pre>tasklist | find /i "chrome"
-type log.txt | find /c /v ""     rem toplam satir sayisi
+type log.txt | find /c /v ""   &amp; rem toplam satir sayisi
 find /i "hata" log.txt</pre>
 <h2 id="b4">Gelişmiş filtreleme: findstr</h2>
 <p><code>findstr</code>, düzenli ifadeleri ve birden fazla arama metnini destekler; <code>find</code> komutundan daha güçlüdür.</p>
@@ -121,11 +121,11 @@ rem yalnizca rakamlardan olusan satirlar
 findstr /r "^[0-9][0-9]*$" liste.txt</pre>
 <blockquote><code>findstr</code> düzenli ifadelerinde <code>+</code>, <code>?</code> ve <code>|</code> desteklenmez. "A veya B" için <code>/c:"A" /c:"B"</code> biçimi kullanılır. Bir düzenli ifadenin hangi satırları yakaladığını önce <a href="arac-14-regex-test-araci.html">Regex Test Aracı</a> ile deneyebilirsiniz; ancak araç tam düzenli ifade sözdizimini desteklediği için orada çalışan her kalıp <code>findstr</code>'de çalışmaz, yalnızca yukarıdaki sınırlı işaretleri kullanın.</blockquote>
 <h2 id="b5">Sıralama ve sayfalama</h2>
-<pre>sort isimler.txt                 rem A-Z siralar
-sort /r isimler.txt              rem Z-A siralar
+<pre>sort isimler.txt               &amp; rem A-Z siralar
+sort /r isimler.txt            &amp; rem Z-A siralar
 dir /b | sort &gt; sirali_liste.txt
-type uzun_dosya.txt | more       rem sayfa sayfa gosterir
-clip &lt; metin.txt                 rem icerigi panoya kopyalar</pre>
+type uzun_dosya.txt | more     &amp; rem sayfa sayfa gosterir
+clip &lt; metin.txt               &amp; rem icerigi panoya kopyalar</pre>
 <ul>
 <li><code>sort</code>, varsayılan olarak tüm satırı alfabetik sıralar; <code>/+n</code> ile n. karakterden itibaren sıralama yapılır.</li>
 <li><code>more</code>, çıktıyı sayfa sayfa gösterir; <code>Boşluk</code> sonraki sayfaya, <code>q</code> çıkışa götürür.</li>

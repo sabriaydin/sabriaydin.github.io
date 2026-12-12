@@ -64,6 +64,7 @@ crontab -l     # listeleyin</pre>
 <li><b><code>%</code> işareti:</b> crontab satırında yeni satır anlamına gelir; <code>date +\%F</code> şeklinde kaçırılmalıdır. Betik içinde kullanırken sorun olmaz.</li>
 <li><b>Bilgisayar kapalıysa görev kaçar:</b> Saat 02:30'da kapalı olan bir dizüstünde o günün görevi çalışmaz. Bu sorun için systemd timer'daki <code>Persistent=true</code> ya da <code>anacron</code> kullanılır.</li>
 <li><b>Grafik uygulamalar:</b> cron'dan masaüstü bildirimi veya pencere açmak ek ayar gerektirir; cron arka plan işleri içindir.</li>
+<li><b>cron kurulu olmayabilir:</b> Arch Linux ve bazı en küçük (minimal) kurulumlarda cron hizmeti varsayılan olarak gelmez; <code>crontab: command not found</code> hatası alırsanız <code>cronie</code> paketini kurup <code>sudo systemctl enable --now cronie</code> ile başlatın ya da doğrudan systemd timer kullanın.</li>
 </ul>
 <h2 id="b4">systemd timer ile zamanlama</h2>
 <p>systemd timer iki dosyadan oluşur: işi tanımlayan bir <b>.service</b> ve ne zaman çalışacağını belirten bir <b>.timer</b>. Kullanıcıya ait görevler <code>~/.config/systemd/user/</code> klasörüne yazılır ve <code>sudo</code> gerektirmez.</p>
@@ -124,7 +125,7 @@ journalctl --user -u yedek.service    # çıktılar ve hatalar</pre>
 </tbody>
 </table>
 <p>Basit, tek satırlık işler için cron; dizüstü bilgisayarlarda ve günlüğü önemli işlerde systemd timer daha uygundur.</p>
-<p>Önceki konu: <a href="linux-rehber-12-arsivleme-ve-sikistirma-tar.html">Arşivleme ve sıkıştırma</a>. Servis yönetiminin temelleri için <a href="linux-rehber-08-surec-ve-servis-yonetimi-systemctl.html">Süreç ve servis yönetimi</a> yazısına bakabilirsiniz.</p>
+<p>Önceki konu: <a href="linux-rehber-12-arsivleme-ve-sikistirma-tar.html">Arşivleme ve sıkıştırma</a>. Servis yönetiminin temelleri için <a href="linux-rehber-08-surec-ve-servis-yonetimi-systemctl.html">Süreç ve servis yönetimi</a> yazısına bakabilirsiniz. Sonraki konu: <a href="linux-rehber-14-journalctl-ile-sistem-gunluklerini-okuma.html">journalctl ile sistem günlüklerini okuma</a>.</p>
 </div>
 </article>
 </main>

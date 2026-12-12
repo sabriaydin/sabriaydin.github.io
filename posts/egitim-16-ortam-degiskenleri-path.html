@@ -36,11 +36,11 @@
 <!--px--><div class="px-hero"><small>Batch Rehberi</small><p>Ortam değişkenlerinin kapsamı, set ve setx farkı, PATH&#x27;e klasör ekleme, setlocal/endlocal ve komut arama sırası.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ortam değişkenlerini görüntüleme</a></li><li><a href="#b2">Sık kullanılan sistem değişkenleri</a></li><li><a href="#b3">Kapsam: üç seviye</a></li><li><a href="#b4">PATH&#x27;e güvenli klasör ekleme</a></li><li><a href="#b5">setlocal ve endlocal</a></li><li><a href="#b6">Komut arama sırası</a></li><li><a href="#b7">Özet</a></li></ol></nav><!--/px-->
 <p>Ortam değişkenleri, Windows ve programların ortak kullandığı adlandırılmış değerlerdir. <code>PATH</code> değişkeni, komutların hangi klasörlerde aranacağını belirler. Batch betiklerinde bunları okumayı, geçici veya kalıcı değiştirmeyi bilmek, betiklerin farklı bilgisayarlarda çalışabilmesi için gereklidir. <code>set</code> komutunun temel kullanımı için <a href="egitim-02-degiskenler.html">Değişkenler ve set Komutu</a> dersine bakılabilir.</p>
 <h2 id="b1">Ortam değişkenlerini görüntüleme</h2>
-<pre>set                    rem tum degiskenleri listeler
+<pre>set                  &amp; rem tum degiskenleri listeler
 set PATH               &amp; rem adi PATH ile baslayanlari listeler
 echo %PATH%            &amp; rem PATH'in degerini yazar
 echo %USERPROFILE%     &amp; rem C:\Users\kullanici
-where notepad          rem bir komutun/programin bulundugu yeri gosterir</pre>
+where notepad        &amp; rem bir komutun/programin bulundugu yeri gosterir</pre>
 <p><code>PATH</code> içindeki klasörleri alt alta görmek için:</p>
 <pre>@echo off
 for %%p in ("%PATH:;=" "%") do echo %%~p

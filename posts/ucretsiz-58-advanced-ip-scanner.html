@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Advanced IP Scanner: Yerel Ağ Tarama Aracı</title>
-<meta name="description" content="Advanced IP Scanner nedir, yerel ağdaki cihazlar nasıl taranır ve resmi indirme bağlantısı.">
+<meta name="description" content="Advanced IP Scanner ile yerel ağdaki bilgisayar, yazıcı ve diğer cihazları bulma, IP, MAC ve üretici bilgisi, paylaşımlar, RDP ve Wake-on-LAN ve resmi indirme bağlantısı.">
 <meta name="kategori" content="sistemaraclari">
 <meta name="tarih" content="2026-11-09 14:20">
 </head>
@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#5b3fa0;--b:#9b6bd9">
-<!--px--><div class="px-hero"><small>Sistem ve Bakım Araçları</small><p>Advanced IP Scanner nedir, yerel ağdaki cihazlar nasıl taranır ve resmi indirme bağlantısı.</p><div class="prog-icon pi-float" style="--hue:192"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4"/><path d="M4.9 4.9a10 10 0 0 0 0 14.2"/><path d="M19.1 4.9a10 10 0 0 1 0 14.2"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kullanım</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Sistem ve Bakım Araçları</small><p>Advanced IP Scanner ile yerel ağdaki bilgisayar, yazıcı ve diğer cihazları bulma, IP, MAC ve üretici bilgisi, paylaşımlar, RDP ve Wake-on-LAN ve resmi indirme bağlantısı.</p><div class="prog-icon pi-float" style="--hue:192"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4"/><path d="M4.9 4.9a10 10 0 0 0 0 14.2"/><path d="M19.1 4.9a10 10 0 0 1 0 14.2"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kullanım</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
 <p><b>Advanced IP Scanner</b>, Famatech tarafından geliştirilen, yerel ağdaki cihazları hızlıca tarayan ücretsiz bir Windows programıdır. Ağa bağlı bilgisayarları, yazıcıları ve diğer cihazları listeler; bulunan cihazlara uzaktan erişim ve yönetim işlemlerini tek ekrandan yapmaya olanak tanır.</p>
 <h2 id="b1">Ne işe yarar?</h2>
 <ul>
@@ -53,13 +53,19 @@
 <tr><td>Geliştirici</td><td><a href="https://www.famatech.com/">famatech.com</a></td></tr>
 </tbody>
 </table>
+<p>winget ile kurmak için: <code>winget install --id Famatech.AdvancedIPScanner -e</code></p>
 <h2 id="b4">Kullanım</h2>
 <ol>
 <li>Programı resmî siteden indirip kurun veya taşınabilir sürümü çalıştırın.</li>
-<li>Açılan pencerede tarama aralığı kendiliğinden yazılır; gerekirse aralığı elle değiştirin (örn. <code>192.168.1.1-254</code>).</li>
+<li>Açılan pencerede tarama aralığı kendiliğinden yazılır; gerekirse aralığı elle değiştirin (örn. <code>192.168.1.1-254</code>). Kendi IP adresinizi ve ağ geçidinizi Komut İstemi'nde <code>ipconfig</code> komutuyla öğrenebilirsiniz.</li>
 <li><b>Tara</b> düğmesine basın.</li>
 <li>Listelenen cihaza sağ tıklayarak paylaşımlara göz atma, RDP, Wake-on-LAN gibi işlemleri seçin.</li>
 </ol>
+<ul>
+<li><b>Tanımadığınız bir cihaz mı var?</b> Üretici sütunu (MAC adresinden belirlenir) cihazın telefon, televizyon veya modem olup olmadığını anlamaya yardımcı olur. Yeni telefonlar gizlilik için rastgele MAC adresi kullandığından üreticisi boş görünebilir.</li>
+<li><b>Bazı cihazlar listede yok:</b> Güvenlik duvarı ping isteklerine yanıt vermeyen cihazlar görünmeyebilir; misafir ağına bağlı cihazlar da ana ağdan taranamaz.</li>
+<li><b>Wake-on-LAN çalışmıyor:</b> Hedef bilgisayarın BIOS/UEFI ayarlarında ve ağ kartı ayarlarında Wake-on-LAN özelliğinin açık olması, bilgisayarın kabloyla bağlı olması gerekir.</li>
+</ul>
 <h2 id="b5">Güvenli indirme ve notlar</h2>
 <ul>
 <li>Programı yalnızca resmî siteden indirin. Arama motoru reklamları üzerinden dağıtılan sahte kurulum dosyaları bilinmektedir.</li>
@@ -68,7 +74,7 @@
 </ul>
 <h2 id="b6">Güvenlik Geçmişi</h2>
 <div class="sec-card sec-warn"><span class="sec-pill warn">Programın kendisinde bilinen açık yok; taklit kurulum dosyaları dağıtılmıştır</span><p>Güvenlik araştırmacıları, arama motoru reklamları üzerinden sahte Advanced IP Scanner kurulum dosyalarının dağıtıldığını ve bunların arka kapı yazılımı (ör. CobaltStrike, Nitrogen) bulaştırdığını raporlamıştır. Ayrıca fidye yazılımı grupları, ağ keşfi için programın gerçek sürümünü de kullanmıştır. Bu durum programın güvensiz olduğu anlamına gelmez; yalnızca yetkisiz kullanım ve sahte indirme sayfaları riskini gösterir.</p><p class="sec-note"><b>Not:</b> Yalnızca resmî siteden indirilmesi önerilir; dosyanın dijital imzasının geçerli olduğu ve yayıncının Famatech olduğu doğrulanmalıdır.</p></div>
-<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır.</blockquote>
+<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır. Program kurmadan ağdaki cihazları listelemek için <a href="program-07-ag-radari.html">Yerel Ağ Cihaz Tarayıcısı</a> Batch uygulamasına, IP aralığını ve alt ağı hesaplamak için <a href="arac-20-ip-alt-ag-hesaplayici.html">IP alt ağ hesaplayıcı</a> aracına, <code>ipconfig</code>, <code>ping</code> ve <code>arp</code> gibi komutlar için <a href="egitim-23-ag-komutlari.html">ağ komutları</a> yazısına bakabilirsiniz.</blockquote>
 </div>
 </article>
 </main>

@@ -46,9 +46,9 @@
 <tr><td><code>437</code></td><td>OEM ABD</td><td>İngilizce Windows'un varsayılanı</td></tr>
 </tbody>
 </table>
-<pre>chcp                 rem gecerli kod sayfasini gosterir
-chcp 65001           rem UTF-8'e gecer
-chcp 857             rem OEM Turkce'ye doner</pre>
+<pre>chcp               &amp; rem gecerli kod sayfasini gosterir
+chcp 65001         &amp; rem UTF-8'e gecer
+chcp 857           &amp; rem OEM Turkce'ye doner</pre>
 <h2 id="b2">Çözüm 1: ASCII kullanmak (en güvenli)</h2>
 <p>Betiklerin tamamı Türkçe karakter içermeyecek biçimde yazılırsa (<code>Dosya bulunamadi</code>, <code>Islem tamamlandi</code>) hiçbir kodlama sorunu oluşmaz. Rehberdeki örnekler bu nedenle ASCII ile yazılmıştır. Betiğin çalışacağı bilgisayarlar bilinmiyorsa en taşınabilir yöntemdir.</p>
 <h2 id="b3">Çözüm 2: UTF-8 kaydetmek ve chcp 65001</h2>

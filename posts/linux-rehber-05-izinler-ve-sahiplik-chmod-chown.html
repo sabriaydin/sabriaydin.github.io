@@ -48,15 +48,16 @@
 <h2 id="b2">chmod ile izin değiştirme</h2>
 <p>İki yazım biçimi vardır. Sekizli (sayısal) biçimde her sınıfın değerleri toplanır: <code>r=4</code>, <code>w=2</code>, <code>x=1</code>.</p><table><thead><tr><th>Sayı</th><th>İzin</th><th>Anlamı</th></tr></thead><tbody><tr><td><code>7</code></td><td><code>rwx</code></td><td>Okuma + yazma + çalıştırma</td></tr><tr><td><code>6</code></td><td><code>rw-</code></td><td>Okuma + yazma</td></tr><tr><td><code>5</code></td><td><code>r-x</code></td><td>Okuma + çalıştırma</td></tr><tr><td><code>4</code></td><td><code>r--</code></td><td>Yalnızca okuma</td></tr><tr><td><code>0</code></td><td><code>---</code></td><td>İzin yok</td></tr></tbody></table><pre>chmod 755 betik.sh      # sahip rwx, grup r-x, diğerleri r-x
 chmod 644 not.txt        # sahip rw-, diğerleri r--
-chmod 600 ~/.ssh/id_rsa  # yalnızca sahip okuyup yazar
-chmod -R 755 dizin/      # dizin ve içindekiler</pre><p>Sembolik biçimde kimin (<code>u</code> sahip, <code>g</code> grup, <code>o</code> diğer, <code>a</code> hepsi) ve ne yapılacağı (<code>+</code> ekleyin, <code>-</code> kaldırın, <code>=</code> ayarlayın) yazılır:</p><pre>chmod u+x betik.sh      # sahibe çalıştırma ekle
+chmod 600 ~/.ssh/id_ed25519  # yalnızca sahip okuyup yazar
+chmod -R 755 dizin/      # dizin ve içindekiler</pre><p>Güncel OpenSSH sürümleri yeni anahtarı varsayılan olarak <code>id_ed25519</code> adıyla oluşturur; eski kurulumlarda anahtar <code>id_rsa</code> adını taşır, izin kuralı ikisi için de aynıdır. <code>chmod -R 755</code> dizindeki tüm dosyalara da çalıştırma izni verir. Dizinlere ve dosyalara ayrı izin vermek için <code>find</code> kullanılır:</p><pre>find dizin/ -type d -exec chmod 755 {} +   # yalnızca dizinler
+find dizin/ -type f -exec chmod 644 {} +   # yalnızca dosyalar</pre><p>Hangi sayının hangi izne karşılık geldiğini kutucuk işaretleyerek görmek ve hazır <code>chmod</code> komutunu almak için <a href="arac-19-chmod-izin-hesaplayici.html">chmod İzin Hesaplayıcı</a> aracını kullanabilirsiniz.</p><p>Sembolik biçimde kimin (<code>u</code> sahip, <code>g</code> grup, <code>o</code> diğer, <code>a</code> hepsi) ve ne yapılacağı (<code>+</code> ekleyin, <code>-</code> kaldırın, <code>=</code> ayarlayın) yazılır:</p><pre>chmod u+x betik.sh      # sahibe çalıştırma ekle
 chmod g-w dosya          # gruptan yazmayı kaldır
 chmod o= dosya           # diğerlerinin tüm izinlerini kaldır
 chmod a+r herkese.txt    # herkese okuma</pre>
 <h2 id="b3">Yaygın izin değerleri</h2>
 <table><thead><tr><th>Değer</th><th>Kullanım</th></tr></thead><tbody><tr><td><code>644</code></td><td>Normal dosyalar</td></tr><tr><td><code>755</code></td><td>Dizinler ve çalıştırılabilir dosyalar</td></tr><tr><td><code>600</code></td><td>Gizli dosyalar (SSH anahtarı, parola dosyası)</td></tr><tr><td><code>700</code></td><td>Yalnızca sahibin girebileceği dizin</td></tr><tr><td><code>664 / 775</code></td><td>Grup çalışması için paylaşılan dosya / dizin</td></tr></tbody></table><p><b>Uyarı:</b> <code>chmod 777</code> herkese her izni verir; güvenlik açığı oluşturur ve çoğu zaman sorunun gerçek çözümü değildir.</p>
 <h2 id="b4">Sahiplik: chown ve chgrp</h2>
-<pre>chown ayse dosya.txt            # sahibi değiştir
+<p>Kullanıcı ve grup oluşturma, bir kullanıcıyı gruba ekleme işlemleri <a href="linux-rehber-06-kullanici-grup-ve-sudo-yonetimi.html">Kullanıcı, grup ve sudo yönetimi</a> yazısında anlatılır.</p><pre>chown ayse dosya.txt            # sahibi değiştir
 chown ayse:dev dosya.txt        # sahip ve grup
 chown :dev dosya.txt            # yalnızca grup
 sudo chown -R ayse:ayse /var/www/site   # dizin ve içindekiler
@@ -77,7 +78,7 @@ ls -ld /tmp             # drwxrwxrwt: sondaki t sticky bittir</pre>
 getfacl rapor.txt                  # izinleri göster
 setfacl -x u:mehmet rapor.txt      # kaldır</pre>
 <h2 id="b9">Sık görülen hatalar</h2>
-<table><thead><tr><th>Hata</th><th>Neden / çözüm</th></tr></thead><tbody><tr><td><code>Permission denied</code></td><td><code>ls -l</code> ile izin ve sahibi kontrol edin; gerekirse <code>chmod</code> / <code>sudo</code></td></tr><tr><td>Betik çalışmıyor</td><td><code>chmod +x</code> verilmemiş olabilir</td></tr><tr><td>Dizine giremiyorum</td><td>Dizinde <code>x</code> izni eksiktir</td></tr><tr><td>SSH anahtarı reddediliyor</td><td>Anahtar dosyası <code>600</code>, <code>~/.ssh</code> dizini <code>700</code> olmalıdır</td></tr></tbody></table>
+<table><thead><tr><th>Hata</th><th>Neden / çözüm</th></tr></thead><tbody><tr><td><code>Permission denied</code></td><td><code>ls -l</code> ile izin ve sahibi kontrol edin; gerekirse <code>chmod</code> / <code>sudo</code></td></tr><tr><td>Betik çalışmıyor</td><td><code>chmod +x</code> verilmemiş olabilir</td></tr><tr><td>Dizine giremiyorum</td><td>Dizinde <code>x</code> izni eksiktir</td></tr><tr><td>SSH anahtarı reddediliyor</td><td>Anahtar dosyası <code>600</code>, <code>~/.ssh</code> dizini <code>700</code> olmalıdır (anahtarla giriş için bkz. <a href="linux-rehber-09-ag-yapilandirma-ve-ssh.html">Ağ komutları ve SSH</a>)</td></tr></tbody></table>
 <h2 id="b10">Özet</h2>
 <ul><li>İzinler sahip, grup ve diğerleri için ayrı ayrı <code>r</code>, <code>w</code>, <code>x</code> olarak tanımlanır.</li><li><code>chmod 755</code> gibi sekizli veya <code>u+x</code> gibi sembolik biçim kullanılır.</li><li><code>chown</code> sahibi ve grubu değiştirir.</li><li><code>umask</code> yeni dosyaların varsayılan iznini belirler.</li><li><code>chmod 777</code> yerine gerekli en az izin verilmelidir.</li></ul>
 </div>

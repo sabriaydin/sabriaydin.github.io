@@ -66,7 +66,7 @@ const satirSutun=(metin,konum)=>{
 const ayristir=()=>{
   const g=$('js-g').value.trim();
   $('js-hata').textContent='';$('js-cikti').value='';
-  if(!g){$('js-hata').textContent='Önce bir JSON metni yapıştır.';return null}
+  if(!g){$('js-hata').textContent='Önce bir JSON metni yapıştırın.';return null}
   try{return JSON.parse(g)}
   catch(e){
     const m=/position (\d+)/.exec(e.message);

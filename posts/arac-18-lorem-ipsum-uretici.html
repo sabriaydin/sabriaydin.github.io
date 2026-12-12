@@ -60,19 +60,19 @@ const KELIME={
   la:'lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat duis aute irure dolor in reprehenderit voluptate velit esse cillum dolore eu fugiat nulla pariatur'.split(' '),
   tr:'örnek metin burada yer tutmak amacıyla kullanılan rastgele kelimelerden oluşur tasarımda gerçek içerik yerine geçici olarak konulur sayfa düzeni yazı uzunluğuna göre değişen boşluk dağılımı test edilir okuyucu bu cümlelerin anlamına değil görünümüne bakmalıdır'.split(' ')
 };
-const ilkHarfBuyuk=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const ilkHarfBuyuk=(s,dil)=>s.charAt(0).toLocaleUpperCase(dil==='tr'?'tr-TR':'en')+s.slice(1);
 const rastgeleKelime=dil=>{const l=KELIME[dil];return l[Math.floor(Math.random()*l.length)]};
 const cumleUret=dil=>{
   const n=5+Math.floor(Math.random()*9);
   const kelimeler=Array.from({length:n},()=>rastgeleKelime(dil));
-  return ilkHarfBuyuk(kelimeler.join(' '))+'.'};
+  return ilkHarfBuyuk(kelimeler.join(' '),dil)+'.'};
 const paragrafUret=dil=>{
   const n=4+Math.floor(Math.random()*4);
   return Array.from({length:n},()=>cumleUret(dil)).join(' ')};
 $('li-uret').onclick=()=>{
   const dil=$('li-dil').value,birim=$('li-birim').value,sayi=Math.max(1,Math.min(100,+$('li-sayi').value||1));
   let sonuc='';
-  if(birim==='kelime')sonuc=ilkHarfBuyuk(Array.from({length:sayi},()=>rastgeleKelime(dil)).join(' '))+'.';
+  if(birim==='kelime')sonuc=ilkHarfBuyuk(Array.from({length:sayi},()=>rastgeleKelime(dil)).join(' '),dil)+'.';
   else if(birim==='cumle')sonuc=Array.from({length:sayi},()=>cumleUret(dil)).join(' ');
   else sonuc=Array.from({length:sayi},()=>paragrafUret(dil)).join('\n\n');
   $('li-cikti').value=sonuc};
