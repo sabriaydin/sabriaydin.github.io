@@ -4,7 +4,9 @@ var root=document.getElementById('hed');if(!root)return;
 var $=function(s,r){return(r||root).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||root).querySelectorAll(s))};
 var IND='  ',LS='hed-v1';
 var VOID={area:1,base:1,br:1,col:1,embed:1,hr:1,img:1,input:1,link:1,meta:1,source:1,track:1,wbr:1};
-var TAGS=('a abbr address article aside audio b blockquote body br button canvas caption code col div dl dt dd em fieldset figcaption figure footer form h1 h2 h3 h4 h5 h6 head header hr html i iframe img input label legend li link main meta nav ol optgroup option p pre section select small span strong style sub sup svg table tbody td template textarea tfoot th thead title tr u ul video script').split(' ').reduce(function(o,k){o[k]=1;return o},{});
+var TAGS=('a abbr address area article aside audio b base bdi bdo blockquote body br button canvas caption cite code col colgroup data datalist dd del details dfn dialog div dl dt em embed fieldset figcaption figure footer form h1 h2 h3 h4 h5 h6 head header hgroup hr html i iframe img input ins kbd label legend li link main map mark menu meta meter nav noscript object ol optgroup option output p picture pre progress q rp rt ruby s samp script search section select slot small source span strong style sub summary sup svg table tbody td template textarea tfoot th thead time title tr track u ul var video wbr').split(' ').reduce(function(o,k){o[k]=1;return o},{});
+/* Emmet kısa adları (btn → button gibi) */
+var ALIAS={btn:'button',bq:'blockquote',fig:'figure',figc:'figcaption',sect:'section',art:'article',hdr:'header',ftr:'footer',opt:'option',optg:'optgroup',tarea:'textarea',pic:'picture',prog:'progress',str:'strong',leg:'legend',emb:'embed',obj:'object',src:'source',dlg:'dialog',det:'details',sum:'summary',cap:'caption',colg:'colgroup',fst:'fieldset',out:'output'};
 /* ---------- Renklendirme ---------- */
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function sp(c,s){return'<span class="'+c+'">'+esc(s)+'</span>'}
