@@ -7,50 +7,88 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0a0c0f">
 <title>Sayfa bulunamadı | Sabri Aydın</title>
-<meta name="description" content="Aradığınız sayfa bulunamadı. Ana sayfaya dönerek yazılara, programlara ve araçlara ulaşabilirsiniz.">
+<meta name="description" content="Aradığınız sayfa bulunamadı. Benzer yazılara, site içi aramaya veya ana sayfaya buradan ulaşabilirsiniz.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0c0f'/%3E%3Cpath d='M8.5 10.5 14 16l-5.5 5.5' fill='none' stroke='%233ddc97' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M16.5 22h7' stroke='%23e8edf2' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
-<!-- Bu sayfa her adreste çalışsın diye tek başına yeterlidir: dış CSS/JS dosyası kullanmaz. -->
+<!-- Bu sayfa her adreste çalışsın diye kendi stilini içerir. Yazı listesi (posts/index.js) ve kategori adları (assets/js/site.js)
+     sitenin kökünden yüklenir; yüklenemezse sayfa yine çalışır, yalnızca öneriler görünmez. -->
 <style>
 *{box-sizing:border-box;margin:0}
-body{min-height:100vh;display:grid;place-items:center;padding:32px 20px;background:#0a0c0f radial-gradient(#1a2028 1px,transparent 1px) -1px -1px/28px 28px;color:#e8edf2;font:16px/1.6 'Inter','Segoe UI Variable Text','Segoe UI',system-ui,-apple-system,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
-main{width:100%;max-width:720px}
+body{min-height:100vh;display:grid;place-items:center;padding:48px 20px;background:#0a0c0f radial-gradient(#1a2028 1px,transparent 1px) -1px -1px/28px 28px;color:#e8edf2;font:16px/1.6 'Inter','Segoe UI Variable Text','Segoe UI',system-ui,-apple-system,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+main{width:100%;max-width:760px}
+a{color:inherit}
 .mono{font-family:'JetBrains Mono','Cascadia Code',Consolas,ui-monospace,monospace}
+.logo{display:inline-block;margin-bottom:40px;font:700 1.05rem 'JetBrains Mono','Cascadia Code',Consolas,ui-monospace,monospace;text-decoration:none;letter-spacing:-.02em}
+.logo b{color:#3ddc97}
 .code{color:#3ddc97;font-size:.9rem}
-h1{margin:22px 0 0;font-size:clamp(2.4rem,7vw,4.4rem);line-height:1;font-weight:800;letter-spacing:-.045em}
-p.d{max-width:34em;margin-top:20px;color:#a9b4bf;font-size:1.1rem;line-height:1.55}
-form{display:flex;align-items:center;gap:12px;height:64px;margin:36px 0 18px;padding:0 10px 0 20px;border:1px solid #2a323d;border-radius:14px;background:#0f1318}
+h1{margin:18px 0 0;font-size:clamp(2.3rem,7vw,4.2rem);line-height:1.02;font-weight:800;letter-spacing:-.045em}
+p.d{max-width:36em;margin-top:18px;color:#a9b4bf;font-size:1.1rem;line-height:1.55}
+p.d code{padding:.1em .4em;border-radius:6px;background:#151a21;color:#c9d2db;font-size:.86em;word-break:break-all}
+.bas{margin:40px 0 12px;color:#93a0ad;font:500 .78rem/1.4 'JetBrains Mono','Cascadia Code',Consolas,ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+.oneri{display:grid;gap:8px;padding:0;list-style:none}
+.oneri a{display:grid;gap:4px;padding:16px 18px;border:1px solid #232a33;border-radius:12px;background:#0f1318;text-decoration:none;transition:border-color .15s,background .15s}
+.oneri a:hover,.oneri a:focus-visible{border-color:#3ddc97;background:#121820}
+.oneri .t{font-weight:650;font-size:1.05rem;line-height:1.35}
+.oneri .c{color:#93a0ad;font:.78rem 'JetBrains Mono','Cascadia Code',Consolas,ui-monospace,monospace}
+.ara{position:relative}
+form{display:flex;align-items:center;gap:12px;height:60px;padding:0 8px 0 18px;border:1px solid #2a323d;border-radius:14px;background:#0f1318}
 form:focus-within{border-color:#3ddc97;box-shadow:0 0 0 4px rgba(61,220,151,.12)}
 form>span{color:#3ddc97;font-weight:700}
 input{flex:1;min-width:0;height:100%;border:0;background:none;color:#e8edf2;font:1rem 'JetBrains Mono','Cascadia Code',Consolas,ui-monospace,monospace;outline:none}
 input::placeholder{color:#93a0ad}
+input::-webkit-search-cancel-button{filter:invert(.7)}
 button,.btn{display:inline-flex;align-items:center;height:44px;padding:0 18px;border:1px solid #3ddc97;border-radius:10px;background:#3ddc97;color:#04140c;font:700 .95rem/1 inherit;font-family:inherit;text-decoration:none;cursor:pointer}
 button:hover,.btn:hover{filter:brightness(1.08)}
 .btn.g{background:transparent;border-color:#2a323d;color:#e8edf2}
 .btn.g:hover{border-color:#93a0ad;filter:none}
 :focus-visible{outline:2px solid #3ddc97;outline-offset:3px}
-.hiz{margin-top:8px;color:#93a0ad;font-size:.85rem}
-ul{display:flex;flex-wrap:wrap;gap:8px 22px;margin:10px 0 36px;padding:0;list-style:none}
-ul a{color:#c9d2db;text-decoration:none;border-bottom:1px solid #2a323d}
-ul a:hover{color:#e8edf2;border-color:#3ddc97}
-@media(max-width:480px){form{height:auto;flex-wrap:wrap;padding:10px 10px 10px 16px}form button{width:100%;justify-content:center}}
+#res{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:5;max-height:60vh;overflow-y:auto;padding:6px;border:1px solid #2a323d;border-radius:12px;background:#11151b;box-shadow:0 24px 48px rgba(0,0,0,.55)}
+#res .rh{padding:8px 14px 6px;color:#93a0ad;font:500 .72rem/1.4 'JetBrains Mono','Cascadia Code',Consolas,ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+#res a{display:grid;gap:3px;padding:10px 14px;border-radius:8px;line-height:1.35;text-decoration:none}
+#res a:hover,#res a.sel{background:#171d25}
+#res .rt{font-weight:600;font-size:.95rem}
+#res .rc{color:#93a0ad;font:.75rem 'JetBrains Mono','Cascadia Code',Consolas,ui-monospace,monospace}
+#res a.rd{display:block;color:#a9b4bf;font-size:.9rem}
+#res a.rd b{color:#3ddc97}
+#res a.rf{display:block;margin-top:4px;border-top:1px solid #232a33;border-radius:0 0 8px 8px;color:#3ddc97;font-weight:600;font-size:.88rem}
+#res em{display:block;padding:14px;color:#a9b4bf;font-style:normal;text-align:center}
+mark{padding:0 .1em;border-radius:3px;background:rgba(227,179,65,.32);color:#fff}
+ul.hiz{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0 0 36px;padding:0;list-style:none}
+ul.hiz a{color:#c9d2db;text-decoration:none;border-bottom:1px solid #2a323d}
+ul.hiz a:hover{color:#e8edf2;border-color:#3ddc97}
+.sr{position:absolute;left:-9999px}
+@media(max-width:480px){form{height:56px;padding:0 6px 0 14px}form button{padding:0 14px}.oneri a{padding:14px 15px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <main>
+<a class="logo" id="logo" href="/"><b>~/</b>sabri.aydın</a>
 <p class="code mono" aria-hidden="true">$ 404 · sayfa yok</p>
-<h1>Aradığın sayfa bulunamadı</h1>
-<p class="d">Bağlantı eski olabilir ya da yazının adı değişmiş olabilir. Aradığın konuyu sitede aratmayı dene.</p>
-<form id="ara" action="/index.html" method="get" role="search">
-  <label for="q" style="position:absolute;left:-9999px">Sitede ara</label>
-  <span class="mono" aria-hidden="true">&gt;</span>
-  <input id="q" name="q" type="search" placeholder="Örn. format, winget, Batch" autocomplete="off">
-  <button type="submit">Ara</button>
-</form>
-<p class="hiz mono">Hızlı bağlantılar</p>
-<ul>
+<h1>Aradığınız sayfa bulunamadı</h1>
+<p class="d" id="aciklama">Bağlantı eski olabilir ya da yazının adı değişmiş olabilir. Benzer yazılara aşağıdan göz atabilir veya sitede arama yapabilirsiniz.</p>
+
+<section id="benzer" hidden aria-labelledby="benzerB">
+  <h2 class="bas" id="benzerB">Bunu mu demek istediniz?</h2>
+  <ul class="oneri" id="benzerL"></ul>
+</section>
+
+<h2 class="bas"><label for="q">Sitede ara</label></h2>
+<div class="ara">
+  <form id="ara" action="/index.html" method="get" role="search">
+    <span class="mono" aria-hidden="true">&gt;</span>
+    <input id="q" name="q" type="search" placeholder="Örn. format, winget, Batch" autocomplete="off" enterkeyhint="search" aria-controls="res" aria-autocomplete="list">
+    <button type="submit">Ara</button>
+  </form>
+  <div id="res" hidden></div>
+</div>
+
+<h2 class="bas">Hızlı bağlantılar</h2>
+<ul class="hiz">
   <li><a data-yol="index.html?grup=windows" href="/index.html?grup=windows">Windows</a></li>
   <li><a data-yol="index.html?grup=linux" href="/index.html?grup=linux">Linux</a></li>
+  <li><a data-yol="index.html?grup=html" href="/index.html?grup=html">HTML ve CSS</a></li>
   <li><a data-yol="index.html?grup=batch" href="/index.html?grup=batch">Batch</a></li>
+  <li><a data-yol="index.html?grup=ucretsiz" href="/index.html?grup=ucretsiz">Ücretsiz Programlar</a></li>
   <li><a data-yol="index.html?cat=araclar" href="/index.html?cat=araclar">Araçlar</a></li>
   <li><a data-yol="hakkinda.html" href="/hakkinda.html">Hakkında</a></li>
 </ul>
@@ -60,16 +98,104 @@ ul a:hover{color:#e8edf2;border-color:#3ddc97}
 // GitHub Pages proje sitelerinde ana sayfa /depo-adi/ altındadır; kullanıcı sitelerinde ve özel alan adlarında kökte.
 function siteBase(host,path){
   var seg=path.split('/');
-  if(/\.github\.io$/.test(host)&&seg.length>2&&seg[1]!=='posts'&&seg[1]!=='assets')return '/'+seg[1]+'/';
+  if(/\.github\.io$/.test(host)&&seg.length>2&&seg[1]!=='posts'&&seg[1]!=='assets'&&seg[1]!=='projeler'&&seg[1]!=='araclar')return '/'+seg[1]+'/';
   return '/';
 }
-var b=siteBase(location.hostname,location.pathname);
-document.getElementById('home').href=b;
-document.getElementById('ara').action=b+'index.html';
-[].forEach.call(document.querySelectorAll('a[data-yol]'),function(a){a.href=b+a.getAttribute('data-yol')});
-// Adresteki son parçayı arama kutusuna öneri olarak yaz (ör. /posts/windows-format.html -> "windows format")
-var son=decodeURIComponent(location.pathname.split('/').pop()||'').replace(/\.html?$/,'').replace(/^[a-z-]*\d+-/,'').replace(/[-_]+/g,' ').trim();
-if(son&&son.length<60)document.getElementById('q').value=son;
+var B=siteBase(location.hostname,location.pathname);
+document.getElementById('home').href=B;document.getElementById('logo').href=B;
+document.getElementById('ara').action=B+'index.html';
+[].forEach.call(document.querySelectorAll('a[data-yol]'),function(a){a.href=B+a.getAttribute('data-yol')});
+
+var $=function(i){return document.getElementById(i)},q=$('q'),res=$('res');
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+// Türkçe karakterleri ve büyük/küçük harfi yok sayar (Güvenlik = guvenlik)
+var fold=function(s){return String(s).toLocaleLowerCase('tr').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ı/g,'i')};
+
+// Adresteki son parçadan aranacak kelimeler (ör. /posts/windows-08-mavi-ekran.html -> "windows mavi ekran")
+var parca=decodeURIComponent(location.pathname.split('/').filter(Boolean).pop()||'').replace(/\.html?$/i,'');
+var kelime=parca.replace(/[-_.+]+/g,' ').replace(/\b\d+\b/g,' ').replace(/\s+/g,' ').trim();
+if(parca&&parca.length<90)$('aciklama').insertAdjacentHTML('afterbegin','<code>'+esc(location.pathname)+'</code> adresinde bir sayfa yok. ');
+if(kelime&&kelime.length<60)q.value=kelime;
+
+// Yazı listesi ve kategori adları yüklenince öneriler hazırlanır
+function yukle(src,cb){var s=document.createElement('script');s.src=B+src;s.onload=cb;s.onerror=cb;document.head.appendChild(s)}
+var P=[],C={};
+yukle('assets/js/site.js',function(){yukle('posts/index.js',function(){
+  P=(window.POSTS||[]).slice().sort(function(a,b){return(b.date+(b.time||'')).localeCompare(a.date+(a.time||''))});
+  C=(window.SITE&&window.SITE.categories)||{};
+  P.forEach(function(p){p._f=fold(p.title+' '+p.excerpt+' '+(C[p.cat]||''));p._t=fold(p.title);p._k=fold(p.id.replace(/-/g,' ').replace(/\b\d+\b/g,' ')+' '+p.title).split(/[^a-z0-9+#]+/).filter(Boolean)});
+  benzerleri();
+})});
+
+// İki kelime arasındaki düzenleme uzaklığı (harf ekleme/silme/değiştirme ve yan yana iki harfin yer değiştirmesi)
+function uzak(a,b,max){if(Math.abs(a.length-b.length)>max)return max+1;var o=null,p=[],i,j;for(j=0;j<=b.length;j++)p.push(j);
+for(i=1;i<=a.length;i++){var c=[i],en=i;for(j=1;j<=b.length;j++){var v=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));
+if(o&&i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])v=Math.min(v,o[j-2]+1);c.push(v);if(v<en)en=v}if(en>max)return max+1;o=p;p=c}return p[b.length]}
+
+var AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+function tarih(d){var m=/^(\d{4})-(\d\d)-(\d\d)/.exec(d||'');return m?(+m[3])+' '+AY[+m[2]-1]+' '+m[1]:esc(d||'')}
+
+// "Bunu mu demek istediniz?": adresteki kelimelere en çok benzeyen yazılar
+function benzerleri(){
+  var k=fold(kelime).split(' ').filter(function(w){return w.length>1});if(!k.length||!P.length)return;
+  var hedef=fold(parca).replace(/^[a-z-]*?\d+-/,'');
+  var ben=function(w,x){if(x===w)return 1;if(w.length>=4&&x.length>=4&&(x.indexOf(w)===0||w.indexOf(x)===0))return .8;
+    if(w.length>=4){var m=w.length>=7?2:1,d=uzak(w,x,m);if(d===1)return .7;if(d===2&&m===2)return .5}return 0};
+  // her yazı için kelime başına en iyi benzerlik; az yazıda geçen kelime (ör. "ubuntu") çok yazıda geçenden (ör. "kurulum") ağır basar
+  var tablo=P.map(function(p){return k.map(function(w){var en=0;p._k.forEach(function(x){var s=ben(w,x);if(s>en)en=s});return en})});
+  var agirlik=k.map(function(w,i){var df=tablo.filter(function(r){return r[i]>=.7}).length;return Math.log(1+P.length/(df||1))});
+  var top=agirlik.reduce(function(a,b){return a+b},0);
+  var skor=P.map(function(p,j){
+    var t=0;tablo[j].forEach(function(s,i){t+=s*agirlik[i]});t=t/top;
+    if(hedef&&fold(p.id).replace(/^[a-z-]*?\d+-/,'')===hedef)t+=2;
+    return{p:p,s:t}}).filter(function(x){return x.s>=.4}).sort(function(a,b){return b.s-a.s});
+  if(!skor.length)return;
+  // en iyi eşleşmeye yakın olanlar kalır (yalnızca "windows" kelimesi tutan yazılar listeyi doldurmasın)
+  var esik=Math.max(.4,skor[0].s*.7);skor=skor.filter(function(x){return x.s>=esik});
+  $('benzerL').innerHTML=skor.slice(0,5).map(function(x){var p=x.p;
+    return'<li><a href="'+B+'posts/'+p.id+'.html"><span class="t">'+esc(p.title)+'</span><span class="c">'+esc(C[p.cat]||'')+' · '+tarih(p.date)+'</span></a></li>'}).join('');
+  $('benzer').hidden=false;
+}
+
+// Yazım düzeltmesi için sözlük: başlık ve özetlerdeki kelimelerin sitede en sık geçen yazılışı
+var SOZ=null;
+function sozluk(){if(SOZ)return SOZ;var m={};
+  P.forEach(function(p){(String(p.title+' '+p.excerpt).toLocaleLowerCase('tr').match(/[\p{L}\d+#]{2,}/gu)||[]).forEach(function(w){var k=fold(w);var e=m[k]||(m[k]={n:0,y:{}});e.n++;e.y[w]=(e.y[w]||0)+1})});
+  SOZ=Object.keys(m).map(function(k){var e=m[k];return{k:k,n:e.n,y:Object.keys(e.y).sort(function(a,b){return e.y[b]-e.y[a]})[0]}});return SOZ}
+function bul(ham){var t=fold(ham.trim());if(!t)return[];
+  return P.map(function(p,i){var s=p._t.indexOf(t)===0?5:(' '+p._t).indexOf(' '+t)>-1?4:p._t.indexOf(t)>-1?3:p._f.indexOf(t)>-1?2:0;return{p:p,s:s,i:i}})
+    .filter(function(x){return x.s}).sort(function(a,b){return b.s-a.s||a.i-b.i})}
+function duzelt(ham){var sz=sozluk(),deg=false;
+  var yeni=ham.trim().split(/\s+/).map(function(w){var k=fold(w),tam=null;sz.some(function(x){if(x.k===k){tam=x;return true}});if(tam)return tam.y;
+    if(k.length<3||/\d/.test(k)||sz.some(function(x){return x.k.indexOf(k)===0}))return w;
+    var max=k.length<=5?1:2,en=null;sz.forEach(function(x){if(x.k.length<3)return;var d=uzak(k,x.k,max);if(d<=max&&(!en||d<en.d||(d===en.d&&x.n>en.n)))en={d:d,n:x.n,y:x.y}});
+    if(!en)return w;deg=true;return en.y});
+  var d=yeni.join(' ');return deg&&bul(d).length?d:''}
+
+// Eşleşen kısmı vurgular
+function hl(s,t){var f='',map=[],i,k;for(i=0;i<s.length;i++){var x=fold(s[i]);for(k=0;k<x.length;k++)map.push(i);f+=x}
+  var a=f.indexOf(t);if(!t||a<0)return esc(s);var st=map[a],en=map[a+t.length-1]+1;return esc(s.slice(0,st))+'<mark>'+esc(s.slice(st,en))+'</mark>'+esc(s.slice(en))}
+
+// Arama kutusu: yazarken öneriler, ok tuşları ve Enter
+var sel=-1,zt=0;
+function oner(){var ham=q.value.trim(),t=fold(ham);sel=-1;
+  if(t.length<2||!P.length||document.activeElement!==q){res.hidden=true;res.innerHTML='';return}
+  var r=bul(ham),dz=r.length<3?duzelt(ham):'',tum=B+'index.html?q='+encodeURIComponent(ham);
+  var dzs=dz?'<a class="rd" href="'+B+'index.html?q='+encodeURIComponent(dz)+'" data-q="'+esc(dz)+'">Bunu mu demek istediniz: <b>'+esc(dz)+'</b>?</a>':'';
+  res.innerHTML=r.length?dzs+'<div class="rh">Bunu mu arıyorsunuz?</div>'+r.slice(0,6).map(function(x){return'<a href="'+B+'posts/'+x.p.id+'.html"><span class="rt">'+hl(x.p.title,t)+'</span><span class="rc">'+esc(C[x.p.cat]||'')+'</span></a>'}).join('')+'<a class="rf" href="'+tum+'">'+(r.length>6?'Tüm sonuçları gör ('+r.length+')':'Sonuçları listede göster')+' →</a>'
+    :'<em>"'+esc(ham)+'" için başlık ve özetlerde sonuç yok. Enter ile yazı metinlerinde de arayabilirsiniz.</em>'+dzs;
+  res.hidden=false}
+q.addEventListener('input',function(){clearTimeout(zt);zt=setTimeout(oner,90)});
+q.addEventListener('focus',function(){if(q.value.trim())oner()});
+q.addEventListener('keydown',function(e){var it=[].slice.call(res.querySelectorAll('a'));
+  if(e.key==='ArrowDown'&&it.length){e.preventDefault();sel=(sel+1)%it.length}
+  else if(e.key==='ArrowUp'&&it.length){e.preventDefault();sel=(sel-1+it.length)%it.length}
+  else if(e.key==='Enter'&&sel>=0&&it[sel]){e.preventDefault();location.href=it[sel].href;return}
+  else if(e.key==='Escape'){res.hidden=true;sel=-1;return}else return;
+  it.forEach(function(a,i){a.classList.toggle('sel',i===sel)})});
+res.addEventListener('mousedown',function(e){var a=e.target.closest('a.rd');if(!a)return;e.preventDefault();q.value=a.getAttribute('data-q');q.focus();oner()});
+res.addEventListener('click',function(e){if(e.target.closest('a.rd'))e.preventDefault()});
+document.addEventListener('click',function(e){if(!e.target.closest('.ara'))res.hidden=true});
 </script>
 </body>
 </html>

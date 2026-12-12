@@ -26,6 +26,20 @@ const loadFull=()=>{if(fullState||!/^https?:/.test(location.protocol))return;ful
 Promise.all(P.map(p=>fetch(url(p)).then(r=>r.ok?r.text():'').then(t=>{const b=new DOMParser().parseFromString(t,'text/html').querySelector('.post .body');if(b)b.querySelectorAll('script,style,.px-hero,.px-toc').forEach(e=>e.remove());full[p.id]=fold(b?b.textContent:'')}).catch(()=>{}))).then(()=>{fullState=2;if(s.value.trim())s.oninput()})};
 const find=t=>{t=fold(t.trim());return t?P.filter(p=>(fold(p.title+' '+p.excerpt+' '+(C[p.cat]||''))+' '+(full[p.id]||'')).includes(t)):P};
 
+/* "Bunu mu demek istediniz?": yazım hatalı aramayı başlık ve özetlerdeki kelimelere göre düzeltir (winodws -> windows).
+   Sözlük ilk kullanımda kurulur; her kelimenin sitede en sık geçen yazılışı gösterilir. */
+let SOZ=null;
+const sozluk=()=>{if(SOZ)return SOZ;const m=new Map();
+P.concat(Object.values(C).map(n=>({title:n,excerpt:''}))).forEach(p=>(String(p.title+' '+p.excerpt).toLocaleLowerCase('tr').match(/[\p{L}\d+#]{2,}/gu)||[]).forEach(w=>{const k=fold(w);const e=m.get(k)||{n:0,y:{}};e.n++;e.y[w]=(e.y[w]||0)+1;m.set(k,e)}));
+SOZ=[...m].map(([k,e])=>({k,n:e.n,y:Object.keys(e.y).sort((a,b)=>e.y[b]-e.y[a])[0]}));return SOZ};
+/* İki kelime arasındaki düzenleme uzaklığı (yer değiştirme dahil); sınırı aşınca erken çıkar */
+const uzak=(a,b,max)=>{if(Math.abs(a.length-b.length)>max)return max+1;let o=null,p=[...Array(b.length+1).keys()];
+for(let i=1;i<=a.length;i++){const c=[i];let en=i;for(let j=1;j<=b.length;j++){let v=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));if(o&&i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])v=Math.min(v,o[j-2]+1);c.push(v);en=Math.min(en,v)}if(en>max)return max+1;o=p;p=c}return p[b.length]};
+const duzelt=ham=>{const kel=ham.trim().split(/\s+/).filter(Boolean);if(!kel.length)return'';const sz=sozluk();let deg=false;
+const yeni=kel.map(w=>{const k=fold(w),tam=sz.find(x=>x.k===k);if(tam)return tam.y;if(k.length<3||/\d/.test(k)||sz.some(x=>x.k.startsWith(k)))return w;const max=k.length<=5?1:2;let en=null;
+sz.forEach(x=>{if(x.k.length<3)return;const d=uzak(k,x.k,max);if(d<=max&&(!en||d<en.d||(d===en.d&&x.n>en.n)))en={d,n:x.n,y:x.y}});if(!en)return w;deg=true;return en.y});
+const d=yeni.join(' ');return deg&&find(d).length?d:''};
+
 /* Sabit yazı (yazıdaki <meta name="sabit">): kategori = kategori/grup sayfasında, ana = ana sayfada, hepsi = ikisinde en üstte */
 let pinCtx=0;const pinOn=p=>pinCtx&&p.pin&&(p.pin==='hepsi'||p.pin===(pinCtx===2?'kategori':'ana'));
 /* Kategori rengi (site.js > colors) ve "Yeni" rozeti (son 21 gün içinde yayımlanan yazılar) */
@@ -87,9 +101,14 @@ const oner=()=>{const ham=s.value.trim(),t=fold(ham);sel=-1;
 if(t.length<2||document.activeElement!==s){res.hidden=true;res.innerHTML='';return}
 const bul=P.map((p,i)=>[p,puan(p,t),i]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]||a[2]-b[2]);
 const eski=HL;HL=t;
-res.innerHTML=bul.length?`<div class="rh">Bunu mu arıyorsunuz?</div>${bul.slice(0,ONERI).map(([p])=>`<a href="${url(p)}"><span class="rt">${hl(p.title)}</span><span class="rc">${esc(C[p.cat]||'')}</span></a>`).join('')}<a class="rf" href="${tumu(ham)}">${bul.length>ONERI?`Tüm sonuçları gör (${bul.length})`:'Sonuçları listede göster'} →</a>`
-:`<em>"${esc(ham)}" için sonuç bulunamadı${fullState===1?' (yazı metinleri yükleniyor…)':''}</em>`;
+const dz=bul.length<3?duzelt(ham):'';
+const dzSatir=dz?`<a class="rd" href="${tumu(dz)}" data-q="${esc(dz)}">Bunu mu demek istediniz: <b>${esc(dz)}</b>?</a>`:'';
+res.innerHTML=bul.length?`${dzSatir}<div class="rh">Bunu mu arıyorsunuz?</div>${bul.slice(0,ONERI).map(([p])=>`<a href="${url(p)}"><span class="rt">${hl(p.title)}</span><span class="rc">${esc(C[p.cat]||'')}</span></a>`).join('')}<a class="rf" href="${tumu(ham)}">${bul.length>ONERI?`Tüm sonuçları gör (${bul.length})`:'Sonuçları listede göster'} →</a>`
+:`<em>"${esc(ham)}" için sonuç bulunamadı${fullState===1?' (yazı metinleri yükleniyor…)':''}</em>${dzSatir}`;
 HL=eski;res.hidden=false};
+/* Düzeltme önerisine tıklanınca kutuya yazılır ve öneriler yenilenir */
+res.addEventListener('mousedown',e=>{const a=e.target.closest('a.rd');if(!a)return;e.preventDefault();s.value=a.dataset.q;s.focus();oner();if(page==='home')window.onSearch&&window.onSearch()});
+res.addEventListener('click',e=>{if(e.target.closest('a.rd'))e.preventDefault()});
 s.oninput=()=>{clearTimeout(oneriT);oneriT=setTimeout(oner,90);if(page==='home'&&!s.value.trim())window.onSearch&&window.onSearch()};
 s.onfocus=()=>{loadFull();if(s.value.trim())oner()};
 s.onkeydown=e=>{const it=items();
@@ -124,7 +143,8 @@ if(term!==last){pg=1;last=term}
 const n=Math.max(1,Math.ceil(r.length/PER));pg=Math.min(pg,n);tot=n;
 $('#vitrin').hidden=f||pg>1;$('#son').hidden=f;
 $('#cnt').hidden=!f;$('#cntt').textContent=[cat&&C[cat]+' kategorisi',gi&&gi.name+' kategorisi',term&&'“'+term+'” araması'].filter(Boolean).join(' ve ')+': '+r.length+' yazı';
-$('#list').innerHTML=r.length?r.slice((pg-1)*PER,pg*PER).map(p=>card(p)).join(''):`<p class="mu">${term?'Eşleşen yazı yok. Başka bir kelime dene.':(window.LXF&&LXF.active?'Seçtiğin ölçütlere uyan dağıtım yok. Ölçütleri gevşetmeyi dene.':'Bu kategoride henüz yazı yok.')}</p>`;
+const dz=term&&r.length<3?duzelt(term):'';
+$('#list').innerHTML=(dz?`<p class="dz">Bunu mu demek istediniz: <a href="${tumu(dz)}" data-q="${esc(dz)}">${esc(dz)}</a>?</p>`:'')+(r.length?r.slice((pg-1)*PER,pg*PER).map(p=>card(p)).join(''):`<p class="mu">${term?'Eşleşen yazı yok. Başka bir kelime deneyin.':(window.LXF&&LXF.active?'Seçtiğiniz ölçütlere uyan dağıtım yok. Ölçütleri gevşetmeyi deneyin.':'Bu kategoride henüz yazı yok.')}</p>`);
 const pn=$('#pager');pn.hidden=n<2;pn.innerHTML=n>1?pager(n,pg):'';$('#pgs').textContent=n>1?`Sayfa ${pg} / ${n}`:'';
 /* Adres çubuğunu güncel tut (yenileyince ve geri düğmesinde aynı sayfa gelsin); dosya olarak açıldığında tarayıcı izin vermez, sorun değil */
 try{const w=qs(pg);if(w!==location.search.slice(1))history.replaceState(null,'',location.pathname+(w?'?'+w:''))}catch(e){}
@@ -140,6 +160,7 @@ i.onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();const v=parseInt(i.val
 i.onblur=()=>setTimeout(()=>{if(i.isConnected)$('#pager').innerHTML=pager(tot,pg)},0);return}
 const a=e.target.closest('a[data-p]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button)return;e.preventDefault();go(+a.dataset.p)});
 addEventListener('popstate',()=>{const u=new URLSearchParams(location.search);cat=C[u.get('cat')]?u.get('cat'):'';grp=cat?'':gk(u.get('grup'));s.value=u.get('q')||'';last=s.value.trim();pg=Math.max(1,parseInt(u.get('sayfa'),10)||1);draw()});
+$('#list').addEventListener('click',e=>{const a=e.target.closest('.dz a');if(!a)return;e.preventDefault();s.value=a.dataset.q;pg=1;draw()});
 window.onSearch=draw;window.lxRedraw=()=>{pg=1;draw()};draw()}
 
 /* Yazı sayfası: yazı metni HTML içinde hazır gelir; burada üst bölüm (yayınlanmış sitede zaten hazırdır) ve ek bölümler eklenir */
