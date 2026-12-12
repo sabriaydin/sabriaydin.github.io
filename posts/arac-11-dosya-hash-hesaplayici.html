@@ -64,9 +64,11 @@
 const $=id=>document.getElementById(id);
 const hexle=buf=>[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
 const goster=hex=>{$('hs-sonuc').textContent=hex;$('hs-sonuc-kutusu').style.display='flex'};
-const hesaplaBuf=async buf=>{
+/* Dosya okuma da try içinde yapılır: çok büyük dosyada bellek yetmezse kullanıcı hata mesajını görür */
+const hesaplaBuf=async kaynak=>{
   $('hs-durum').textContent='Hesaplanıyor...';
   try{
+    const buf=kaynak instanceof Blob?await kaynak.arrayBuffer():kaynak;
     const ozet=await crypto.subtle.digest($('hs-alg').value,buf);
     goster(hexle(ozet));
     $('hs-durum').textContent='Tamamlandı.'}
@@ -74,7 +76,7 @@ const hesaplaBuf=async buf=>{
 $('hs-hesapla').onclick=async()=>{
   $('hs-sonuc-kutusu').style.display='none';$('hs-durum').textContent='';
   const dosya=$('hs-dosya').files[0];
-  if(dosya){await hesaplaBuf(await dosya.arrayBuffer());return}
+  if(dosya){await hesaplaBuf(dosya);return}
   const metin=$('hs-metin').value;
   if(!metin){$('hs-durum').textContent='Bir dosya seçin veya metin yapıştırın.';return}
   await hesaplaBuf(new TextEncoder().encode(metin))};

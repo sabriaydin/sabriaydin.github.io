@@ -80,7 +80,8 @@ const K=[
  {id:'netstat',ad:'netstat: bağlantı ve port listesi',ac:'Açık bağlantıları ve dinlenen portları, ilgili işlem numarasıyla (PID) birlikte listeler.',
   alan:[S('m','Liste türü',['Tüm bağlantılar','Yalnızca dinlenen portlar','Belirli bir port','Programlara göre (yönetici)']),N('p','Port numarası (yalnızca "Belirli bir port" için)',80,1,65535)],
   kur:v=>{if(v.m==='Tüm bağlantılar')return {c:'netstat -ano'};
-    if(v.m==='Yalnızca dinlenen portlar')return {c:'netstat -ano | findstr LISTENING'};
+    /* "LISTENING" yazısı Türkçe Windows'ta çevrilir; dinleyen bağlantıların karşı adresi her dilde 0.0.0.0:0 / [::]:0 olduğu için ona göre süzülür */
+    if(v.m==='Yalnızca dinlenen portlar')return {c:'netstat -ano -p tcp | findstr /l /c:"0.0.0.0:0 " & netstat -ano -p tcpv6 | findstr /l /c:"[::]:0 "'};
     if(v.m==='Belirli bir port')return {c:'netstat -ano | findstr :'+sayi(v.p,1,65535,'Port numarası')};
     return {c:'netstat -b',y:true}}},
  {id:'arp',ad:'arp / getmac: yerel ağ cihazları',ac:'Yerel ağdaki cihazların IP-MAC eşleşmelerini veya bu bilgisayarın MAC adreslerini gösterir.',

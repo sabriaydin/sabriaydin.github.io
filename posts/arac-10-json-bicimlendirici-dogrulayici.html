@@ -64,13 +64,15 @@ const satirSutun=(metin,konum)=>{
   for(let i=0;i<konum&&i<metin.length;i++){if(metin[i]==='\n'){satir++;sutun=1}else sutun++}
   return {satir,sutun}};
 const ayristir=()=>{
-  const g=$('js-g').value.trim();
+  // Metin kırpılmadan ayrıştırılır; baştaki boş satırlar hata satır numarasını kaydırmasın (JSON.parse baştaki/sondaki boşluğu kabul eder)
+  const g=$('js-g').value;
   $('js-hata').textContent='';$('js-cikti').value='';
-  if(!g){$('js-hata').textContent='Önce bir JSON metni yapıştırın.';return null}
+  if(!g.trim()){$('js-hata').textContent='Önce bir JSON metni yapıştırın.';return null}
   try{return JSON.parse(g)}
   catch(e){
-    const m=/position (\d+)/.exec(e.message);
-    if(m){const {satir,sutun}=satirSutun(g,+m[1]);$('js-hata').textContent='Geçersiz JSON: satır '+satir+', sütun '+sutun+' civarında bozulma var. ('+e.message+')'}
+    const m=/position (\d+)/.exec(e.message),lc=/line (\d+) column (\d+)/.exec(e.message);
+    if(lc)$('js-hata').textContent='Geçersiz JSON: satır '+lc[1]+', sütun '+lc[2]+' civarında bozulma var. ('+e.message+')';
+    else if(m){const {satir,sutun}=satirSutun(g,+m[1]);$('js-hata').textContent='Geçersiz JSON: satır '+satir+', sütun '+sutun+' civarında bozulma var. ('+e.message+')'}
     else $('js-hata').textContent='Geçersiz JSON: '+e.message;
     return null}};
 $('js-bicimle').onclick=()=>{

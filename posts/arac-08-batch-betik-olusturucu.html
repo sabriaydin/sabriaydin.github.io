@@ -91,14 +91,16 @@ const TUR={
  etiket:{ad:'Etiket',f:[F('e','Etiket adı','islem1')],kur:v=>[':'+dur(v.e,'Etiket adı')],oz:v=>':'+v.e},
  git:{ad:'Etikete git (goto)',f:[F('e','Etiket adı','baslangic')],kur:v=>['goto '+dur(v.e,'Etiket adı')],oz:v=>'goto '+v.e},
  varmi:{ad:'Dosya/klasör varsa etikete git',f:[F('y','Dosya veya klasör yolu','C:\\Yedek'),F('e','Varsa gidilecek etiket','var'),F('d','Yoksa gidilecek etiket (boş olabilir)','')],
-  kur:v=>{const L=['if exist "'+tm(v.y)+'" goto '+dur(v.e,'Etiket adı')];if(v.d.trim())L.push('goto '+dur(v.d.trim(),'Etiket adı'));return L},oz:v=>v.y+' → '+v.e},
+  kur:v=>{const L=['if exist "'+v.y.replace(/"/g,'')+'" goto '+dur(v.e,'Etiket adı')];if(v.d.trim())L.push('goto '+dur(v.d.trim(),'Etiket adı'));return L},oz:v=>v.y+' → '+v.e},
  kosul:{ad:'Değişken koşulu',f:[F('d','Değişken adı','ad'),{id:'op',e:'İşleç',t:'select',o:['==','!=','EQU','NEQ','LSS','LEQ','GTR','GEQ'],v:'=='},F('w','Karşılaştırılacak değer','Ali'),F('e','Koşul doğruysa gidilecek etiket','eslesti')],
   kur:v=>{const d=dur(v.d,'Değişken adı'),w=tm(v.w),e=dur(v.e,'Etiket adı');
     if(v.op==='==')return ['if "%'+d+'%"=="'+w+'" goto '+e];if(v.op==='!=')return ['if not "%'+d+'%"=="'+w+'" goto '+e];
-    sy(v.w,-2147483647,2147483647,'Sayısal değer');return ['if %'+d+'% '+v.op+' '+w+' goto '+e]},oz:v=>v.d+' '+v.op+' '+v.w+' → '+v.e},
- dongud:{ad:'Dosya döngüsü',f:[F('k','Dosya kalıbı','*.txt'),F('c','Her dosya için komut (dosya adı: %%f)','echo %%f')],kur:v=>['for %%f in ('+tm(v.k).replace(/%%/g,'%')+') do '+v.c],oz:v=>v.k+' → '+v.c},
+    /* Sayısal karşılaştırma: değer doğrulanmış tamsayı olarak yazılır. Değişken boşsa (kullanıcı Enter'a bastıysa)
+       'if  LSS 5' sözdizimi hatası betiği kapatırdı; bu yüzden önce yardımcı _sayi değişkenine sayı olarak alınır (boş = 0). */
+    const n=sy(v.w,-2147483647,2147483647,'Sayısal değer');return ['set "_sayi=0"','set /a _sayi=%'+d+'%+0 2>nul','if %_sayi% '+v.op+' '+n+' goto '+e]},oz:v=>v.d+' '+v.op+' '+v.w+' → '+v.e},
+ dongud:{ad:'Dosya döngüsü',f:[F('k','Dosya kalıbı','*.txt'),F('c','Her dosya için komut (dosya adı: %%f)','echo %%f')],kur:v=>['for %%f in ("'+v.k.replace(/"/g,'')+'") do '+v.c] /* tırnak: boşluklu yollar (C:\Program Files\*.txt) bölünmesin */,oz:v=>v.k+' → '+v.c},
  dongus:{ad:'Sayaç döngüsü',f:[F('a','Başlangıç',1,'number'),F('s','Adım',1,'number'),F('b','Bitiş',10,'number'),F('c','Her adım için komut (sayı: %%i)','echo %%i')],
-  kur:v=>['for /l %%i in ('+sy(v.a,-99999,99999,'Başlangıç')+','+sy(v.s,-99999,99999,'Adım')+','+sy(v.b,-99999,99999,'Bitiş')+') do '+v.c],oz:v=>v.a+','+v.s+','+v.b+' → '+v.c},
+  kur:v=>['for /l %%i in ('+sy(v.a,-99999,99999,'Başlangıç')+','+(()=>{const s=sy(v.s,-99999,99999,'Adım');if(s===0)throw 'Adım 0 olamaz; döngü hiç bitmez.';return s})()+','+sy(v.b,-99999,99999,'Bitiş')+') do '+v.c],oz:v=>v.a+','+v.s+','+v.b+' → '+v.c},
  komut:{ad:'Komut çalıştır',f:[F('k','Komut','ipconfig /flushdns')],kur:v=>{if(!v.k.trim())throw 'Komut boş olamaz.';return [v.k.trim()]},oz:v=>v.k},
  bekle:{ad:'Bekle',f:[F('s','Süre (saniye)',5,'number'),{id:'q',e:'Geri sayımı gizle',t:'check',v:true}],kur:v=>['timeout /t '+sy(v.s,1,99999,'Süre')+' /nobreak'+(v.q?' >nul':'')],oz:v=>v.s+' saniye'},
  yonetici:{ad:'Yönetici denetimi',f:[],kur:()=>['net session >nul 2>&1','if %errorlevel% neq 0 (','  echo Bu betik yönetici olarak çalıştırılmalıdır.','  pause','  exit /b 1',')'],oz:()=>'Yönetici değilse betik durdurulur'},
