@@ -41,6 +41,8 @@ button:hover,.btn:hover{filter:brightness(1.08)}
 .btn.g{background:transparent;border-color:#2a323d;color:#e8edf2}
 .btn.g:hover{border-color:#93a0ad;filter:none}
 :focus-visible{outline:2px solid #3ddc97;outline-offset:3px}
+/* arama kutusunda odak çerçevesini dıştaki form çizer; içteki alana ikinci bir çerçeve çizilmez */
+form input:focus,form input:focus-visible{outline:none}
 #res{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:5;max-height:60vh;overflow-y:auto;padding:6px;border:1px solid #2a323d;border-radius:12px;background:#11151b;box-shadow:0 24px 48px rgba(0,0,0,.55)}
 #res .rh{padding:8px 14px 6px;color:#93a0ad;font:500 .72rem/1.4 'JetBrains Mono','Cascadia Code',Consolas,ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
 #res a{display:grid;gap:3px;padding:10px 14px;border-radius:8px;line-height:1.35;text-decoration:none}
