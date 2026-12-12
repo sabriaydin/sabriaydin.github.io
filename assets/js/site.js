@@ -85,21 +85,9 @@ window.SITE = {
   },
 
   // Ana sayfa vitrini (yalnızca ilk sayfada, arama/kategori seçili değilken görünür)
-  // konular: kutucuklar. grup: site.js > groups/menus içindeki grup kısa adı, cat: tek kategori. ikon: windows, linux, kod, terminal, kutu, eklenti, arac
-  // araclar: "Öne çıkan araçlar" satırında gösterilecek yazıların dosya adları (.html olmadan)
+  // baslik: karşılama başlığı; \n satır kırar. Üstünde yazı ve araç sayıları otomatik gösterilir.
   vitrin: {
-    baslik: 'Bilgisayarın için\nnet cevaplar.',
-    metin: 'Windows, Linux ve kodlama üzerine adım adım, denenmiş rehberler. Tarayıcıda çalışan ücretsiz araçlar ve yalnızca resmî indirme bağlantıları.',
-    konular: [
-      { name: 'Windows', grup: 'windows', ikon: 'windows', desc: 'Kurulum, sorun giderme ve sürümler' },
-      { name: 'Linux', grup: 'linux', ikon: 'linux', desc: 'Terminal, komutlar ve dağıtımlar' },
-      { name: 'HTML ve CSS', grup: 'html', ikon: 'kod', desc: 'Sıfırdan web sayfası yapımı' },
-      { name: 'Batch', grup: 'batch', ikon: 'terminal', desc: 'Komut dosyalarıyla otomasyon' },
-      { name: 'Ücretsiz Programlar', grup: 'ucretsiz', ikon: 'kutu', desc: 'Güvenilir, ücretsiz yazılımlar' },
-      { name: 'Tarayıcı Eklentileri', cat: 'eklentiler', ikon: 'eklenti', desc: 'Gizlilik ve verimlilik eklentileri' },
-      { name: 'Araçlar', cat: 'araclar', ikon: 'arac', desc: 'Tarayıcıda çalışan pratik araçlar' }
-    ],
-    araclar: ['arac-09-online-html-editoru', 'arac-24-komut-karsiliklari-rehberi', 'arac-20-ip-alt-ag-hesaplayici', 'arac-19-chmod-izin-hesaplayici', 'arac-21-cron-ifadesi-olusturucu', 'arac-01-guclu-parola-uretici', 'arac-07-qr-kod-olusturucu', 'arac-10-json-bicimlendirici-dogrulayici']
+    baslik: 'Bilgisayarın için\nnet cevaplar.'
   },
 
   // Footer'ın son sütunundaki bağlantılar (istediğin kadar ekleyebilir veya silebilirsin)
