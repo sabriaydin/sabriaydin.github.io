@@ -73,6 +73,8 @@ Her yazıda `<!--kalip:head-->` … `<!--/kalip:head-->`, `<!--kalip:ust-->` …
 ## Kalite denetimi
 `node scripts/build.mjs --deploy _site --base https://...` ardından `node scripts/denetle.mjs _site`: kırık bağlantı ve görsel, eksik veya yinelenen başlık/özet, h1 sayısı, kırık içindekiler bağlantısı, alt metni olmayan görsel gibi sorunları listeler. GitHub Actions bunu her yayında çalıştırır; sonuç Actions sayfasında görünür ve yayını durdurmaz.
 
+Node.js kurulu değilse `powershell -ExecutionPolicy Bypass -File scripts\denetle.ps1` derleme yapmadan depodaki HTML dosyalarını tarar. Kırık iç bağlantı ve eksik dosya, kırık çapa, yinelenen id, `noopener` olmadan `target="_blank"`, `http://` bağlantı, alt'sız görsel; yazılarda eksik kalıp/özet/kategori, kapanmayan etiket ve birden fazla h1; `posts/index.js` ile dosyaların uyumu. Her türden ilk 25 kaydı gösterir, hepsi için `-Tum` eklenir. Sorun yoksa "Sorun bulunmadı." yazar.
+
 ## Proje ve program sayfaları (projeler/)
 - Her proje kendi klasöründe, kendi tasarımıyla durur (`projeler/oyunlar/`, `projeler/programlar/`, `projeler/diger/`). Menüde görünmesi için `assets/js/site.js` içindeki `menus` > `Projeler` bölümüne bir satır eklenir.
 - Yeni proje sayfasında bulunması gerekenler: `<title>`, `description`, sayfada tek bir `<h1>`, `favicon` dosyaları ve "Bloga dön" bağlantısı. Eksikler `scripts/denetle.mjs` çıktısında görünür.
@@ -83,7 +85,7 @@ Her yazıda `<!--kalip:head-->` … `<!--/kalip:head-->`, `<!--kalip:ust-->` …
 - `index.html`: ana sayfa
 - `araclar/html-editor/`: Online HTML Editörü; blog şablonundan bağımsız, tam sayfa tek başına çalışan araç (`index.html`, `editor.css`, `editor.js`, `templates.js`)
 - `kalip/`: yazı sayfalarının ortak üst ve alt parçaları
-- `scripts/`: `build.mjs` (yayın paketi), `denetle.mjs` (kalite denetimi), `check-links.mjs` (dış bağlantı kontrolü), `kalip-guncelle.mjs` (kalip/ değişince yazılardaki ortak blokları yeniler), `gorseller.ps1` (favicon ve paylaşım görsellerini yeniden çizer; Node gerekmez, Windows PowerShell ile çalışır: `powershell -ExecutionPolicy Bypass -File scripts\gorseller.ps1`), `sadelestir.mjs` (tek seferlik dönüştürme, yeniden çalıştırmak gerekmez)
+- `scripts/`: `build.mjs` (yayın paketi), `denetle.mjs` (kalite denetimi), `denetle.ps1` (Node gerektirmeyen kaynak denetimi; bkz. Kalite denetimi), `check-links.mjs` (dış bağlantı kontrolü), `kalip-guncelle.mjs` (kalip/ değişince yazılardaki ortak blokları yeniler), `gorseller.ps1` (favicon ve paylaşım görsellerini yeniden çizer; Node gerekmez, Windows PowerShell ile çalışır: `powershell -ExecutionPolicy Bypass -File scripts\gorseller.ps1`), `sadelestir.mjs` (tek seferlik dönüştürme, yeniden çalıştırmak gerekmez)
 - `posts/`: her yazı kendi `.html` dosyasında; `posts/index.js` otomatik üretilir, elle düzenlenmez
 - `posts/_sablon.html`: yeni yazı şablonu (yayınlanmaz)
 - `404.html`: bulunamadı sayfası
