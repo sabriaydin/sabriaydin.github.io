@@ -1,0 +1,13 @@
+surum: 1.0.0
+tarih: 2026-12-13
+baslik: İlk sürüm
+
+GaleriX yayında.
+
+- **AES-256-GCM** ile şifrelenen kasa, **Argon2id** parola koruması ve isteğe bağlı anahtar dosyası
+- Sahte kasa (panik parolası), otomatik kilit ve **Ctrl+L** panik tuşu
+- Ekran görüntüsü ve ekran kaydına kapalı pencereler
+- Tam ekran görüntüleyici: fotoğraf yakınlaştırma, video oynatma
+- Web'den Ekle: bağlantıdaki fotoğraf ve videoyu doğrudan kasaya indirme
+- Favoriler, arama, sıralama, toplu yeniden adlandırma
+- Normal ve güvenli silme, şifreli yedekleme, kasa sağlık denetimi

@@ -173,7 +173,7 @@ if (BASE) {
   fs.writeFileSync(file, html);
 
   // Bağımsız sayfalar (araç, oyun, hakkında): canonical ve paylaşım görseli ekle, site haritasına kat
-  const EXTRA = ['hakkinda.html', 'araclar/html-editor/', 'projeler/oyunlar/hungerman/', 'projeler/oyunlar/hungerman/rehber.html', 'projeler/oyunlar/hungerman/guncellemeler.html', 'projeler/programlar/parola-defteri/', 'projeler/programlar/ip-radar/', 'projeler/diger/gtasa-50cleomodpaketi/'];
+  const EXTRA = ['hakkinda.html', 'araclar/html-editor/', 'projeler/oyunlar/hungerman/', 'projeler/oyunlar/hungerman/rehber.html', 'projeler/oyunlar/hungerman/guncellemeler.html', 'projeler/programlar/galerix/', 'projeler/programlar/galerix/guncellemeler.html', 'projeler/programlar/parola-defteri/', 'projeler/programlar/ip-radar/', 'projeler/diger/gtasa-50cleomodpaketi/'];
   for (const e of EXTRA) {
     const f = path.join(OUT, e.endsWith('/') ? e + 'index.html' : e);
     if (!fs.existsSync(f)) continue;
