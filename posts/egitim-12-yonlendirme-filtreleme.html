@@ -136,13 +136,14 @@ clip &lt; metin.txt               &amp; rem icerigi panoya kopyalar</pre>
 tasklist | find /i "notepad.exe" &gt; nul &amp;&amp; echo Calisiyor || echo Calismiyor
 
 rem 2) Dinleyen portlar arasinda 80'i bul
-netstat -ano | findstr ":80 " | findstr LISTENING
+netstat -ano -p tcp | findstr /l /c:"0.0.0.0:0 " | findstr /c:":80 "
 
 rem 3) Hata satirlarini ayri dosyaya cikar
 findstr /i "hata" log.txt &gt; hatalar.txt
 
 rem 4) Dosya sayisi
 dir /b /a-d | find /c /v ""</pre>
+<p>2. örnekte <code>LISTENING</code> kelimesi yerine karşı adres (<code>0.0.0.0:0</code>) aranır, çünkü bu kelime Türkçe Windows'ta çevrilir. <code>/c:":80 "</code> ise boşluğu da aramaya katar; <code>findstr ":80 "</code> yazılsaydı boşluk "veya" sayılır ve 8080 gibi portlar da bulunurdu.</p>
 <p><code>netstat</code> ve <code>tasklist</code> çıktılarının daha ayrıntılı kullanımı için <a href="egitim-23-ag-komutlari.html">Ağ ve İnternet Komutları</a> dersine bakabilirsiniz.</p>
 <h2 id="b7">Özet</h2>
 <ul>

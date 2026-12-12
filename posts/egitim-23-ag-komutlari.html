@@ -81,10 +81,14 @@ pathping example.com           &amp; rem her atlamada kayip orani (yaklasik 5 da
 <h2 id="b5">Bağlantılar ve portlar: netstat</h2>
 <pre>netstat -an                        &amp; rem acik baglantilar ve dinleyen portlar
 netstat -ano                       &amp; rem surec numarasiyla (PID)
-netstat -ano | findstr LISTENING   &amp; rem yalnizca dinleyenler
-netstat -ano | findstr :80         &amp; rem 80 numarali portu kullananlar</pre>
+netstat -ano -p tcp | findstr /l /c:"0.0.0.0:0 "   &amp; rem yalnizca dinleyenler (IPv4)
+netstat -ano | findstr /c:":80 "   &amp; rem 80 numarali portu kullananlar</pre>
+<ul>
+<li>Dinleyen bir portun karşı adresi her zaman <code>0.0.0.0:0</code> olur. Durum sütunundaki <code>LISTENING</code> yazısı Windows dil ayarına göre çevrildiğinden, Türkçe Windows'ta <code>findstr LISTENING</code> sonuç vermeyebilir. Karşı adrese göre süzmek her dilde çalışır. IPv6 için aynı komut <code>-p tcpv6</code> ve <code>/c:"[::]:0 "</code> ile yazılır.</li>
+<li><code>findstr</code> tırnak içindeki boşluğu "veya" olarak okur. Boşluk dahil tam metni aramak için <code>/c:</code> kullanılır. <code>/c:":80 "</code> yalnızca 80 numaralı portu bulur; <code>:80</code> ise 8080 portunu da bulurdu.</li>
+</ul>
 <p>Bir portu hangi programın kullandığı iki adımda bulunur:</p>
-<pre>netstat -ano | findstr :3000
+<pre>netstat -ano | findstr /c:":3000 "
 tasklist /fi "pid eq 12345"     &amp; rem yukaridaki sonuctaki PID yazilir</pre>
 <p>Ayrıntılı port denetimi için <a href="program-08-port-denetcisi.html">Port Denetçisi</a> uygulamasına bakılabilir.</p>
 <h2 id="b6">Diğer ağ komutları</h2>
@@ -134,7 +138,7 @@ ping -n 2 google.com &gt;&gt; "%RAPOR%"
 echo. &gt;&gt; "%RAPOR%"
 
 echo --- Dinleyen Portlar --- &gt;&gt; "%RAPOR%"
-netstat -an | findstr LISTENING &gt;&gt; "%RAPOR%"
+netstat -an -p tcp | findstr /l /c:"0.0.0.0:0 " &gt;&gt; "%RAPOR%"
 
 echo Rapor kaydedildi: %RAPOR%
 start "" notepad "%RAPOR%"</pre>
