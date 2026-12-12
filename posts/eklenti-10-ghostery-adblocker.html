@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Ghostery AdBlocker for Privacy</title>
-<meta name="description" content="Ghostery AdBlocker for Privacy nedir, reklam ve izleyici engellemeyi nasıl yapar, resmi indirme bağlantıları.">
+<meta name="description" content="Ghostery ile reklam, izleyici ve çerez onay pencerelerini engelleme: Chrome, Edge ve Firefox kurulumu, siteye özel duraklatma ve dikkat edilmesi gereken ayarlar.">
 <meta name="kategori" content="eklentiler">
 <meta name="tarih" content="2026-06-16 09:44">
 </head>
@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#00838f;--b:#4dd0e1">
-<!--px--><div class="px-hero"><small>Tarayıcı Eklentileri</small><p>Ghostery AdBlocker for Privacy nedir, reklam ve izleyici engellemeyi nasıl yapar, resmi indirme bağlantıları.</p><div class="prog-icon pi-float pi-l" style="--hue:188"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20V11a6 6 0 0 1 12 0v9l-2.5-2-2 2-1.5-1.5-1.5 1.5-2-2z"/><path d="M9 11h.01M15 11h.01"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">İndirme bağlantıları</a></li><li><a href="#b3">Kurulum</a></li><li><a href="#b4">Notlar</a></li><li><a href="#b5">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Tarayıcı Eklentileri</small><p>Ghostery ile reklam, izleyici ve çerez onay pencerelerini engelleme: Chrome, Edge ve Firefox kurulumu, siteye özel duraklatma ve dikkat edilmesi gereken ayarlar.</p><div class="prog-icon pi-float pi-l" style="--hue:188"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20V11a6 6 0 0 1 12 0v9l-2.5-2-2 2-1.5-1.5-1.5 1.5-2-2z"/><path d="M9 11h.01M15 11h.01"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">İndirme bağlantıları</a></li><li><a href="#b3">Kurulum</a></li><li><a href="#b4">Notlar</a></li><li><a href="#b5">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
 <p><b>Ghostery AdBlocker for Privacy</b>, reklamları ve izleyici betiklerini engelleyen, hangi şirketlerin sayfada sizi takip etmeye çalıştığını listeleyen bir gizlilik ve reklam engelleme eklentisidir.</p>
 <h2 id="b1">Ne işe yarar?</h2>
 <ul>
@@ -56,15 +56,19 @@
 <ol>
 <li>Tarayıcınıza uygun bağlantıyı açın ve <b>Ekle</b> düğmesine tıklayın.</li>
 <li>Araç çubuğundaki Ghostery simgesine tıklayarak o sayfada engellenen izleyicileri görebilirsiniz.</li>
+<li>Kurulumdan sonra açılan karşılama sayfasında eklentinin çalışması için gereken izinleri onaylayın; bu adım atlanırsa engelleme devreye girmeyebilir.</li>
+<li>Bir sitede sorun yaşarsanız simgeye tıklayıp o site için engellemeyi duraklatın. Duraklatmayı geçici veya kalıcı olarak seçebilirsiniz.</li>
+<li>Ayarlar sayfasında reklam engelleme, izleyici engelleme ve çerez pencerelerini yönetme özelliklerini ayrı ayrı açıp kapatabilirsiniz.</li>
 </ol>
+<p>Ghostery'nin Chrome ve Edge sürümleri Manifest V3 altyapısıyla çalışır. Bu altyapı, eklentilerin filtreleme kurallarını tarayıcının izin verdiği sınırlar içinde uygulamasını gerektirir; bu yüzden bazı sitelerde engelleme Firefox sürümü kadar kapsamlı olmayabilir.</p>
 <h2 id="b4">Notlar</h2>
 <ul>
 <li>Bazı sitelerde aşırı engelleme, giriş veya ödeme gibi işlemleri bozabilir; o durumda siteyi "güvenilir" listesine ekleyebilirsiniz.</li>
-<li>uBlock Origin gibi başka bir reklam engelleyiciyle birlikte kullanmak, çakışma ve performans kaybına yol açabilir.</li>
+<li><a href="eklenti-20-ublock-origin.html">uBlock Origin</a> veya <a href="eklenti-02-ublock-origin-lite.html">uBlock Origin Lite</a> gibi başka bir reklam engelleyiciyle birlikte kullanmak, çakışma ve performans kaybına yol açabilir; birini seçmeniz yeterlidir.</li>
 </ul>
 <h2 id="b5">Güvenlik Geçmişi</h2>
 <div class="sec-card sec-warn"><span class="sec-pill warn">Geçmişte bilinen açık/olay var — dikkat edilmeli</span><p>Ghostery'nin ilk sahibi Evidon, kullanıcıların opt-in "Ghostrank" verilerini reklam/izleme şirketlerine sattığı bir iş modeli yürütmüştü; bu durum "gizlilik eklentisi aslında reklam endüstrisine veri besliyor" eleştirilerine yol açtı. Eklenti daha sonra Cliqz'e (Mozilla destekli), ardından bağımsız Ghostery GmbH'ye el değiştirdi; güncel sürüm açık kaynaklıdır ve veri toplama opsiyoneldir.</p><p class="sec-note"><b>Not:</b> Gizlilik ayarlarında "Ghostery Rewards" ve veri paylaşım seçeneklerinin devre dışı bırakıldığından emin olunmalıdır.</p></div>
-<blockquote>Yalnızca bu resmi mağaza sayfalarından kurun. Aynı ada benzeyen başka eklentiler zararlı olabilir. Bağlantılar yazının hazırlandığı tarihte geçerliydi. Mağaza sayfaları veya eklenti sürümleri zamanla değişebilir; kurmadan önce eklentinin adını ve yayıncısını kontrol edin.</blockquote>
+<blockquote>Yalnızca izleyicileri engelleyen, kâr amacı gütmeyen bir kuruluşun geliştirdiği bir seçenek arıyorsanız <a href="eklenti-04-privacy-badger.html">Privacy Badger</a> yazısına bakabilirsiniz. Yalnızca bu resmi mağaza sayfalarından kurun. Aynı ada benzeyen başka eklentiler zararlı olabilir. Bağlantılar yazının hazırlandığı tarihte geçerliydi. Mağaza sayfaları veya eklenti sürümleri zamanla değişebilir; kurmadan önce eklentinin adını ve yayıncısını kontrol edin.</blockquote>
 </div>
 </article>
 </main>

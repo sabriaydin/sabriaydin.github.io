@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Lubuntu</title>
-<meta name="description" content="Ubuntu’nun en hafif resmî sürümlerinden biri. Lubuntu nedir, kimler için uygundur ve resmi indirme bağlantısı.">
+<meta name="description" content="Lubuntu nedir, LXQt masaüstüyle eski bilgisayarlarda nasıl çalışır, kimlere uygun değildir; kurulum sonrası güncelleme adımları ve resmi indirme bağlantısı.">
 <meta name="kategori" content="linuxos">
 <meta name="tarih" content="2026-04-11 10:35">
 <link rel="stylesheet" href="../assets/css/linux.css">
@@ -34,18 +34,30 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#0369a1;--b:#38bdf8">
-<!--px--><div class="lx-hero"><div class="lx-bar"><i></i><i></i><i></i><span>terminal</span></div><div class="lx-scr"><p><b>$</b> whoami</p><p class="o">Lubuntu</p><p><b>$</b> cat hakkinda.txt</p><p class="o">Ubuntu’nun en hafif resmî sürümlerinden biri</p><p><b>$</b> <span class="cur"></span></p></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Lubuntu kimler için uygun?</a></li><li><a href="#b2">Öne çıkan özellikler</a></li><li><a href="#b3">Resmi indirme bağlantısı</a></li><li><a href="#b4">İndirdikten sonra</a></li></ol></nav><div class="lx-spec"><div><small>Taban</small><b>Ubuntu</b></div><div><small>Paket yöneticisi</small><b>APT</b></div><div><small>Masaüstü</small><b>LXQt</b></div><div><small>Yayın modeli</small><b>Sabit (6 aylık, LTS)</b></div><div><small>Zorluk</small><b><span class="lx-meter" role="img" aria-label="Zorluk: Çok kolay"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><small>Çok kolay</small></b></div></div><div class="lx-tags"><span>Eski bilgisayar</span><span>Hafiflik</span></div><!--/px-->
-<p>Lubuntu, Ubuntu’nun resmî türevidir; LXQt masaüstü ile çok düşük kaynak tüketimi hedefler.</p>
+<!--px--><div class="lx-hero"><div class="lx-bar"><i></i><i></i><i></i><span>terminal</span></div><div class="lx-scr"><p><b>$</b> whoami</p><p class="o">Lubuntu</p><p><b>$</b> cat hakkinda.txt</p><p class="o">Ubuntu’nun en hafif resmî sürümlerinden biri</p><p><b>$</b> <span class="cur"></span></p></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Lubuntu kimler için uygun?</a></li><li><a href="#b2">Öne çıkan özellikler</a></li><li><a href="#b3">Sistem gereksinimleri (yaklaşık)</a></li><li><a href="#b4">Resmi indirme bağlantısı</a></li><li><a href="#b5">İndirdikten sonra</a></li><li><a href="#b6">Kurulumdan sonra ilk adımlar</a></li></ol></nav><div class="lx-spec"><div><small>Taban</small><b>Ubuntu</b></div><div><small>Paket yöneticisi</small><b>APT</b></div><div><small>Masaüstü</small><b>LXQt</b></div><div><small>Yayın modeli</small><b>Sabit (6 aylık, LTS)</b></div><div><small>Zorluk</small><b><span class="lx-meter" role="img" aria-label="Zorluk: Çok kolay"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><small>Çok kolay</small></b></div></div><div class="lx-tags"><span>Eski bilgisayar</span><span>Hafiflik</span></div><!--/px-->
+<p>Lubuntu, Ubuntu’nun resmî türevidir; LXQt masaüstü ile çok düşük kaynak tüketimi hedefler. Eskiden LXDE masaüstünü kullanıyordu; artık Qt tabanlı LXQt ile gelir. Ubuntu ile aynı depoları ve sürüm takvimini paylaşır.</p>
 <h2 id="b1">Lubuntu kimler için uygun?</h2>
-<p>Çok eski veya düşük donanımlı bilgisayarları kullanmak isteyenler.</p>
+<h3>Uygun olduğu durumlar</h3>
+<ul>
+<li>Eski veya düşük donanımlı (az RAM’li, yavaş diskli) 64 bit bilgisayarları yeniden kullanmak isteyenler.</li>
+<li>Tek panelli, başlat menülü, Windows’a benzeyen sade bir düzen arayanlar.</li>
+<li>Ubuntu’nun geniş yazılım deposundan ve belgelerinden yararlanmak isteyenler.</li>
+</ul>
+<h3>Uygun olmayabileceği durumlar</h3>
+<ul>
+<li>32 bit işlemcili çok eski bilgisayarlar: güncel Lubuntu sürümleri bunlara kurulmaz.</li>
+<li>Görsel efekt ve çok sayıda hazır araç isteyenler: biraz daha dolu ama yine hafif bir seçenek olarak <a href="linux-20-xubuntu.html">Xubuntu</a>’ya bakabilirsiniz.</li>
+</ul>
 <h2 id="b2">Öne çıkan özellikler</h2>
 <ul>
-<li>Ubuntu tabanlıdır.</li>
-<li>LXQt ile hafif bir masaüstü sunar.</li>
-<li>Düşük RAM ile çalışmayı hedefler.</li>
-<li>Ubuntu depolarına erişir.</li>
+<li><b>Masaüstü ortamı</b>: LXQt. Dosya yöneticisi olarak PCManFM-Qt gelir; ayarlar <b>LXQt Yapılandırma Merkezi</b>’nde toplanır.</li>
+<li><b>Paket yönetimi ve yazılım kaynakları</b>: Ubuntu depoları ve APT kullanılır; grafik arayüzden yazılım kurmak için <b>Discover</b> bulunur. Firefox gibi bazı uygulamalar Snap paketi olarak gelir.</li>
+<li><b>Güncelleme modeli</b>: Sabit sürüm. Yaklaşık altı ayda bir ara sürüm, iki yılda bir LTS sürümü çıkar. Resmî türevlerin LTS destek süresi ana Ubuntu’dan kısadır (genellikle üç yıl).</li>
+<li>Kurulum, adım adım ilerleyen grafik bir kurulum programıyla yapılır; diski bölme ve yanına kurma seçenekleri sunar.</li>
 </ul>
-<h2 id="b3">Resmi indirme bağlantısı</h2>
+<h2 id="b3">Sistem gereksinimleri (yaklaşık)</h2>
+<p>Güncel sürümler yalnızca 64 bit işlemcilerde çalışır. Masaüstünün kendisi çok az bellek kullanır; asıl yükü web tarayıcısı ve açık sekmeler oluşturur. Kesin değerler için resmi sayfaya bakın.</p>
+<h2 id="b4">Resmi indirme bağlantısı</h2>
 <table>
 <thead><tr><th>Seçenek</th><th>Bağlantı</th></tr></thead>
 <tbody>
@@ -53,12 +65,23 @@
 </tbody>
 </table>
 <blockquote>Bağlantı, yazının hazırlandığı tarihte geçerliydi. Sayfa adresi veya sürüm numarası zamanla değişebilir; sürüm ve gereksinim bilgilerini her zaman resmi sayfadan kontrol edin. Üçüncü taraf "indirme" sitelerinden uzak durun.</blockquote>
-<h2 id="b4">İndirdikten sonra</h2>
+<h2 id="b5">İndirdikten sonra</h2>
 <ol>
-<li>İndirdiğiniz dosya bir <b>ISO</b> imajıdır; bunu doğrudan çalıştıramazsınız, USB belleğe yazman gerekir.</li>
+<li>İndirdiğiniz dosya bir <b>ISO</b> imajıdır; bunu doğrudan çalıştıramazsınız, USB belleğe yazmanız gerekir. Bunun için <a href="ucretsiz-05-rufus.html">Rufus</a> veya birden fazla ISO’yu tek bellekte tutmanızı sağlayan <a href="ucretsiz-60-ventoy.html">Ventoy</a> kullanabilirsiniz.</li>
 <li>Resmi sayfadaki <b>sağlama (checksum)</b> değeriyle dosyanızı karşılaştırın. Nasıl yapılacağı <a href="linux-01-linux-dagitimi-secme-ve-kurulum-usb.html">giriş yazısında</a> anlatılıyor.</li>
 <li>USB’yi hazırlayıp bilgisayarı ondan başlatın; mümkünse önce <b>canlı modda</b> deneyin, beğenirseniz kurun.</li>
 </ol>
+<h2 id="b6">Kurulumdan sonra ilk adımlar</h2>
+<ol>
+<li>Sistemi güncelleyin. Discover’ı kullanabilir ya da terminalde (QTerminal) şu komutu çalıştırabilirsiniz:
+<pre>sudo apt update &amp;&amp; sudo apt upgrade</pre></li>
+<li>Ekran kartı veya Wi-Fi için kapalı kaynak sürücü gerekiyorsa önerilen sürücüleri şu komutla kurabilirsiniz:
+<pre>sudo ubuntu-drivers install</pre></li>
+<li>Video ve ses biçimleri için ek codec paketini kurun:
+<pre>sudo apt install lubuntu-restricted-extras</pre></li>
+<li>Az RAM’li bilgisayarda açılışta başlayan gereksiz uygulamaları <b>LXQt Yapılandırma Merkezi</b>’ndeki oturum (otomatik başlatma) ayarlarından kapatın ve tarayıcıda aynı anda çok sekme açmamaya çalışın.</li>
+</ol>
+<p>APT ile paket arama, kurma ve kaldırma işlemlerinin ayrıntıları <a href="linux-rehber-07-paket-yonetimi-apt-dnf-pacman.html">paket yönetimi rehberinde</a> anlatılıyor.</p>
 <p>Diğer dağıtımlara göz atmak için <a href="linux-01-linux-dagitimi-secme-ve-kurulum-usb.html">dağıtım seçme rehberine</a> bakabilirsiniz.</p>
 </div>
 </article>

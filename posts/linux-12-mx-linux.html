@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>MX Linux</title>
-<meta name="description" content="Hafif ve kararlı dağıtım. MX Linux nedir, kimler için uygundur ve resmi indirme bağlantısı.">
+<meta name="description" content="Debian tabanlı hafif MX Linux: kimlere uygun, Xfce, KDE ve Fluxbox sürümleri, MX Araçları, AHS imajı, güncelleme komutu ve resmi indirme bağlantısı.">
 <meta name="kategori" content="linuxos">
 <meta name="tarih" content="2026-06-16 23:32">
 <link rel="stylesheet" href="../assets/css/linux.css">
@@ -34,33 +34,57 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#e95420;--b:#f39c12">
-<!--px--><div class="lx-hero"><div class="lx-bar"><i></i><i></i><i></i><span>terminal</span></div><div class="lx-scr"><p><b>$</b> whoami</p><p class="o">MX Linux</p><p><b>$</b> cat hakkinda.txt</p><p class="o">Hafif ve kararlı dağıtım</p><p><b>$</b> <span class="cur"></span></p></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Öne çıkan özellikler</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">İndirdikten sonra</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li></ol></nav><div class="lx-spec"><div><small>Taban</small><b>Debian</b></div><div><small>Paket yöneticisi</small><b>APT</b></div><div><small>Masaüstü</small><b>Xfce (KDE, Fluxbox seçilebilir)</b></div><div><small>Yayın modeli</small><b>Sabit</b></div><div><small>Zorluk</small><b><span class="lx-meter" role="img" aria-label="Zorluk: Kolay"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><small>Kolay</small></b></div></div><div class="lx-tags"><span>Eski bilgisayar</span><span>Kararlılık</span></div><!--/px-->
-<p>MX Linux, Debian tabanlı, hafif ve kararlı çalışan; kullanışlı hazır araçlarıyla bilinen bir dağıtımdır.</p>
-<h2 id="b1">Öne çıkan özellikler</h2>
+<!--px--><div class="lx-hero"><div class="lx-bar"><i></i><i></i><i></i><span>terminal</span></div><div class="lx-scr"><p><b>$</b> whoami</p><p class="o">MX Linux</p><p><b>$</b> cat hakkinda.txt</p><p class="o">Hafif ve kararlı dağıtım</p><p><b>$</b> <span class="cur"></span></p></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">MX Linux kimler için uygun?</a></li><li><a href="#b2">Öne çıkan özellikler</a></li><li><a href="#b3">Desteklenen platformlar</a></li><li><a href="#b4">Resmi indirme bağlantıları</a></li><li><a href="#b5">İndirdikten sonra</a></li><li><a href="#b6">Kurulumdan sonra ilk adımlar</a></li><li><a href="#b7">Güvenli indirme ve notlar</a></li></ol></nav><div class="lx-spec"><div><small>Taban</small><b>Debian</b></div><div><small>Paket yöneticisi</small><b>APT</b></div><div><small>Masaüstü</small><b>Xfce (KDE, Fluxbox seçilebilir)</b></div><div><small>Yayın modeli</small><b>Sabit</b></div><div><small>Zorluk</small><b><span class="lx-meter" role="img" aria-label="Zorluk: Kolay"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><small>Kolay</small></b></div></div><div class="lx-tags"><span>Eski bilgisayar</span><span>Kararlılık</span></div><!--/px-->
+<p>MX Linux, Debian tabanlı, hafif ve kararlı çalışan; kullanışlı hazır araçlarıyla bilinen bir dağıtımdır. antiX ve MX toplulukları tarafından ortaklaşa geliştirilir. Debian’ın kararlı (stable) dalını temel alır ve üzerine grafik ayar araçları ekleyerek terminale ihtiyacı azaltır.</p>
+<h2 id="b1">MX Linux kimler için uygun?</h2>
+<h3>Uygun olduğu durumlar</h3>
 <ul>
-<li>Debian tabanlıdır.</li>
-<li>Hafif masaüstü seçenekleri sunar.</li>
-<li><b>MX Araçları</b> ile birçok ayarı kolaylaştırır.</li>
-<li>Eski bilgisayarlarda iyi çalışacak seçenekler vardır.</li>
+<li>Orta veya eski donanımlı bir bilgisayarı hızlı ve kararlı bir sistemle yeniden kullanmak isteyenler.</li>
+<li>Debian’ın sağlamlığını, daha kolay kurulum ve hazır araçlarla birlikte isteyenler.</li>
+<li>Sistemini USB bellekte taşımak veya kendi kurulumunun yedeğini canlı ISO olarak almak isteyenler.</li>
 </ul>
-<h2 id="b2">Desteklenen platformlar</h2>
-<p>Yeni ve eski bilgisayarlar için uygun, ayrıntılı gereksinimler resmi sayfada belirtilir.</p>
-<h2 id="b3">Resmi indirme bağlantıları</h2>
+<h3>Uygun olmayabileceği durumlar</h3>
+<ul>
+<li>Her zaman en yeni yazılım sürümlerini isteyenler; Debian kararlı tabanı nedeniyle paketler daha eskidir.</li>
+<li>Çok yeni donanımlarda standart imaj sürücü eksikliği yaşatabilir; bu durumda AHS imajını deneyin.</li>
+<li>Windows’a daha çok benzeyen, tamamen grafik bir deneyim arayanlar için <a href="linux-03-linux-mint.html">Linux Mint</a> daha rahat bir başlangıç olabilir.</li>
+</ul>
+<h2 id="b2">Öne çıkan özellikler</h2>
+<ul>
+<li><b>Masaüstü ortamı</b>: Amiral gemisi sürümü Xfce’dir; ayrıca KDE Plasma ve çok hafif Fluxbox sürümleri sunulur.</li>
+<li><b>Paket yönetimi ve yazılım kaynakları</b>: APT kullanılır. <b>MX Paket Yükleyici</b> (MX Package Installer); popüler uygulamaları, Debian backports deposundaki yeni sürümleri ve Flatpak uygulamalarını tek pencereden kurmanızı sağlar.</li>
+<li><b>Güncelleme modeli</b>: Sabit sürüm. Debian’ın kararlı dalını izler; sürüm içinde güvenlik ve hata düzeltmeleri gelir, yeni ana sürümler Debian’ın yeni kararlı sürümüyle birlikte çıkar.</li>
+<li><b>MX Araçları</b>: Önyükleme seçenekleri, sürücü kurulumu, görünüm ayarları (MX Tweak) ve canlı USB hazırlama gibi işleri grafik arayüzle yapan araçlar topluluğudur.</li>
+<li><b>MX Snapshot</b>: Kurulu sisteminizi ayarları ve programlarıyla birlikte önyüklenebilir bir ISO dosyasına dönüştürür; yedek veya başka bilgisayara taşıma için kullanılır.</li>
+<li><b>AHS (Advanced Hardware Support)</b> imajı, yeni ekran kartları ve işlemciler için daha güncel çekirdek ve grafik yığınıyla gelir.</li>
+</ul>
+<h2 id="b3">Desteklenen platformlar</h2>
+<p>Yeni ve eski bilgisayarlar için uygun, ayrıntılı gereksinimler resmi sayfada belirtilir. Kabaca seçim şöyle yapılabilir: eski veya düşük RAM’li bilgisayarlarda Xfce ya da Fluxbox, güçlü ve yeni bilgisayarlarda KDE Plasma veya AHS imajı. İndirme sayfasındaki mimari seçeneklerini bilgisayarınıza göre kontrol edin.</p>
+<h2 id="b4">Resmi indirme bağlantıları</h2>
 <table>
 <thead><tr><th>Seçenek</th><th>Bağlantı</th></tr></thead>
 <tbody>
 <tr><td>Resmi indirme sayfası</td><td><a href="https://mxlinux.org/download-links/">mxlinux.org/download-links</a></td></tr>
 </tbody>
 </table>
-<h2 id="b4">İndirdikten sonra</h2>
+<h2 id="b5">İndirdikten sonra</h2>
 <ol>
-<li>İndirdiğiniz dosya bir <b>ISO</b> imajıdır; doğrudan çalıştırılmaz, USB belleğe yazılır.</li>
-<li>Resmi sayfadaki <b>sağlama (checksum)</b> değeriyle dosyayı karşılaştırın.</li>
-<li>USB’den başlatıp <b>canlı modda</b> deneyin; beğenirseniz kurun.</li>
+<li>İndirdiğiniz dosya bir <b>ISO</b> imajıdır; doğrudan çalıştırılmaz, USB belleğe yazılır. Bunun için <a href="ucretsiz-05-rufus.html">Rufus</a> veya birden fazla ISO’yu tek bellekte tutmanızı sağlayan <a href="ucretsiz-60-ventoy.html">Ventoy</a> kullanabilirsiniz.</li>
+<li>Resmi sayfadaki <b>sağlama (checksum)</b> değeriyle dosyayı karşılaştırın. Nasıl yapılacağı <a href="linux-01-linux-dagitimi-secme-ve-kurulum-usb.html">dağıtım seçme ve kurulum USB’si rehberinde</a> anlatılıyor.</li>
+<li>USB’den başlatıp <b>canlı modda</b> deneyin; beğenirseniz masaüstündeki kurulum simgesiyle kurun.</li>
 </ol>
-<h2 id="b5">Güvenli indirme ve notlar</h2>
+<h2 id="b6">Kurulumdan sonra ilk adımlar</h2>
+<ol>
+<li>Sistemi güncelleyin. Görev çubuğundaki <b>MX Updater</b> simgesi bekleyen güncellemeleri gösterir; terminalden de yapabilirsiniz:
+<pre>sudo apt update &amp;&amp; sudo apt upgrade</pre></li>
+<li>NVIDIA ekran kartınız varsa kapalı sürücüyü <b>MX Araçları</b> içindeki NVIDIA sürücü yükleyicisiyle kurun.</li>
+<li>Program kurmak için önce <b>MX Paket Yükleyici</b>’ye bakın; aradığınız uygulama yoksa Flatpak sekmesini kullanın.</li>
+<li>Sistem düzgün çalışırken <b>MX Snapshot</b> ile bir yedek ISO alın ve harici bir diske kaydedin.</li>
+</ol>
+<p>APT komutlarının ayrıntıları için <a href="linux-rehber-07-paket-yonetimi-apt-dnf-pacman.html">paket yönetimi rehberine</a> bakabilirsiniz.</p>
+<h2 id="b7">Güvenli indirme ve notlar</h2>
 <ul>
-<li>Kurulumdan önce önemli verilerini yedekleyin.</li>
+<li>Kurulumdan önce önemli verilerinizi yedekleyin.</li>
 <li>Kararlılık odaklıdır; en yeni yazılım sürümleri her zaman bulunmayabilir.</li>
 <li>İmajı yalnızca resmi sayfadan indirin.</li>
 </ul>

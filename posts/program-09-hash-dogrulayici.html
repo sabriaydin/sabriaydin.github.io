@@ -131,7 +131,7 @@ pause
 exit /b 1</pre>
 <h2 id="b3">Kod nasıl çalışıyor?</h2>
 <ul>
-<li><b><code>%~1</code>:</b> Betiğe sürüklenen dosyanın yolunu verir. Yol verilmediyse <code>set /p</code> ile kullanıcıdan istenir; <code>%DOSYA:"=%</code> ifadesi yoldaki tırnak işaretlerini temizler.</li>
+<li><b><code>%~1</code>:</b> Betiğe sürüklenen dosyanın yolunu verir. Yol verilmediyse <code>set /p</code> ile kullanıcıdan istenir; <code>%DOSYA:"=%</code> ifadesi yoldaki tırnak işaretlerini temizler. Sürükle-bırak ile gelen parametreler ve <code>%~</code> değiştiricileri <a href="egitim-06-parametreler.html">parametreler</a> rehberinde anlatılıyor.</li>
 <li><b><code>certutil -hashfile</code>:</b> Windows'un yerleşik komutudur ve ek yazılım gerektirmez. Çıktının ilk satırı açıklama, ikinci satırı özet değeridir; <code>skip=1</code> ilk satırı atlar.</li>
 <li><b>Boşlukların temizlenmesi:</b> Bazı Windows sürümleri özeti bayt aralarında boşlukla yazar. <code>%HASH: =%</code> boşlukları siler.</li>
 <li><b>Biçim kontrolü:</b> <code>findstr /r "^[0-9a-fA-F][0-9a-fA-F]*$"</code> çıktının gerçekten onaltılık bir özet olduğunu doğrular; hata mesajı özet sanılmaz.</li>
@@ -144,6 +144,8 @@ exit /b 1</pre>
 <li><b>UYUŞMUYOR:</b> Dosya indirme sırasında bozulmuş, eksik inmiş veya değiştirilmiş olabilir. Dosya silinmeli, yeniden indirilmeli ve özet değerinin <b>resmî siteden</b> alındığından emin olunmalıdır.</li>
 <li>Özet değeri ile dosya aynı siteden indirilmişse, site ele geçirildiğinde ikisi birlikte değiştirilebilir. Mümkünse özet değeri farklı bir kaynaktan (resmî duyuru, GitHub sürüm sayfası) da kontrol edilmelidir.</li>
 <li>MD5 ve SHA1 algoritmaları kasıtlı değişikliklere karşı artık güvenli kabul edilmez; yalnızca bozulma kontrolü için uygundur.</li>
+<li>Aynı hesaplamayı PowerShell'de <code>Get-FileHash "dosya.iso" -Algorithm SHA256</code> komutuyla da yapabilirsiniz. Komut satırı kullanmadan tarayıcıda hesaplamak için <a href="arac-11-dosya-hash-hesaplayici.html">dosya hash hesaplayıcı</a> aracı da var.</li>
+<li>Windows kurulum dosyalarını doğrulamanın adımları <a href="winos-12-iso-dosyasi-sha256-ile-dogrulama.html">ISO dosyasını SHA256 ile doğrulama</a> yazısında ayrıca anlatılıyor.</li>
 </ul>
 <blockquote>Betik yalnızca okuma ve raporlama yapar; sistem ayarlarını değiştirmez. Kayıt dosyası dışında hiçbir şey yazmaz.</blockquote>
 </div>

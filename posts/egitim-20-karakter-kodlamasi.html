@@ -59,7 +59,7 @@ echo Merhaba, günaydın! Çalışma tamamlandı.
 pause</pre>
 <ul>
 <li>Not Defteri'nde <b>Dosya &gt; Farklı Kaydet &gt; Kodlama: UTF-8</b> seçilir.</li>
-<li>Not Defteri'nin eski sürümleri UTF-8 dosyanın başına bir <b>BOM</b> (3 baytlık işaret) ekler. Bu işaret ilk satırda bozuk bir karakter olarak görünüp <code>@echo off</code> komutunu bozabilir. Sorunu önlemek için Visual Studio Code gibi bir düzenleyicide "UTF-8" (BOM'suz) seçilmelidir.</li>
+<li>Not Defteri'nin eski sürümleri UTF-8 dosyanın başına bir <b>BOM</b> (3 baytlık işaret) ekler. Bu işaret ilk satırda bozuk bir karakter olarak görünüp <code>@echo off</code> komutunu bozabilir. Güncel Not Defteri varsayılan olarak BOM'suz kaydeder; emin olmak için <a href="ucretsiz-19-visual-studio-code.html">Visual Studio Code</a> gibi bir düzenleyicide sağ alttaki kodlama göstergesinden "UTF-8" (BOM'suz) seçilebilir. <a href="ucretsiz-20-notepad-plus-plus.html">Notepad++</a> kullanıyorsanız <b>Kodlama &gt; UTF-8</b> seçeneği BOM'suz kayıt yapar.</li>
 <li><code>chcp 65001</code> ile, komut penceresinin yazı tipi Türkçe karakterleri desteklemelidir (Consolas veya Cascadia Mono). Raster yazı tipinde harfler kutu olarak görünebilir.</li>
 <li>Bazı eski komutlar ve <code>for /f</code> çıktıları UTF-8 modunda beklenmedik davranabilir. Sorun görülürse betiğin yalnızca gereken kısmında kod sayfası değiştirilip sonra eski haline döndürülür.</li>
 </ul>
@@ -75,7 +75,7 @@ chcp %ESKI% &gt; nul</pre>
 <ul>
 <li>Dosya adı Türkçe karakter içeriyorsa betikte kullanılan ad, betiğin kodlamasıyla eşleşmezse <code>Dosya bulunamadi</code> hatası alınır.</li>
 <li>Mümkünse betiklerde işlenen dosya ve klasör adları ASCII karakterlerle sınırlandırılır.</li>
-<li>Adları betiğe yazmak yerine <code>for</code> döngüsü, <code>dir /b</code> veya sürükle-bırak parametresi (<code>%1</code>) ile dosyanın adını doğrudan alma, kodlama sorununu ortadan kaldırır.</li>
+<li>Adları betiğe yazmak yerine <code>for</code> döngüsü, <code>dir /b</code> veya sürükle-bırak parametresi (<code>%1</code>) ile dosyanın adını doğrudan alma, kodlama sorununu ortadan kaldırır (bkz. <a href="egitim-06-parametreler.html">Parametreler ve %~ Değiştiricileri</a>).</li>
 </ul>
 <pre>@echo off
 rem Betigin ustune surukle-birak: ad dogrudan alinir
@@ -96,7 +96,7 @@ if errorlevel 2 (echo Iptal edildi.) else (echo Devam ediliyor.)</pre>
 <tr><td>Harfler yerine <code>?</code> veya <code>■</code></td><td>ANSI dosya UTF-8 modunda gösteriliyor, ya da yazı tipi desteklemiyor</td><td><code>chcp 857</code> veya yazı tipi değiştirme</td></tr>
 <tr><td>İlk satırda <code>'ï»¿@echo'</code> hatası</td><td>UTF-8 BOM</td><td>BOM'suz UTF-8 kaydedin</td></tr>
 <tr><td>Dosya adı bulunamıyor</td><td>Betikteki ad kodlaması farklı</td><td>ASCII ad kullanın veya <code>for</code> ile alın</td></tr>
-<tr><td>Kutu karakterleri</td><td>Raster yazı tipi</td><td>Pencere özelliklerinden Consolas seçin</td></tr>
+<tr><td>Kutu karakterleri</td><td>Raster yazı tipi</td><td>Pencere özelliklerinden Consolas seçin (Windows Terminal'de profilin <b>Görünüm</b> ayarlarından)</td></tr>
 </tbody>
 </table>
 <h2 id="b8">Özet</h2>
@@ -105,6 +105,7 @@ if errorlevel 2 (echo Iptal edildi.) else (echo Devam ediliyor.)</pre>
 <li>En güvenli yol ASCII yazmaktır; Türkçe gerekirse BOM'suz UTF-8 ve <code>chcp 65001</code> kullanılır.</li>
 <li>Betik dosya adlarında Türkçe karakterden kaçınılır.</li>
 </ul>
+<blockquote>Batch'te büyük harfe çevirme gibi Türkçe <code>i/İ</code> kurallarını doğru uygulaması gereken işler için PowerShell'e başvurmak daha güvenlidir; örnekler <a href="egitim-13-metin-islemleri.html">Metin (String) İşlemleri</a> dersinde.</blockquote>
 </div>
 </article>
 </main>

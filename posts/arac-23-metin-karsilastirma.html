@@ -135,8 +135,17 @@ fc /b dosya1.bin dosya2.bin
 Compare-Object (Get-Content eski.txt) (Get-Content yeni.txt)
 
 # Linux
-diff -u eski.txt yeni.txt</pre>
-<blockquote>Bu araç metin karşılaştırması içindir. İki dosyanın birebir aynı olup olmadığını (ör. indirilen bir programın bütünlüğünü) anlamak için <a href="arac-11-dosya-hash-hesaplayici.html">Dosya Hash Hesaplayıcı</a> daha uygundur.</blockquote>
+diff -u eski.txt yeni.txt
+
+# Git veya Visual Studio Code kuruluysa (depo disinda da calisir)
+git diff --no-index eski.txt yeni.txt
+code --diff eski.txt yeni.txt</pre>
+<ul>
+<li><code>fc</code> komutuna <code>/n</code> eklenirse satır numaraları gösterilir, <code>/c</code> büyük-küçük harf farkını, <code>/w</code> ise boşluk farklarını yok sayar. <code>fc /b</code> ikili (binary) karşılaştırma yapar ve farklı baytların konumunu listeler.</li>
+<li><code>Compare-Object</code> çıktısında <code>&lt;=</code> yalnızca ilk dosyada, <code>=&gt;</code> yalnızca ikinci dosyada bulunan satırları gösterir. Satır numarası vermez ve yer değiştiren satırları fark olarak göstermeyebilir; ayrıntılı inceleme için bu aracı veya <code>git diff</code> komutunu tercih edin.</li>
+<li>Türkçe karakterli dosyalarda <code>fc</code> farklı kodlamayla kaydedilmiş (ör. biri UTF-8, diğeri ANSI) iki dosyada, içerik aynı olsa bile Türkçe karakter geçen satırları farklı sayar. Karşılaştırmadan önce iki dosyanın da aynı kodlamada olduğundan emin olun.</li>
+</ul>
+<blockquote>Bu araç metin karşılaştırması içindir. İki dosyanın birebir aynı olup olmadığını (ör. indirilen bir programın bütünlüğünü) anlamak için <a href="arac-11-dosya-hash-hesaplayici.html">Dosya Hash Hesaplayıcı</a> daha uygundur. Bir projedeki dosyaların tüm değişiklik geçmişini tutmak için <a href="html-25-git-github.html">Git ve GitHub</a> rehberine, iki dosyayı yan yana karşılaştırma özelliği olan düzenleyici için <a href="ucretsiz-19-visual-studio-code.html">Visual Studio Code</a> yazısına bakabilirsiniz.</blockquote>
 <script src="../assets/js/arac.js"></script>
 </div>
 </article>

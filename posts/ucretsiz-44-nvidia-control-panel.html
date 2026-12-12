@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>NVIDIA Control Panel: Ekran Kartı Ayar Paneli</title>
-<meta name="description" content="NVIDIA Control Panel nedir, ekran ve oyun ayarlarını nasıl yönetir ve resmi indirme bağlantısı.">
+<meta name="description" content="NVIDIA Denetim Masası ile çözünürlük, yenileme hızı, G-SYNC ve 3D ayarları; 2026'da bakım moduna alınan panelin yerini alan NVIDIA App ve Microsoft Store kurulumu.">
 <meta name="kategori" content="sistemaraclari">
 <meta name="tarih" content="2026-07-21 08:50">
 </head>
@@ -33,8 +33,9 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#5b3fa0;--b:#9b6bd9">
-<!--px--><div class="px-hero"><small>Sistem ve Bakım Araçları</small><p>NVIDIA Control Panel nedir, ekran ve oyun ayarlarını nasıl yönetir ve resmi indirme bağlantısı.</p><div class="prog-icon pi-spin" style="--hue:90"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 10v4M11 9v6M15 11v2M19 10v4"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Resmi indirme bağlantısı</a></li><li><a href="#b3">Güvenli indirme</a></li><li><a href="#b4">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
-<p><b>NVIDIA Control Panel</b>, NVIDIA ekran kartı bulunan bilgisayarlarda ekran, renk ve 3D ayarlarını yönetmenizi sağlayan resmi ve ücretsiz bir uygulamadır; Microsoft Store üzerinden dağıtılır.</p>
+<!--px--><div class="px-hero"><small>Sistem ve Bakım Araçları</small><p>NVIDIA Denetim Masası ile çözünürlük, yenileme hızı, G-SYNC ve 3D ayarları; 2026'da bakım moduna alınan panelin yerini alan NVIDIA App ve Microsoft Store kurulumu.</p><div class="prog-icon pi-spin" style="--hue:90"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 10v4M11 9v6M15 11v2M19 10v4"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Resmi indirme bağlantısı</a></li><li><a href="#b3">Güvenli indirme</a></li><li><a href="#b4">Kullanım</a></li><li><a href="#b5">Sık karşılaşılan sorunlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
+<p><b>NVIDIA Control Panel</b> (Türkçe arayüzde <b>NVIDIA Denetim Masası</b>), NVIDIA ekran kartı bulunan bilgisayarlarda ekran, renk ve 3D ayarlarını yönetmenizi sağlayan resmi ve ücretsiz bir uygulamadır; Microsoft Store üzerinden dağıtılır.</p>
+<blockquote><b>Güncel durum:</b> NVIDIA, 2024'te GeForce Experience ile Denetim Masası'nın işlevlerini tek uygulamada toplayan <b>NVIDIA App</b>'i yayımladı. Mayıs 2026'da yayımlanan GeForce sürücüleriyle birlikte Denetim Masası GeForce kartlar için bakım moduna alındı: yeni özellik ve düzeltme almıyor, yeni sürücü kurulumlarıyla birlikte gelmiyor. Kurulu olduğu bilgisayarlarda çalışmaya devam ediyor ve Microsoft Store'dan hâlâ indirilebiliyor. Profesyonel (RTX Pro) kartlarda ise destek bir süre daha sürecek. Yeni bir kurulumda ayarlar için öncelikle NVIDIA App kullanılmalıdır.</blockquote>
 <h2 id="b1">Ne işe yarar?</h2>
 <ul>
 <li>Çözünürlük, yenileme hızı ve çoklu ekran düzenini yönetir.</li><li>Oyun ve uygulamalara özgü 3D ayarlarını (anti-aliasing, v-sync vb.) özelleştirir.</li><li>Renk kalibrasyonu ve dijital titreşimsiz renk (DVC) ayarlarını sunar.</li><li>G-SYNC ve diğer NVIDIA ekran teknolojilerini yapılandırır.</li>
@@ -44,15 +45,31 @@
 <thead><tr><th>Platform</th><th>Bağlantı</th><th>Not</th></tr></thead>
 <tbody>
 <tr><td>Microsoft Store</td><td><a href="https://apps.microsoft.com/detail/9nf8h0h7wmlt?hl=tr-TR&gl=TR">NVIDIA Control Panel — Microsoft Store</a></td><td>Resmi uygulama sayfası</td></tr>
+<tr><td>NVIDIA App</td><td><a href="https://www.nvidia.com/en-us/software/nvidia-app/">nvidia.com/software/nvidia-app</a></td><td>Denetim Masası'nın yerini alan resmi uygulama</td></tr>
 </tbody>
 </table>
+<p>Microsoft Store sürümünü winget ile kurmak için: <code>winget install --id 9NF8H0H7WMLT -e</code></p>
 <h2 id="b3">Güvenli indirme</h2>
 <ul>
-<li>Uygulamayı yalnızca Microsoft Store üzerinden veya NVIDIA sürücüsüyle birlikte kurun.</li><li>Bu panel yalnızca NVIDIA ekran kartı olan bilgisayarlarda çalışır; önce güncel NVIDIA sürücüsünün kurulu olması gerekir.</li>
+<li>Uygulamayı yalnızca Microsoft Store üzerinden veya NVIDIA sürücüsüyle birlikte kurun.</li><li>Bu panel yalnızca NVIDIA ekran kartı olan bilgisayarlarda çalışır; önce güncel NVIDIA sürücüsünün kurulu olması gerekir.</li><li>Sürücüleri ve NVIDIA App'i yalnızca <b>nvidia.com</b> üzerinden veya bilgisayar üreticinizin destek sayfasından indirin; "sürücü güncelleyici" adlı üçüncü taraf programlardan kaçının.</li>
 </ul>
-<h2 id="b4">Güvenlik Geçmişi</h2>
+<h2 id="b4">Kullanım</h2>
+<ol>
+<li>Masaüstüne sağ tıklayıp <b>NVIDIA Denetim Masası</b>'nı seçin. Windows 11'de önce <b>Diğer seçenekleri göster</b>'e tıklamanız gerekebilir; Başlat menüsünde adını aratarak da açabilirsiniz.</li>
+<li><b>Ekran &gt; Çözünürlüğü değiştir</b> bölümünden çözünürlük ve yenileme hızını seçin. Yüksek yenileme hızlı bir monitörde en yüksek değerin seçili olduğunu kontrol edin.</li>
+<li><b>3D Ayarlar &gt; 3D ayarlarını yönet</b> bölümünde <b>Genel Ayarlar</b> tüm uygulamalara, <b>Program Ayarları</b> yalnızca seçtiğiniz oyuna uygulanır.</li>
+<li>Dizüstü bilgisayarlarda bir oyunun güçlü ekran kartını kullanmasını istiyorsanız <b>Program Ayarları</b> bölümünde oyunu seçip tercih edilen grafik işlemcisini NVIDIA kartı yapın. Aynı ayar Windows'ta <b>Ayarlar &gt; Sistem &gt; Ekran &gt; Grafik</b> bölümünden de yapılabilir.</li>
+</ol>
+<p>NVIDIA App'te 3D ayarlarının karşılığı <b>Grafik &gt; Program Ayarları</b> bölümüdür; ekran ayarları ise <b>Sistem</b> bölümünde yer alır.</p>
+<h2 id="b5">Sık karşılaşılan sorunlar</h2>
+<ul>
+<li><b>Sağ tık menüsünde veya Başlat menüsünde yok:</b> Uygulama sürücüyle birlikte gelmemiş olabilir; Microsoft Store'dan kurun veya ayarlar için NVIDIA App'i kullanın.</li>
+<li><b>"NVIDIA ekranı kullanılmıyor" uyarısı:</b> Monitör kablosu anakarttaki (dahili grafik) çıkışa takılıysa panel açılmaz. Masaüstü bilgisayarlarda kabloyu ekran kartının çıkışına takın.</li>
+<li><b>Ayarlar sıfırlanıyor veya panel açılmıyor:</b> Sürücüyü NVIDIA'nın resmi sitesinden yeniden kurun. Sorun sürerse sürücü sorunlarına yönelik rehbere bakın.</li>
+</ul>
+<h2 id="b6">Güvenlik Geçmişi</h2>
 <div class="sec-card sec-ok"><span class="sec-pill ok">Bilinen önemli bir güvenlik olayı yok</span><p>Microsoft Store sürümüne özgü, kamuya açık kaynaklarda doğrulanabilir bir CVE veya güvenlik olayı tespit edilmemiştir.</p></div>
-<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır.</blockquote>
+<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır. Sürücü kurulumu ve sorunları için <a href="windows-07-surucu-driver-guncelleme-ve-sorun-giderme.html">sürücü güncelleme ve sorun giderme</a> rehberine, ekran kartının sıcaklık ve saat hızlarını izlemek için <a href="ucretsiz-26-hwinfo.html">HWiNFO</a> yazısına, sürücü deposunda biriken eski paketleri temizlemek için <a href="ucretsiz-53-driverstore-explorer.html">DriverStore Explorer</a> yazısına bakabilirsiniz.</blockquote>
 </div>
 </article>
 </main>

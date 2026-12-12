@@ -35,21 +35,22 @@
 <div class="body" style="--a:#0e6655;--b:#1abc9c">
 <!--px--><div class="px-hero"><small>Batch Uygulamaları</small><p>Onaltılık (hexadecimal) görünümlü rastgele karakter blokları üreterek bir şifreleme çözme işlemini taklit eden batch programı.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Nasıl kullanılır?</a></li><li><a href="#b2">Kod nasıl çalışıyor?</a></li><li><a href="#b3">Özelleştirme</a></li></ol></nav><!--/px-->
 <p>Bu program, rastgele onaltılık (hexadecimal) sayı blokları üreterek bir şifreli verinin çözüldüğü izlenimi oluşturur.</p>
-<div class="uyari"><p><b>Önemli:</b> Bu program tamamen görsel bir gösteridir; hiçbir dosyayı silmez, hiçbir ayarı değiştirmez ve internete bağlanmaz. Yalnızca ekran yazısını, rengini ve bir pencere başlığını değiştirir; pencereyi kapattığınızda bilgisayarınızda hiçbir iz kalmaz. Şaka amaçlı kullanırken karşındaki kişiyi gerçekten korkutmamaya dikkat et.</p></div>
+<div class="uyari"><p><b>Önemli:</b> Bu program tamamen görsel bir gösteridir; hiçbir dosyayı silmez, hiçbir ayarı değiştirmez ve internete bağlanmaz. Yalnızca ekran yazısını, rengini ve bir pencere başlığını değiştirir; pencereyi kapattığınızda bilgisayarınızda hiçbir iz kalmaz. Şaka amaçlı kullanırken karşınızdaki kişiyi gerçekten korkutmamaya dikkat edin.</p></div>
 <h2 id="b1">Nasıl kullanılır?</h2>
 <ol>
 <li>Aşağıdaki kodu Not Defteri'ne yapıştırın ve <code>program-28-sahte-kripto-cozme.bat</code> adıyla kaydedin (Kayıt türü: <b>Tüm dosyalar</b>).</li>
 <li>Çift tıklayarak çalıştırın. Kapatmak için pencereyi normal şekilde kapatın veya <code>Ctrl+C</code> kullanın.</li>
 </ol>
 <pre>@echo off
+setlocal enabledelayedexpansion
 title Sifre Cozuluyor
 color 0a
 cls
 echo SIFRELI VERI COZULUYOR
 echo.
 for /l %%i in (1,1,12) do (
-  set /a "h1=%random% %% 65536"
-  set /a "h2=%random% %% 65536"
+  set /a "h1=!random! %% 65536"
+  set /a "h2=!random! %% 65536"
   call powershell -NoProfile -Command "'{0:X4} {1:X4}' -f %%h1%%, %%h2%%"
   timeout /t 0 >nul
 )
@@ -57,9 +58,11 @@ echo.
 echo COZME ISLEMI TAMAMLANDI.
 pause >nul</pre>
 <h2 id="b2">Kod nasıl çalışıyor?</h2>
-<p>Batch dilinde sayıları doğrudan onaltılık biçimde göstermek zordur; bu yüzden kısa bir PowerShell komutu çağrılarak sayı, <code>X4</code> biçimiyle dört haneli onaltılık gösterime çevrilir. Her satırda iki rastgele blok üretilip yan yana yazdırılır.</p>
+<p>Batch dilinde sayıları doğrudan onaltılık biçimde göstermek zordur; bu yüzden kısa bir PowerShell komutu çağrılarak sayı, <code>X4</code> biçimiyle dört haneli onaltılık gösterime çevrilir. Her satırda iki blok üretilip yan yana yazdırılır. <code>call</code>, <code>%%h1%%</code> ve <code>%%h2%%</code> değişkenlerinin döngünün o anki değerleriyle PowerShell'e aktarılmasını sağlar. Her satır için ayrı bir PowerShell işlemi başlatıldığından satırlar, saniyenin bir kısmı kadar arayla gelir; bu gecikme efekte doğal bir hız katar.</p>
+<p>Döngü içinde her turda yeni bir rastgele sayı almak için <code>!random!</code> kullanılır. Parantez içindeki <code>for</code> bloğu çalışmadan önce tek seferde okunduğundan, <code>%random%</code> yazılsaydı bloğun bütün turlarında aynı değer çıkardı. <code>!...!</code> biçimi, dosyanın başındaki <code>setlocal enabledelayedexpansion</code> satırı sayesinde değeri her turda yeniden okur.</p>
 <h2 id="b3">Özelleştirme</h2>
-<p>Kodun başındaki <b>AYARLAR</b> bölümündeki (varsa) değerleri değiştirerek metni, rengi veya hızı kendinize göre ayarlayabilirsiniz. <code>color 0a</code> komutundaki ilk rakam zemin, ikinci rakam yazı rengidir (0: siyah, a: açık yeşil, b: açık camgöbeği, c: açık kırmızı, e: sarı, f: beyaz).</p>
+<p><code>for /l %%i in (1,1,12)</code> satırındaki <code>12</code> satır sayısıdır. Satıra üçüncü bir blok eklemek için yeni bir <code>set /a "h3=..."</code> satırı ekleyip PowerShell komutunu <code>'{0:X4} {1:X4} {2:X4}' -f %%h1%%, %%h2%%, %%h3%%</code> biçimine getirin. <code>color 0a</code> komutundaki ilk rakam zemin, ikinci rakam yazı rengidir (0: siyah, a: açık yeşil, b: açık camgöbeği, c: açık kırmızı, e: sarı, f: beyaz).</p>
+<blockquote>Batch içinden PowerShell çağırma <a href="egitim-21-powershell-araclar.html">PowerShell ve yardımcı araçlar</a> rehberinde, <code>set /a</code> ve <code>%random%</code> ise <a href="egitim-14-aritmetik-rastgele.html">aritmetik işlemler ve rastgele sayılar</a> rehberinde anlatılır. Onaltılık değerleri onluk veya ikilik sayıya çevirmek için <a href="arac-27-sayi-tabani-donusturucu.html">sayı tabanı dönüştürücü</a> aracını kullanabilirsiniz.</blockquote>
 </div>
 </article>
 </main>

@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Alpine Linux</title>
-<meta name="description" content="Küçük, güvenlik odaklı ve konteyner dostu. Alpine Linux nedir, kimler için uygundur ve resmi indirme bağlantısı.">
+<meta name="description" content="Alpine Linux nedir: musl, BusyBox ve OpenRC kullanan küçük dağıtım. Kimlere uygun, apk ile paket yönetimi, setup-alpine kurulumu ve resmi indirme.">
 <meta name="kategori" content="linuxgelismis">
 <meta name="tarih" content="2026-03-01 12:18">
 <link rel="stylesheet" href="../assets/css/linux.css">
@@ -34,18 +34,32 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#0d9488;--b:#5eead4">
-<!--px--><div class="lx-hero"><div class="lx-bar"><i></i><i></i><i></i><span>terminal</span></div><div class="lx-scr"><p><b>$</b> whoami</p><p class="o">Alpine Linux</p><p><b>$</b> cat hakkinda.txt</p><p class="o">Küçük, güvenlik odaklı ve konteyner dostu</p><p><b>$</b> <span class="cur"></span></p></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Alpine Linux kimler için uygun?</a></li><li><a href="#b2">Öne çıkan özellikler</a></li><li><a href="#b3">Resmi indirme bağlantısı</a></li><li><a href="#b4">İndirdikten sonra</a></li></ol></nav><div class="lx-spec"><div><small>Taban</small><b>Bağımsız</b></div><div><small>Paket yöneticisi</small><b>apk</b></div><div><small>Masaüstü</small><b>Yok (isteğe bağlı kurulur)</b></div><div><small>Yayın modeli</small><b>Sabit (düzenli sürümler)</b></div><div><small>Zorluk</small><b><span class="lx-meter" role="img" aria-label="Zorluk: Uzman"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><small>Uzman</small></b></div></div><div class="lx-tags"><span>Konteyner</span><span>Sunucu</span></div><!--/px-->
-<p>Alpine Linux, musl libc ve BusyBox kullanan, küçük boyutlu ve güvenlik odaklı bir dağıtımdır; konteyner ve sunucu ortamlarında yaygındır.</p>
+<!--px--><div class="lx-hero"><div class="lx-bar"><i></i><i></i><i></i><span>terminal</span></div><div class="lx-scr"><p><b>$</b> whoami</p><p class="o">Alpine Linux</p><p><b>$</b> cat hakkinda.txt</p><p class="o">Küçük, güvenlik odaklı ve konteyner dostu</p><p><b>$</b> <span class="cur"></span></p></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Alpine Linux kimler için uygun?</a></li><li><a href="#b2">Öne çıkan özellikler</a></li><li><a href="#b3">Sistem gereksinimleri (yaklaşık)</a></li><li><a href="#b4">Resmi indirme bağlantısı</a></li><li><a href="#b5">İndirdikten sonra</a></li><li><a href="#b6">Kurulumdan sonra ilk adımlar</a></li></ol></nav><div class="lx-spec"><div><small>Taban</small><b>Bağımsız</b></div><div><small>Paket yöneticisi</small><b>apk</b></div><div><small>Masaüstü</small><b>Yok (isteğe bağlı kurulur)</b></div><div><small>Yayın modeli</small><b>Sabit (düzenli sürümler)</b></div><div><small>Zorluk</small><b><span class="lx-meter" role="img" aria-label="Zorluk: Uzman"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><small>Uzman</small></b></div></div><div class="lx-tags"><span>Konteyner</span><span>Sunucu</span></div><!--/px-->
+<p>Alpine Linux, musl libc ve BusyBox kullanan, küçük boyutlu ve güvenlik odaklı bir dağıtımdır; konteyner ve sunucu ortamlarında yaygındır. Docker imajlarının temeli olarak sıkça seçilir, çünkü temel imajı yalnızca birkaç megabayttır. Hizmet yönetimi için systemd yerine <b>OpenRC</b> kullanır.</p>
 <h2 id="b1">Alpine Linux kimler için uygun?</h2>
-<p>Konteyner kullanan geliştiriciler ve hafif, sade bir sistem isteyen deneyimli kullanıcılar.</p>
+<h3>Uygun olduğu durumlar</h3>
+<ul>
+<li>Küçük ve hızlı açılan konteyner imajları hazırlayan geliştiriciler.</li>
+<li>Az kaynakla çalışan sunucu, yönlendirici, güvenlik duvarı veya Raspberry Pi gibi kartlar kuranlar.</li>
+<li>Sistemi komut satırından tanımak ve yalnızca gerekeni kurmak isteyen deneyimli kullanıcılar.</li>
+</ul>
+<h3>Uygun olmayabileceği durumlar</h3>
+<ul>
+<li>Linux’a yeni başlıyorsanız: Alpine hazır masaüstüyle gelmez, kurulum metin tabanlıdır. Kolay bir masaüstü için <a href="linux-02-ubuntu.html">Ubuntu</a> daha rahat bir başlangıçtır.</li>
+<li>glibc’ye göre derlenmiş kapalı kaynak programlar (bazı oyunlar ve ticari uygulamalar) musl üzerinde doğrudan çalışmayabilir.</li>
+<li>Belgeleri systemd varsayan yazılımlarda ek uyarlama gerekebilir.</li>
+</ul>
 <h2 id="b2">Öne çıkan özellikler</h2>
 <ul>
-<li>musl libc ve BusyBox kullanır.</li>
-<li>apk paket yöneticisine sahiptir.</li>
-<li>Çok küçük kurulum boyutu sunar.</li>
-<li>Konteyner imajı olarak yaygındır.</li>
+<li><b>Masaüstü ortamı</b>: Varsayılan olarak yoktur. İsterseniz kurulumdan sonra GNOME, KDE Plasma veya Xfce gibi bir masaüstü eklenebilir; Alpine’in <code>setup-desktop</code> betiği bu işi kolaylaştırır.</li>
+<li><b>Paket yönetimi ve yazılım kaynakları</b>: <b>apk</b> hızlı ve sade bir paket yöneticisidir. Depolar <code>/etc/apk/repositories</code> dosyasında tanımlanır; temel <b>main</b> deposunun yanında daha geniş <b>community</b> deposu bulunur.</li>
+<li><b>Güncelleme modeli</b>: Yılda iki kez yeni kararlı sürüm yayımlanır; güncel geliştirme dalı <b>edge</b> ise sürekli güncellenir. Sunucularda kararlı dalda kalmanız önerilir.</li>
+<li><b>Farklı kurulum biçimleri</b>: Diske klasik kurulumun yanında, sistemin RAM’den çalıştığı <b>disksiz (diskless)</b> mod da desteklenir.</li>
+<li><b>Güvenlik odağı</b>: Az sayıda varsayılan paket, saldırı yüzeyini küçültür; yönetici yetkisi için <code>sudo</code> yerine daha küçük olan <code>doas</code> sık kullanılır.</li>
 </ul>
-<h2 id="b3">Resmi indirme bağlantısı</h2>
+<h2 id="b3">Sistem gereksinimleri (yaklaşık)</h2>
+<p>Alpine çok düşük donanımda çalışabilir ve x86_64’ün yanında ARM (ör. Raspberry Pi) gibi birçok mimariyi destekler. İndirme sayfasında <b>Standard</b>, <b>Extended</b>, <b>Virtual</b> (sanal makineler için) ve Raspberry Pi gibi farklı imajlar bulunur. Kesin gereksinimler kurulum türüne göre değişir; resmi sayfayı kontrol edin.</p>
+<h2 id="b4">Resmi indirme bağlantısı</h2>
 <table>
 <thead><tr><th>Seçenek</th><th>Bağlantı</th></tr></thead>
 <tbody>
@@ -53,12 +67,21 @@
 </tbody>
 </table>
 <blockquote>Bağlantı, yazının hazırlandığı tarihte geçerliydi. Sayfa adresi veya sürüm numarası zamanla değişebilir; sürüm ve gereksinim bilgilerini her zaman resmi sayfadan kontrol edin. Üçüncü taraf "indirme" sitelerinden uzak durun.</blockquote>
-<h2 id="b4">İndirdikten sonra</h2>
+<h2 id="b5">İndirdikten sonra</h2>
 <ol>
-<li>İndirdiğiniz dosya bir <b>ISO</b> imajıdır; bunu doğrudan çalıştıramazsınız, USB belleğe yazman gerekir.</li>
+<li>İndirdiğiniz dosya bir <b>ISO</b> imajıdır; bunu doğrudan çalıştıramazsınız, USB belleğe yazmanız gerekir. Bunun için <a href="ucretsiz-05-rufus.html">Rufus</a> veya birden fazla ISO’yu tek bellekte tutmanızı sağlayan <a href="ucretsiz-60-ventoy.html">Ventoy</a> kullanabilirsiniz. Sanal makinede denemek için Virtual imajı daha uygundur.</li>
 <li>Resmi sayfadaki <b>sağlama (checksum)</b> değeriyle dosyanızı karşılaştırın. Nasıl yapılacağı <a href="linux-01-linux-dagitimi-secme-ve-kurulum-usb.html">giriş yazısında</a> anlatılıyor.</li>
-<li>USB’yi hazırlayıp bilgisayarı ondan başlatın; mümkünse önce <b>canlı modda</b> deneyin, beğenirseniz kurun.</li>
+<li>USB’yi hazırlayıp bilgisayarı ondan başlatın. Alpine grafik bir canlı masaüstü yerine bellekten çalışan bir komut satırı açar; <code>root</code> olarak oturum açıp <code>setup-alpine</code> komutuyla kurulumu başlatırsınız.</li>
 </ol>
+<h2 id="b6">Kurulumdan sonra ilk adımlar</h2>
+<ol>
+<li>Paket listesini yenileyip sistemi güncelleyin (root olarak ya da başına <code>doas</code> ekleyerek):
+<pre>apk update &amp;&amp; apk upgrade</pre></li>
+<li>Paket aramak ve kurmak için <code>apk search paket</code> ve <code>apk add paket</code>, kaldırmak için <code>apk del paket</code> kullanılır. Komutların diğer dağıtımlardaki karşılıklarını <a href="linux-rehber-07-paket-yonetimi-apt-dnf-pacman.html">paket yönetimi rehberinde</a> görebilirsiniz.</li>
+<li>Günlük işler için root yerine normal bir kullanıcı oluşturun ve yetki için <code>doas</code> yapılandırın.</li>
+<li>Sunucu olarak kullanacaksanız SSH erişimini ve ağ ayarlarını gözden geçirin; temel adımlar <a href="linux-rehber-09-ag-yapilandirma-ve-ssh.html">ağ yapılandırma ve SSH rehberinde</a> anlatılıyor. Hizmetler OpenRC ile <code>rc-update add servis</code> ve <code>rc-service servis start</code> komutlarıyla yönetilir.</li>
+</ol>
+<p>Kurmadan önce Linux komut satırına Windows içinde alışmak isterseniz <a href="windows-29-wsl-ile-windowsta-linux-kullanma.html">WSL ile Windows’ta Linux kullanma</a> yazısına göz atabilirsiniz.</p>
 <p>Diğer dağıtımlara göz atmak için <a href="linux-01-linux-dagitimi-secme-ve-kurulum-usb.html">dağıtım seçme rehberine</a> bakabilirsiniz.</p>
 </div>
 </article>

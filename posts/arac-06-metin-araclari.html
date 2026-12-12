@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#6d4c41;--b:#bcaaa4">
-<!--px--><div class="px-hero"><small>Araçlar</small><p>Karakter, kelime ve cümle sayısını hesaplayın; metni büyük/küçük harfe çevirin, satırları sıralayın, tekrarları silin ve Türkçe karakterleri sadeleştirin.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Aracı deneyin</a></li><li><a href="#b2">Neler yapabilir?</a></li><li><a href="#b3">İstatistikler nasıl hesaplanır?</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Araçlar</small><p>Karakter, kelime ve cümle sayısını hesaplayın; metni büyük/küçük harfe çevirin, satırları sıralayın, tekrarları silin ve Türkçe karakterleri sadeleştirin.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Aracı deneyin</a></li><li><a href="#b2">Neler yapabilir?</a></li><li><a href="#b3">İstatistikler nasıl hesaplanır?</a></li><li><a href="#b4">Dikkat edilecekler</a></li><li><a href="#b5">Komut satırı karşılıkları</a></li></ol></nav><!--/px-->
 <p>Yazı yazarken karakter sınırını kontrol etmek, bir listeyi sıralamak ya da tekrar eden satırları temizlemek sık karşılaşılan işlerdir. Bu araç, yapıştırılan metnin istatistiklerini canlı olarak hesaplar ve tek tıklamayla çeşitli dönüştürmeler uygular. Her işlem <b>Geri al</b> düğmesiyle geri alınabilir.</p>
 <h2 id="b1">Aracı deneyin</h2>
 <div class="arac">
@@ -132,6 +132,28 @@ say();
 <li><b>En sık kullanılan kelimeler:</b> üç harften kısa sözcükler dahil edilmez.</li>
 </ul>
 <p>Metin yalnızca tarayıcıda işlenir; hiçbir yere gönderilmez ve kaydedilmez.</p>
+<h2 id="b4">Dikkat edilecekler</h2>
+<ul>
+<li><b>Karakter sayısı</b> satır sonlarını da içerir. Bazı emojiler birden fazla kod noktasından oluştuğu için 2 veya daha fazla karakter sayılabilir; sosyal medya sitelerinin kendi sayaçları bu nedenle farklı sonuç verebilir.</li>
+<li><b>Türkçe karakterleri sadeleştir</b> işlemi geri dönüştürülemez: <code>ı</code> ve <code>i</code> harflerinin ikisi de <code>i</code> olur. Asıl metni saklamak için işlemden önce kopyalayın veya <b>Geri al</b> düğmesini kullanın (son 30 işlem saklanır).</li>
+<li>Sıralama Türkçe alfabeye göre yapılır; <code>ç</code> harfi <code>c</code>'den, <code>ı</code> harfi <code>h</code>'den sonra gelir. Komut satırı araçları farklı bir dil ayarıyla çalışıyorsa sıralama farklı olabilir.</li>
+<li>Sayfa yenilendiğinde veya kapatıldığında metin silinir.</li>
+</ul>
+<h2 id="b5">Komut satırı karşılıkları</h2>
+<p>Bir metin dosyası üzerinde aynı işlemlerin bir kısmı komut satırından da yapılabilir:</p>
+<pre># PowerShell: satır, kelime ve karakter sayısı
+Get-Content .\metin.txt | Measure-Object -Line -Word -Character
+
+# PowerShell: satırları sıralayıp tekrarları silme (büyük/küçük harf ayrımı yapmaz)
+Get-Content .\liste.txt | Sort-Object -Unique | Set-Content .\liste-temiz.txt
+
+# CMD: satırları sıralama
+sort liste.txt /o liste-sirali.txt
+
+# Linux: satır, kelime, karakter sayısı ve tekrarsız sıralama
+wc -lwm metin.txt
+sort -u liste.txt &gt; liste-temiz.txt</pre>
+<blockquote>İki metnin farklarını görmek için <a href="arac-23-metin-karsilastirma.html">metin karşılaştırma</a>, kalıba göre bul ve değiştir için <a href="arac-14-regex-test-araci.html">regex test aracı</a> kullanılabilir. Batch betiklerinde metin kesme ve değiştirme işlemleri <a href="egitim-13-metin-islemleri.html">metin (string) işlemleri</a> rehberinde anlatılır.</blockquote>
 <script src="../assets/js/arac.js"></script>
 </div>
 </article>

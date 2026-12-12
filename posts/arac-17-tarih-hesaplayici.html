@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>İki Tarih Arası Süre ve Tarihe Gün Ekleme Hesaplayıcı</title>
-<meta name="description" content="İki tarih arasındaki gün, hafta ve ay farkını hesaplayın; bir tarihe istediğiniz kadar gün ekleyip çıkarın.">
+<meta name="description" content="İki tarih arasındaki gün ve hafta farkını hesaplayın, bir tarihe gün ekleyip çıkarın; aynı hesabı PowerShell, Batch ve Linux date ile yapmayı öğrenin.">
 <meta name="kategori" content="araclar">
 <meta name="tarih" content="2026-07-30 08:55">
 </head>
@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#6d4c41;--b:#bcaaa4">
-<!--px--><div class="px-hero"><small>Araçlar</small><p>İki tarih arasındaki gün, hafta ve ay farkını hesaplayın; bir tarihe istediğiniz kadar gün ekleyip çıkarın.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">İki tarih arası fark</a></li><li><a href="#b2">Tarihe gün ekleme veya çıkarma</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Araçlar</small><p>İki tarih arasındaki gün ve hafta farkını hesaplayın, bir tarihe gün ekleyip çıkarın; aynı hesabı PowerShell, Batch ve Linux date ile yapmayı öğrenin.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">İki tarih arası fark</a></li><li><a href="#b2">Tarihe gün ekleme veya çıkarma</a></li><li><a href="#b3">Nasıl kullanılır?</a></li><li><a href="#b4">Dikkat edilecekler</a></li><li><a href="#b5">Komut satırı karşılıkları</a></li></ol></nav><!--/px-->
 <p>Bir projenin kaç gün sürdüğünü, bir anma gününe kaç gün kaldığını veya belirli bir süre sonraki tarihi hesaplamak için aşağıdaki iki araç kullanılabilir.</p>
 <h2 id="b1">İki tarih arası fark</h2>
 <div class="arac">
@@ -96,6 +96,32 @@ const hesapla=()=>{
 hesapla();
 })();
 </script>
+<h2 id="b3">Nasıl kullanılır?</h2>
+<ul>
+<li><b>İki tarih arası fark:</b> Başlangıç ve bitiş tarihini seçin; sonuç gün ve hafta olarak hemen görünür. Bitiş tarihi başlangıçtan önceyse sonuç "önce" olarak belirtilir. Örnek: 12 Aralık 2026 ile 1 Ocak 2027 arası <b>20 gün</b> (2 hafta 6 gün) çıkar.</li>
+<li><b>Gün ekleme veya çıkarma:</b> Bir tarih seçip gün sayısını yazın. Geçmişe gitmek için eksi değer kullanın. Örnek: 12 Aralık 2026'ya 30 gün eklendiğinde sonuç <b>Pazartesi, 11 Ocak 2027</b> olur. Ay ve yıl geçişleri ile artık yıllar (29 Şubat) kendiliğinden hesaba katılır.</li>
+</ul>
+<h2 id="b4">Dikkat edilecekler</h2>
+<ul>
+<li><b>Başlangıç günü sayılmaz.</b> Araç iki tarih arasındaki farkı verir: 1 Ocak ile 31 Ocak arası 30 gündür. İki ucu da dahil ederek "kaç günlük" bir süre arıyorsanız (ör. 1-31 Ocak arası bir izin), sonuca 1 ekleyin.</li>
+<li><b>Takvim günü hesaplanır.</b> Hafta sonları ve resmî tatiller ayrılmaz; iş günü sayısı bu araçla bulunamaz.</li>
+<li><b>Ay farkı sabit değildir.</b> Aylar 28 ile 31 gün arasında değiştiği için "1 ay" her zaman aynı gün sayısına karşılık gelmez. Ay bazında süre gerekiyorsa takvimde ilgili ayın aynı gününü esas alın.</li>
+<li>Resmî işlemlerde (vade, itiraz veya başvuru süreleri gibi) sürenin hangi günden başlayıp nasıl sayılacağı ilgili kurala göre değişebilir; sonucu yalnızca yardımcı bilgi olarak kullanın.</li>
+</ul>
+<h2 id="b5">Komut satırı karşılıkları</h2>
+<pre># PowerShell: iki tarih arasi gun farki
+(New-TimeSpan -Start '2026-12-12' -End '2027-01-01').Days
+
+# PowerShell: tarihe 30 gun ekleme (eksi deger cikarir)
+(Get-Date '2026-12-12').AddDays(30).ToString('yyyy-MM-dd dddd')
+
+# Linux (GNU date)
+date -d '2026-12-12 +30 days' +%F
+echo $(( ($(date -d 2027-01-01 +%s) - $(date -d 2026-12-12 +%s)) / 86400 ))</pre>
+<p>CMD ve Batch'in tarih aritmetiği için yerleşik bir komutu yoktur; <code>%date%</code> değişkeninin biçimi de bölge ayarına göre değişir. Bu yüzden Batch betiklerinde tarih hesabı genellikle PowerShell'e yaptırılır:</p>
+<pre>for /f %%d in ('powershell -NoProfile -Command "(Get-Date).AddDays(30).ToString('yyyy-MM-dd')"') do set "HEDEF_TARIH=%%d"
+echo 30 gun sonra: %HEDEF_TARIH%</pre>
+<blockquote>Batch'te tarih ve saati bölge ayarından bağımsız okumayı <a href="egitim-15-tarih-saat.html">tarih ve saat işlemleri</a> rehberinde, PowerShell'i betik içinden çağırmayı <a href="egitim-21-powershell-araclar.html">PowerShell ve yardımcı araçlar</a> rehberinde bulabilirsiniz. Saniye cinsinden tutulan zaman damgalarını okunur tarihe çevirmek için <a href="arac-22-unix-zaman-damgasi-donusturucu.html">Unix zaman damgası dönüştürücü</a> kullanılabilir.</blockquote>
 <script src="../assets/js/arac.js"></script>
 </div>
 </article>

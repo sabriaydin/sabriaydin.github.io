@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Base64 Kodlayıcı ve Çözücü</title>
-<meta name="description" content="Metni Base64'e kodla veya Base64 metni çözün; bir dosyayı doğrudan Base64 koduna dönüştürün.">
+<meta name="description" content="Metni UTF-8 uyumlu olarak Base64'e kodlayın veya çözün, bir dosyayı Base64 koduna dönüştürün; certutil, PowerShell ve Linux base64 karşılıklarını görün.">
 <meta name="kategori" content="araclar">
 <meta name="tarih" content="2026-06-22 19:03">
 </head>
@@ -33,8 +33,8 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#6d4c41;--b:#bcaaa4">
-<!--px--><div class="px-hero"><small>Araçlar</small><p>Metni Base64'e kodla veya Base64 metni çözün; bir dosyayı doğrudan Base64 koduna dönüştürün.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Aracı deneyin</a></li><li><a href="#b2">Nasıl kullanılır?</a></li><li><a href="#b3">Base64 ne işe yarar?</a></li></ol></nav><!--/px-->
-<p>Base64, ikili verileri (resim, dosya) veya özel karakterler içeren metinleri yalnızca harf ve rakamdan oluşan bir metne dönüştürme yöntemidir. E-posta ekleri, API anahtarları ve CSS içine gömülen küçük resimlerde sık kullanılır.</p>
+<!--px--><div class="px-hero"><small>Araçlar</small><p>Metni UTF-8 uyumlu olarak Base64'e kodlayın veya çözün, bir dosyayı Base64 koduna dönüştürün; certutil, PowerShell ve Linux base64 karşılıklarını görün.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Aracı deneyin</a></li><li><a href="#b2">Nasıl kullanılır?</a></li><li><a href="#b3">Base64 ne işe yarar?</a></li><li><a href="#b4">Dikkat edilecekler</a></li><li><a href="#b5">Komut satırı karşılıkları</a></li></ol></nav><!--/px-->
+<p>Base64, ikili verileri (resim, dosya) veya özel karakterler içeren metinleri yalnızca harf, rakam ve <code>+</code>, <code>/</code>, <code>=</code> karakterlerinden oluşan bir metne dönüştürme yöntemidir. E-posta ekleri, API anahtarları ve CSS içine gömülen küçük resimlerde sık kullanılır.</p>
 <h2 id="b1">Aracı deneyin</h2>
 <div class="arac">
   <label for="b64-metin">Metin</label>
@@ -81,7 +81,33 @@ $('b64-dosya').addEventListener('change',e=>{
 <li><b>Küçük resimleri CSS/HTML içine gömme:</b> Ayrı bir dosya isteği yapmadan küçük bir ikonu doğrudan koda <code>data:image/png;base64,...</code> biçiminde gömmek sayfa isteğini azaltır.</li>
 <li><b>API anahtarları ve kimlik bilgileri:</b> Bazı servisler kullanıcı adı:parola ikilisini Base64 ile kodlayarak taşır (bu, şifreleme değildir; herkes tarafından geri çözülebilir).</li>
 </ul>
-<blockquote>Önemli: Base64 bir şifreleme yöntemi değildir, sadece biçim dönüşümüdür. Base64 ile kodlanmış bir metin, herkes tarafından anında geri çözülebilir.</blockquote>
+<p>Örnek: <code>Merhaba</code> metni Base64'te <code>TWVyaGFiYQ==</code> olur. Sondaki <code>=</code> işaretleri dolgu karakteridir; veri uzunluğu 3 baytın katı olmadığında eklenir.</p>
+<h2 id="b4">Dikkat edilecekler</h2>
+<ul>
+<li><b>Boyut büyür:</b> Base64 çıktısı, orijinal veriden yaklaşık üçte bir (%33) daha büyüktür. Büyük dosyaları Base64 ile gömmek sayfayı hızlandırmaz, yavaşlatır; bu yöntem yalnızca çok küçük ikonlar için mantıklıdır.</li>
+<li><b>Dosya çıktısında önek yoktur:</b> Araç yalnızca saf Base64 kodunu verir. HTML veya CSS içine gömecekseniz başına dosya türünü eklemeniz gerekir, ör. <code>data:image/png;base64,</code> ve ardından kod.</li>
+<li><b>Metin kodlaması:</b> Araç metni UTF-8 olarak kodlar; Türkçe karakterler doğru korunur. Bir resim veya program gibi ikili veriden üretilmiş Base64 kodunu metin kutusunda çözmeye çalışırsanız anlamlı bir metin çıkmaz ve araç hata verebilir.</li>
+<li><b>URL uyumlu Base64:</b> Bazı sistemler (ör. JWT belirteçleri) <code>+</code> ve <code>/</code> yerine <code>-</code> ve <code>_</code> kullanır ve sondaki <code>=</code> işaretlerini atar. Bu tür metni çözmeden önce <code>-</code> karakterlerini <code>+</code>, <code>_</code> karakterlerini <code>/</code> ile değiştirin.</li>
+<li>Parola, API anahtarı veya kişisel veri içeren metinleri yalnızca güvendiğiniz ortamlarda işleyin. Bu araç veriyi sunucuya göndermez, ancak kopyaladığınız sonuç da şifresizdir.</li>
+</ul>
+<h2 id="b5">Komut satırı karşılıkları</h2>
+<pre>rem CMD (certutil): dosyayi kodlama ve cozme
+certutil -encode girdi.txt cikti.b64
+certutil -decode cikti.b64 geri.txt
+
+# PowerShell: metin (UTF-8)
+[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes('Merhaba'))
+[Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('TWVyaGFiYQ=='))
+
+# PowerShell: dosya
+[Convert]::ToBase64String([IO.File]::ReadAllBytes("$PWD\resim.png"))
+
+# Linux
+echo -n 'Merhaba' | base64
+echo 'TWVyaGFiYQ==' | base64 -d
+base64 -w 0 resim.png</pre>
+<p><code>certutil -encode</code> çıktının başına ve sonuna <code>-----BEGIN CERTIFICATE-----</code> gibi başlık satırları ekler ve kodu satırlara böler; saf Base64 gerekiyorsa bu satırları silin veya PowerShell yöntemini kullanın. <code>certutil -decode</code> bu başlıklar olsa da olmasa da çözebilir. Linux'ta <code>echo</code> komutunda <code>-n</code> kullanılmazsa sona eklenen satır sonu da kodlanır ve farklı bir sonuç elde edilir.</p>
+<blockquote>Önemli: Base64 bir şifreleme yöntemi değildir, sadece biçim dönüşümüdür. Base64 ile kodlanmış bir metin, herkes tarafından anında geri çözülebilir. Batch betiklerinde PowerShell komutlarını çağırmayı <a href="egitim-21-powershell-araclar.html">PowerShell ve yardımcı araçlar</a> rehberinde bulabilirsiniz. Adres çubuğundaki <code>%20</code> gibi kodlamalar için <a href="arac-28-url-kodlayici-ve-ayristirici.html">URL kodlayıcı</a>, bir dosyanın değişip değişmediğini anlamak için <a href="arac-11-dosya-hash-hesaplayici.html">hash hesaplayıcı</a> kullanılır.</blockquote>
 <script src="../assets/js/arac.js"></script>
 </div>
 </article>

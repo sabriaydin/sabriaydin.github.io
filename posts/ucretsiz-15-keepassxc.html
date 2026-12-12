@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>KeePassXC: Çevrimdışı Parola Yöneticisi</title>
-<meta name="description" content="KeePassXC nedir, parolalar nasıl güvenle saklanır ve resmi indirme bağlantısı.">
+<meta name="description" content="KeePassXC ile parolaları kendi bilgisayarınızda şifreli KDBX dosyasında saklama; tarayıcı eklentisi, parola üretici, TOTP kodları, yedekleme, winget kurulumu ve indirme bağlantısı.">
 <meta name="kategori" content="guvenlik">
 <meta name="tarih" content="2026-04-16 23:15">
 </head>
@@ -33,14 +33,17 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#b71c1c;--b:#ef5350">
-<!--px--><div class="px-hero"><small>Güvenlik ve Gizlilik</small><p>KeePassXC nedir, parolalar nasıl güvenle saklanır ve resmi indirme bağlantısı.</p><div class="prog-icon pi-pulse pi-l" style="--hue:258"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-4 8-8 10-4-2-8-5-8-10V6z"/><circle cx="12" cy="11" r="2"/><path d="M12 13v3"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
-<p><b>KeePassXC</b>, parolaları kullanıcının kendi bilgisayarınızda şifreli bir veritabanında saklayan ücretsiz ve açık kaynaklı (GPLv3) bir parola yöneticisidir. Parolalar bulut hizmetine gönderilmez.</p>
+<!--px--><div class="px-hero"><small>Güvenlik ve Gizlilik</small><p>KeePassXC ile parolaları kendi bilgisayarınızda şifreli KDBX dosyasında saklama; tarayıcı eklentisi, parola üretici, TOTP kodları, yedekleme, winget kurulumu ve indirme bağlantısı.</p><div class="prog-icon pi-pulse pi-l" style="--hue:258"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-4 8-8 10-4-2-8-5-8-10V6z"/><circle cx="12" cy="11" r="2"/><path d="M12 13v3"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
+<p><b>KeePassXC</b>, parolaları kendi bilgisayarınızda şifreli bir veritabanında saklayan ücretsiz ve açık kaynaklı (GPLv3) bir parola yöneticisidir. Parolalar bulut hizmetine gönderilmez.</p>
 <h2 id="b1">Ne işe yarar?</h2>
 <ul>
 <li>Parolaları şifreli bir dosyada saklar.</li>
 <li>Güçlü rastgele parola üretir.</li>
 <li>Tarayıcı eklentisiyle (Firefox, Chrome, Edge) form doldurma sağlar.</li>
 <li>Tek bir ana parola ile tüm kayıtlara erişim verir.</li>
+<li>İki adımlı doğrulama kodlarını (TOTP) üretebilir.</li>
+<li>Veritabanı, ana parolaya ek olarak bir anahtar dosyası veya YubiKey gibi bir donanım anahtarıyla da korunabilir.</li>
+<li>KeePass ile aynı KDBX biçimini kullandığı için veritabanı, bu biçimi destekleyen diğer uygulamalarla da açılabilir.</li>
 </ul>
 <h2 id="b2">Desteklenen platformlar</h2>
 <p>Windows 10 ve 11 (MSI, taşınabilir ZIP), macOS 12 ve üzeri, Linux (Flatpak, AppImage, Snap). 32 bit Windows 2.6.6 sürümünden sonra desteklenmez.</p>
@@ -51,10 +54,12 @@
 <tr><td>Resmi indirme sayfası</td><td><a href="https://keepassxc.org/download/">keepassxc.org/download</a></td></tr>
 </tbody>
 </table>
+<p>winget ile kurmak için: <code>winget install --id KeePassXCTeam.KeePassXC -e</code></p>
 <h2 id="b4">Kurulum</h2>
 <ol>
 <li>İşletim sisteminize uygun sürümü indirin ve kurun.</li>
 <li><b>Yeni veritabanı</b> oluşturun ve güçlü bir ana parola belirleyin.</li>
+<li>Tarayıcıda otomatik doldurma için KeePassXC ayarlarındaki <b>Tarayıcı Tümleşimi</b> (Browser Integration) bölümünü etkinleştirip kullandığınız tarayıcıyı işaretleyin; ardından tarayıcınızın resmi eklenti mağazasından <b>KeePassXC-Browser</b> eklentisini kurup veritabanına bağlayın.</li>
 <li>Veritabanı dosyasını düzenli olarak yedekleyin.</li>
 </ol>
 <h2 id="b5">Güvenli indirme ve notlar</h2>
@@ -62,10 +67,13 @@
 <li>Her indirme için <b>PGP imzası (.sig)</b> ve <b>SHA-256 özeti (.DIGEST)</b> yayımlanır; sitede imza doğrulama rehberi bulunur.</li>
 <li>Ana parola unutulursa veritabanı açılamaz; bu parola ve veritabanı dosyasının yedeği güvenli bir yerde tutulmalıdır.</li>
 <li>Programı yalnızca keepassxc.org adresinden veya sayfada listelenen paket yöneticilerinden edinmek gerekir.</li>
+<li>KeePassXC'nin resmi mobil uygulaması yoktur. Telefonda kullanmak için KDBX biçimini destekleyen üçüncü taraf uygulamalar tercih edilebilir; veritabanı dosyası bulut klasörü veya eşitleme aracıyla cihazlar arasında taşınır.</li>
+<li>Aynı veritabanı iki cihazda aynı anda değiştirilirse eşitleme çakışması oluşabilir. KeePassXC'deki <b>Veritabanı &gt; Birleştir</b> özelliği iki kopyayı birleştirmeye yarar.</li>
+<li>Yedekleri veritabanı dosyasıyla aynı diskte değil, harici bir diskte veya farklı bir konumda tutun.</li>
 </ul>
 <h2 id="b6">Güvenlik Geçmişi</h2>
 <div class="sec-card sec-warn"><span class="sec-pill warn">Geçmişte bilinen açık(lar) var — güncel sürüm güvenli</span><p>Bağımsız güvenlik danışmanı tarafından Ocak 2023'te tamamlanan ücretsiz bir denetimde çekirdek şifreleme ve veritabanı işlevlerinde önemli bir sorun bulunmamıştır. CVE-2023-35866 ve CVE-2024-33900 gibi sınırlı kapsamlı açıklar giderilmiştir.</p></div>
-<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır.</blockquote>
+<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır. Kendi eşitlemesini yapan bulut tabanlı bir alternatif için <a href="ucretsiz-16-bitwarden.html">Bitwarden</a> yazısına, ana parola fikri edinmek için <a href="arac-01-guclu-parola-uretici.html">Güçlü Parola Üretici</a> aracına, veritabanı dosyasını bulutta ek bir şifreleme katmanıyla saklamak için <a href="ucretsiz-17-cryptomator.html">Cryptomator</a> yazısına bakabilirsiniz.</blockquote>
 </div>
 </article>
 </main>

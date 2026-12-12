@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>HTML Form Oluşturucu</title>
-<meta name="description" content="Alan türü, etiket ve zorunluluk seçerek hazır HTML form kodu oluşturun, önizleyin ve kopyalayın.">
+<meta name="description" content="Alan türü, etiket ve zorunluluk seçerek label bağlantıları doğru kurulmuş hazır HTML form kodu oluşturun; formu canlı önizleyin ve kodu tek tıkla kopyalayın.">
 <meta name="kategori" content="htmlaraclari">
 <meta name="tarih" content="2026-08-07 18:20">
 </head>
@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#c0392b;--b:#ff7e5f">
-<!--px--><div class="px-hero"><small>HTML Uygulamaları</small><p>Alan türü, etiket ve zorunluluk seçerek hazır HTML form kodu oluşturun, önizleyin ve kopyalayın.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Aracı deneyin</a></li><li><a href="#b2">Nasıl kullanılır?</a></li><li><a href="#b3">Önemli notlar</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>HTML Uygulamaları</small><p>Alan türü, etiket ve zorunluluk seçerek label bağlantıları doğru kurulmuş hazır HTML form kodu oluşturun; formu canlı önizleyin ve kodu tek tıkla kopyalayın.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Aracı deneyin</a></li><li><a href="#b2">Nasıl kullanılır?</a></li><li><a href="#b3">Önemli notlar</a></li><li><a href="#b4">Kodu elle geliştirme</a></li></ol></nav><!--/px-->
 <p>Form; iletişim, kayıt ve anket gibi sayfalarda kullanıcıdan bilgi alır. Doğru yazılmış bir form için etiket, alan adı ve zorunluluk gibi parçaları bilmek gerekir. Bu araç alanları seçtikçe formu sizin için yazar.</p>
 <h2 id="b1">Aracı deneyin</h2>
 <div class="arac">
@@ -95,15 +95,35 @@ sec();ciz();
 <ol>
 <li><b>Alan türünü</b> seçin (metin, e-posta, parola vb.).</li>
 <li>Kullanıcının göreceği <b>etiketi</b> ve sunucuya gidecek <b>alan adını</b> yazın.</li>
-<li>Gerekiyorsa <b>zorunlu alan</b> kutusunu işaretle ve <b>Alanı forma ekle</b> düğmesine basın.</li>
+<li>Gerekiyorsa <b>zorunlu alan</b> kutusunu işaretleyin ve <b>Alanı forma ekle</b> düğmesine basın.</li>
 <li>Önizlemeyi kontrol edin, kodu kopyalayıp sayfanıza yapıştırın.</li>
 </ol>
 <h2 id="b3">Önemli notlar</h2>
 <ul>
 <li>Her alan bir <code>&lt;label&gt;</code> ile bağlanır; böylece etikete tıklayınca alan odaklanır ve ekran okuyucular alanı doğru okur.</li>
 <li><code>required</code> yazılan alan boş bırakılırsa tarayıcı formu göndermez.</li>
-<li>Form verisini kaydetmek için bir sunucu gerekir. GitHub Pages yalnızca statik dosya sunduğundan form göndermek için ayrı bir form servisi kullanman gerekir; koddaki <code>action="#"</code> değerini o servisin adresiyle değiştirirsiniz.</li>
+<li>Form verisini kaydetmek için bir sunucu gerekir. GitHub Pages yalnızca statik dosya sunduğundan form göndermek için ayrı bir form servisi kullanmanız gerekir; koddaki <code>action="#"</code> değerini o servisin adresiyle değiştirirsiniz.</li>
+<li>Her alana farklı bir <b>alan adı</b> verin. Araç alanın <code>id</code> değerini alan adından ürettiği için aynı adı iki kez kullanırsanız kodda aynı <code>id</code> iki kez yer alır ve etiketler yanlış alana bağlanır.</li>
 </ul>
+<h2 id="b4">Kodu elle geliştirme</h2>
+<p>Üretilen kod sade bir başlangıçtır. Kopyaladıktan sonra alanlara şu öznitelikleri ekleyerek formu daha kullanışlı hale getirebilirsiniz:</p>
+<table>
+<thead><tr><th>Öznitelik</th><th>Örnek</th><th>Ne işe yarar?</th></tr></thead>
+<tbody>
+<tr><td><code>autocomplete</code></td><td><code>autocomplete="email"</code></td><td>Tarayıcının kayıtlı bilgileri doğru alana önermesini sağlar (<code>name</code>, <code>email</code>, <code>tel</code>, <code>new-password</code> gibi).</td></tr>
+<tr><td><code>placeholder</code></td><td><code>placeholder="ornek@alan.com"</code></td><td>Alan boşken örnek bir değer gösterir. Etiketin yerini tutmaz; yazmaya başlayınca kaybolur.</td></tr>
+<tr><td><code>minlength</code>, <code>maxlength</code></td><td><code>minlength="8"</code></td><td>En az ve en çok karakter sayısını sınırlar.</td></tr>
+<tr><td><code>min</code>, <code>max</code></td><td><code>min="1" max="10"</code></td><td>Sayı ve tarih alanlarında izin verilen aralığı belirler.</td></tr>
+<tr><td><code>pattern</code></td><td><code>pattern="[0-9]{5}"</code></td><td>Değerin bir düzenli ifadeye uymasını ister (ör. 5 haneli posta kodu).</td></tr>
+</tbody>
+</table>
+<p>Birden fazla seçenekten yalnızca birinin seçileceği sorular için radyo düğmelerini bir <code>&lt;fieldset&gt;</code> içinde gruplayın; <code>&lt;legend&gt;</code> sorunun kendisidir ve ekran okuyucular her seçenekte bunu da okur:</p>
+<pre>&lt;fieldset&gt;
+  &lt;legend&gt;İletişim tercihiniz&lt;/legend&gt;
+  &lt;label&gt;&lt;input type="radio" name="tercih" value="eposta" checked&gt; E-posta&lt;/label&gt;
+  &lt;label&gt;&lt;input type="radio" name="tercih" value="telefon"&gt; Telefon&lt;/label&gt;
+&lt;/fieldset&gt;</pre>
+<blockquote>Tarayıcıdaki doğrulama (<code>required</code>, <code>type="email"</code> gibi) yalnızca kullanıcıya kolaylık sağlar; formu gönderen kişi bunları atlatabilir. Veriyi alan sunucu ya da form servisi bilgileri ayrıca denetlemelidir. Form öğelerinin tamamı <a href="html-07-formlar.html">HTML formlar</a> rehberinde, etiket ve klavye kullanımı <a href="html-20-erisilebilirlik.html">erişilebilirlik temelleri</a> rehberinde anlatılıyor. Formun Gönder düğmesine stil vermek için <a href="html-arac-11-dugme-olusturucu.html">CSS Düğme Oluşturucu</a> aracını kullanabilirsiniz.</blockquote>
 <script src="../assets/js/arac.js"></script>
 </div>
 </article>

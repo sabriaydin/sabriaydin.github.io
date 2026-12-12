@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Batch Rehberi: Menü Yapımı</title>
-<meta name="description" content="choice ve set /p ile seçenekli menü kurma, menüye geri dönen döngü, cls, color, title ve timeout kullanımı.">
+<meta name="description" content="choice ve set /p ile seçenekli menü kurma, evet/hayır sorusu, menüye geri dönen döngü, geçersiz girişi yakalama ve cls, color, title, timeout kullanımı.">
 <meta name="kategori" content="batch">
 <meta name="tarih" content="2026-05-19 20:00">
 </head>
@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#1e8449;--b:#58d68d">
-<!--px--><div class="px-hero"><small>Batch Rehberi</small><p>choice ve set /p ile seçenekli menü kurma, menüye geri dönen döngü, cls, color, title ve timeout kullanımı.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">choice ile menü</a></li><li><a href="#b2">Evet/Hayır sorusu</a></li><li><a href="#b3">set /p ile menü</a></li><li><a href="#b4">Görünümü düzenleme</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Batch Rehberi</small><p>choice ve set /p ile seçenekli menü kurma, evet/hayır sorusu, menüye geri dönen döngü, geçersiz girişi yakalama ve cls, color, title, timeout kullanımı.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">choice ile menü</a></li><li><a href="#b2">Evet/Hayır sorusu</a></li><li><a href="#b3">set /p ile menü</a></li><li><a href="#b4">Görünümü düzenleme</a></li></ol></nav><!--/px-->
 <p>Birden fazla işi yapan bir script'i kullanışlı hale getirmenin yolu menüdür. Menü için iki yöntem var: tek tuşla seçim yaptıran <code>choice</code> ve yazıp Enter'a basılan <code>set /p</code>.</p>
 <h2 id="b1">choice ile menü</h2>
 <pre>@echo off
@@ -116,7 +116,9 @@ goto :menu</pre>
 <tr><td><code>mode con cols=80 lines=25</code></td><td>Pencere boyutunu ayarlar</td></tr>
 </tbody>
 </table>
-<p>Sonraki derste döngülerde ve özel karakterlerde işinizi kolaylaştıracak ileri seviye ayrıntıları göreceksiniz.</p>
+<blockquote>Windows 11'de varsayılan konsol uygulaması <a href="ucretsiz-40-windows-terminal.html">Windows Terminal</a> olabilir. Bu durumda <code>mode con cols=... lines=...</code> komutu pencerenin boyutunu değiştirmez ve <code>color</code> ile verilen renkler terminalin kendi temasıyla biraz farklı görünebilir. Pencere boyutu önemliyse Windows Terminal ayarlarında <b>Başlangıç &gt; Varsayılan terminal uygulaması</b> seçeneğini <b>Windows Konsol Ana Bilgisayarı</b> yapabilirsiniz.</blockquote>
+<p>Sonraki derste döngülerde ve özel karakterlerde işinizi kolaylaştıracak <a href="egitim-10-ileri-seviye.html">ileri seviye ayrıntıları</a> göreceksiniz.</p>
+<blockquote>Menülü bir betiğin iskeletini hızlıca çıkarmak için <a href="arac-08-batch-betik-olusturucu.html">Batch Betik Oluşturucu</a> aracını, <code>choice</code> menüsünün gerçek bir uygulamada kullanımını görmek için <a href="program-03-sistem-bakim-menusu.html">Sistem Bakım Menüsü</a> programını inceleyebilirsiniz.</blockquote>
 </div>
 </article>
 </main>

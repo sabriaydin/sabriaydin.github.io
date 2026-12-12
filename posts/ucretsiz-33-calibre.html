@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Calibre: E-Kitap Yönetimi ve Dönüştürme Programı</title>
-<meta name="description" content="Calibre nedir, neler yapar ve resmi indirme bağlantıları.">
+<meta name="description" content="Calibre ile e-kitap kitaplığı oluşturma, EPUB, AZW3 ve PDF arasında dönüştürme, kapak ve yazar bilgisi düzenleme, e-okuyucuya aktarma ve resmi indirme bağlantıları.">
 <meta name="kategori" content="ofis">
 <meta name="tarih" content="2026-03-30 19:59">
 </head>
@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#1565c0;--b:#42a5f5">
-<!--px--><div class="px-hero"><small>Ofis ve Üretkenlik</small><p>Calibre nedir, neler yapar ve resmi indirme bağlantıları.</p><div class="prog-icon pi-float pi-l" style="--hue:118"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a3 3 0 0 1 3-1h5v16H7a3 3 0 0 0-3 1z"/><path d="M20 5a3 3 0 0 0-3-1h-5v16h5a3 3 0 0 1 3 1z"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Ofis ve Üretkenlik</small><p>Calibre ile e-kitap kitaplığı oluşturma, EPUB, AZW3 ve PDF arasında dönüştürme, kapak ve yazar bilgisi düzenleme, e-okuyucuya aktarma ve resmi indirme bağlantıları.</p><div class="prog-icon pi-float pi-l" style="--hue:118"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a3 3 0 0 1 3-1h5v16H7a3 3 0 0 0-3 1z"/><path d="M20 5a3 3 0 0 0-3-1h-5v16h5a3 3 0 0 1 3 1z"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
 <p><b>Calibre</b>, e-kitap koleksiyonunu düzenlemek, farklı biçimler arasında dönüştürmek ve e-kitap okuyucularına aktarmak için kullanılan ücretsiz ve açık kaynaklı bir programdır.</p>
 <h2 id="b1">Ne işe yarar?</h2>
 <ul>
@@ -41,9 +41,13 @@
 <li>EPUB, MOBI, PDF gibi biçimler arasında dönüştürür.</li>
 <li>Dahili e-kitap okuyucu içerir.</li>
 <li>Bilgileri (yazar, kapak, etiket) düzenleme imkânı sunar.</li>
+<li>Kitap adı veya ISBN üzerinden kapak ve kitap bilgilerini internetten indirebilir.</li>
+<li>EPUB ve AZW3 dosyalarını içeriden düzenlemeye yarayan bir e-kitap düzenleyicisi içerir.</li>
+<li>Bağlı e-kitap okuyucularını tanır ve kitapları uygun biçime dönüştürerek aktarır.</li>
+<li>Dahili <b>içerik sunucusu</b> ile kitaplığınızı aynı ağdaki telefon veya tabletin tarayıcısından açabilirsiniz.</li>
 </ul>
 <h2 id="b2">Desteklenen platformlar</h2>
-<p>Windows, macOS ve Linux için sürümleri bulunur.</p>
+<p>Windows, macOS ve Linux için sürümleri bulunur. Güncel sürümler Windows'ta yalnızca 64 bit sistemlerde çalışır. Kurulum gerektirmeyen taşınabilir (portable) bir Windows sürümü de vardır. Android ve iOS için resmi bir Calibre uygulaması yoktur.</p>
 <h2 id="b3">Resmi indirme bağlantıları</h2>
 <table>
 <thead><tr><th>Seçenek</th><th>Bağlantı</th></tr></thead>
@@ -51,16 +55,21 @@
 <tr><td>Resmi indirme sayfası</td><td><a href="https://calibre-ebook.com/download">calibre-ebook.com/download</a></td></tr>
 </tbody>
 </table>
+<p>winget ile kurmak için: <code>winget install --id calibre.calibre -e</code></p>
 <h2 id="b4">Kurulum</h2>
 <ol>
 <li>İşletim sisteminize uygun sürümü resmi sayfadan indirin.</li>
 <li>Kurulumu tamamlayın ve bir kitaplık klasörü seçin.</li>
 <li>Kitapları ekleyin; gerekiyorsa <b>Kitapları dönüştür</b> ile biçimi değiştirin.</li>
+<li>Dönüştürme penceresinin sağ üstünden hedef biçimi seçin. Kindle cihazları için <b>AZW3</b> veya <b>EPUB</b>, diğer e-okuyucular için genellikle <b>EPUB</b> uygundur.</li>
+<li>E-okuyucuyu USB ile bağladığınızda Calibre onu tanır; seçtiğiniz kitapları araç çubuğundaki cihaza gönderme düğmesiyle aktarabilirsiniz.</li>
 </ol>
 <h2 id="b5">Güvenli indirme ve notlar</h2>
 <ul>
-<li>Telif hakkıyla korunan ve DRM’li kitapları yasalara uygun şekilde kullanın.</li>
-<li>Büyük kitaplıklar için yedek alınması önerilir.</li>
+<li>Telif hakkıyla korunan ve DRM’li kitapları yasalara uygun şekilde kullanın. Calibre DRM korumalı kitapları dönüştüremez.</li>
+<li><b>PDF'ten dönüştürme</b> çoğu zaman kusurlu sonuç verir (satır kırılmaları, sayfa numaraları, bozuk tablolar). Kaynak olarak mümkünse EPUB veya DOCX kullanın.</li>
+<li>Kitaplık klasöründeki dosyaları Calibre dışında elle taşımayın veya yeniden adlandırmayın; kitaplık veritabanı (<code>metadata.db</code>) bozulabilir. Kitaplığın tamamını yedeklemek için klasörü olduğu gibi kopyalamanız yeterlidir.</li>
+<li>İçerik sunucusunu yalnızca ihtiyaç duyduğunuzda açın ve internete açık hâle getirmeyin.</li>
 <li>Yalnızca resmi sayfadan indirin.</li>
 </ul>
 <h2 id="b6">Güvenlik Geçmişi</h2>
@@ -72,7 +81,7 @@
 <tr><td colspan="3" style="font-size:.9em"><b>Kaynak:</b> <a href="https://starlabs.sg/advisories/24/24-6782/">STAR Labs</a></td></tr>
 </tbody>
 </table>
-<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır.</blockquote>
+<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır. EPUB ve PDF dosyalarını hafif bir programla okumak için <a href="ucretsiz-12-sumatrapdf.html">SumatraPDF</a>, PDF birleştirme ve bölme için <a href="ucretsiz-30-pdfsam-basic.html">PDFsam Basic</a> yazılarına bakabilirsiniz.</blockquote>
 </div>
 </article>
 </main>

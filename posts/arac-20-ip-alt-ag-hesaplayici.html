@@ -100,9 +100,11 @@ hesapla();
 </tbody>
 </table>
 <h2 id="b4">Kendi adresinizi öğrenme</h2>
-<p>Windows'ta Komut İstemi'nde <code>ipconfig</code>, Linux'ta <code>ip -4 addr</code> komutu cihazın IP adresini ve önekini gösterir. Windows çıktısındaki <b>Alt Ağ Maskesi</b> satırı doğrudan hesaplayıcıdaki listeden seçilebilir.</p>
+<p>Windows'ta Komut İstemi'nde <code>ipconfig</code>, Linux'ta <code>ip -4 addr</code> komutu cihazın IP adresini ve önekini gösterir. Windows çıktısındaki <b>Alt Ağ Maskesi</b> satırı doğrudan hesaplayıcıdaki listeden seçilebilir. PowerShell'de <code>Get-NetIPAddress -AddressFamily IPv4</code> komutu adresi doğrudan önek uzunluğuyla (<b>PrefixLength</b>) verir.</p>
+<p><b>Örnek kullanım:</b> İki cihaz birbirini görmüyorsa ikisinin de aynı alt ağda olup olmadığını kontrol edin. <code>192.168.1.10/24</code> ile <code>192.168.2.20/24</code> farklı ağlardadır (ağ adresleri 192.168.1.0 ve 192.168.2.0); bu cihazlar arasında yönlendirici olmadan doğrudan iletişim kurulamaz. Ayrıca bir cihazda <code>169.254.x.x</code> adresi görüyorsanız, cihaz DHCP sunucusundan (genellikle modem) adres alamamış demektir; araç bu adresleri <b>Bağlantı-yerel (APIPA)</b> olarak gösterir.</p>
+<p>Bu araç yalnızca IPv4 adresleriyle çalışır. IPv6'da adresler 128 bittir, yayın adresi yoktur ve ev ağlarında genellikle <code>/64</code> önekli alt ağlar kullanılır.</p>
 <blockquote>Özel adres aralıkları (10.x, 172.16–31.x, 192.168.x) yalnızca yerel ağlarda geçerlidir ve internette doğrudan yönlendirilmez. Modeminiz bu adresleri tek bir genel IP adresinin arkasında NAT ile internete çıkarır.</blockquote>
-<p>Ağ komutlarının ayrıntıları için <a href="egitim-23-ag-komutlari.html">Batch Rehberi: Ağ ve İnternet Komutları</a> ve <a href="linux-rehber-09-ag-yapilandirma-ve-ssh.html">Linux ağ komutları ve SSH</a> yazılarına bakabilirsiniz.</p>
+<p>Ağ komutlarının ayrıntıları için <a href="egitim-23-ag-komutlari.html">Batch Rehberi: Ağ ve İnternet Komutları</a> ve <a href="linux-rehber-09-ag-yapilandirma-ve-ssh.html">Linux ağ komutları ve SSH</a> yazılarına bakabilirsiniz. <code>ping</code>, <code>tracert</code> ve <code>nslookup</code> komutlarını hazır olarak oluşturmak için <a href="arac-05-ag-komutlari-olusturucu.html">ağ komutları oluşturucu</a>, bağlantı sorunlarının adım adım çözümü için <a href="windows-09-wifi-internet-baglanti-sorunlari.html">Wi-Fi ve internet bağlantı sorunları</a> rehberi kullanılabilir.</p>
 <script src="../assets/js/arac.js"></script>
 </div>
 </article>

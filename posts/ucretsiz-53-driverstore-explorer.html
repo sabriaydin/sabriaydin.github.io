@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>DriverStore Explorer: Windows Sürücü Yönetim Aracı</title>
-<meta name="description" content="DriverStore Explorer nedir, Windows sürücü deposundaki eski sürücüleri nasıl temizler ve resmi indirme bağlantısı.">
+<meta name="description" content="DriverStore Explorer ile Windows sürücü deposundaki eski sürücü paketlerini listeleme, yedekleme ve güvenle silme, pnputil ile aynı işlem, dikkat edilecekler ve resmi indirme bağlantısı.">
 <meta name="kategori" content="sistemaraclari">
 <meta name="tarih" content="2026-10-20 09:30">
 </head>
@@ -33,26 +33,39 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#5b3fa0;--b:#9b6bd9">
-<!--px--><div class="px-hero"><small>Sistem ve Bakım Araçları</small><p>DriverStore Explorer nedir, Windows sürücü deposundaki eski sürücüleri nasıl temizler ve resmi indirme bağlantısı.</p><div class="prog-icon pi-float" style="--hue:178"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="4" width="10" height="16" rx="1.4"/><path d="M4 8h3M4 12h3M4 16h3M17 8h3M17 12h3M17 16h3"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Resmi indirme bağlantısı</a></li><li><a href="#b3">Güvenli indirme</a></li><li><a href="#b4">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
-<p><b>DriverStore Explorer</b>, Windows'un sürücü deposunda (driver store) biriken eski ve kullanılmayan sürücü paketlerini listeleyip temizlemeni sağlayan, ücretsiz ve açık kaynaklı bir araçtır.</p>
+<!--px--><div class="px-hero"><small>Sistem ve Bakım Araçları</small><p>DriverStore Explorer ile Windows sürücü deposundaki eski sürücü paketlerini listeleme, yedekleme ve güvenle silme, pnputil ile aynı işlem, dikkat edilecekler ve resmi indirme bağlantısı.</p><div class="prog-icon pi-float" style="--hue:178"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="4" width="10" height="16" rx="1.4"/><path d="M4 8h3M4 12h3M4 16h3M17 8h3M17 12h3M17 16h3"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Resmi indirme bağlantısı</a></li><li><a href="#b3">Güvenli indirme</a></li><li><a href="#b4">Kullanım</a></li><li><a href="#b5">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
+<p><b>DriverStore Explorer</b> (kısaca RAPR), Windows'un sürücü deposunda (driver store) biriken eski ve kullanılmayan sürücü paketlerini listeleyip temizlemenizi sağlayan, ücretsiz ve açık kaynaklı bir araçtır. Sürücü deposu <code>C:\Windows\System32\DriverStore\FileRepository</code> klasöründedir; özellikle ekran kartı sürücüsü sık güncellenen bilgisayarlarda birkaç GB yer kaplayabilir.</p>
 <h2 id="b1">Ne işe yarar?</h2>
 <ul>
-<li>Sürücü deposundaki tüm paketleri üretici, sürüm ve tarihle listeler.</li><li>Kullanılmayan veya eski sürücüleri seçip kaldırmanı sağlar.</li><li>Sürücüleri yedek olarak dışa aktarmana ve klasörden yeni sürücü eklemene imkân tanır.</li><li>Sürücülerin belirli cihazlarla ilişkili olup olmadığını gösterir.</li>
+<li>Sürücü deposundaki tüm paketleri üretici, sürüm ve tarihle listeler.</li><li>Kullanılmayan veya eski sürücüleri seçip kaldırmanızı sağlar.</li><li>Sürücüleri yedek olarak dışa aktarmanıza ve klasörden yeni sürücü eklemenize imkân tanır.</li><li>Sürücülerin belirli cihazlarla ilişkili olup olmadığını gösterir.</li>
 </ul>
 <h2 id="b2">Resmi indirme bağlantısı</h2>
 <table>
 <thead><tr><th>Platform</th><th>Bağlantı</th><th>Not</th></tr></thead>
 <tbody>
-<tr><td>Windows</td><td><a href="https://github.com/lostindark/DriverStoreExplorer/releases">GitHub Releases sayfası</a></td><td>Güncel sürüm: v1.0.36, .NET Framework 4.7.2+ gerektirir</td></tr>
+<tr><td>Windows</td><td><a href="https://github.com/lostindark/DriverStoreExplorer/releases">GitHub Releases sayfası</a></td><td>Taşınabilir ZIP arşivi (kurulum gerektirmez)</td></tr>
 </tbody>
 </table>
+<p>winget ile kurmak için: <code>winget install --id lostindark.DriverStoreExplorer -e</code></p>
 <h2 id="b3">Güvenli indirme</h2>
 <ul>
-<li>Programı yalnızca resmi GitHub deposundaki <b>Releases</b> sayfasından indirin.</li><li>Hâlâ kullanılan bir cihazın sürücüsünü yanlışlıkla silmemek için paket listesini dikkatle inceleyin; emin olmadığınız sürücüleri silme.</li>
+<li>Programı yalnızca resmi GitHub deposundaki <b>Releases</b> sayfasından indirin.</li><li>Hâlâ kullanılan bir cihazın sürücüsünü yanlışlıkla silmemek için paket listesini dikkatle inceleyin; emin olmadığınız sürücüleri silmeyin.</li>
 </ul>
-<h2 id="b4">Güvenlik Geçmişi</h2>
+<h2 id="b4">Kullanım</h2>
+<ol>
+<li>Önce bir <a href="windows-14-sistem-geri-yukleme-ile-eski-haline-donme.html">sistem geri yükleme noktası</a> oluşturun.</li>
+<li>ZIP arşivini bir klasöre çıkarın ve <code>Rapr.exe</code> dosyasını sağ tıklayıp <b>Yönetici olarak çalıştır</b> ile açın.</li>
+<li>Liste yüklendikten sonra sağdaki <b>Select Old Driver(s)</b> düğmesiyle aynı sürücünün yalnızca eski sürümlerini seçtirin. Program, her sürücünün en yeni sürümünü seçmez.</li>
+<li>Seçimi kontrol edin; <b>Device Name</b> sütunu dolu olan bir paket bir cihazla ilişkilidir ve kullanımda olabilir. Emin olmak için silmeden önce <b>Export</b> ile seçili paketleri bir klasöre yedekleyin.</li>
+<li><b>Delete Package</b> ile silin. <b>Force Deletion</b> seçeneğini yalnızca ne yaptığınızı biliyorsanız işaretleyin; kullanımdaki bir sürücüyü zorla silmek cihazın çalışmamasına yol açabilir.</li>
+</ol>
+<p>Aynı işlem Windows'un kendi <code>pnputil</code> aracıyla, yönetici olarak açılmış Komut İstemi'nde de yapılabilir:</p>
+<pre>pnputil /enum-drivers
+pnputil /delete-driver oem12.inf</pre>
+<p>İlk komut depodaki üçüncü taraf sürücüleri <code>oemNN.inf</code> adlarıyla listeler; ikincisi belirtilen paketi siler (örnekteki numarayı kendi listenizdeki değerle değiştirin). Kullanımdaki bir sürücü silinmek istendiğinde komut hata verir.</p>
+<h2 id="b5">Güvenlik Geçmişi</h2>
 <div class="sec-card sec-ok"><span class="sec-pill ok">Bilinen önemli bir güvenlik olayı yok</span><p>Resmî depoya ait bilinen bir CVE veya güvenlik olayına rastlanmamıştır; ancak projenin güncelleme sıklığı düşüktür ve çok sayıda üçüncü parti "fork" (kopya) bulunmaktadır.</p><p class="sec-note"><b>Not:</b> İndirmenin yalnızca orijinal lostindark/DriverStoreExplorer deposunun Releases sayfasından yapılması, başka fork'lardaki değiştirilmiş dosyalardan kaçınılması önerilir.</p></div>
-<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır.</blockquote>
+<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır. Sürücü kurma ve sorun giderme için <a href="windows-07-surucu-driver-guncelleme-ve-sorun-giderme.html">sürücü güncelleme ve sorun giderme</a> rehberine, disk alanı açmanın diğer yolları için <a href="windows-04-disk-temizleme-ve-depolama-duyarliligi.html">disk temizleme</a> rehberine bakabilirsiniz.</blockquote>
 </div>
 </article>
 </main>

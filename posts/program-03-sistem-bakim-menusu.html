@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Sistem Bakım Menüsü</title>
-<meta name="description" content="Geçici dosyaları temizleyen, DNS önbelleğini sıfırlayan, disk ve sistem bilgisini gösteren menülü batch programı.">
+<meta name="description" content="Geçici dosyaları temizleyen, DNS önbelleğini sıfırlayan, disk doluluğunu ve RAM, Windows sürümü gibi temel sistem bilgilerini gösteren menülü batch programı.">
 <meta name="kategori" content="batchornek">
 <meta name="tarih" content="2026-03-15 21:39">
 </head>
@@ -33,12 +33,12 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#0e6655;--b:#1abc9c">
-<!--px--><div class="px-hero"><small>Batch Uygulamaları</small><p>Geçici dosyaları temizleyen, DNS önbelleğini sıfırlayan, disk ve sistem bilgisini gösteren menülü batch programı.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Nasıl kullanılır?</a></li><li><a href="#b2">Kod nasıl çalışıyor?</a></li><li><a href="#b3">Özelleştirme</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Batch Uygulamaları</small><p>Geçici dosyaları temizleyen, DNS önbelleğini sıfırlayan, disk doluluğunu ve RAM, Windows sürümü gibi temel sistem bilgilerini gösteren menülü batch programı.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Nasıl kullanılır?</a></li><li><a href="#b2">Kod nasıl çalışıyor?</a></li><li><a href="#b3">Özelleştirme</a></li></ol></nav><!--/px-->
 <p>Bu program tek pencerede numaralı bir menü sunar: geçici dosyaları temizleme, DNS önbelleğini sıfırlama, disk doluluğunu görme ve temel sistem bilgisi. Seçim yaptıktan sonra menüye geri döner, <b>Çıkış</b> diyene kadar açık kalır.</p>
 <h2 id="b1">Nasıl kullanılır?</h2>
 <ol>
 <li>Kodu <code>bakim.bat</code> adıyla kaydedin.</li>
-<li>Çift tıklayın. DNS temizleme seçeneği için dosyaya <b>sağ tık &gt; Yönetici olarak çalıştırın</b> demelisiniz; diğer seçenekler normal kullanıcıyla çalışır.</li>
+<li>Çift tıklayın. Program DNS temizleme seçeneğinde yönetici izni olup olmadığını denetler; bu seçeneği kullanacaksanız dosyaya sağ tıklayıp <b>Yönetici olarak çalıştır</b>'ı seçin. Diğer seçenekler normal kullanıcıyla çalışır.</li>
 <li>Menüde ilgili rakama basın, Enter gerekmez.</li>
 </ol>
 <pre>@echo off
@@ -115,18 +115,18 @@ goto :menu
 exit /b 0</pre>
 <h2 id="b2">Kod nasıl çalışıyor?</h2>
 <ul>
-<li><b>Menü döngüsü</b>: Her bölüm işinizi bitirince <code>goto :menu</code> ile başa döner. <code>cls</code> ekranı temizleyerek menüyü düzenli tutar.</li>
+<li><b>Menü döngüsü</b>: Her bölüm işinizi bitirince <code>goto :menu</code> ile başa döner. <code>cls</code> ekranı temizleyerek menüyü düzenli tutar. Bu yapının adım adım anlatımı <a href="egitim-09-menu-yapimi.html">Batch ile menü yapımı</a> rehberinde.</li>
 <li><b>choice</b>: <code>/c 12345</code> yalnızca bu tuşları kabul eder, <code>/n</code> tuş listesini gizler. Sonuç <code>errorlevel</code> olarak gelir ve <b>büyükten küçüğe</b> kontrol edilir; çünkü <code>if errorlevel 3</code> "3 veya daha büyükse" demektir.</li>
 <li><b>Temizlik</b>: <code>del /q /f /s</code> alt klasörlerdeki dosyaları sorusuz siler, <code>for /d</code> + <code>rd</code> boşalan klasörleri kaldırır. <code>&gt;nul 2&gt;&amp;1</code> kullanımdaki dosyaların hata mesajlarını gizler.</li>
-<li><b>Yönetici kontrolü</b>: <code>fltmc</code> komutu yalnızca yönetici izniyle çalışır. Başarısız olursa <code>||</code> ile uyarı bölümüne atlanır.</li>
+<li><b>Yönetici kontrolü</b>: <code>fltmc</code> komutu yalnızca yönetici izniyle çalışır. Başarısız olursa <code>||</code> ile uyarı bölümüne atlanır. Güncel Windows 10 ve 11 sürümlerinde <code>ipconfig /flushdns</code> normal kullanıcıyla da çalışır; buradaki denetim, yönetici gerektiren başka işlemler eklediğinizde kullanabileceğiniz bir örnek olarak duruyor. Yönetici denetiminin diğer yolları <a href="egitim-10-ileri-seviye.html">ileri seviye</a> rehberinde anlatılıyor.</li>
 <li><b>Disk ve RAM</b>: Bu bilgiler Windows'un kendi aracı PowerShell ile alınır. Batch tek başına GB hesabı yapamaz; bu yüzden <code>powershell -Command</code> ile kısa bir komut çağrılır.</li>
 </ul>
 <h2 id="b3">Özelleştirme</h2>
 <ul>
-<li>Yeni bir seçenek eklemek için menüye satır yazın, <code>choice /c</code> listesine rakamı ekle (<code>123456</code>), yeni <code>if errorlevel 6</code> satırını <b>en üste</b> koyun ve bölümünü yazın.</li>
+<li>Yeni bir seçenek eklemek için menüye satır yazın, <code>choice /c</code> listesine rakamı ekleyin (<code>123456</code>), yeni <code>if errorlevel 6</code> satırını <b>en üste</b> koyun ve bölümünü yazın.</li>
 <li>Yazıcı kuyruğunu temizleme, Windows güncelleme önbelleği gibi işlemler yönetici izni gerektirir; eklerseniz <code>fltmc</code> kontrolünü kullanın.</li>
 </ul>
-<blockquote>Dikkat: Geçici dosyalar klasörünü temizlemek güvenlidir, ancak açık bir program (kurulum gibi) o anda dosya kullanıyorsa onu atlar. Temizlik öncesi açık kurulum penceresi bırakmamak iyi bir alışkanlıktır.</blockquote>
+<blockquote>Dikkat: Geçici dosyalar klasörünü temizlemek güvenlidir, ancak açık bir program (kurulum gibi) o anda dosya kullanıyorsa onu atlar. Temizlik öncesi açık kurulum penceresi bırakmamak iyi bir alışkanlıktır. Daha kapsamlı temizlik için Windows'un kendi araçlarını anlatan <a href="windows-04-disk-temizleme-ve-depolama-duyarliligi.html">Disk Temizleme ve Depolama Duyarlılığı</a> yazısına, hangi klasörlerin yer kapladığını görmek için <a href="program-35-disk-doluluk-raporu.html">disk doluluk raporu</a> betiğine bakabilirsiniz.</blockquote>
 </div>
 </article>
 </main>

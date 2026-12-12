@@ -36,7 +36,7 @@
 <!--px--><div class="px-hero"><small>HTML Rehberi</small><p>Anlamsal etiketler, alt metin, etiketli formlar, klavye erişimi, odak göstergesi, karşıtlık ve temel ARIA kullanımıyla herkes tarafından kullanılabilen sayfalar.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">1. Anlamsal etiketleri kullanmak</a></li><li><a href="#b2">2. Görsellere alternatif metin</a></li><li><a href="#b3">3. Etiketli formlar</a></li><li><a href="#b4">4. Anlamlı bağlantı metinleri</a></li><li><a href="#b5">5. Klavye erişimi ve odak</a></li><li><a href="#b6">6. Renk ve karşıtlık</a></li><li><a href="#b7">7. Sayfa dili</a></li><li><a href="#b8">8. ARIA: ne zaman kullanılmalı?</a></li><li><a href="#b9">Test yöntemleri</a></li><li><a href="#b10">Özet</a></li></ol></nav><!--/px-->
 <p>Erişilebilirlik, bir sayfanın görme, işitme, hareket veya bilişsel engeli olan kişiler dahil herkes tarafından kullanılabilmesidir. Aynı önlemler; parlak güneş altında telefon kullananlara, fare kullanamayanlara ve yavaş bağlantıdaki ziyaretçilere de yarar sağlar. Erişilebilirliğin büyük bölümü ek bir çaba gerektirmez: HTML doğru kullanıldığında zaten sağlanır.</p>
 <h2 id="b1">1. Anlamsal etiketleri kullanmak</h2>
-<p>Ekran okuyucular ve klavye gezinmesi, sayfanın yapısını etiketlerden öğrenir. Bu nedenle görünümü aynı olsa bile doğru etiket seçilmelidir.</p>
+<p>Ekran okuyucular ve klavye gezinmesi, sayfanın yapısını etiketlerden öğrenir. Bu nedenle görünümü aynı olsa bile doğru etiket seçilmelidir (bölüm etiketlerinin tamamı <a href="html-08-anlamsal-yapi.html">anlamsal yapı</a> dersinde).</p>
 <table>
 <thead><tr><th>Yanlış</th><th>Doğru</th><th>Neden?</th></tr></thead>
 <tbody>
@@ -118,11 +118,11 @@
   &lt;svg aria-hidden="true"&gt;...&lt;/svg&gt;
 &lt;/button&gt;
 &lt;nav id="menu" hidden&gt;...&lt;/nav&gt;</pre>
-<p>Açılıp kapanan basit içerikler için betik yazmak yerine yerel <code>&lt;details&gt;</code> ve <code>&lt;summary&gt;</code> etiketleri kullanılabilir; klavye ve ekran okuyucu desteği hazır gelir.</p>
+<p>Açılıp kapanan basit içerikler için betik yazmak yerine yerel <code>&lt;details&gt;</code> ve <code>&lt;summary&gt;</code> etiketleri kullanılabilir; klavye ve ekran okuyucu desteği hazır gelir (bkz. <a href="html-29-details-ve-summary-ile-acilir-icerik.html">details ve summary ile açılır içerik</a>).</p>
 <h2 id="b9">Test yöntemleri</h2>
 <ol>
 <li><b>Klavye testi:</b> Fare bırakılıp yalnızca <code>Tab</code> ile sayfada gezinilir. Odak görünür mü, sıra mantıklı mı, her şeye ulaşılıyor mu kontrol edilir.</li>
-<li><b>Otomatik denetim:</b> Tarayıcı geliştirici araçlarındaki <b>Lighthouse</b> (Accessibility) veya <a href="https://www.deque.com/axe/devtools/">axe DevTools</a> eklentisi sık hataları bulur. Otomatik araçlar sorunların yalnızca bir kısmını yakalar.</li>
+<li><b>Otomatik denetim:</b> Tarayıcı <a href="html-22-gelistirici-araclari.html">geliştirici araçlarındaki</a> <b>Lighthouse</b> (Accessibility) veya <a href="https://www.deque.com/axe/devtools/">axe DevTools</a> eklentisi sık hataları bulur. Otomatik araçlar sorunların yalnızca bir kısmını yakalar.</li>
 <li><b>Ekran okuyucu:</b> Windows için ücretsiz <a href="https://www.nvaccess.org/">NVDA</a> ile sayfa dinlenebilir.</li>
 <li><b>Yakınlaştırma:</b> Tarayıcıda %200 büyütülerek yatay kaydırma ve taşma kontrol edilir.</li>
 </ol>

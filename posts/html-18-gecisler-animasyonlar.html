@@ -45,7 +45,7 @@
 .dugme:hover {
   background: #8a1f1b;
 }</pre>
-<p><code>transition</code> kuralı <b>başlangıç</b> durumundaki öğeye yazılır; böylece hem üzerine gelindiğinde hem de ayrılınca geçiş uygulanır.</p>
+<p><code>transition</code> kuralı <b>başlangıç</b> durumundaki öğeye yazılır; böylece hem üzerine gelindiğinde hem de ayrılınca geçiş uygulanır. Üzerine gelince renk değiştiren hazır bir düğme stilini <a href="html-arac-11-dugme-olusturucu.html">CSS Düğme Oluşturucu</a> ile tasarlayıp kodunu alabilirsiniz.</p>
 <table>
 <thead><tr><th>Parça</th><th>Açıklama</th></tr></thead>
 <tbody>
@@ -73,7 +73,7 @@
   transform: translateY(-4px) scale(1.02);
   box-shadow: 0 8px 20px rgb(0 0 0 / 25%);
 }</pre>
-<blockquote><code>transform</code> ve <code>opacity</code> özellikleri sayfa yerleşimini yeniden hesaplatmadığı için akıcı çalışır. Animasyonlarda <code>width</code>, <code>height</code>, <code>top</code> ve <code>left</code> yerine mümkün olduğunca bu ikisi kullanılmalıdır.</blockquote>
+<blockquote><code>transform</code> ve <code>opacity</code> özellikleri sayfa yerleşimini yeniden hesaplatmadığı için akıcı çalışır. Animasyonlarda <code>width</code>, <code>height</code>, <code>top</code> ve <code>left</code> yerine mümkün olduğunca bu ikisi kullanılmalıdır. Sayfa hızını etkileyen diğer etkenler <a href="html-24-performans.html">performans</a> dersinde anlatılıyor.</blockquote>
 <h2 id="b3">@keyframes: animasyon</h2>
 <p>Geçiş yalnızca iki durum (önce ve sonra) arasında çalışır. Daha karmaşık, kendiliğinden başlayan veya tekrar eden hareketler için <code>@keyframes</code> ile adımlar tanımlanır ve <code>animation</code> ile öğeye bağlanır.</p>
 <pre>@keyframes belir {
@@ -128,6 +128,7 @@
     transition: none !important;
   }
 }</pre>
+<p>Windows 11'de bu tercih <b>Ayarlar &gt; Erişilebilirlik &gt; Görsel efektler &gt; Animasyon efektleri</b> kapatılarak açılır; tarayıcı bunu <code>prefers-reduced-motion: reduce</code> olarak bildirir. Hareketin yanı sıra herkesin kullanabileceği sayfalar için diğer önlemler <a href="html-20-erisilebilirlik.html">erişilebilirlik</a> dersindedir.</p>
 <h2 id="b6">İyi uygulama önerileri</h2>
 <ul>
 <li>Süreler kısa tutulur: arayüz geçişleri için genellikle 150-400 ms yeterlidir.</li>

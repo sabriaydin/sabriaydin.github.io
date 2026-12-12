@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Obsidian: Bağlantılı Not Alma Uygulaması</title>
-<meta name="description" content="Obsidian nedir, notlar nasıl saklanır ve resmi indirme bağlantıları.">
+<meta name="description" content="Obsidian ile notları yerel Markdown dosyalarında tutma, kasa oluşturma, notlar arası bağlantı ve grafik görünümü, eklentiler, yedekleme ve resmi indirme bağlantıları.">
 <meta name="kategori" content="ofis">
 <meta name="tarih" content="2026-05-30 14:25">
 </head>
@@ -33,14 +33,16 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#1565c0;--b:#42a5f5">
-<!--px--><div class="px-hero"><small>Ofis ve Üretkenlik</small><p>Obsidian nedir, notlar nasıl saklanır ve resmi indirme bağlantıları.</p><div class="prog-icon pi-pulse" style="--hue:358"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.1"/><circle cx="18" cy="6" r="2.1"/><circle cx="12" cy="18" r="2.1"/><path d="M8 7l8 0M7 8l4 8M17 8l-4 8"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
-<p><b>Obsidian</b>, notları bilgisayarınızdaki düz Markdown dosyaları olarak saklayan ve notlar arasında bağlantı kurmayı kolaylaştıran bir not alma uygulamasıdır. Bireysel kullanım için ücretsizdir.</p>
+<!--px--><div class="px-hero"><small>Ofis ve Üretkenlik</small><p>Obsidian ile notları yerel Markdown dosyalarında tutma, kasa oluşturma, notlar arası bağlantı ve grafik görünümü, eklentiler, yedekleme ve resmi indirme bağlantıları.</p><div class="prog-icon pi-pulse" style="--hue:358"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.1"/><circle cx="18" cy="6" r="2.1"/><circle cx="12" cy="18" r="2.1"/><path d="M8 7l8 0M7 8l4 8M17 8l-4 8"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
+<p><b>Obsidian</b>, notları bilgisayarınızdaki düz Markdown dosyaları olarak saklayan ve notlar arasında bağlantı kurmayı kolaylaştıran bir not alma uygulamasıdır. Şubat 2025'ten bu yana iş amaçlı kullanım dahil herkes için ücretsizdir; ücretli ticari lisans artık isteğe bağlıdır. Cihazlar arası eşitleme (<b>Obsidian Sync</b>) ve notları web'de yayımlama (<b>Obsidian Publish</b>) ise ayrıca ücretlendirilen isteğe bağlı hizmetlerdir.</p>
 <h2 id="b1">Ne işe yarar?</h2>
 <ul>
 <li>Notlar yerel klasörde Markdown dosyası olarak tutulur.</li>
 <li>Notlar arasında çift köşeli parantezle bağlantı kurulur.</li>
 <li>Eklentilerle işlevleri genişletilir.</li>
 <li>Bağlantı grafiği ile notlar arası ilişkiler görülür.</li>
+<li>Bir nota hangi notlardan bağlantı verildiğini (geri bağlantılar) gösterir; etiketler ve tam metin arama ile notlar hızla bulunur.</li>
+<li>Günlük notlar, şablonlar ve notları serbest bir tuval üzerinde düzenlemeye yarayan <b>Canvas</b> gibi hazır (çekirdek) eklentiler içerir.</li>
 </ul>
 <h2 id="b2">Desteklenen platformlar</h2>
 <p>Windows, macOS, Linux, Android ve iOS için sürümleri bulunur.</p>
@@ -51,21 +53,24 @@
 <tr><td>Resmi indirme sayfası</td><td><a href="https://obsidian.md/download">obsidian.md/download</a></td></tr>
 </tbody>
 </table>
+<p>winget ile kurmak için: <code>winget install --id Obsidian.Obsidian -e</code>. winget kullanımı için <a href="windows-21-winget-ile-program-kurma-ve-guncelleme.html">winget rehberine</a> bakabilirsiniz.</p>
 <h2 id="b4">Kurulum</h2>
 <ol>
 <li>Resmi sayfadan cihazınıza uygun sürümü indirin.</li>
 <li>Kurulumdan sonra bir <b>kasa</b> (vault) klasörü oluşturun ya da seçin.</li>
 <li>Yeni not oluşturun; başka bir notu bağlamak için çift köşeli parantez kullanın.</li>
+<li>Kasanın bulunduğu klasör, notların gerçekte durduğu yerdir. Bu klasörü bulut eşitleme klasörüne (OneDrive, Dropbox vb.) koyarsanız notlarınız diğer cihazlara da taşınır; Obsidian Sync kullanmak zorunlu değildir.</li>
 </ol>
 <h2 id="b5">Güvenli indirme ve notlar</h2>
 <ul>
-<li>Notların normal dosyalar olduğundan yedeklemesi kolaydır.</li>
-<li>Topluluk eklentilerini kurmadan önce yayıncıyı kontrol edin.</li>
-<li>Ticari kullanım koşulları için resmi sayfaya bakılmalıdır.</li>
+<li>Notların normal dosyalar olduğundan yedeklemesi kolaydır; kasa klasörünü düzenli olarak başka bir diske kopyalamanız yeterlidir.</li>
+<li>Topluluk eklentileri, bilgisayarınızda Obsidian ile aynı yetkilerle çalışır. Bu nedenle uygulama ilk açılışta <b>kısıtlı mod</b> ile gelir; kapatmadan önce eklentinin yayıncısını, indirme sayısını ve güncelliğini kontrol edin.</li>
+<li>Aynı kasayı iki farklı eşitleme yöntemiyle (ör. hem Obsidian Sync hem OneDrive) eşitlemeyin; çakışan kopyalar ve kayıp değişiklikler oluşabilir.</li>
+<li>Kişisel ve iş amaçlı kullanım ücretsizdir; güncel lisans koşulları için resmi sayfaya bakılmalıdır.</li>
 </ul>
 <h2 id="b6">Güvenlik Geçmişi</h2>
 <div class="sec-card sec-ok"><span class="sec-pill ok">Bilinen önemli bir güvenlik olayı yok</span><p>2024 yılında Cure53 tarafından bağımsız bir istemci güvenlik denetiminden geçmiştir; denetim raporları kamuya açık şekilde yayınlanmıştır. Kayıtlı önemli bir tedarik zinciri saldırısı veya kritik CVE bulunmamaktadır.</p></div>
-<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır.</blockquote>
+<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır. Açık kaynaklı bir alternatif arıyorsanız <a href="ucretsiz-14-joplin.html">Joplin</a> yazısına, Markdown sözdizimini denemek için <a href="arac-15-markdown-onizleyici.html">Markdown önizleyici</a> aracına, bulutta duran kasayı şifrelemek için <a href="ucretsiz-17-cryptomator.html">Cryptomator</a> yazısına bakabilirsiniz.</blockquote>
 </div>
 </article>
 </main>

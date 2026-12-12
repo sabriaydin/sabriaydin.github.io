@@ -119,7 +119,7 @@ findstr /s /i /m "parola" C:\Notlar\*.txt
 
 rem yalnizca rakamlardan olusan satirlar
 findstr /r "^[0-9][0-9]*$" liste.txt</pre>
-<blockquote><code>findstr</code> düzenli ifadelerinde <code>+</code>, <code>?</code> ve <code>|</code> desteklenmez. "A veya B" için <code>/c:"A" /c:"B"</code> biçimi kullanılır.</blockquote>
+<blockquote><code>findstr</code> düzenli ifadelerinde <code>+</code>, <code>?</code> ve <code>|</code> desteklenmez. "A veya B" için <code>/c:"A" /c:"B"</code> biçimi kullanılır. Bir düzenli ifadenin hangi satırları yakaladığını önce <a href="arac-14-regex-test-araci.html">Regex Test Aracı</a> ile deneyebilirsiniz; ancak araç tam düzenli ifade sözdizimini desteklediği için orada çalışan her kalıp <code>findstr</code>'de çalışmaz, yalnızca yukarıdaki sınırlı işaretleri kullanın.</blockquote>
 <h2 id="b5">Sıralama ve sayfalama</h2>
 <pre>sort isimler.txt                 rem A-Z siralar
 sort /r isimler.txt              rem Z-A siralar
@@ -143,10 +143,11 @@ findstr /i "hata" log.txt &gt; hatalar.txt
 
 rem 4) Dosya sayisi
 dir /b /a-d | find /c /v ""</pre>
+<p><code>netstat</code> ve <code>tasklist</code> çıktılarının daha ayrıntılı kullanımı için <a href="egitim-23-ag-komutlari.html">Ağ ve İnternet Komutları</a> dersine bakabilirsiniz.</p>
 <h2 id="b7">Özet</h2>
 <ul>
 <li><code>&gt;</code> üzerine yazar, <code>&gt;&gt;</code> sona ekler, <code>2&gt;&amp;1</code> hata çıktısını normal çıktıya katar, <code>nul</code> çıktıyı yok eder.</li>
-<li><code>|</code> ile komutlar birbirine bağlanır; <code>&amp;&amp;</code> başarıda, <code>||</code> hatada ikinci komutu çalıştırır.</li>
+<li><code>|</code> ile komutlar birbirine bağlanır; <code>&amp;&amp;</code> başarıda, <code>||</code> hatada ikinci komutu çalıştırır (hata kodları için bkz. <a href="egitim-08-hata-yonetimi.html">Hata Yönetimi ve Log Tutma</a>).</li>
 <li>Basit aramalar için <code>find</code>, düzenli ifade ve çoklu arama için <code>findstr</code> kullanılır.</li>
 <li><code>sort</code>, <code>more</code> ve <code>clip</code> çıktıyı düzenlemeye yardım eder.</li>
 </ul>

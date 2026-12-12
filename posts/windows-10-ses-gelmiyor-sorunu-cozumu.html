@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Bilgisayardan ses gelmiyor: çözüm rehberi</title>
-<meta name="description" content="Hoparlör ve kulaklıktan ses gelmemesi durumunda kontrol edilecek ayarlar ve sürücü çözümleri.">
+<meta name="description" content="Bilgisayardan ses gelmiyorsa Windows 11 ve 10'da çıkış aygıtı seçimi, ses hizmetlerini yeniden başlatma, sürücü yenileme, HDMI ve Bluetooth kulaklık sorunlarının çözümü.">
 <meta name="kategori" content="windows">
 <meta name="tarih" content="2026-06-18 10:38">
 </head>
@@ -33,13 +33,13 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#0067c0;--b:#00a4ef">
-<!--px--><div class="px-hero"><small>Windows Rehber</small><p>Hoparlör ve kulaklıktan ses gelmemesi durumunda kontrol edilecek ayarlar ve sürücü çözümleri.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Temel kontroller</a></li><li><a href="#b2">Doğru çıkış aygıtını seçme</a></li><li><a href="#b3">Sorun gidericiyi kullanma</a></li><li><a href="#b4">Sürücüyü yenileme</a></li><li><a href="#b5">Ses geliştirmeleri ve hizmet</a></li></ol></nav><!--/px-->
-<p>Ses sorunu çoğunlukla yanlış çıkış aygıtı, kapalı ses veya sürücü hatasından kaynaklanır.</p>
+<!--px--><div class="px-hero"><small>Windows Rehber</small><p>Bilgisayardan ses gelmiyorsa Windows 11 ve 10&#x27;da çıkış aygıtı seçimi, ses hizmetlerini yeniden başlatma, sürücü yenileme, HDMI ve Bluetooth kulaklık sorunlarının çözümü.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Temel kontroller</a></li><li><a href="#b2">Doğru çıkış aygıtını seçme</a></li><li><a href="#b3">Sorun gidericiyi kullanma</a></li><li><a href="#b4">Sürücüyü yenileme</a></li><li><a href="#b5">Ses geliştirmeleri ve hizmet</a></li><li><a href="#b6">HDMI ve monitör hoparlörü</a></li><li><a href="#b7">Bluetooth kulaklık</a></li><li><a href="#b8">Ön panel jakı ve diğer durumlar</a></li></ol></nav><!--/px-->
+<p>Ses sorunu çoğunlukla yanlış çıkış aygıtı, kapalı ses veya sürücü hatasından kaynaklanır. Önce sorunun tek bir uygulamada mı yoksa her yerde mi olduğuna bakın: yalnızca bir programda ses yoksa sorun o programın ayarlarındadır.</p>
 <h2 id="b1">Temel kontroller</h2>
 <ul>
 <li>Görev çubuğundaki ses simgesinde sesin kapalı olmadığını kontrol edin.</li>
-<li>Hoparlör veya kulaklığın doğru yuvaya takılı olduğundan emin olun.</li>
-<li>Uygulama başına ses ayarı için ses simgesine sağ tıklayıp <b>Ses karıştırıcısını aç</b>.</li>
+<li>Hoparlör veya kulaklığın doğru yuvaya takılı olduğundan emin olun. Hoparlörün kendi ses düğmesi ve güç bağlantısı açık olmalıdır.</li>
+<li>Uygulama başına ses ayarı için ses simgesine sağ tıklayıp <b>Ses karıştırıcısını aç</b>. Windows 11'de aynı ayar <b>Ayarlar &gt; Sistem &gt; Ses &gt; Ses karıştırıcısı</b> sayfasındadır; burada bir uygulamanın sesi sıfıra çekilmiş veya farklı bir çıkışa yönlendirilmiş olabilir.</li>
 </ul>
 <h2 id="b2">Doğru çıkış aygıtını seçme</h2>
 <ol>
@@ -47,18 +47,52 @@
 <li>Ses çubuğunun yanındaki küçük ok (veya <b>Ses çıkışı seç</b>) ile doğru hoparlör ya da kulaklığı seçin.</li>
 </ol>
 <p>HDMI ile TV bağlıysa varsayılan çıkış TV'ye geçmiş olabilir.</p>
+<ul>
+<li><b>Windows 11</b>: <b>Ayarlar &gt; Sistem &gt; Ses &gt; Çıkış</b> bölümünden aygıtı seçin.</li>
+<li><b>Windows 10</b>: <b>Ayarlar &gt; Sistem &gt; Ses &gt; Çıkış aygıtınızı seçin</b> listesini kullanın.</li>
+</ul>
+<p>Aygıt listede hiç yoksa klasik Ses penceresini açın: <b>Win + R</b> &gt; <code>mmsys.cpl</code>. <b>Kayıttan yürütme</b> sekmesinde boş bir yere sağ tıklayıp <b>Devre dışı aygıtları göster</b>'i işaretleyin. Gri görünen aygıta sağ tıklayıp <b>Etkinleştir</b>, ardından <b>Varsayılan Olarak Ayarla</b>'yı seçin. Aynı pencerede aygıtı seçip <b>Özellikler &gt; Gelişmiş &gt; Test</b> ile deneme sesi çalabilirsiniz.</p>
 <h2 id="b3">Sorun gidericiyi kullanma</h2>
-<p>Ses simgesine sağ tıklayın > <b>Ses sorunlarını gider</b>.</p>
+<p>Ses simgesine sağ tıklayın &gt; <b>Ses sorunlarını gider</b>. Güncel Windows 11 sürümlerinde bu seçenek <b>Yardım Al</b> uygulamasındaki ses sorun gidericisini açar. Windows 10'da ayrıca <b>Ayarlar &gt; Güncelleştirme ve Güvenlik &gt; Sorun Gider &gt; Ek sorun gidericiler &gt; Ses Çalma</b> yolu da kullanılabilir.</p>
 <h2 id="b4">Sürücüyü yenileme</h2>
 <ol>
 <li><b>Aygıt Yöneticisi &gt; Ses, video ve oyun denetleyicileri</b></li>
-<li>Realtek veya benzeri ses aygıtına sağ tıklayın > <b>Sürücüyü güncelleştir</b></li>
+<li>Realtek veya benzeri ses aygıtına sağ tıklayın &gt; <b>Sürücüyü güncelleştir</b></li>
 <li>Düzelmezse <b>Aygıtı kaldır</b> deyin ve yeniden başlatın.</li>
 </ol>
+<p>Üreticinin sürücüsü sorun çıkarıyorsa Windows'un genel ses sürücüsünü deneyin: <b>Sürücüyü güncelleştir &gt; Sürücüler için bilgisayarıma gözat &gt; Bilgisayarımdaki kullanılabilir sürücüler listesinden seçmeme izin ver</b> yolunu izleyip <b>Yüksek Tanımlı Ses Aygıtı</b>'nı seçin. Ses gelirse en güncel sürücüyü bilgisayar veya anakart üreticisinin destek sayfasından kurabilirsiniz. Sorun bir sürücü güncellemesinden sonra başladıysa <b>Sürücüyü geri al</b>'ı kullanın; ayrıntılar <a href="windows-07-surucu-driver-guncelleme-ve-sorun-giderme.html">sürücü yazısında</a>.</p>
 <h2 id="b5">Ses geliştirmeleri ve hizmet</h2>
 <ul>
-<li>Ses simgesine sağ tıklayın > <b>Ses ayarları &gt; Diğer ses ayarları</b> &gt; aygıt &gt; <b>Özellikler &gt; Gelişmiş</b>: "Özel modu" ve geliştirmeleri kapatın.</li>
+<li>Ses simgesine sağ tıklayın &gt; <b>Ses ayarları &gt; Diğer ses ayarları</b> &gt; aygıt &gt; <b>Özellikler &gt; Gelişmiş</b>: "Özel modu" ve geliştirmeleri kapatın.</li>
+<li>Windows 11'de geliştirmeler <b>Ayarlar &gt; Sistem &gt; Ses</b> sayfasında aygıtın adına tıklanınca açılan sayfadaki <b>Ses geliştirmeleri</b> seçeneğinden de kapatılabilir. Aynı yerde <b>Biçim</b> değerini (ör. 24 bit, 48000 Hz) değiştirmek bazı aygıtlarda sesi geri getirir.</li>
 <li><code>services.msc</code> içinde <b>Windows Audio</b> hizmetinin "Çalışıyor" olduğunu kontrol edin.</li>
+</ul>
+<p>Ses hizmetlerini yönetici terminalinde yeniden başlatmak için:</p>
+<pre>net stop audiosrv
+net stop AudioEndpointBuilder
+net start AudioEndpointBuilder
+net start audiosrv</pre>
+<p>Hizmetlerin durumunu PowerShell ile görmek için:</p>
+<pre>Get-Service Audiosrv, AudioEndpointBuilder</pre>
+<p>İki hizmetin de başlangıç türü <b>Otomatik</b> olmalıdır.</p>
+<h2 id="b6">HDMI ve monitör hoparlörü</h2>
+<ul>
+<li>Monitör veya TV üzerinden ses için ekran kartının ses sürücüsü gerekir. Aygıt Yöneticisi'nde <b>NVIDIA High Definition Audio</b>, AMD veya Intel ekran ses aygıtı görünmüyorsa ekran kartı sürücüsünü yeniden kurun; kurulumda ses bileşeninin seçili olduğundan emin olun.</li>
+<li>Monitörün kendi menüsünde sesin kapalı veya sıfırda olmadığını kontrol edin.</li>
+<li>HDMI kablosunu çıkarınca ses bilgisayar hoparlörüne kendiliğinden dönmüyorsa çıkış aygıtını elle seçin.</li>
+</ul>
+<h2 id="b7">Bluetooth kulaklık</h2>
+<ul>
+<li>Bluetooth kulaklık ses listesinde bazen iki kez görünür: biri müzik için (stereo), diğeri mikrofonlu görüşme için (Hands-Free). Görüşme modu düşük kalitededir; müzik için stereo kaydı seçin.</li>
+<li>Ses gelmiyor veya kesiliyorsa kulaklığı kaldırıp yeniden eşleştirin: Windows 11'de <b>Ayarlar &gt; Bluetooth ve cihazlar &gt; Cihazlar</b>, Windows 10'da <b>Ayarlar &gt; Cihazlar &gt; Bluetooth ve diğer cihazlar</b> &gt; kulaklık &gt; <b>Cihazı kaldır</b>.</li>
+<li>Kulaklık aynı anda telefona da bağlıysa bağlantıyı telefona kaptırabilir; telefonun Bluetooth'unu kapatıp deneyin.</li>
+</ul>
+<h2 id="b8">Ön panel jakı ve diğer durumlar</h2>
+<ul>
+<li><b>Ön panelden ses yok, arka panelden var</b>: Kasanın ön ses kablosu anakarta takılı olmayabilir. Realtek kullanan bilgisayarlarda jak algılama ayarı da etkilidir; bu ayar <a href="ucretsiz-45-realtek-audio-control.html">Realtek Audio Control</a> uygulamasından değiştirilebilir.</li>
+<li><b>Ses çıkış aygıtı yüklü değil</b> uyarısı ve Aygıt Yöneticisi'nde ses aygıtı yoksa, UEFI ayarlarında dahili ses denetleyicisinin (HD Audio) <b>Enabled</b> olduğunu kontrol edin.</li>
+<li>Ses bir Windows güncellemesinden sonra kesildiyse <a href="windows-14-sistem-geri-yukleme-ile-eski-haline-donme.html">sistem geri yükleme</a> ile önceki duruma dönebilirsiniz.</li>
+<li>Bazı dizüstülerde sesi kapatan bir <b>Fn</b> tuşu bulunur; klavyedeki hoparlör simgeli tuşu kontrol edin.</li>
 </ul>
 </div>
 </article>

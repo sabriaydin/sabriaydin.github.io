@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Batch ile günlük (log) dosyası tutma</title>
-<meta name="description" content="Batch betiklerinde zaman damgalı log dosyası tutma: tarih-saat biçimlendirme, log alt programı, komut çıktısını ve hataları dosyaya yazma, log döndürme ve eski günlükleri silme.">
+<meta name="description" content="Batch betiklerinde zaman damgalı log dosyası tutma: bölgeden bağımsız tarih-saat, log alt programı, hataları dosyaya yazma ve eski günlükleri otomatik silme.">
 <meta name="kategori" content="batch">
 <meta name="tarih" content="2026-12-03 15:00">
 </head>
@@ -100,7 +100,7 @@ exit /b 0</pre>
 <p><code>forfiles /d -30</code>, son değiştirilme tarihi 30 günden eski dosyaları seçer. Eşleşen dosya yoksa forfiles bir hata iletisi yazar; <code>2&gt;nul</code> bunu gizler.</p>
 <h2 id="b6">Log dosyasını okuma</h2>
 <pre>type "%LOG%"                          &amp; rem tamamini goster
-findstr /c:"[HATA]" "%LOG%"           &amp; rem yalnizca hata satirlari
+findstr /l /c:"[HATA]" "%LOG%"        &amp; rem yalnizca hata satirlari
 powershell -c "Get-Content '%LOG%' -Tail 20"   &amp; rem son 20 satir</pre>
 <blockquote>Log dosyalarına parola, erişim anahtarı veya kişisel veri yazmayın. Betiğin çalıştırdığı komutların çıktısında bu tür bilgiler varsa, o çıktıyı loga yönlendirmek yerine yalnızca sonucunu (başarılı/başarısız) yazın.</blockquote>
 <p>Betiği her gün otomatik çalıştırmak için <a href="egitim-19-zamanlama-otomasyon.html">zamanlama ve otomasyon</a> dersine, hazır bir örnek için <a href="program-01-yedekleme-araci.html">yedekleme aracı</a> uygulamasına bakabilirsiniz.</p>

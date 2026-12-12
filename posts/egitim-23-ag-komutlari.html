@@ -108,11 +108,12 @@ tasklist /fi "pid eq 12345"       rem yukaridaki sonuctaki PID yazilir</pre>
 <p>Bağlantı sorunlarında şu sıra izlenir; her adımda başarısız olunan nokta sorunun kaynağını gösterir:</p>
 <ol>
 <li><code>ping 127.0.0.1</code>: Bilgisayarınızın kendi ağ yığını çalışıyor mu?</li>
-<li><code>ping</code> ile varsayılan ağ geçidi (<code>ipconfig</code> çıktısındaki *Default Gateway*): Yerel ağ (modem/yönlendirici) erişilebilir mi?</li>
+<li><code>ping</code> ile varsayılan ağ geçidi (<code>ipconfig</code> çıktısındaki <b>Varsayılan Ağ Geçidi</b>, İngilizce sistemlerde <b>Default Gateway</b>): Yerel ağ (modem/yönlendirici) erişilebilir mi?</li>
 <li><code>ping 1.1.1.1</code>: İnternet erişimi var mı?</li>
 <li><code>ping google.com</code>: DNS çalışıyor mu?</li>
 <li>Sorun sürüyorsa: <code>ipconfig /flushdns</code>, ardından <code>ipconfig /release</code> ve <code>/renew</code>.</li>
 </ol>
+<p>Komutlarla çözülemeyen sürücü, ağ sıfırlama ve Wi-Fi ayarı kaynaklı sorunlar için <a href="windows-09-wifi-internet-baglanti-sorunlari.html">Wi-Fi ve internet bağlantı sorunlarını çözme</a> yazısına bakabilirsiniz.</p>
 <h2 id="b8">Örnek: ağ raporu betiği</h2>
 <pre>@echo off
 setlocal
@@ -138,6 +139,7 @@ netstat -an | findstr LISTENING &gt;&gt; "%RAPOR%"
 echo Rapor kaydedildi: %RAPOR%
 start "" notepad "%RAPOR%"</pre>
 <blockquote>Ağ raporu MAC adresi, IP adresleri ve açık portlar gibi bilgiler içerir. Bu dosya başkalarıyla paylaşılmadan önce hassas bilgiler gözden geçirilmelidir.</blockquote>
+<p>Sorunun modemde mi, hatta mı yoksa DNS'te mi olduğunu adım adım bulan daha gelişmiş bir sürüm için <a href="program-04-ag-tanilama-raporu.html">Ağ Tanılama Raporu</a> programına bakabilirsiniz.</p>
 <h2 id="b9">Özet</h2>
 <ul>
 <li>Sorun giderme sırası: kendi bilgisayar, ağ geçidi, internet IP'si, alan adı.</li>

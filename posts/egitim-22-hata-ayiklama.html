@@ -136,7 +136,7 @@ exit /b 0</pre>
 <h2 id="b6">Güvenlik önerileri</h2>
 <ul>
 <li>Kullanıcıdan alınan girdi (<code>set /p</code>) doğrudan komut içinde kullanılmamalıdır. <code>&amp;</code>, <code>|</code>, <code>&gt;</code> gibi karakterler beklenmedik komut çalıştırabilir. Girdi doğrulanmalı, yalnızca beklenen karakterlere izin verilmelidir.</li>
-<li>İnternetten indirilen betikler çalıştırılmadan önce <b>Not Defteri'nde okunmalıdır</b>. Anlaşılmayan satırı olan betik çalıştırılmaz.</li>
+<li>İnternetten indirilen betikler çalıştırılmadan önce <b>Not Defteri'nde okunmalıdır</b>. Anlaşılmayan satırı olan betik çalıştırılmaz; denemek gerekiyorsa asıl sistem yerine <a href="windows-24-windows-sandbox-ile-guvenli-test.html">Windows Sandbox</a> gibi yalıtılmış bir ortam kullanılır.</li>
 <li>Betiklerde parola düz metin olarak saklanmamalıdır.</li>
 <li>Yönetici yetkisi gerekmeyen betikler yönetici olarak çalıştırılmamalıdır (bkz. <a href="egitim-24-dagitim-yonetici.html">Dağıtım ve Yönetici Yetkisi</a>).</li>
 </ul>

@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#6d4c41;--b:#bcaaa4">
-<!--px--><div class="px-hero"><small>Araçlar</small><p>JSON metnini girintili biçime getirin veya tek satıra sıkıştırın; hatalıysa hangi satır ve sütunda bozulduğunu görün.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Aracı deneyin</a></li><li><a href="#b2">Nasıl kullanılır?</a></li><li><a href="#b3">Sık yapılan JSON hataları</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Araçlar</small><p>JSON metnini girintili biçime getirin veya tek satıra sıkıştırın; hatalıysa hangi satır ve sütunda bozulduğunu görün.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Aracı deneyin</a></li><li><a href="#b2">Nasıl kullanılır?</a></li><li><a href="#b3">Sık yapılan JSON hataları</a></li><li><a href="#b4">JSON'da kullanılabilen değerler</a></li><li><a href="#b5">Dikkat edilecekler</a></li><li><a href="#b6">Komut satırında JSON</a></li></ol></nav><!--/px-->
 <p>JSON, ayarlar dosyalarından API yanıtlarına kadar birçok yerde kullanılan bir veri biçimidir. Tek satıra sıkışmış veya elle düzenlenirken bozulmuş bir JSON metnini okumak zordur. Bu araç metni biçimlendirir, sıkıştırır ve hatalıysa bozulma noktasını gösterir.</p>
 <h2 id="b1">Aracı deneyin</h2>
 <div class="arac">
@@ -99,7 +99,43 @@ $('js-temizle').onclick=()=>{$('js-g').value='';$('js-cikti').value='';$('js-hat
 <li><b>Tek tırnak kullanımı:</b> JSON'da anahtar ve metin değerleri çift tırnak (<code>"</code>) ile yazılmalıdır, tek tırnak (<code>'</code>) kabul edilmez.</li>
 <li><b>Anahtarların tırnaksız yazılması:</b> <code>{ad:"Ali"}</code> geçersizdir; doğru biçim <code>{"ad":"Ali"}</code>'dir.</li>
 <li><b>Yorum satırı eklemek:</b> JSON, <code>//</code> veya <code>/* */</code> türü yorumları desteklemez.</li>
+<li><b>Metin içinde kaçırılmamış karakterler:</b> Değer içindeki çift tırnak <code>\"</code>, ters bölü <code>\\</code> olarak yazılmalıdır. Windows yolları bu yüzden <code>"C:\\Kullanicilar\\Ali"</code> biçiminde yazılır.</li>
+<li><b>Büyük harfli sabitler:</b> <code>True</code>, <code>False</code>, <code>NULL</code> geçersizdir; yalnızca küçük harfli <code>true</code>, <code>false</code>, <code>null</code> kullanılır.</li>
 </ul>
+<h2 id="b4">JSON'da kullanılabilen değerler</h2>
+<table>
+<thead><tr><th>Tür</th><th>Örnek</th><th>Not</th></tr></thead>
+<tbody>
+<tr><td>Metin (string)</td><td><code>"Merhaba"</code></td><td>Her zaman çift tırnak içinde yazılır.</td></tr>
+<tr><td>Sayı</td><td><code>42</code>, <code>-3.5</code>, <code>1e6</code></td><td>Tırnaksız yazılır. Başta sıfır (<code>007</code>), <code>NaN</code> ve <code>Infinity</code> geçersizdir.</td></tr>
+<tr><td>Mantıksal</td><td><code>true</code>, <code>false</code></td><td>Küçük harfle yazılır.</td></tr>
+<tr><td>Boş değer</td><td><code>null</code></td><td>Küçük harfle yazılır.</td></tr>
+<tr><td>Dizi</td><td><code>[1, 2, 3]</code></td><td>Köşeli parantez; öğeler virgülle ayrılır.</td></tr>
+<tr><td>Nesne</td><td><code>{"ad": "Ali", "yas": 30}</code></td><td>Süslü parantez; anahtarlar çift tırnaklı metindir.</td></tr>
+</tbody>
+</table>
+<h2 id="b5">Dikkat edilecekler</h2>
+<ul>
+<li><b>Çok büyük sayılar değişebilir.</b> Araç JSON'u JavaScript ile okuduğu için 9007199254740991'den büyük tam sayılar (ör. bazı kimlik numaraları) biçimlendirme sonrasında yuvarlanabilir. Böyle değerler içeren JSON'larda sonucu asıl metinle karşılaştırın.</li>
+<li><b>Sayıların yazımı sadeleşir.</b> <code>1.0</code> değeri <code>1</code>, <code>1e3</code> değeri <code>1000</code> olarak yazılır; değer aynı kalır, yalnızca görünüm değişir.</li>
+<li><b>Aynı anahtar iki kez geçiyorsa</b> hata verilmez; sonuçta yalnızca sonuncusu kalır.</li>
+<li>Visual Studio Code'un <code>settings.json</code> gibi bazı ayar dosyaları yorum satırına ve sondaki virgüle izin veren genişletilmiş bir biçim (JSONC) kullanır. Bu dosyalar araçta hata verebilir; bu, dosyanın bozuk olduğu anlamına gelmez.</li>
+<li>Metin yalnızca tarayıcınızda işlenir; hiçbir yere gönderilmez. Yine de parola veya erişim anahtarı içeren JSON'ları paylaşırken bu değerleri silin.</li>
+</ul>
+<h2 id="b6">Komut satırında JSON</h2>
+<pre># PowerShell: dosyayı okuyup biçimlendirme
+Get-Content .\veri.json -Raw | ConvertFrom-Json | ConvertTo-Json -Depth 10
+
+# PowerShell 7: yalnızca geçerliliği denetleme (True / False)
+Get-Content .\veri.json -Raw | Test-Json
+
+# Python yüklüyse (Windows, Linux, macOS)
+python -m json.tool veri.json
+
+# Linux: jq aracıyla biçimlendirme
+jq . veri.json</pre>
+<p>PowerShell'deki <code>ConvertTo-Json</code> komutu varsayılan olarak yalnızca 2 düzey derinliğe kadar yazar; iç içe veriler kesilmesin diye <code>-Depth</code> değeri verilmelidir.</p>
+<blockquote>Web sayfalarında JSON'un en yaygın kullanımlarından biri tarayıcıda veri saklamaktır; örnek için <a href="html-27-localstorage-ile-veri-saklama.html">localStorage ile veri saklama</a> rehberine bakın. JSON dosyalarını renkli ve hata denetimli düzenlemek için <a href="ucretsiz-19-visual-studio-code.html">Visual Studio Code</a> kullanılabilir. Batch betiklerinden PowerShell komutu çağırmak için <a href="egitim-21-powershell-araclar.html">PowerShell ve yardımcı araçlar</a> rehberine bakın.</blockquote>
 <script src="../assets/js/arac.js"></script>
 </div>
 </article>

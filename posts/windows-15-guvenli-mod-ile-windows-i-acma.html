@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Güvenli mod ile Windows'u açma</title>
-<meta name="description" content="Sorunlu Windows'u güvenli modda başlatma yolları ve güvenli modda yapılabilecekler.">
+<meta name="description" content="Windows 11 ve 10'u güvenli modda başlatmanın yolları: msconfig, Shift ile yeniden başlatma, Kurtarma Ortamı ve bcdedit; güvenli moddan çıkma ve yapılabilecekler.">
 <meta name="kategori" content="windows">
 <meta name="tarih" content="2026-08-15 08:23">
 </head>
@@ -33,31 +33,63 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#0067c0;--b:#00a4ef">
-<!--px--><div class="px-hero"><small>Windows Rehber</small><p>Sorunlu Windows&#x27;u güvenli modda başlatma yolları ve güvenli modda yapılabilecekler.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Windows açıkken</a></li><li><a href="#b2">Shift ile yeniden başlatma</a></li><li><a href="#b3">Windows hiç açılmıyorsa</a></li><li><a href="#b4">Güvenli modda yapılabilecekler</a></li></ol></nav><!--/px-->
-<p>Güvenli mod, Windows'u yalnızca temel sürücü ve hizmetlerle açar. Sürücü, virüs veya yazılım kaynaklı sorunları ayıklamak için kullanılır.</p>
+<!--px--><div class="px-hero"><small>Windows Rehber</small><p>Windows 11 ve 10&#x27;u güvenli modda başlatmanın yolları: msconfig, Shift ile yeniden başlatma, Kurtarma Ortamı ve bcdedit; güvenli moddan çıkma ve yapılabilecekler.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Windows açıkken</a></li><li><a href="#b2">Shift ile yeniden başlatma</a></li><li><a href="#b3">Windows hiç açılmıyorsa</a></li><li><a href="#b4">Güvenli modda yapılabilecekler</a></li><li><a href="#b5">Sık karşılaşılan sorunlar</a></li></ol></nav><!--/px-->
+<p>Güvenli mod, Windows'u yalnızca temel sürücü ve hizmetlerle açar. Sürücü, virüs veya yazılım kaynaklı sorunları ayıklamak için kullanılır. Ekranın düşük çözünürlükte açılması, köşelerde "Güvenli Mod" yazması ve sesin çalışmaması bu modda normaldir.</p>
+<table>
+<thead><tr><th>Seçenek</th><th>Ne zaman kullanılır?</th></tr></thead>
+<tbody>
+<tr><td><b>Güvenli mod</b></td><td>Çoğu sorun için ilk tercih. İnternet bağlantısı yoktur.</td></tr>
+<tr><td><b>Ağ ile güvenli mod</b></td><td>Sürücü indirmek, virüs tanımlarını güncellemek gibi internet gereken işler için.</td></tr>
+<tr><td><b>Komut istemi ile güvenli mod</b></td><td>Masaüstü hiç yüklenmiyorsa; yalnızca Komut İstemi penceresi açılır.</td></tr>
+</tbody>
+</table>
 <h2 id="b1">Windows açıkken</h2>
 <ol>
 <li><code>Win + R</code> ile <code>msconfig</code> yazın.</li>
 <li><b>Önyükleme</b> sekmesinde <b>Güvenli önyükleme</b>'yi işaretleyin (en düzgünü: Minimal).</li>
 <li><b>Tamam</b> &gt; <b>Yeniden Başlat</b>.</li>
 </ol>
+<p>Aynı bölümdeki <b>Ağ</b> seçeneği ağ ile güvenli modu, <b>Diğer kabuk</b> seçeneği komut istemi ile güvenli modu açar.</p>
 <blockquote>İşiniz bitince aynı ayarı kapatın; yoksa bilgisayar hep güvenli modda açılır.</blockquote>
+<p>Aynı işi yönetici Komut İstemi'nde <code>bcdedit</code> ile de yapabilirsiniz. İlk satır güvenli modu, ikincisi ağ ile güvenli modu açar; üçüncüsü normal açılışa geri döndürür:</p>
+<pre>bcdedit /set {current} safeboot minimal
+bcdedit /set {current} safeboot network
+bcdedit /deletevalue {current} safeboot</pre>
 <h2 id="b2">Shift ile yeniden başlatma</h2>
 <ol>
 <li>Başlat menüsünde <b>Shift</b> tuşuna basılı tutarak <b>Yeniden Başlat</b>'a tıklayın.</li>
 <li><b>Sorun Gider &gt; Gelişmiş seçenekler &gt; Başlangıç Ayarları &gt; Yeniden başlatın</b></li>
-<li>Açılan listede <b>4</b> (veya F4) ile güvenli modu, <b>5</b> ile ağ destekli güvenli modu seçin.</li>
+<li>Açılan listede <b>4</b> (veya F4) ile güvenli modu, <b>5</b> ile ağ destekli güvenli modu, <b>6</b> ile komut istemi ile güvenli modu seçin.</li>
 </ol>
+<p>Bu yöntem msconfig'den farklı olarak yalnızca bir kez geçerlidir; sonraki açılış normal olur. Shift yerine şu yollar da aynı mavi menüyü açar:</p>
+<ul>
+<li>Windows 11: <b>Ayarlar &gt; Sistem &gt; Kurtarma &gt; Gelişmiş başlangıç &gt; Şimdi yeniden başlat</b></li>
+<li>Windows 10: <b>Ayarlar &gt; Güncelleştirme ve Güvenlik &gt; Kurtarma &gt; Gelişmiş başlangıç &gt; Şimdi yeniden başlat</b></li>
+<li>Parolanızı hatırlamıyorsanız oturum açma ekranındaki güç simgesinde <b>Shift</b> basılıyken <b>Yeniden başlat</b></li>
+<li>Terminalde: <code>shutdown /r /o /t 0</code></li>
+</ul>
+<p>Disk BitLocker veya cihaz şifrelemesiyle korunuyorsa Başlangıç Ayarları'na geçerken kurtarma anahtarı istenebilir. Anahtarı önceden Microsoft hesabınızdan not alın.</p>
 <h2 id="b3">Windows hiç açılmıyorsa</h2>
 <p>Açılış sırasında logo görününce güç düğmesine basılı tutarak kapatın; bunu üç kez tekrarlayın. Dördüncüde otomatik onarım ve ardından kurtarma menüsü açılır. Yukarıdaki <b>Başlangıç Ayarları</b> yolunu izleyin.</p>
+<p>Kurtarma menüsü de gelmiyorsa Windows kurulum USB'siyle açın, dil ekranından sonra <b>Bilgisayarınızı onarın &gt; Sorun Gider &gt; Gelişmiş seçenekler &gt; Komut İstemi</b>'ni seçin. USB'den açılan bu ortamda Başlangıç Ayarları bulunmaz; güvenli modu şu komutla açıp bilgisayarı yeniden başlatın. Burada <code>{current}</code> yerine <code>{default}</code> yazılır:</p>
+<pre>bcdedit /set {default} safeboot minimal</pre>
+<p>Sorunu giderdikten sonra normal açılışa dönmek için <code>bcdedit /deletevalue {default} safeboot</code> komutunu çalıştırın (Windows içinden çalıştırıyorsanız <code>{current}</code> da aynı işi görür).</p>
 <h2 id="b4">Güvenli modda yapılabilecekler</h2>
 <ul>
 <li>Sorunlu sürücüyü veya programı kaldırmak.</li>
-<li>Antivirüs taraması çalıştırmak.</li>
-<li>Sistem geri yüklemek.</li>
+<li>Antivirüs taraması çalıştırmak (<a href="windows-12-windows-defender-ile-virus-taramasi.html">Windows Defender ile tarama</a>).</li>
+<li>Sistem geri yüklemek (<a href="windows-14-sistem-geri-yukleme-ile-eski-haline-donme.html">Sistem Geri Yükleme rehberi</a>).</li>
 <li>Parola ya da ayar sorunlarını gidermek.</li>
+<li>Mavi ekran hatalarının kaynağını ayıklamak; hata kodlarının anlamı için <a href="windows-08-mavi-ekran-hatalari-bsod.html">mavi ekran hataları</a> yazısına bakın.</li>
 </ul>
-<p>Güvenli modda bilgisayar sorunsuz çalışıyorsa sorun büyük olasılıkla yüklü bir sürücü veya programdadır.</p>
+<p>Güvenli modda bilgisayar sorunsuz çalışıyorsa sorun büyük olasılıkla yüklü bir sürücü veya programdadır. Suçluyu bulmak için normal modda "temiz önyükleme" yapın: msconfig'in <b>Hizmetler</b> sekmesinde <b>Tüm Microsoft hizmetlerini gizle</b>'yi işaretleyip kalanları devre dışı bırakın, Görev Yöneticisi'nin <b>Başlangıç</b> sekmesinde de tüm programları kapatın. Ardından öğeleri birer birer açarak sorunu yeniden üreten programı bulun. İşiniz bitince <b>Genel</b> sekmesinde <b>Normal başlangıç</b>'ı seçin.</p>
+<h2 id="b5">Sık karşılaşılan sorunlar</h2>
+<ul>
+<li><b>Bilgisayar sürekli güvenli modda açılıyor</b>: msconfig'de <b>Güvenli önyükleme</b> işaretini kaldırın veya <code>bcdedit /deletevalue {current} safeboot</code> komutunu çalıştırın.</li>
+<li><b>Oturum açılamıyor</b>: Güvenli modda PIN, yüz veya parmak izi ile giriş çalışmayabilir. Microsoft hesabıyla giriyorsanız hesabın parolasını kullanın; parolayı hatırlamıyorsanız önce normal modda veya başka bir cihazdan sıfırlayın.</li>
+<li><b>Program kaldırılamıyor</b>: Windows Installer hizmeti güvenli modda çalışmadığı için bazı programlar burada kaldırılamaz. Sürücüleri Aygıt Yöneticisi'nden, programları ise normal modda kaldırmayı deneyin.</li>
+<li><b>F8 tuşu çalışmıyor</b>: Windows 10 ve 11'de F8 menüsü varsayılan olarak kapalıdır; hızlı açılış nedeniyle tuşa basmaya da zaman kalmaz. Yukarıdaki yöntemleri kullanın.</li>
+</ul>
 </div>
 </article>
 </main>

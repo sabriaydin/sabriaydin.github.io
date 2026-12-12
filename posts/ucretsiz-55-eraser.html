@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Eraser: Güvenli Dosya Silme Aracı</title>
-<meta name="description" content="Eraser nedir, dosyaları geri getirilemeyecek şekilde nasıl siler ve resmi indirme bağlantısı.">
+<meta name="description" content="Eraser ile dosya ve klasörleri üzerine veri yazarak geri getirilemeyecek şekilde silme, boş alan temizliği, silme yöntemi seçimi, SSD uyarısı ve resmi indirme bağlantısı.">
 <meta name="kategori" content="guvenlik">
 <meta name="tarih" content="2026-09-29 08:05">
 </head>
@@ -33,11 +33,11 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#b71c1c;--b:#ef5350">
-<!--px--><div class="px-hero"><small>Güvenlik ve Gizlilik</small><p>Eraser nedir, dosyaları geri getirilemeyecek şekilde nasıl siler ve resmi indirme bağlantısı.</p><div class="prog-icon pi-float pi-l" style="--hue:199"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 19 16 9l4 4-10 10H6z"/><path d="M3 19h9"/><path d="M12.5 5.5l3 3"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Resmi indirme bağlantısı</a></li><li><a href="#b3">Güvenli indirme</a></li><li><a href="#b4">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Güvenlik ve Gizlilik</small><p>Eraser ile dosya ve klasörleri üzerine veri yazarak geri getirilemeyecek şekilde silme, boş alan temizliği, silme yöntemi seçimi, SSD uyarısı ve resmi indirme bağlantısı.</p><div class="prog-icon pi-float pi-l" style="--hue:199"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 19 16 9l4 4-10 10H6z"/><path d="M3 19h9"/><path d="M12.5 5.5l3 3"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Resmi indirme bağlantısı</a></li><li><a href="#b3">Güvenli indirme</a></li><li><a href="#b4">Kullanım</a></li><li><a href="#b5">SSD ve USB belleklerde dikkat</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
 <p><b>Eraser</b>, dosya ve klasörleri, üzerine birden çok kez veri yazarak geri getirilemeyecek şekilde silen, Windows için ücretsiz ve açık kaynaklı (GPL) bir güvenlik aracıdır.</p>
 <h2 id="b1">Ne işe yarar?</h2>
 <ul>
-<li>Dosyaları, klasörleri ve daha önce silinmiş öğelerin disk üzerindeki kalıntılarını güvenli şekilde siler.</li><li>Birden fazla silme standardı (deseniz) arasından seçim yapmana imkân tanır.</li><li>Zamanlanmış (scheduler) silme görevleri oluşturabilirsiniz.</li><li>Sürücünün tamamını güvenli şekilde silme seçeneği sunar.</li>
+<li>Dosyaları, klasörleri ve daha önce silinmiş öğelerin disk üzerindeki kalıntılarını güvenli şekilde siler.</li><li>Birden fazla silme yöntemi (üzerine yazma deseni) arasından seçim yapmanıza imkân tanır.</li><li>Dosya Gezgini'ndeki sağ tık menüsüne eklenir; bir dosyayı doğrudan buradan güvenle silebilirsiniz.</li><li>Zamanlanmış (scheduler) silme görevleri oluşturabilirsiniz.</li><li>Sürücünün tamamını güvenli şekilde silme seçeneği sunar.</li>
 </ul>
 <h2 id="b2">Resmi indirme bağlantısı</h2>
 <table>
@@ -46,13 +46,28 @@
 <tr><td>Windows</td><td><a href="https://eraser.heidi.ie/">eraser.heidi.ie</a></td><td>Resmi proje sayfası</td></tr>
 </tbody>
 </table>
+<p>winget ile kurmak için: <code>winget install --id Eraser.Eraser -e</code></p>
 <h2 id="b3">Güvenli indirme</h2>
 <ul>
-<li>Programı yalnızca <b>eraser.heidi.ie</b> üzerinden indirin.</li><li>Güvenli silme geri alınamaz; sildiğin dosyaları kurtaramazsınız. Yanlış dosya seçmediğinden emin olun.</li>
+<li>Programı yalnızca <b>eraser.heidi.ie</b> üzerinden indirin.</li><li>Güvenli silme geri alınamaz; sildiğiniz dosyaları kurtaramazsınız. Yanlış dosya seçmediğinizden emin olun.</li>
 </ul>
-<h2 id="b4">Güvenlik Geçmişi</h2>
+<h2 id="b4">Kullanım</h2>
+<ol>
+<li>Tek bir dosya veya klasör için: Dosya Gezgini'nde öğeye sağ tıklayın ve Eraser menüsündeki silme komutunu seçin. Windows 11'de önce <b>Diğer seçenekleri göster</b>'e tıklamanız gerekebilir.</li>
+<li>Daha önce normal yolla silinmiş dosyaların izlerini temizlemek için Eraser'da yeni bir görev oluşturup hedef olarak sürücünün <b>kullanılmayan alanını</b> (unused disk space) seçin. Bu işlem diskin boyutuna göre saatler sürebilir.</li>
+<li>Görevi hemen, bir sonraki yeniden başlatmada veya düzenli aralıklarla çalışacak şekilde zamanlayabilirsiniz.</li>
+</ol>
+<p>Silme yöntemi olarak çok geçişli yöntemler (ör. 35 geçişli Gutmann) gerekli değildir. Günümüzün sabit disklerinde tek geçişli rastgele veri yazımı, verinin yazılımla kurtarılmasını önlemek için yeterlidir ve çok daha hızlıdır.</p>
+<h2 id="b5">SSD ve USB belleklerde dikkat</h2>
+<ul>
+<li>SSD'ler, USB bellekler ve hafıza kartları veriyi yıpranma dengeleme nedeniyle farklı hücrelere yazar. Bu nedenle bir dosyanın üzerine yazmak, eski verinin fiziksel olarak silindiğini <b>garanti etmez</b>; ayrıca gereksiz yazma işlemi diskin ömrünü tüketir.</li>
+<li>SSD'lerde en güvenilir yol, diski baştan şifrelemektir (ör. BitLocker). Şifreli bir diskte silinen verinin kalıntıları da şifreli kalır.</li>
+<li>Bir SSD'yi satmadan veya elden çıkarmadan önce üreticinin kendi aracındaki güvenli silme (Secure Erase) özelliğini kullanın.</li>
+<li>Bulut eşitleme klasörlerindeki (OneDrive, Dropbox vb.) dosyaların sunucudaki kopyaları ve sürüm geçmişi Eraser ile silinmez.</li>
+</ul>
+<h2 id="b6">Güvenlik Geçmişi</h2>
 <div class="sec-card sec-ok"><span class="sec-pill ok">Bilinen önemli bir güvenlik olayı yok</span><p>Açık kaynaklı (GPL) bir araçtır; güncelleme sıklığı düşük olmakla birlikte bakımı sürmektedir. Bilinen bir CVE veya güvenlik olayı tespit edilmemiştir.</p></div>
-<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır.</blockquote>
+<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır. Normal yolla silinen dosyaların neden geri getirilebildiğini <a href="windows-13-silinen-dosyalari-geri-getirme.html">silinen dosyaları geri getirme</a> rehberinde, diski baştan şifrelemeyi <a href="windows-23-bitlocker-ile-disk-sifreleme.html">BitLocker</a> rehberinde bulabilirsiniz. Tarayıcı geçmişi ve geçici dosyaları temizlemek için <a href="ucretsiz-01-bleachbit.html">BleachBit</a> yazısına bakabilirsiniz.</blockquote>
 </div>
 </article>
 </main>

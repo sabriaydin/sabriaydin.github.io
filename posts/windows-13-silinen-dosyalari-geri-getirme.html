@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Silinen dosyaları geri getirme yöntemleri</title>
-<meta name="description" content="Geri Dönüşüm Kutusu, Dosya Geçmişi, önceki sürümler ve kurtarma araçlarıyla dosya kurtarma.">
+<meta name="description" content="Silinen dosyaları Geri Dönüşüm Kutusu, Önceki Sürümler, Dosya Geçmişi, OneDrive ve Microsoft'un winfr komut satırı aracıyla geri getirme adımları ve uyarılar.">
 <meta name="kategori" content="windows">
 <meta name="tarih" content="2026-07-22 21:09">
 </head>
@@ -33,29 +33,57 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#0067c0;--b:#00a4ef">
-<!--px--><div class="px-hero"><small>Windows Rehber</small><p>Geri Dönüşüm Kutusu, Dosya Geçmişi, önceki sürümler ve kurtarma araçlarıyla dosya kurtarma.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">1. Geri Dönüşüm Kutusu</a></li><li><a href="#b2">2. Önceki sürümler</a></li><li><a href="#b3">3. Dosya Geçmişi</a></li><li><a href="#b4">4. OneDrive</a></li><li><a href="#b5">5. Microsoft Windows Dosya Kurtarma</a></li><li><a href="#b6">Önemli notlar</a></li></ol></nav><!--/px-->
-<p>Dosya silindiğinde veri hemen yok olmaz; üzerine yeni veri yazılmadığı sürece kurtarma şansı vardır. Bu yüzden fark edince bilgisayarı gereksiz kullanmayın.</p>
+<!--px--><div class="px-hero"><small>Windows Rehber</small><p>Silinen dosyaları Geri Dönüşüm Kutusu, Önceki Sürümler, Dosya Geçmişi, OneDrive ve Microsoft&#x27;un winfr komut satırı aracıyla geri getirme adımları ve uyarılar.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">1. Geri Dönüşüm Kutusu</a></li><li><a href="#b2">2. Önceki sürümler</a></li><li><a href="#b3">3. Dosya Geçmişi</a></li><li><a href="#b4">4. OneDrive</a></li><li><a href="#b5">5. Microsoft Windows Dosya Kurtarma</a></li><li><a href="#b6">Önemli notlar</a></li></ol></nav><!--/px-->
+<p>Dosya silindiğinde veri hemen yok olmaz; üzerine yeni veri yazılmadığı sürece kurtarma şansı vardır. Bu yüzden fark edince bilgisayarı gereksiz kullanmayın: aynı diske program kurmayın, dosya indirmeyin, büyük dosya kopyalamayın.</p>
+<p>Önce dosyanın gerçekten silindiğinden emin olun. Yanlış klasöre taşınan veya gizlenen dosyalar sıkça "silindi" sanılır. <a href="ucretsiz-03-everything.html">Everything</a> gibi bir arama aracıyla dosya adını tüm disklerde arayın ve <a href="windows-25-dosya-uzantilarini-ve-gizli-dosyalari-gosterme.html">gizli dosyaları görünür yapın</a>.</p>
 <h2 id="b1">1. Geri Dönüşüm Kutusu</h2>
-<p>Masaüstündeki kutuyu açın, dosyaya sağ tıklayın > <b>Geri yükle</b>. Shift + Delete ile silinen dosyalar buraya düşmez.</p>
+<p>Masaüstündeki kutuyu açın, dosyaya sağ tıklayın > <b>Geri yükle</b>. Dosya silindiği klasöre geri döner. Shift + Delete ile silinen dosyalar buraya düşmez.</p>
+<ul>
+<li>Silme işleminden hemen sonra fark ettiyseniz Dosya Gezgini'nde <b>Ctrl + Z</b> silmeyi geri alır.</li>
+<li>Masaüstünde kutu simgesi yoksa <code>Win + R</code> ile <code>shell:RecycleBinFolder</code> yazarak açabilirsiniz.</li>
+<li>USB bellek, SD kart veya ağ sürücüsünden silinen dosyalar, komut satırında <code>del</code> ya da <code>Remove-Item</code> ile silinenler ve kutunun boyut sınırını aşan çok büyük dosyalar Geri Dönüşüm Kutusu'na gitmez. Bunlar için aşağıdaki yöntemlere geçin.</li>
+</ul>
 <h2 id="b2">2. Önceki sürümler</h2>
 <ol>
 <li>Dosyanın bulunduğu klasöre sağ tıklayın > <b>Özellikler &gt; Önceki Sürümler</b></li>
 <li>Listeden bir tarih seçin > <b>Geri Yükle</b></li>
 </ol>
-<p>Bu liste yalnızca Sistem Koruması veya Dosya Geçmişi açıksa dolar.</p>
+<p>Bu liste yalnızca Sistem Koruması veya Dosya Geçmişi açıksa dolar. Sistem Koruması çoğu bilgisayarda yalnızca C: sürücüsü için açıktır; diğer sürücülerde liste genellikle boş görünür. Doğrudan üzerine yazmak yerine <b>Aç</b> ile eski sürüme bakıp gerekeni başka bir yere kopyalamak daha güvenlidir.</p>
 <h2 id="b3">3. Dosya Geçmişi</h2>
 <p>Daha önce açıldıysa: Başlat'ta <b>Dosya Geçmişi ile dosyalarınızı geri yükle</b> yazın, açılan pencerede ok düğmeleriyle tarihleri gezip <b>Geri yükle</b>'ye basın.</p>
+<p>Windows 11'de Dosya Geçmişi Ayarlar'da yer almaz; <b>Denetim Masası &gt; Sistem ve Güvenlik &gt; Dosya Geçmişi</b> yolundan yönetilir. Windows 10'da <b>Ayarlar &gt; Güncelleştirme ve Güvenlik &gt; Yedekleme</b> sayfasında da bulunur. Dosya Geçmişi harici bir disk veya ağ konumu ister. Windows 11'deki <b>Windows Yedekleme</b> uygulaması ise Belgeler, Resimler ve Masaüstü klasörlerini OneDrive'a yedekler; bu durumda dosyalar aşağıdaki OneDrive yöntemiyle geri getirilir.</p>
 <h2 id="b4">4. OneDrive</h2>
 <p>OneDrive kullanıyorsanız <b>onedrive.live.com</b> adresinde <b>Geri dönüşüm kutusu</b> ve <b>Ayarlar &gt; OneDrive'ı geri yükleyin</b> seçeneklerine bakın.</p>
+<ul>
+<li>Eşitlenen bir klasörden bilgisayarda silinen dosya, çevrimiçi OneDrive'dan da silinir ve oradaki geri dönüşüm kutusuna düşer. Kişisel hesaplarda bu kutudaki öğeler belirli bir süre (genellikle 30 gün) sonra kalıcı olarak silinir.</li>
+<li><b>OneDrive'ı geri yükleyin</b> özelliği, tüm OneDrive'ı son 30 gün içindeki bir zamana döndürür ve kişisel hesaplarda Microsoft 365 aboneliği gerektirir.</li>
+<li>Word, Excel gibi Office dosyalarında dosyaya sağ tıklayıp <b>Sürüm geçmişi</b> ile üzerine yazılmış eski sürümlere de ulaşabilirsiniz.</li>
+</ul>
 <h2 id="b5">5. Microsoft Windows Dosya Kurtarma</h2>
-<p>Microsoft Store'daki ücretsiz <b>Windows File Recovery</b> komut satırı aracı silinmiş dosyaları tarar:</p>
-<pre>winfr C: D:\Kurtarma\ /regular /n \Users\Adınız\Belgeler\*.docx</pre>
-<p>Kurtarılan dosyalar farklı bir diske (burada D:) yazılmalıdır.</p>
+<p>Microsoft Store'daki ücretsiz <b>Windows File Recovery</b> komut satırı aracı silinmiş dosyaları tarar. Windows 10 sürüm 2004 ve sonrası ile Windows 11'de çalışır. Store'dan ya da şu komutla kurulabilir:</p>
+<pre>winget install --id 9N26S50LN705 -e -s msstore</pre>
+<p>Kurulumdan sonra Başlat'ta <b>Windows File Recovery</b>'yi açın veya yönetici terminalinde <code>winfr</code> komutunu kullanın. Temel yapı <code>winfr kaynak-sürücü: hedef-klasör /mod /n filtre</code> şeklindedir:</p>
+<pre>winfr C: D:\Kurtarma\ /regular /n \Users\KullaniciAdi\Documents\*.docx
+winfr C: D:\Kurtarma\ /extensive /n *.jpg /n *.png
+winfr E: D:\Kurtarma\ /extensive /n *.pdf</pre>
+<table>
+<thead><tr><th>Mod</th><th>Ne zaman kullanılır?</th></tr></thead>
+<tbody>
+<tr><td><code>/regular</code></td><td>NTFS biçimli diskte (genellikle C:) yakın zamanda silinen dosyalar. Hızlıdır.</td></tr>
+<tr><td><code>/extensive</code></td><td>Uzun süre önce silinen dosyalar, biçimlendirilmiş veya bozulmuş diskler ve FAT/exFAT biçimli USB bellek ile SD kartlar. Yavaştır ama daha kapsamlı tarar.</td></tr>
+</tbody>
+</table>
+<p>Kurtarılan dosyalar farklı bir diske (burada D:) yazılmalıdır. Araç, hedef klasörde <code>Recovery_</code> ile başlayan bir alt klasör oluşturup bulduklarını oraya koyar.</p>
+<blockquote>Türkçe Windows'ta Dosya Gezgini <b>Belgeler</b>, <b>Resimler</b>, <b>Masaüstü</b> adlarını gösterse de diskteki gerçek klasör adları <code>Documents</code>, <code>Pictures</code> ve <code>Desktop</code>'tır. winfr filtrelerinde bu gerçek adları kullanın.</blockquote>
 <h2 id="b6">Önemli notlar</h2>
 <ul>
 <li>SSD'lerde TRIM nedeniyle kurtarma şansı düşüktür.</li>
 <li>Önemli dosyaları düzenli olarak yedekleyin; kurtarma garanti değildir.</li>
+<li>Kurtarma programını ve kurtarılan dosyaları, dosyanın silindiği diske kaydetmeyin; aksi halde kurtarmak istediğiniz veri üzerine yazılabilir.</li>
+<li>Disk tıkırtı sesi çıkarıyor, çok yavaşlıyor veya sık sık kayboluyorsa sorun silme değil donanım arızası olabilir. Diski daha fazla yormadan <a href="ucretsiz-04-crystaldiskinfo.html">CrystalDiskInfo</a> ile sağlık durumuna bakın; değerli veriler için profesyonel veri kurtarma hizmetine başvurun.</li>
+<li>BitLocker ile şifrelenmiş disklerde kurtarma araçları ancak sürücünün kilidi açıkken çalışır.</li>
 </ul>
+<p>Aynı duruma bir daha düşmemek için önemli klasörlerinizi tarih damgalı olarak harici diske kopyalayan <a href="program-01-yedekleme-araci.html">Otomatik Yedekleme Aracı</a>'nı kullanabilirsiniz.</p>
 </div>
 </article>
 </main>

@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>HTML Rehberi: Ses, Video ve Gömülü İçerik</title>
-<meta name="description" content="audio ve video etiketleri, birden fazla kaynak, YouTube ve harita gibi içerikleri iframe ile sayfaya gömme.">
+<meta name="description" content="audio ve video etiketleri, birden fazla kaynak, poster ve altyazı, YouTube videosu ve harita gibi içerikleri iframe ile gömme ve videoyu ekrana sığdırma.">
 <meta name="kategori" content="html">
 <meta name="tarih" content="2026-05-11 10:54">
 </head>
@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#e44d26;--b:#f0a04b">
-<!--px--><div class="px-hero"><small>HTML Rehberi</small><p>audio ve video etiketleri, birden fazla kaynak, YouTube ve harita gibi içerikleri iframe ile sayfaya gömme.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ses: audio</a></li><li><a href="#b2">Video: video</a></li><li><a href="#b3">Başka sitelerden içerik gömme: iframe</a></li><li><a href="#b4">Sayfaya sığdırma</a></li><li><a href="#b5">Dikkat edilecekler</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>HTML Rehberi</small><p>audio ve video etiketleri, birden fazla kaynak, poster ve altyazı, YouTube videosu ve harita gibi içerikleri iframe ile gömme ve videoyu ekrana sığdırma.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ses: audio</a></li><li><a href="#b2">Video: video</a></li><li><a href="#b3">Başka sitelerden içerik gömme: iframe</a></li><li><a href="#b4">Sayfaya sığdırma</a></li><li><a href="#b5">Dikkat edilecekler</a></li></ol></nav><!--/px-->
 <p>HTML ile sayfanıza ses ve video ekleyebilir, başka sitelerdeki içerikleri (YouTube videosu, harita) sayfanın içine gömebilirsiniz. Eklenti ya da ek program gerekmez; modern tarayıcılar bunları kendisi oynatır.</p>
 <h2 id="b1">Ses: audio</h2>
 <pre>&lt;audio controls src="muzik/ornek.mp3"&gt;
@@ -63,6 +63,8 @@
 </tbody>
 </table>
 <p>Tarayıcı <code>&lt;source&gt;</code> etiketlerini sırayla dener ve oynatabildiği ilk dosyayı kullanır. Bugün MP4 (H.264) hemen her yerde çalışır.</p>
+<p>Videoya altyazı eklemek için <code>&lt;video&gt;</code> içine WebVTT biçiminde (<code>.vtt</code>) bir altyazı dosyasını gösteren <code>&lt;track&gt;</code> öğesi yazılır. Altyazı, sesi duyamayan veya sessiz ortamda izleyen kullanıcılar için önemlidir:</p>
+<pre>&lt;track src="video/tanitim-tr.vtt" kind="subtitles" srclang="tr" label="Türkçe" default&gt;</pre>
 <h2 id="b3">Başka sitelerden içerik gömme: iframe</h2>
 <p><code>&lt;iframe&gt;</code> sayfanın içinde başka bir sayfa gösteren bir pencere açar. En yaygın kullanımı YouTube videosu ve harita gömmektir. YouTube'da videonun altındaki <b>Paylaş &gt; Yerleştir</b> seçeneği hazır kodu verir; şuna benzer:</p>
 <pre>&lt;iframe
@@ -75,7 +77,9 @@
 <li><code>title</code>: Ekran okuyucular için iframe'in ne olduğunu söyler. Boş bırakmayın.</li>
 <li><code>src</code>: Gömülecek sayfanın adresi.</li>
 <li><code>allowfullscreen</code>: Tam ekran düğmesini açar.</li>
+<li><code>loading="lazy"</code>: Sayfanın aşağısındaki iframe'lerin ancak ekrana yaklaşınca yüklenmesini sağlar; çok sayıda video gömülü sayfalarda hızı belirgin biçimde artırır (bkz. <a href="html-24-performans.html">sayfa performansı</a>).</li>
 </ul>
+<p>Eski gömme kodlarında görebileceğiniz <code>frameborder</code>, <code>scrolling</code> ve <code>marginwidth</code> gibi nitelikler güncel HTML'de eskimiştir; kenarlığı kaldırmak için CSS'te <code>border: 0</code> kullanın (aşağıdaki örnekte olduğu gibi).</p>
 <h2 id="b4">Sayfaya sığdırma</h2>
 <p>Sabit genişlikli video küçük ekranda taşabilir. CSS ile kapsayıcı genişliğine uydurabilirsiniz:</p>
 <pre>&lt;style&gt;
@@ -91,10 +95,10 @@
 <li><b>Dosya boyutu</b>: Büyük video dosyaları sitenin açılışını yavaşlatır ve yükleme sınırlarına takılabilir. Uzun videoları bir video sitesine yükleyip <code>iframe</code> ile gömmek daha pratiktir.</li>
 <li><b>Telif hakkı</b>: Yalnızca kullanım hakkınız olan müzik ve videoları yayınlayın.</li>
 <li><b>Otomatik ses</b>: Sayfa açılır açılmaz ses çalan sayfalar kullanıcıyı rahatsız eder; <code>autoplay</code> kullanıyorsanız videoyu sessiz başlatın.</li>
-<li><b>Yol hataları</b>: Dosya <code>src</code> içindeki yolda yoksa oynatıcı boş görünür. 4. dersteki yol kurallarının aynısı geçerli.</li>
+<li><b>Yol hataları</b>: Dosya <code>src</code> içindeki yolda yoksa oynatıcı boş görünür. <a href="html-04-gorseller.html">Görseller</a> dersindeki yol kurallarının aynısı geçerli.</li>
 </ul>
 <blockquote>Denemek için <a href="html-arac-02-html-onizleme.html">HTML Önizleme</a> aracına bir YouTube gömme kodu yapıştırıp çalıştığını görebilirsiniz.</blockquote>
-<p>Sonraki derste sayfanıza renk, yazı tipi ve düzen kazandıran CSS'e giriş yapacaksınız.</p>
+<p>Sonraki derste sayfanıza renk, yazı tipi ve düzen kazandıran <a href="html-10-css-giris.html">CSS'e giriş</a> yapacaksınız.</p>
 </div>
 </article>
 </main>

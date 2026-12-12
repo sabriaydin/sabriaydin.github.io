@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Garuda Linux</title>
-<meta name="description" content="Arch tabanlı, oyun ve performans odaklı şık dağıtım. Garuda Linux nedir, kimler için uygundur ve resmi indirme bağlantısı.">
+<meta name="description" content="Garuda Linux nedir, Btrfs anlık görüntüleri, garuda-update ve Chaotic-AUR nasıl çalışır, kimlere uygundur; kurulum sonrası adımlar ve resmi indirme bağlantısı.">
 <meta name="kategori" content="linuxgelismis">
 <meta name="tarih" content="2026-08-07 09:36">
 <link rel="stylesheet" href="../assets/css/linux.css">
@@ -34,18 +34,31 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#9333ea;--b:#f0abfc">
-<!--px--><div class="lx-hero"><div class="lx-bar"><i></i><i></i><i></i><span>terminal</span></div><div class="lx-scr"><p><b>$</b> whoami</p><p class="o">Garuda Linux</p><p><b>$</b> cat hakkinda.txt</p><p class="o">Arch tabanlı, oyun ve performans odaklı şık dağıtım</p><p><b>$</b> <span class="cur"></span></p></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Garuda Linux kimler için uygun?</a></li><li><a href="#b2">Öne çıkan özellikler</a></li><li><a href="#b3">Resmi indirme bağlantısı</a></li><li><a href="#b4">İndirdikten sonra</a></li></ol></nav><div class="lx-spec"><div><small>Taban</small><b>Arch</b></div><div><small>Paket yöneticisi</small><b>pacman</b></div><div><small>Masaüstü</small><b>KDE Plasma (Dr460nized) ve diğerleri</b></div><div><small>Yayın modeli</small><b>Sürekli güncel (rolling)</b></div><div><small>Zorluk</small><b><span class="lx-meter" role="img" aria-label="Zorluk: Orta"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><small>Orta</small></b></div></div><div class="lx-tags"><span>Oyuncu</span><span>Görsel zenginlik</span></div><!--/px-->
-<p>Garuda Linux, Arch tabanlı; görsel olarak zengin masaüstüleri ve hazır araçlarıyla bilinen, sürekli güncellenen bir dağıtımdır.</p>
+<!--px--><div class="lx-hero"><div class="lx-bar"><i></i><i></i><i></i><span>terminal</span></div><div class="lx-scr"><p><b>$</b> whoami</p><p class="o">Garuda Linux</p><p><b>$</b> cat hakkinda.txt</p><p class="o">Arch tabanlı, oyun ve performans odaklı şık dağıtım</p><p><b>$</b> <span class="cur"></span></p></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Garuda Linux kimler için uygun?</a></li><li><a href="#b2">Öne çıkan özellikler</a></li><li><a href="#b3">Sistem gereksinimleri (yaklaşık)</a></li><li><a href="#b4">Resmi indirme bağlantısı</a></li><li><a href="#b5">İndirdikten sonra</a></li><li><a href="#b6">Kurulumdan sonra ilk adımlar</a></li></ol></nav><div class="lx-spec"><div><small>Taban</small><b>Arch</b></div><div><small>Paket yöneticisi</small><b>pacman</b></div><div><small>Masaüstü</small><b>KDE Plasma (Dr460nized) ve diğerleri</b></div><div><small>Yayın modeli</small><b>Sürekli güncel (rolling)</b></div><div><small>Zorluk</small><b><span class="lx-meter" role="img" aria-label="Zorluk: Orta"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><small>Orta</small></b></div></div><div class="lx-tags"><span>Oyuncu</span><span>Görsel zenginlik</span></div><!--/px-->
+<p>Garuda Linux, Arch tabanlı; görsel olarak zengin masaüstüleri ve hazır araçlarıyla bilinen, sürekli güncellenen bir dağıtımdır. En belirgin farkı, sistemi varsayılan olarak <b>Btrfs</b> dosya sistemine kurması ve her güncellemeden önce otomatik anlık görüntü (snapshot) almasıdır; bozulan bir güncellemeden sonra açılış menüsünden önceki duruma dönebilirsiniz.</p>
 <h2 id="b1">Garuda Linux kimler için uygun?</h2>
-<p>Arch tabanlı, hazır kurulumlu ve görsel olarak zengin bir sistem isteyenler.</p>
+<h3>Uygun olduğu durumlar</h3>
+<ul>
+<li>Arch’ın güncel yazılımını, elle kurulum yapmadan ve hazır ayarlarla kullanmak isteyenler.</li>
+<li>Görsel olarak zengin, efektli bir masaüstü sevenler.</li>
+<li>Oyun oynayan ve güncel sürücü ile oyun araçlarına hızlı erişmek isteyenler.</li>
+</ul>
+<h3>Uygun olmayabileceği durumlar</h3>
+<ul>
+<li>Eski veya zayıf bilgisayarlar: varsayılan sürüm görsel efektler nedeniyle görece fazla kaynak kullanır.</li>
+<li>Linux’a yeni başlayanlar ve uzun süre değişmeyen bir sistem isteyenler: sabit sürümlü <a href="linux-03-linux-mint.html">Linux Mint</a> daha az bakım ister.</li>
+<li>Az sayıda hazır uygulamayla gelen sade bir Arch kurulumu isteyenler: EndeavourOS veya Arch Linux’un kendisi daha uygundur.</li>
+</ul>
 <h2 id="b2">Öne çıkan özellikler</h2>
 <ul>
-<li>Arch tabanlıdır.</li>
-<li>pacman paket yöneticisini kullanır.</li>
-<li>Hazır yapılandırılmış masaüstü seçenekleri sunar.</li>
-<li>Sürekli güncellenen (rolling) yapıdadır.</li>
+<li><b>Masaüstü ortamı</b>: Ana sürüm, özel temalı KDE Plasma olan <b>Dr460nized</b>’dir; GNOME ve diğer masaüstleriyle başka sürümler de sunulur.</li>
+<li><b>Paket yönetimi ve yazılım kaynakları</b>: pacman ve Arch depoları kullanılır. Ayrıca AUR’daki birçok paketin önceden derlenmiş hâlini sunan <b>Chaotic-AUR</b> deposu hazır gelir.</li>
+<li><b>Güncelleme modeli</b>: Sürekli güncel (rolling). Sistemi Garuda’nın kendi güncelleme betiği <b>garuda-update</b> ile güncellemeniz önerilir.</li>
+<li>Sistem ayarları, sürücüler, çekirdek seçimi ve anlık görüntüler için Garuda’ya özgü grafik araçlar bulunur.</li>
 </ul>
-<h2 id="b3">Resmi indirme bağlantısı</h2>
+<h2 id="b3">Sistem gereksinimleri (yaklaşık)</h2>
+<p>64 bit bir işlemci gerekir. Varsayılan sürüm diğer birçok dağıtıma göre daha fazla RAM ve disk alanı ister; Btrfs anlık görüntüleri de zamanla yer kaplar. Kesin değerler için resmi sayfaya bakın.</p>
+<h2 id="b4">Resmi indirme bağlantısı</h2>
 <table>
 <thead><tr><th>Seçenek</th><th>Bağlantı</th></tr></thead>
 <tbody>
@@ -53,12 +66,21 @@
 </tbody>
 </table>
 <blockquote>Bağlantı, yazının hazırlandığı tarihte geçerliydi. Sayfa adresi veya sürüm numarası zamanla değişebilir; sürüm ve gereksinim bilgilerini her zaman resmi sayfadan kontrol edin. Üçüncü taraf "indirme" sitelerinden uzak durun.</blockquote>
-<h2 id="b4">İndirdikten sonra</h2>
+<h2 id="b5">İndirdikten sonra</h2>
 <ol>
-<li>İndirdiğiniz dosya bir <b>ISO</b> imajıdır; bunu doğrudan çalıştıramazsınız, USB belleğe yazman gerekir.</li>
+<li>İndirdiğiniz dosya bir <b>ISO</b> imajıdır; bunu doğrudan çalıştıramazsınız, USB belleğe yazmanız gerekir. Bunun için <a href="ucretsiz-05-rufus.html">Rufus</a> veya birden fazla ISO’yu tek bellekte tutmanızı sağlayan <a href="ucretsiz-60-ventoy.html">Ventoy</a> kullanabilirsiniz.</li>
 <li>Resmi sayfadaki <b>sağlama (checksum)</b> değeriyle dosyanızı karşılaştırın. Nasıl yapılacağı <a href="linux-01-linux-dagitimi-secme-ve-kurulum-usb.html">giriş yazısında</a> anlatılıyor.</li>
 <li>USB’yi hazırlayıp bilgisayarı ondan başlatın; mümkünse önce <b>canlı modda</b> deneyin, beğenirseniz kurun.</li>
 </ol>
+<h2 id="b6">Kurulumdan sonra ilk adımlar</h2>
+<ol>
+<li>Sistemi güncelleyin. Garuda’da düz <code>sudo pacman -Syu</code> yerine, ek denetimler de yapan kendi betiğini kullanın:
+<pre>garuda-update</pre></li>
+<li>Güncellemeleri sık aralıklarla yapın; rolling dağıtımlarda aylarca güncellememek sorun çıkma ihtimalini artırır. Güncellemeden sonra sistem açılmazsa açılış menüsündeki anlık görüntülerden önceki bir duruma dönebilirsiniz.</li>
+<li>Yazılımı öncelikle resmî Arch depolarından ve Chaotic-AUR’dan kurun. AUR paketlerinin resmî inceleme sürecinden geçmediğini unutmayın; nedenini <a href="linux-06-arch-linux.html">Arch Linux yazısındaki</a> güvenlik geçmişinde görebilirsiniz.</li>
+<li>Disk dolmaya başlarsa eski anlık görüntüleri Garuda’nın anlık görüntü aracından silin.</li>
+</ol>
+<p>pacman komutlarının ayrıntıları için <a href="linux-rehber-07-paket-yonetimi-apt-dnf-pacman.html">paket yönetimi rehberine</a> bakabilirsiniz.</p>
 <p>Diğer dağıtımlara göz atmak için <a href="linux-01-linux-dagitimi-secme-ve-kurulum-usb.html">dağıtım seçme rehberine</a> bakabilirsiniz.</p>
 </div>
 </article>

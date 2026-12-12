@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>PortableApps.com Platform: Taşınabilir Uygulama Menüsü</title>
-<meta name="description" content="PortableApps.com Platform nedir, USB bellekten taşınabilir uygulamaları nasıl çalıştırır ve resmi indirme bağlantısı.">
+<meta name="description" content="PortableApps.com Platform ile USB belleğe veya bulut klasörüne taşınabilir program kurma, uygulama mağazasından ekleme, güncelleme, yedekleme ve resmi indirme bağlantısı.">
 <meta name="kategori" content="sistemaraclari">
 <meta name="tarih" content="2026-06-25 21:40">
 </head>
@@ -33,8 +33,8 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#5b3fa0;--b:#9b6bd9">
-<!--px--><div class="px-hero"><small>Sistem ve Bakım Araçları</small><p>PortableApps.com Platform nedir, USB bellekten taşınabilir uygulamaları nasıl çalıştırır ve resmi indirme bağlantısı.</p><div class="prog-icon pi-float" style="--hue:294"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="10" y="3" width="6" height="6" rx="1"/><rect x="17" y="3" width="4" height="6" rx="1"/><rect x="3" y="11" width="6" height="6" rx="1"/><rect x="10" y="11" width="11" height="6" rx="1"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Resmi indirme bağlantısı</a></li><li><a href="#b3">Güvenli indirme</a></li><li><a href="#b4">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
-<p><b>PortableApps.com Platform</b>, kurulum gerektirmeyen "taşınabilir" (portable) sürümdeki programları tek bir menüden yönetmenizi ve bir USB bellekte ya da bulut klasöründe taşımanı sağlayan ücretsiz bir uygulama deposu ve başlatıcıdır.</p>
+<!--px--><div class="px-hero"><small>Sistem ve Bakım Araçları</small><p>PortableApps.com Platform ile USB belleğe veya bulut klasörüne taşınabilir program kurma, uygulama mağazasından ekleme, güncelleme, yedekleme ve resmi indirme bağlantısı.</p><div class="prog-icon pi-float" style="--hue:294"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="10" y="3" width="6" height="6" rx="1"/><rect x="17" y="3" width="4" height="6" rx="1"/><rect x="3" y="11" width="6" height="6" rx="1"/><rect x="10" y="11" width="11" height="6" rx="1"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Resmi indirme bağlantısı</a></li><li><a href="#b3">Güvenli indirme</a></li><li><a href="#b4">Kullanım</a></li><li><a href="#b5">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
+<p><b>PortableApps.com Platform</b>, kurulum gerektirmeyen "taşınabilir" (portable) sürümdeki programları tek bir menüden yönetmenizi ve bir USB bellekte ya da bulut klasöründe taşımanızı sağlayan ücretsiz bir uygulama deposu ve başlatıcıdır.</p>
 <h2 id="b1">Ne işe yarar?</h2>
 <ul>
 <li>Tarayıcı, ofis, sıkıştırma gibi yüzlerce taşınabilir uygulamayı tek bir menüden kurar ve günceller.</li><li>Uygulamalar bilgisayarınızın kayıt defterine (registry) yazmaz; USB bellek veya bulut klasörüne taşınabilir.</li><li>Ayarların ve verilerin, kullandığınız her bilgisayarda sizinle gelmesini sağlar.</li><li>Platform ve uygulamalar düzenli olarak otomatik güncellenebilir.</li>
@@ -46,13 +46,23 @@
 <tr><td>Tüm sürümler</td><td><a href="https://portableapps.com/download">portableapps.com/download</a></td><td>Platform kurulum dosyası</td></tr>
 </tbody>
 </table>
+<p>winget ile kurmak için: <code>winget install --id PortableApps.PortableAppsPlatform -e</code>. Platform yalnızca Windows için geliştirilir.</p>
 <h2 id="b3">Güvenli indirme</h2>
 <ul>
-<li>Programı ve uygulamaları yalnızca <b>portableapps.com</b> üzerinden indirin.</li><li>Üçüncü taraf sitelerde dağıtılan "taşınabilir" sürümlere güvenme; orijinal programların değiştirilmiş kopyaları olabilir.</li><li>Ortak veya paylaşılan bilgisayarlarda kullanmadan önce USB belleğini güvenilir bir cihazda tarayın.</li>
+<li>Programı ve uygulamaları yalnızca <b>portableapps.com</b> üzerinden indirin.</li><li>Üçüncü taraf sitelerde dağıtılan "taşınabilir" sürümlere güvenmeyin; orijinal programların değiştirilmiş kopyaları olabilir.</li><li>Ortak veya paylaşılan bilgisayarlarda kullanmadan önce USB belleğinizi güvenilir bir cihazda tarayın.</li><li>Taşınabilir uygulamalar ayarlarını ve oturum bilgilerini bellekte saklar. Belleği kaybetmeniz bu bilgilerin de ele geçmesi demektir; parola yöneticisi gibi hassas uygulamalarda güçlü bir ana parola kullanın.</li>
 </ul>
-<h2 id="b4">Güvenlik Geçmişi</h2>
+<h2 id="b4">Kullanım</h2>
+<ol>
+<li>Kurulum dosyasını çalıştırın ve kurulum yerini seçin: USB bellek (taşınabilir), bulut klasörü (Dropbox, OneDrive vb.) veya yalnızca bu bilgisayar.</li>
+<li>Kurulum bitince belleğin kök dizinindeki <code>Start.exe</code> ile platform menüsünü açın. Menü, saat yanındaki bildirim alanının üzerinde açılır.</li>
+<li>Menüdeki <b>Uygulamalar &gt; Daha fazla uygulama al</b> (Apps &gt; Get More Apps) bölümünden istediğiniz programları kategoriye göre seçip kurun.</li>
+<li>Güncellemeler için aynı menüdeki güncelleme denetimini kullanın; platform hem kendisini hem kurulu uygulamaları günceller.</li>
+<li>İşiniz bitince menüdeki <b>Çıkar</b> (Eject) düğmesiyle uygulamaları kapatıp belleği güvenle çıkarın. Uygulama açıkken belleği çekmek ayar dosyalarını bozabilir.</li>
+</ol>
+<p>Belleğin tamamını düzenli olarak bilgisayarınıza yedekleyin; platformun seçenekler menüsündeki yedekleme özelliği de bu iş için kullanılabilir. Eski ve yavaş USB bellekler uygulamaların açılmasını belirgin şekilde yavaşlatır; mümkünse USB 3 veya daha hızlı bir bellek kullanın.</p>
+<h2 id="b5">Güvenlik Geçmişi</h2>
 <div class="sec-card sec-warn"><span class="sec-pill warn">Geçmişte bilinen açık(lar) var — güncel sürüm güvenli</span><p>2024'te CVE-2024-32986 kodlu bir açık tespit edilmiş ve 14.4.3 sürümünde giderilmiştir. Sonraki 22.0.1 sürümü de ek güvenlik ve kararlılık düzeltmeleri içermiştir.</p></div>
-<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır.</blockquote>
+<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır. Bellekte taşıyabileceğiniz bir parola yöneticisi için <a href="ucretsiz-15-keepassxc.html">KeePassXC</a> yazısına bakabilirsiniz. Programları kalıcı olarak bilgisayara kurmak istiyorsanız <a href="windows-21-winget-ile-program-kurma-ve-guncelleme.html">winget rehberi</a> daha pratik bir yol sunar.</blockquote>
 </div>
 </article>
 </main>

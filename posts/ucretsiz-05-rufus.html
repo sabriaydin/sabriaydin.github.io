@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Rufus: Önyüklenebilir USB Hazırlama Aracı</title>
-<meta name="description" content="Rufus nedir, Windows ve Linux kurulum USB'si nasıl hazırlanır ve resmi indirme bağlantısı.">
+<meta name="description" content="Rufus ile Windows 11 ve Linux ISO dosyasından önyüklenebilir USB hazırlama; GPT ve MBR seçimi, Windows 11 gereksinim seçenekleri, winget kurulumu ve resmi indirme bağlantısı.">
 <meta name="kategori" content="sistemaraclari">
 <meta name="tarih" content="2026-06-01 21:14">
 </head>
@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#5b3fa0;--b:#9b6bd9">
-<!--px--><div class="px-hero"><small>Sistem ve Bakım Araçları</small><p>Rufus nedir, Windows ve Linux kurulum USB&#x27;si nasıl hazırlanır ve resmi indirme bağlantısı.</p><div class="prog-icon pi-float" style="--hue:192"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="6" rx="1.4"/><path d="M9 8v6"/><path d="M15 8v6"/><path d="M8 20h8"/><path d="M12 12v5"/><path d="M9 16l3 3 3-3"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Sistem ve Bakım Araçları</small><p>Rufus ile Windows 11 ve Linux ISO dosyasından önyüklenebilir USB hazırlama; GPT ve MBR seçimi, Windows 11 gereksinim seçenekleri, winget kurulumu ve resmi indirme bağlantısı.</p><div class="prog-icon pi-float" style="--hue:192"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="6" rx="1.4"/><path d="M9 8v6"/><path d="M15 8v6"/><path d="M8 20h8"/><path d="M12 12v5"/><path d="M9 16l3 3 3-3"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
 <p><b>Rufus</b>, ISO dosyalarından önyüklenebilir USB bellek hazırlayan ücretsiz, açık kaynaklı (GPLv3) bir Windows programıdır. Windows veya Linux kurulumu için USB hazırlamada yaygın olarak kullanılır.</p>
 <h2 id="b1">Ne işe yarar?</h2>
 <ul>
@@ -51,12 +51,20 @@
 <tr><td>Resmi sayfa ve indirme</td><td><a href="https://rufus.ie/tr/">rufus.ie/tr</a></td></tr>
 </tbody>
 </table>
+<p>winget ile kurmak için: <code>winget install --id Rufus.Rufus -e</code></p>
 <h2 id="b4">Kurulum</h2>
 <ol>
 <li>Rufus'u indirip çalıştırın.</li>
 <li><b>Aygıt</b> bölümünden USB belleği seçin.</li>
-<li><b>SEÇ</b> düğmesiyle ISO dosyasını göster ve <b>BAŞLAT</b> düğmesine basın.</li>
+<li><b>SEÇ</b> düğmesiyle ISO dosyasını gösterin.</li>
+<li><b>Bölüm düzeni</b> olarak UEFI kullanan yeni bilgisayarlar için <b>GPT</b>, yalnızca eski BIOS (Legacy/CSM) ile açılan bilgisayarlar için <b>MBR</b> seçin. Diğer ayarlar çoğu durumda varsayılan bırakılabilir.</li>
+<li><b>BAŞLAT</b> düğmesine basın ve verilerin silineceği uyarısını onaylayın.</li>
 </ol>
+<ul>
+<li><b>Windows 11 seçenekleri:</b> Windows 11 ISO'su ile BAŞLAT'a basıldığında açılan pencerede TPM, Güvenli Önyükleme ve RAM gereksinimini kaldırma, kurulumda çevrimiçi Microsoft hesabı zorunluluğunu kaldırma ve belirlediğiniz adla yerel hesap oluşturma gibi seçenekler sunulur. Bu seçenekler resmi olarak desteklenmeyen donanımlara kurulum yapmayı sağlar; bu tür sistemlerin ileride güncelleme alamama riski vardır.</li>
+<li><b>ISO indirme:</b> SEÇ düğmesinin yanındaki oka basıp <b>İNDİR</b> seçilirse Rufus, Windows ISO dosyasını doğrudan Microsoft sunucularından indirebilir. Bu özellik için Rufus'un güncelleme denetimi açık olmalıdır.</li>
+<li><b>Linux için kalıcılık:</b> Ubuntu gibi bazı Linux ISO'larında <b>Kalıcı bölüm boyutu</b> ayarlanarak canlı USB üzerinde yapılan değişikliklerin saklanması sağlanabilir.</li>
+</ul>
 <h2 id="b5">Güvenli indirme ve notlar</h2>
 <ul>
 <li>Çalıştırılabilir dosya dijital olarak imzalıdır; yayıncı adı <b>Akeo Consulting</b> olmalıdır.</li>
@@ -65,7 +73,7 @@
 </ul>
 <h2 id="b6">Güvenlik Geçmişi</h2>
 <div class="sec-card sec-warn"><span class="sec-pill warn">Geçmişte bilinen açık(lar) var — güncel sürüm güvenli</span><p>CVE-2025-26624, 4.6.2208 ve öncesi sürümlerde kötü amaçlı bir dosyanın uygulama dizinine yerleştirilmesiyle yetki yükseltmesine yol açabilen orta düzey bir DLL hijacking açığıdır; düzeltme 4.7 sürümünde yayınlanmıştır.</p><p class="sec-note"><b>Not:</b> Yalnızca resmî siteden indirilmesi önerilir; geliştirici dosyaların dijital imzasının doğrulanmasını tavsiye etmektedir.</p></div>
-<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır.</blockquote>
+<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır. Hazırlanan USB ile kurulum adımları için <a href="windows-02-usb-bellekten-windows-kurulumu-ve-boot-menusu.html">USB bellekten Windows kurulumu ve boot menüsü</a> ile <a href="linux-01-linux-dagitimi-secme-ve-kurulum-usb.html">Linux dağıtımı seçme ve kurulum USB'si</a> rehberlerine, indirdiğiniz ISO'yu doğrulamak için <a href="winos-12-iso-dosyasi-sha256-ile-dogrulama.html">ISO dosyasını SHA256 ile doğrulama</a> yazısına, tek USB'ye birden fazla ISO koymak için <a href="ucretsiz-60-ventoy.html">Ventoy</a> yazısına bakabilirsiniz.</blockquote>
 </div>
 </article>
 </main>

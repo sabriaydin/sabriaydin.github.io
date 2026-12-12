@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Everything: Anında Dosya Arama Aracı</title>
-<meta name="description" content="Everything nedir, neden Windows aramasından hızlıdır ve resmi indirme bağlantısı.">
+<meta name="description" content="Everything ile Windows'ta dosya ve klasörleri adına göre anında bulma; ext:, size: ve dm: arama filtreleri, taşınabilir sürüm, winget kurulumu ve resmi indirme bağlantısı.">
 <meta name="kategori" content="sistemaraclari">
 <meta name="tarih" content="2026-05-04 08:30">
 </head>
@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#5b3fa0;--b:#9b6bd9">
-<!--px--><div class="px-hero"><small>Sistem ve Bakım Araçları</small><p>Everything nedir, neden Windows aramasından hızlıdır ve resmi indirme bağlantısı.</p><div class="prog-icon pi-pulse" style="--hue:251"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5 20 20"/><path d="M10 7v3l2 2"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Sistem ve Bakım Araçları</small><p>Everything ile Windows'ta dosya ve klasörleri adına göre anında bulma; ext:, size: ve dm: arama filtreleri, taşınabilir sürüm, winget kurulumu ve resmi indirme bağlantısı.</p><div class="prog-icon pi-pulse" style="--hue:251"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5 20 20"/><path d="M10 7v3l2 2"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
 <p><b>Everything</b>, voidtools tarafından geliştirilen ve Windows bilgisayardaki dosya ve klasörleri adlarına göre neredeyse anında bulan ücretsiz bir arama programıdır. Disk içeriğinin dizinini kullandığı için sonuçlar yazarken listelenir.</p>
 <h2 id="b1">Ne işe yarar?</h2>
 <ul>
@@ -51,21 +51,38 @@
 <tr><td>Resmi indirme sayfası</td><td><a href="https://www.voidtools.com/downloads/">voidtools.com/downloads</a></td></tr>
 </tbody>
 </table>
+<p>winget ile kurmak için: <code>winget install --id voidtools.Everything -e</code></p>
 <h2 id="b4">Kurulum</h2>
 <ol>
 <li>İndirme sayfasından işlemci mimarisine uygun sürümü seçin (çoğu bilgisayar için x64).</li>
 <li>Kurulum dosyasını çalıştırın veya ZIP dosyasını bir klasöre açın.</li>
+<li>Kurulumda <b>Everything Service</b> seçeneğini kurmanız önerilir; bu hizmet sayesinde program her açılışta yönetici izni istemeden NTFS diskleri dizinleyebilir.</li>
 <li>İlk açılışta dizin oluşturulur; ardından arama kutusuna yazmak yeterlidir.</li>
 </ol>
+<p>Sık kullanılan arama örnekleri:</p>
+<table>
+<thead><tr><th>Arama</th><th>Sonuç</th></tr></thead>
+<tbody>
+<tr><td><code>rapor 2026</code></td><td>Adında hem "rapor" hem "2026" geçenler (boşluk VE anlamına gelir)</td></tr>
+<tr><td><code>*.pdf</code> veya <code>ext:pdf</code></td><td>Tüm PDF dosyaları</td></tr>
+<tr><td><code>ext:jpg;png</code></td><td>JPG veya PNG uzantılı dosyalar</td></tr>
+<tr><td><code>fatura | makbuz</code></td><td>Adında "fatura" veya "makbuz" geçenler</td></tr>
+<tr><td><code>!tmp</code></td><td>Adında "tmp" geçmeyenler</td></tr>
+<tr><td><code>size:&gt;1gb</code></td><td>1 GB'tan büyük dosyalar</td></tr>
+<tr><td><code>dm:today</code></td><td>Bugün değiştirilen dosyalar</td></tr>
+</tbody>
+</table>
 <h2 id="b5">Güvenli indirme ve notlar</h2>
 <ul>
 <li>Sayfada her sürüm için <b>SHA256</b> sağlama dosyası yayımlanır.</li>
 <li>İndirme türleri: Kurulum (EXE, MSI) ve taşınabilir ZIP. Taşınabilir sürüm kurulum gerektirmez.</li>
-<li>Dosya içeriği değil, dosya adı araması yapar. İçerik araması için ayrı özellik veya program gerekir.</li>
+<li>Dosya içeriği değil, dosya adı araması yapar. <code>content:</code> işleviyle içerik araması da yapılabilir, ancak içerik dizinlenmediği için bu arama yavaştır.</li>
+<li>Hızlı dizinleme yalnızca NTFS biçimli diskler için çalışır. FAT32 veya exFAT biçimli USB bellekleri ve ağ klasörlerini aramak için <b>Tools &gt; Options &gt; Indexes &gt; Folders</b> bölümünden klasör olarak ekleyin.</li>
+<li>Sonuçlar dosyanın gizli veya sistem dosyası olmasına bakmaksızın listelenir; sistem klasörlerindeki dosyaları silmeden veya taşımadan önce ne olduklarından emin olun.</li>
 </ul>
 <h2 id="b6">Güvenlik Geçmişi</h2>
 <div class="sec-card sec-warn"><span class="sec-pill warn">Geçmişte bilinen açık(lar) var — güncel sürüm güvenli</span><p>CVE-2023-27704, 1.4.1.1022 öncesi sürümlerde özel hazırlanmış düzenli ifadelerle uygulamanın yanıt vermez hâle gelmesine yol açan orta düzey bir Hizmet Reddi (ReDoS) açığıdır; güncel sürümlerde giderilmiştir. Başka kayda değer bir güvenlik olayı tespit edilmemiştir.</p></div>
-<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır.</blockquote>
+<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır. Diskte yer kaplayan kopya dosyaları bulmak için <a href="ucretsiz-48-dupeguru.html">dupeGuru</a>, uygulama ve dosyaları klavyeden başlatmak için <a href="ucretsiz-24-microsoft-powertoys.html">Microsoft PowerToys</a> yazısına göz atabilirsiniz. Programları komut satırından kurup güncellemek için <a href="windows-21-winget-ile-program-kurma-ve-guncelleme.html">winget rehberine</a> bakabilirsiniz.</blockquote>
 </div>
 </article>
 </main>

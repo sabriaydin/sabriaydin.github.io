@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Privacy Badger: İzleyici Engelleyici Eklenti</title>
-<meta name="description" content="Privacy Badger nedir, nasıl çalışır ve resmi indirme sayfası.">
+<meta name="description" content="EFF'nin geliştirdiği Privacy Badger siteler arası izleyicileri engeller: nasıl çalıştığı, kurulumu, izleyici kaydırıcılarının anlamı ve bir site bozulursa yapılacaklar.">
 <meta name="kategori" content="eklentiler">
 <meta name="tarih" content="2026-03-14 23:55">
 </head>
@@ -33,12 +33,13 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#00838f;--b:#4dd0e1">
-<!--px--><div class="px-hero"><small>Tarayıcı Eklentileri</small><p>Privacy Badger nedir, nasıl çalışır ve resmi indirme sayfası.</p><div class="prog-icon pi-pulse pi-l" style="--hue:248"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-4 8-8 10-4-2-8-5-8-10V6z"/><ellipse cx="12" cy="12" rx="4" ry="2.3"/><circle cx="12" cy="12" r="1"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">İndirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Tarayıcı Eklentileri</small><p>EFF'nin geliştirdiği Privacy Badger siteler arası izleyicileri engeller: nasıl çalıştığı, kurulumu, izleyici kaydırıcılarının anlamı ve bir site bozulursa yapılacaklar.</p><div class="prog-icon pi-pulse pi-l" style="--hue:248"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-4 8-8 10-4-2-8-5-8-10V6z"/><ellipse cx="12" cy="12" rx="4" ry="2.3"/><circle cx="12" cy="12" r="1"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">İndirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
 <p><b>Privacy Badger</b>, Electronic Frontier Foundation (EFF) tarafından geliştirilen, sizi siteler arasında izleyen öğeleri tespit edip engelleyen bir gizlilik eklentisidir.</p>
 <h2 id="b1">Ne işe yarar?</h2>
 <ul>
-<li>İzleyicileri davranışına göre otomatik öğrenir ve engeller.</li>
-<li>Önceden hazırlanmış listeye bağımlı değildir.</li>
+<li>İzleyicileri adlarına göre değil, birden çok sitede sizi takip edip etmediklerine bakarak tespit eder ve engeller.</li>
+<li>EFF'nin düzenli taramalarıyla önceden eğitilmiş olarak gelir; isteğe bağlı olarak sizin gezintinizden yerel öğrenme de ayarlardan açılabilir.</li>
+<li>Sitelere "verilerimi satma veya paylaşma" isteğini bildiren Global Privacy Control (GPC) sinyalini gönderir.</li>
 <li>Site bazında izin yönetimi sunar.</li>
 <li>Açık kaynaklıdır.</li>
 </ul>
@@ -56,17 +57,25 @@
 <ol>
 <li>Resmi siteyi açın.</li>
 <li>Tarayıcınıza uygun bağlantıdan eklentiyi ekleyin.</li>
-<li>Birkaç gün normal gezinerek eklentinin öğrenmesine izin verin.</li>
+<li>Ek ayar gerekmez; eklenti kurulduğu andan itibaren hazır izleyici bilgisiyle çalışmaya başlar.</li>
+<li>Bir sitedeyken simgeye tıklayın; o sayfada tespit edilen alan adlarını ve her birinin durumunu görürsünüz.</li>
 </ol>
+<p>Listede her alan adının yanında üç konumlu bir kaydırıcı bulunur:</p>
+<ul>
+<li><b>Kırmızı:</b> Alan adı tamamen engellenir.</li>
+<li><b>Sarı:</b> İçeriğin yüklenmesine izin verilir ama çerezleri ve izleme verileri engellenir. Sitenin çalışması için gerekli ama izleme de yapan alan adları bu konumdadır.</li>
+<li><b>Yeşil:</b> Alan adına izin verilir.</li>
+</ul>
+<p>Bir site bozulursa (video oynamıyorsa, giriş düğmesi çalışmıyorsa) önce sarıya veya kırmızıya alınmış ilgili alan adını bir kademe gevşetin. Sorun sürerse penceredeki düğmeyle Privacy Badger'ı yalnızca o site için devre dışı bırakın.</p>
 <h2 id="b5">Güvenli indirme ve notlar</h2>
 <ul>
 <li>Zamanla bazı sitelerde işlevler engellenirse eklentiden o site için izni açabilirsiniz.</li>
-<li>Reklam engelleyici değil, izleyici engelleyicidir; reklam engelleyiciyle birlikte kullanılabilir.</li>
+<li>Reklam engelleyici değil, izleyici engelleyicidir; <a href="eklenti-02-ublock-origin-lite.html">uBlock Origin Lite</a> gibi bir reklam engelleyiciyle birlikte kullanılabilir.</li>
 <li>Yalnızca resmi siteden yönlendirilen mağaza sayfasından kurun.</li>
 </ul>
 <h2 id="b6">Güvenlik Geçmişi</h2>
 <div class="sec-card sec-ok"><span class="sec-pill ok">Bilinen önemli bir güvenlik olayı yok</span><p>EFF (Electronic Frontier Foundation) tarafından geliştirilen, kâr amacı gütmeyen ve kodu açık kaynak olan bu eklenti için bilinen bir veri skandalı, el değiştirme olayı veya mağazadan kaldırma kaydı bulunmamaktadır.</p></div>
-<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır.</blockquote>
+<blockquote>Benzer amaçlı bir başka seçenek için <a href="eklenti-09-duckduckgo-search-tracker-protection.html">DuckDuckGo Search &amp; Tracker Protection</a>, çok daha kapsamlı bir anonimlik için <a href="ucretsiz-18-tor-browser.html">Tor Browser</a> yazısına bakabilirsiniz. Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır.</blockquote>
 </div>
 </article>
 </main>

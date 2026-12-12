@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>dupeGuru: Yinelenen Dosya Bulucu</title>
-<meta name="description" content="dupeGuru nedir, aynı veya benzer dosyaları nasıl bulur ve Windows, macOS, Linux için resmi indirme bağlantısı.">
+<meta name="description" content="dupeGuru ile yinelenen dosyaları ada veya içeriğe göre bulma, müzik ve resim modları, referans klasörü, kopyaları güvenle silme ya da taşıma ve resmi indirme bağlantısı.">
 <meta name="kategori" content="sistemaraclari">
 <meta name="tarih" content="2026-08-28 22:50">
 </head>
@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#5b3fa0;--b:#9b6bd9">
-<!--px--><div class="px-hero"><small>Sistem ve Bakım Araçları</small><p>dupeGuru nedir, aynı veya benzer dosyaları nasıl bulur ve Windows, macOS, Linux için resmi indirme bağlantısı.</p><div class="prog-icon pi-pulse" style="--hue:348"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="10" height="10" rx="1.4"/><rect x="7" y="7" width="10" height="10" rx="1.4"/><path d="M16 16l5 5"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Resmi indirme bağlantısı</a></li><li><a href="#b3">Güvenli indirme</a></li><li><a href="#b4">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Sistem ve Bakım Araçları</small><p>dupeGuru ile yinelenen dosyaları ada veya içeriğe göre bulma, müzik ve resim modları, referans klasörü, kopyaları güvenle silme ya da taşıma ve resmi indirme bağlantısı.</p><div class="prog-icon pi-pulse" style="--hue:348"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="10" height="10" rx="1.4"/><rect x="7" y="7" width="10" height="10" rx="1.4"/><path d="M16 16l5 5"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Resmi indirme bağlantısı</a></li><li><a href="#b3">Güvenli indirme</a></li><li><a href="#b4">Kullanım</a></li><li><a href="#b5">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
 <p><b>dupeGuru</b>, diskteki yinelenen (duplicate) dosyaları ada veya içeriğe göre bulan, ücretsiz ve açık kaynaklı bir programdır. Ayrı müzik ve resim modları sayesinde birebir aynı olmayan benzer dosyaları da tespit edebilir.</p>
 <h2 id="b1">Ne işe yarar?</h2>
 <ul>
@@ -46,13 +46,23 @@
 <tr><td>Tüm platformlar</td><td><a href="https://dupeguru.voltaicideas.net/downloads/">dupeguru.voltaicideas.net/downloads</a></td><td>Windows, macOS ve Ubuntu için sürümler</td></tr>
 </tbody>
 </table>
+<p>Windows'ta winget ile kurmak için: <code>winget install --id DupeGuru.DupeGuru -e</code></p>
 <h2 id="b3">Güvenli indirme</h2>
 <ul>
-<li>Programı yalnızca resmi <b>dupeguru.voltaicideas.net</b> adresinden indirin.</li><li>Toplu silme işleminden önce sonuç listesini mutlaka gözden geçir; yanlış eşleşmeler olabilir.</li>
+<li>Programı yalnızca resmi <b>dupeguru.voltaicideas.net</b> adresinden indirin.</li><li>Toplu silme işleminden önce sonuç listesini mutlaka gözden geçirin; yanlış eşleşmeler olabilir.</li><li>Windows, program dosyaları ve uygulama klasörlerini (ör. <code>C:\Windows</code>, <code>Program Files</code>) taramayın. Bu klasörlerdeki aynı dosyalar bilerek kopyalanmıştır ve silinmeleri programları bozar.</li>
 </ul>
-<h2 id="b4">Güvenlik Geçmişi</h2>
+<h2 id="b4">Kullanım</h2>
+<ol>
+<li>Pencerenin üstünden tarama türünü seçin: genel dosyalar için <b>Standart</b>, şarkılar için <b>Müzik</b>, fotoğraflar için <b>Resim</b>.</li>
+<li><b>+</b> düğmesiyle taranacak klasörleri ekleyin. Asıl arşiviniz olan klasörün durumunu <b>Referans</b> yapın; bu klasördeki dosyalar hiçbir zaman silinmek üzere işaretlenmez.</li>
+<li>Taramayı başlatın. Sonuçlar gruplar hâlinde listelenir; her grubun ilk satırı korunacak dosyadır, altındakiler kopyalardır.</li>
+<li>Listeyi gözden geçirip kopyaları işaretleyin. <b>Eşleşme oranı</b> sütunu %100'ün altında olan satırlar birebir aynı değildir; bunları tek tek kontrol edin.</li>
+<li>İşaretli dosyaları silmek yerine önce başka bir klasöre taşımayı veya Geri Dönüşüm Kutusu'na göndermeyi tercih edin. Her şeyin yolunda olduğundan emin olduktan sonra kalıcı olarak silebilirsiniz.</li>
+</ol>
+<p>İçeriğe göre karşılaştırma ad karşılaştırmasından daha güvenilirdir ama büyük klasörlerde daha uzun sürer. Resim modunda farklı boyut veya sıkıştırmadaki benzer fotoğraflar da eşleşebilir; bunlar birebir kopya değildir.</p>
+<h2 id="b5">Güvenlik Geçmişi</h2>
 <div class="sec-card sec-ok"><span class="sec-pill ok">Bilinen önemli bir güvenlik olayı yok</span><p>Kamuya açık kaynaklarda bilinen bir CVE veya güvenlik olayı tespit edilmemiştir; proje açık kaynaklıdır, geliştirme hızı düşük ancak paket güncellemeleri sürmektedir.</p></div>
-<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır.</blockquote>
+<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır. Farklı çözünürlükteki aynı videoları bulmak için <a href="ucretsiz-52-video-duplicate-finder.html">Video Duplicate Finder</a>, dosyaları adına göre anında aramak için <a href="ucretsiz-03-everything.html">Everything</a> yazısına, disk alanı açmanın diğer yolları için <a href="windows-04-disk-temizleme-ve-depolama-duyarliligi.html">disk temizleme</a> rehberine bakabilirsiniz.</blockquote>
 </div>
 </article>
 </main>

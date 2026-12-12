@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Windows Defender ile virüs taraması</title>
-<meta name="description" content="Windows Güvenliği ile hızlı, tam ve çevrimdışı tarama yapma; korumayı kontrol etme.">
+<meta name="description" content="Windows Güvenliği (Microsoft Defender) ile hızlı, tam, özel ve çevrimdışı tarama, korumayı denetleme, PowerShell tarama komutları ve karantina yönetimi.">
 <meta name="kategori" content="windows">
 <meta name="tarih" content="2026-07-10 11:02">
 </head>
@@ -33,14 +33,16 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#0067c0;--b:#00a4ef">
-<!--px--><div class="px-hero"><small>Windows Rehber</small><p>Windows Güvenliği ile hızlı, tam ve çevrimdışı tarama yapma; korumayı kontrol etme.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Taramayı başlatma</a></li><li><a href="#b2">Tarama türleri</a></li><li><a href="#b3">Korumayı güncel tutma</a></li><li><a href="#b4">Bulunan tehditler</a></li></ol></nav><!--/px-->
-<p>Windows 10 ve 11 ile gelen <b>Windows Güvenliği</b> (Microsoft Defender), ek antivirüs gerektirmeden yeterli koruma sağlar.</p>
+<!--px--><div class="px-hero"><small>Windows Rehber</small><p>Windows Güvenliği (Microsoft Defender) ile hızlı, tam, özel ve çevrimdışı tarama, korumayı denetleme, PowerShell tarama komutları ve karantina yönetimi.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Taramayı başlatma</a></li><li><a href="#b2">Tarama türleri</a></li><li><a href="#b3">Korumayı güncel tutma</a></li><li><a href="#b4">Bulunan tehditler</a></li><li><a href="#b5">Komut satırından tarama</a></li><li><a href="#b6">Sık karşılaşılan sorunlar</a></li></ol></nav><!--/px-->
+<p>Windows 10 ve 11 ile gelen <b>Windows Güvenliği</b> (Microsoft Defender), ek antivirüs gerektirmeden ev kullanıcıları için yeterli koruma sağlar. Ayrı bir program kurmanıza gerek yoktur; yalnızca açık ve güncel olduğundan emin olmanız gerekir.</p>
+<p>Windows 10'un desteği Ekim 2025'te sona erdi. Defender'ın virüs tanımları bir süre daha gelse de işletim sistemindeki yeni açıklar kapatılmadığından antivirüs tek başına yeterli koruma sağlamaz; mümkünse Windows 11'e geçin.</p>
 <h2 id="b1">Taramayı başlatma</h2>
 <ol>
 <li>Başlat'ta <b>Windows Güvenliği</b> yazıp açın.</li>
 <li><b>Virüs ve tehdit koruması</b>'nı seçin.</li>
 <li><b>Hızlı tarama</b>'ya basın.</li>
 </ol>
+<p>Tek bir dosyayı veya klasörü taramak için Dosya Gezgini'nde üzerine sağ tıklayıp <b>Microsoft Defender ile tara</b>'yı seçin. Windows 11'de bu seçenek görünmüyorsa önce <b>Diğer seçenekleri göster</b>'e tıklayın.</p>
 <h2 id="b2">Tarama türleri</h2>
 <p><b>Tarama seçenekleri</b> bağlantısında şunlar bulunur:</p>
 <ul>
@@ -49,15 +51,44 @@
 <li><b>Özel tarama</b>: Seçtiğiniz klasörü tarar.</li>
 <li><b>Microsoft Defender Çevrimdışı tarama</b>: Bilgisayar yeniden başlayıp Windows dışından tarar; inatçı zararlılar için etkilidir.</li>
 </ul>
+<p>Çevrimdışı tarama bilgisayarı hemen yeniden başlatır ve yaklaşık 15 dakika sürer; önce açık işlerinizi kaydedin. Sonuçlar Windows açıldıktan sonra <b>Koruma geçmişi</b>'nde görünür. Zararlı yazılım Windows'un normal açılmasını engelliyorsa <a href="windows-15-guvenli-mod-ile-windows-i-acma.html">güvenli modda</a> tarama yapmak da işe yarar.</p>
 <h2 id="b3">Korumayı güncel tutma</h2>
 <ul>
 <li><b>Virüs ve tehdit koruması güncelleştirmeleri &gt; Güncelleştirmeleri denetle</b></li>
 <li><b>Gerçek zamanlı koruma</b>'nın açık olduğundan emin olun.</li>
-<li>Başka bir antivirüs yüklüysa Defender kendini kapatabilir; aynı anda iki antivirüs kullanmayın.</li>
+<li><b>Virüs ve tehdit koruması ayarları &gt; Ayarları yönet</b> sayfasında <b>Kurcalama Koruması</b>'nın açık olduğunu denetleyin. Bu ayar, zararlı yazılımların Defender'ı kendi başına kapatmasını engeller.</li>
+<li><b>Fidye yazılımına karşı koruma &gt; Denetimli klasör erişimi</b>, Belgeler ve Resimler gibi klasörlere yetkisiz programların yazmasını engeller. Açarsanız bazı güvenilir programlar da engellenebilir; bunlara <b>Denetimli klasör erişimi aracılığıyla bir uygulamaya izin ver</b> bölümünden izin verin.</li>
+<li>Başka bir antivirüs yüklüysa Defender kendini kapatabilir; aynı anda iki antivirüs kullanmayın. Bu durumda <b>Periyodik tarama</b> seçeneğiyle Defender'ın ara sıra ikinci görüş olarak tarama yapmasını sağlayabilirsiniz. Ücretsiz bir alternatif arıyorsanız <a href="ucretsiz-54-bitdefender-ucretsiz-antivirus.html">Bitdefender Ücretsiz Antivirüs</a> yazısına bakabilirsiniz.</li>
 </ul>
 <h2 id="b4">Bulunan tehditler</h2>
 <p><b>Koruma geçmişi</b> bölümünde tehditler listelenir. <b>Karantinaya alınan</b> öğeyi <b>Kaldır</b> ile silin. Tanıdık bir dosyayı yanlışlıkla engelliyorsa <b>İzin ver</b> seçeneğini yalnızca kaynağından emin olduğunuzda kullanın.</p>
+<ul>
+<li><b>Geri yükle</b>: Karantinadaki dosyayı eski yerine döndürür. Yanlış alarm olduğundan emin değilseniz kullanmayın.</li>
+<li><b>Dışlamalar</b>: <b>Ayarları yönet &gt; Dışlamalar &gt; Dışlama ekle veya kaldır</b> ile bir klasörü taramadan çıkarabilirsiniz. İndirilenler veya masaüstü gibi geniş klasörleri dışlamak ciddi bir güvenlik açığı yaratır; yalnızca belirli bir dosyayı veya program klasörünü dışlayın.</li>
+<li>Yanlış alarm olduğunu düşündüğünüz dosyayı Microsoft'un <a href="https://www.microsoft.com/wdsi/filesubmission">dosya gönderme sayfasından</a> incelemeye gönderebilirsiniz.</li>
+</ul>
 <blockquote>Bir dosyanın güvenli olup olmadığından emin değilseniz <a href="https://www.virustotal.com/">VirusTotal</a> gibi bir hizmetle çok motorlu tarama yaptırabilirsiniz.</blockquote>
+<h2 id="b5">Komut satırından tarama</h2>
+<p>Yönetici olarak açılmış PowerShell'de Defender'ın durumunu görmek, tanımları güncellemek ve tarama başlatmak için:</p>
+<pre>Get-MpComputerStatus | Select-Object AMServiceEnabled, AntivirusEnabled, RealTimeProtectionEnabled, IsTamperProtected, AntivirusSignatureLastUpdated
+Update-MpSignature
+Start-MpScan -ScanType QuickScan
+Start-MpScan -ScanType FullScan
+Start-MpScan -ScanType CustomScan -ScanPath "C:\Users\Kullanici\Downloads"
+Get-MpThreatDetection</pre>
+<p><code>Start-MpWDOScan</code> komutu çevrimdışı taramayı başlatır ve bilgisayarı uyarı vermeden yeniden başlatır. Komut İstemi'nde ya da Batch betiklerinde aynı işler <code>MpCmdRun.exe</code> ile yapılır (<code>-ScanType 1</code> hızlı, <code>2</code> tam, <code>3</code> özel taramadır):</p>
+<pre>"%ProgramFiles%\Windows Defender\MpCmdRun.exe" -SignatureUpdate
+"%ProgramFiles%\Windows Defender\MpCmdRun.exe" -Scan -ScanType 1
+"%ProgramFiles%\Windows Defender\MpCmdRun.exe" -Scan -ScanType 3 -File "D:\Indirilenler"</pre>
+<p>Defender, güvenlik duvarı, UAC ve Güvenli Önyükleme ayarlarını tek seferde denetleyen hazır bir betik için <a href="program-06-guvenlik-denetimi.html">Sistem Güvenlik Denetimi</a> programına bakabilirsiniz.</p>
+<h2 id="b6">Sık karşılaşılan sorunlar</h2>
+<ul>
+<li><b>Windows Güvenliği açılmıyor veya boş sayfa gösteriyor</b>: Windows 11'de <b>Ayarlar &gt; Uygulamalar &gt; Yüklü uygulamalar</b>, Windows 10'da <b>Ayarlar &gt; Uygulamalar &gt; Uygulamalar ve özellikler</b> listesinde <b>Windows Güvenliği</b> &gt; <b>Gelişmiş seçenekler &gt; Sıfırla</b>'yı deneyin. Aynı işi yönetici PowerShell'de şu komut yapar: <code>Get-AppxPackage Microsoft.SecHealthUI | Reset-AppxPackage</code></li>
+<li><b>"Bu ayar yöneticiniz tarafından yönetiliyor" uyarısı</b>: Ev bilgisayarında bu uyarı genellikle eski bir antivirüsün veya "ince ayar" programlarının bıraktığı grup ilkelerinden kaynaklanır. Bu tür programları kaldırın; iş bilgisayarıysa BT birimine başvurun.</li>
+<li><b>Tanımlar güncellenmiyor</b>: Önce Windows Update'in çalıştığından emin olun, sonra <code>Update-MpSignature</code> komutunu deneyin.</li>
+<li><b>Gerçek zamanlı koruma kendiliğinden kapanıyor</b>: Yüklü başka bir antivirüs olup olmadığına bakın. Böyle bir program yoksa ve Kurcalama Koruması da kapanıyorsa bilgisayarda zararlı yazılım olabilir; çevrimdışı tarama yapın.</li>
+</ul>
+<p>Şüpheli bir programı ana sisteminize kurmadan denemek için <a href="windows-24-windows-sandbox-ile-guvenli-test.html">Windows Sandbox</a> kullanabilirsiniz.</p>
 </div>
 </article>
 </main>

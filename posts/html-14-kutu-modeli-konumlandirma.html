@@ -78,7 +78,7 @@
 <tr><td><code>inline</code></td><td>Metin içinde akar; <code>width</code> ve <code>height</code> uygulanmaz, dikey <code>margin</code> etki etmez. (<code>span</code>, <code>a</code>, <code>strong</code> varsayılan olarak böyledir.)</td></tr>
 <tr><td><code>inline-block</code></td><td>Satır içinde akar ancak <code>width</code>, <code>height</code> ve <code>margin</code> uygulanır. Düğmeler için uygundur.</td></tr>
 <tr><td><code>none</code></td><td>Öğe sayfada hiç yer kaplamaz (gizlenir).</td></tr>
-<tr><td><code>flex</code>, <code>grid</code></td><td>Yerleşim düzenleri. Sonraki yazılarda anlatılır.</td></tr>
+<tr><td><code>flex</code>, <code>grid</code></td><td>Yerleşim düzenleri. Sonraki yazılarda (<a href="html-15-flexbox.html">Flexbox</a> ve <a href="html-16-css-grid.html">CSS Grid</a>) anlatılır.</td></tr>
 </tbody>
 </table>
 <h2 id="b5">Kenar süsleri</h2>
@@ -87,6 +87,7 @@
   box-shadow: 0 4px 12px rgb(0 0 0 / 20%);
   overflow: hidden;                     /* taşan içeriği keser */
 }</pre>
+<p>Gölge değerlerini deneme yanılmayla bulmak yerine <a href="html-arac-07-kutu-golgesi-olusturucu.html">Kutu Gölgesi Oluşturucu</a> ile görerek ayarlayıp kodu kopyalayabilirsiniz.</p>
 <h2 id="b6">position özelliği</h2>
 <p><code>position</code>, bir öğenin normal akıştan çıkıp başka bir yere yerleştirilmesini sağlar. <code>top</code>, <code>right</code>, <code>bottom</code>, <code>left</code> özellikleri konumu belirler.</p>
 <table>
@@ -110,7 +111,8 @@
   top: 0;
   z-index: 10;
 }</pre>
-<p>Üst üste binen öğelerde hangisinin önde görüneceğini <code>z-index</code> belirler; değeri yüksek olan öne çıkar. <code>z-index</code> yalnızca konumlandırılmış öğelerde etkilidir.</p>
+<p>Üst üste binen öğelerde hangisinin önde görüneceğini <code>z-index</code> belirler; değeri yüksek olan öne çıkar. <code>z-index</code> yalnızca konumlandırılmış (<code>static</code> olmayan) öğelerde ve flex ya da grid kapsayıcısının çocuklarında etkilidir.</p>
+<p>Bir öğenin gerçek boyutlarını görmek için tarayıcıda <b>F12</b> ile <a href="html-22-gelistirici-araclari.html">geliştirici araçlarını</a> açıp öğeyi seçin; <b>Computed</b> sekmesindeki kutu şeması içerik, iç boşluk, kenarlık ve dış boşluk değerlerini ayrı ayrı gösterir.</p>
 <h2 id="b7">Özet</h2>
 <ul>
 <li>Kutu: içerik + <code>padding</code> + <code>border</code> + <code>margin</code>.</li>

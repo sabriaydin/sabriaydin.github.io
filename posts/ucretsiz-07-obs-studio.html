@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>OBS Studio: Ekran Kaydı ve Canlı Yayın Programı</title>
-<meta name="description" content="OBS Studio nedir, ekran kaydı ve canlı yayın için nasıl kullanılır ve resmi indirme bağlantısı.">
+<meta name="description" content="OBS Studio ile ekran kaydı ve canlı yayın; sahne ve kaynak ekleme, güvenli kayıt biçimi, siyah ekran ve mikrofon sorunları, winget kurulumu ve resmi indirme bağlantısı.">
 <meta name="kategori" content="medya">
 <meta name="tarih" content="2026-04-26 19:31">
 </head>
@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#c2185b;--b:#ff6f91">
-<!--px--><div class="px-hero"><small>Medya Programları</small><p>OBS Studio nedir, ekran kaydı ve canlı yayın için nasıl kullanılır ve resmi indirme bağlantısı.</p><div class="prog-icon pi-pulse pi-l" style="--hue:253"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="13" height="10" rx="2"/><path d="M16 10l5-3v10l-5-3"/><circle cx="8" cy="12" r="2"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Medya Programları</small><p>OBS Studio ile ekran kaydı ve canlı yayın; sahne ve kaynak ekleme, güvenli kayıt biçimi, siyah ekran ve mikrofon sorunları, winget kurulumu ve resmi indirme bağlantısı.</p><div class="prog-icon pi-pulse pi-l" style="--hue:253"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="13" height="10" rx="2"/><path d="M16 10l5-3v10l-5-3"/><circle cx="8" cy="12" r="2"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
 <p><b>OBS Studio</b>, ekran kaydı almak ve canlı yayın yapmak için kullanılan ücretsiz, açık kaynaklı bir programdır. Birden fazla kaynağı (ekran, kamera, mikrofon, görüntü) sahnelerde birleştirerek kayıt veya yayın yapılabilir.</p>
 <h2 id="b1">Ne işe yarar?</h2>
 <ul>
@@ -51,12 +51,22 @@
 <tr><td>Resmi indirme sayfası</td><td><a href="https://obsproject.com/download">obsproject.com/download</a></td></tr>
 </tbody>
 </table>
+<p>winget ile kurmak için: <code>winget install --id OBSProject.OBSStudio -e</code></p>
 <h2 id="b4">Kurulum</h2>
 <ol>
 <li>Platforma uygun sürümü indirin ve kurun.</li>
 <li>İlk açılışta <b>Otomatik Yapılandırma Sihirbazı</b> ile kayıt veya yayın amacını seçin.</li>
-<li><b>Kaynaklar</b> bölümünden ekran yakalama ekleyin ve <b>Kaydı Başlat</b> düğmesine basın.</li>
+<li><b>Kaynaklar</b> bölümündeki <b>+</b> düğmesiyle ekran yakalama, pencere yakalama veya video yakalama aygıtı (kamera) ekleyin.</li>
+<li>Kayıtların kaydedileceği klasörü ve kayıt biçimini <b>Ayarlar &gt; Çıkış</b> bölümünden kontrol edin.</li>
+<li><b>Kaydı Başlat</b> düğmesine basın; bitince <b>Kaydı Durdur</b> ile kaydı sonlandırın.</li>
 </ol>
+<p>Sık karşılaşılan sorunlar:</p>
+<ul>
+<li><b>Kayıt bozuldu:</b> Kayıt biçimi olarak MKV seçilirse bilgisayar kilitlense ya da elektrik kesilse bile o ana kadarki kayıt kurtarılabilir. MKV dosyası, <b>Dosya</b> menüsündeki <b>Remux</b> (yeniden paketleme) seçeneğiyle kalite kaybı olmadan MP4'e çevrilebilir.</li>
+<li><b>Siyah ekran:</b> Özellikle iki ekran kartlı dizüstü bilgisayarlarda ekran yakalama siyah görünebilir. Windows'ta <b>Ayarlar &gt; Sistem &gt; Ekran &gt; Grafik</b> bölümünden OBS için uygun grafik işlemcisini seçin veya ekran yakalama kaynağının ayarlarında yakalama yöntemini değiştirin.</li>
+<li><b>Ses gelmiyor:</b> <b>Ses Karıştırıcı</b> bölümünde ilgili kaynağın sessize alınmadığını ve <b>Ayarlar &gt; Ses</b> bölümünde doğru mikrofon ve masaüstü ses aygıtının seçildiğini kontrol edin.</li>
+<li><b>Takılan kayıt:</b> Kayıt sırasında kare atlanıyorsa çözünürlüğü veya kare hızını düşürün ve varsa ekran kartının donanım kodlayıcısını (NVENC, AMF, Quick Sync) seçin.</li>
+</ul>
 <h2 id="b5">Güvenli indirme ve notlar</h2>
 <ul>
 <li>Windows için yükleyici, zip, Microsoft Store ve Steam seçenekleri sunulur.</li>
@@ -65,7 +75,7 @@
 </ul>
 <h2 id="b6">Güvenlik Geçmişi</h2>
 <div class="sec-card sec-warn"><span class="sec-pill warn">Geçmişte bilinen açık/olay var — dikkat edilmeli</span><p>Mart 2026'da OBS forumunda şifre tekrar kullanımıyla ele geçirilen hesaplar üzerinden bazı eklentilerin kötü amaçlı sürümlerle değiştirildiği bir tedarik zinciri saldırısı yaşanmıştır (yalnızca forumun Resources bölümünden indirilenler etkilenmiştir). 2022'de de arama motoru reklamları üzerinden sahte OBS sitesi yoluyla kötü amaçlı kurulum dosyaları dağıtılmıştır.</p><p class="sec-note"><b>Not:</b> Program ve eklentiler yalnızca resmî obsproject.com adresinden indirilmeli; arama motoru reklamlarına (sponsorlu sonuçlara) tıklanmamalıdır.</p></div>
-<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır.</blockquote>
+<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır. Hızlı ekran görüntüsü ve kısa kayıtlar için <a href="ucretsiz-59-sharex.html">ShareX</a> yazısına ve <a href="windows-17-ekran-goruntusu-alma-yontemleri.html">ekran görüntüsü alma yöntemleri</a> rehberine, kayıtları kurgulamak için <a href="ucretsiz-27-kdenlive.html">Kdenlive</a> yazısına bakabilirsiniz.</blockquote>
 </div>
 </article>
 </main>

@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Python: Programlama Dili</title>
-<meta name="description" content="Python nedir, Windows kurulumunda nelere dikkat edilir ve resmi indirme bağlantısı.">
+<meta name="description" content="Python kurulumu: Windows için Python Install Manager ve py komutu, PATH ve Microsoft Store sorunu, venv ile sanal ortam ve pip kullanımı, winget kurulumu ve indirme bağlantısı.">
 <meta name="kategori" content="gelistirici">
 <meta name="tarih" content="2026-05-28 16:21">
 </head>
@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#283593;--b:#7986cb">
-<!--px--><div class="px-hero"><small>Geliştirici Araçları</small><p>Python nedir, Windows kurulumunda nelere dikkat edilir ve resmi indirme bağlantısı.</p><div class="prog-icon pi-pulse pi-l" style="--hue:106"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3"/><path d="M12 15h5"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Geliştirici Araçları</small><p>Python kurulumu: Windows için Python Install Manager ve py komutu, PATH ve Microsoft Store sorunu, venv ile sanal ortam ve pip kullanımı, winget kurulumu ve indirme bağlantısı.</p><div class="prog-icon pi-pulse pi-l" style="--hue:106"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3"/><path d="M12 15h5"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
 <p><b>Python</b>, öğrenmesi kolay ve çok yönlü, açık kaynaklı bir programlama dilidir. Otomasyon, web geliştirme, veri analizi ve yapay zekâ gibi birçok alanda kullanılır.</p>
 <h2 id="b1">Ne işe yarar?</h2>
 <ul>
@@ -51,21 +51,30 @@
 <tr><td>Resmi indirme sayfası</td><td><a href="https://www.python.org/downloads/">python.org/downloads</a></td></tr>
 </tbody>
 </table>
+<p>winget ile kurmak için: <code>winget install --id Python.PythonInstallManager -e</code></p>
+<p>Belirli bir Python sürümünü geleneksel yükleyiciyle kurmak isterseniz winget'te <code>Python.Python.3.14</code> gibi sürüme özel kimlikler de bulunur.</p>
 <h2 id="b4">Kurulum</h2>
 <ol>
-<li>İndirme sayfasından güncel kararlı sürümü indirin.</li>
-<li>Windows'ta kurulumun ilk ekranında PATH seçeneğini işaretleyin.</li>
+<li>İndirme sayfasından güncel kararlı sürümü indirin. Windows için python.org güncel sürümlerde <b>Python Install Manager</b> (Python kurulum yöneticisi) önerir; bu araç kurulduktan sonra <code>py install 3.14</code> gibi komutlarla istediğiniz sürümü kurar, <code>py list</code> ile kurulu sürümleri listeler. Sürüm numarasını ihtiyacınıza göre değiştirin.</li>
+<li>Geleneksel yükleyiciyi (.exe) kullanıyorsanız kurulumun ilk ekranında <b>Add python.exe to PATH</b> seçeneğini işaretleyin.</li>
 <li>Komut satırında <code>python --version</code> yazarak kurulumu doğrulayın.</li>
 </ol>
+<p>Her proje için ayrı bir sanal ortam kullanmak, paketlerin birbirine ve sisteme karışmasını önler. Proje klasöründe şu komutlar sırayla çalıştırılır (Windows komut istemi):</p>
+<pre>python -m venv .venv
+.venv\Scripts\activate
+pip install requests</pre>
+<p>Linux ve macOS'ta etkinleştirme komutu <code>source .venv/bin/activate</code> biçimindedir. Ortamdan çıkmak için <code>deactivate</code> yazılır.</p>
 <h2 id="b5">Güvenli indirme ve notlar</h2>
 <ul>
-<li>Windows kurulumunda <b>Add python.exe to PATH</b> seçeneği işaretlenmelidir; aksi hâlde komut satırından çağrılamaz.</li>
+<li>Geleneksel Windows yükleyicisinde <b>Add python.exe to PATH</b> seçeneği işaretlenmelidir; aksi hâlde komut satırından çağrılamaz.</li>
+<li>Komut satırında <code>python</code> yazınca Microsoft Store açılıyorsa Windows'un uygulama yürütme diğer adı devrededir. Python'u kurun veya <b>Ayarlar &gt; Uygulamalar &gt; Gelişmiş uygulama ayarları &gt; Uygulama yürütme diğer adları</b> bölümünden python.exe ve python3.exe kısayollarını kapatın.</li>
+<li>PowerShell'de sanal ortam etkinleştirilirken betik çalıştırma hatası alınırsa komut istemini (cmd) kullanabilir veya PowerShell yürütme ilkesini yalnızca geçerli kullanıcı için değiştirebilirsiniz.</li>
 <li>Pek çok Linux dağıtımında Python hazır gelir; sistem sürümünü değiştirmek yerine ayrı bir ortam kullanmak daha güvenlidir.</li>
 <li>Paketleri yalnızca resmi paket dizini olan PyPI üzerinden kurmak gerekir.</li>
 </ul>
 <h2 id="b6">Güvenlik Geçmişi</h2>
 <div class="sec-card sec-ok"><span class="sec-pill ok">Bilinen önemli bir güvenlik olayı yok</span><p>Yorumlayıcıda zaman zaman düşük-orta etkili güvenlik açıkları tespit edilmiş ve düzenli sürüm güncellemeleriyle giderilmiştir; kritik, yaygın istismar edilen bir olay tespit edilmemiştir.</p></div>
-<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır.</blockquote>
+<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır. PATH değişkeninin ne olduğunu ve nasıl düzenlendiğini öğrenmek için <a href="egitim-16-ortam-degiskenleri-path.html">ortam değişkenleri ve PATH</a> dersine, Python kodu yazmak için <a href="ucretsiz-19-visual-studio-code.html">Visual Studio Code</a> yazısına, winget kullanımı için <a href="windows-21-winget-ile-program-kurma-ve-guncelleme.html">winget ile program kurma</a> rehberine bakabilirsiniz.</blockquote>
 </div>
 </article>
 </main>

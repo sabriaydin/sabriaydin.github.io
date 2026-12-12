@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>CentOS Stream</title>
-<meta name="description" content="RHEL’in bir sonraki sürümünün geliştirildiği dağıtım. CentOS Stream nedir, kimler için uygundur ve resmi indirme bağlantısı.">
+<meta name="description" content="CentOS Stream nedir, RHEL’in yukarı akışı olarak nasıl çalışır, desteği biten CentOS Linux’tan farkı, üretimde neden Rocky veya AlmaLinux önerildiği ve indirme.">
 <meta name="kategori" content="linuxgelismis">
 <meta name="tarih" content="2026-07-18 09:58">
 <link rel="stylesheet" href="../assets/css/linux.css">
@@ -34,18 +34,32 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#7e22ce;--b:#c084fc">
-<!--px--><div class="lx-hero"><div class="lx-bar"><i></i><i></i><i></i><span>terminal</span></div><div class="lx-scr"><p><b>$</b> whoami</p><p class="o">CentOS Stream</p><p><b>$</b> cat hakkinda.txt</p><p class="o">RHEL’in bir sonraki sürümünün geliştirildiği dağıtım</p><p><b>$</b> <span class="cur"></span></p></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">CentOS Stream kimler için uygun?</a></li><li><a href="#b2">Öne çıkan özellikler</a></li><li><a href="#b3">Resmi indirme bağlantısı</a></li><li><a href="#b4">İndirdikten sonra</a></li></ol></nav><div class="lx-spec"><div><small>Taban</small><b>RHEL yukarı akışı</b></div><div><small>Paket yöneticisi</small><b>DNF</b></div><div><small>Masaüstü</small><b>Masaüstü isteğe bağlı</b></div><div><small>Yayın modeli</small><b>Sürekli teslim</b></div><div><small>Zorluk</small><b><span class="lx-meter" role="img" aria-label="Zorluk: Orta"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><small>Orta</small></b></div></div><div class="lx-tags"><span>Geliştirici</span><span>Sunucu</span></div><!--/px-->
+<!--px--><div class="lx-hero"><div class="lx-bar"><i></i><i></i><i></i><span>terminal</span></div><div class="lx-scr"><p><b>$</b> whoami</p><p class="o">CentOS Stream</p><p><b>$</b> cat hakkinda.txt</p><p class="o">RHEL’in bir sonraki sürümünün geliştirildiği dağıtım</p><p><b>$</b> <span class="cur"></span></p></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">CentOS Stream kimler için uygun?</a></li><li><a href="#b2">Öne çıkan özellikler</a></li><li><a href="#b3">CentOS Linux ile farkı</a></li><li><a href="#b4">Resmi indirme bağlantısı</a></li><li><a href="#b5">İndirdikten sonra</a></li><li><a href="#b6">Kurulumdan sonra ilk adımlar</a></li></ol></nav><div class="lx-spec"><div><small>Taban</small><b>RHEL yukarı akışı</b></div><div><small>Paket yöneticisi</small><b>DNF</b></div><div><small>Masaüstü</small><b>Masaüstü isteğe bağlı</b></div><div><small>Yayın modeli</small><b>Sürekli teslim</b></div><div><small>Zorluk</small><b><span class="lx-meter" role="img" aria-label="Zorluk: Orta"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><small>Orta</small></b></div></div><div class="lx-tags"><span>Geliştirici</span><span>Sunucu</span></div><!--/px-->
 <p>CentOS Stream, Red Hat Enterprise Linux’un bir sonraki sürümünün geliştirildiği, RHEL’in yukarı akışında (upstream) yer alan sürekli teslim edilen bir dağıtımdır.</p>
+<p>Geliştirme zinciri kabaca <b>Fedora → CentOS Stream → RHEL</b> şeklindedir: Fedora’da olgunlaşan yenilikler bir RHEL ana sürümünün temelini oluşturur, CentOS Stream ise RHEL’in bir sonraki küçük sürümüne girecek güncellemeleri ondan önce alır. Yani Stream, RHEL’in “biraz ilerisini” gösterir.</p>
 <h2 id="b1">CentOS Stream kimler için uygun?</h2>
 <p>RHEL’in geleceğini önceden görmek isteyen geliştiriciler ve sistem yöneticileri.</p>
+<h3>Uygun olduğu durumlar</h3>
+<ul>
+<li>Yazılımını gelecekteki RHEL sürümlerinde önceden test etmek isteyen geliştiriciler ve sürekli tümleştirme (CI) ortamları.</li>
+<li>RHEL’e hata düzeltmesi veya katkı göndermek isteyenler; değişiklikler Stream üzerinden önerilebilir.</li>
+<li>Kurumsal Linux ailesini öğrenmek ve yeniliklerini erken görmek isteyen sistem yöneticileri.</li>
+</ul>
+<h3>Uygun olmayabileceği durumlar</h3>
+<ul>
+<li>Uzun yıllar değişmeden çalışması gereken üretim sunucuları. Bunlar için RHEL uyumlu <a href="linux-16-rocky-linux.html">Rocky Linux</a> veya <a href="linux-17-almalinux.html">AlmaLinux</a> daha uygundur; resmi destek gerekiyorsa RHEL’in kendisi tercih edilir.</li>
+<li>Günlük masaüstü kullanımı; bunun için <a href="linux-05-fedora-workstation.html">Fedora Workstation</a> daha günceldir.</li>
+</ul>
 <h2 id="b2">Öne çıkan özellikler</h2>
 <ul>
-<li>RHEL’in yukarı akışıdır.</li>
-<li>DNF paket yöneticisini kullanır.</li>
-<li>Sürekli güncellenen bir sürüm akışı sunar.</li>
-<li>Kurumsal Linux ekosistemine yakın bir ortam sağlar.</li>
+<li><b>Masaüstü ortamı</b>: Varsayılan olarak yoktur; kurulumda masaüstlü bir yazılım seçimi yapılırsa GNOME kurulur.</li>
+<li><b>Paket yönetimi ve yazılım kaynakları</b>: DNF ve RPM paketleri; temel depolar BaseOS ve AppStream’dir. EPEL gibi ek depolar ve topluluğun Özel İlgi Grupları’nın (SIG) hazırladığı depolar kullanılabilir.</li>
+<li><b>Güncelleme modeli</b>: Sürekli teslim. Ana sürüm içinde küçük sürüm ayrımı yoktur; güncellemeler RHEL’e girmeden önce sürekli olarak gelir. Her ana Stream sürümü yaklaşık beş yıl, RHEL’in tam destek dönemiyle birlikte yaşar; sonra yeni ana sürüme geçmek gerekir.</li>
+<li><b>Açık geliştirme</b>: Paket kaynakları herkese açık olarak tutulur ve dışarıdan katkı kabul edilir.</li>
 </ul>
-<h2 id="b3">Resmi indirme bağlantısı</h2>
+<h2 id="b3">CentOS Linux ile farkı</h2>
+<p>Eskiden <b>CentOS Linux</b>, RHEL yayımlandıktan sonra onun kaynak kodundan yeniden derlenen ücretsiz bir kopyaydı ve üretim sunucularında çok yaygındı. Red Hat bu modeli bıraktı: <b>CentOS Linux 8’in desteği 2021 sonunda, CentOS Linux 7’nin desteği Haziran 2024’te sona erdi</b>. Bu sistemler artık güvenlik güncellemesi almaz. Hâlâ CentOS Linux çalıştıran bir sunucunuz varsa Rocky Linux veya AlmaLinux’a taşımayı (ikisi de kendi taşıma araçlarını sunar) ya da RHEL’e geçmeyi planlayın. CentOS Stream ise CentOS Linux’un doğrudan yerine geçen bir kopya değil, RHEL’in yukarı akışında yer alan farklı bir üründür.</p>
+<h2 id="b4">Resmi indirme bağlantısı</h2>
 <table>
 <thead><tr><th>Seçenek</th><th>Bağlantı</th></tr></thead>
 <tbody>
@@ -53,12 +67,20 @@
 </tbody>
 </table>
 <blockquote>Bağlantı, yazının hazırlandığı tarihte geçerliydi. Sayfa adresi veya sürüm numarası zamanla değişebilir; sürüm ve gereksinim bilgilerini her zaman resmi sayfadan kontrol edin. Üçüncü taraf "indirme" sitelerinden uzak durun.</blockquote>
-<h2 id="b4">İndirdikten sonra</h2>
+<h2 id="b5">İndirdikten sonra</h2>
 <ol>
-<li>İndirdiğiniz dosya bir <b>ISO</b> imajıdır; bunu doğrudan çalıştıramazsınız, USB belleğe yazman gerekir.</li>
+<li>İndirdiğiniz dosya bir <b>ISO</b> imajıdır; bunu doğrudan çalıştıramazsınız, USB belleğe yazmanız gerekir. Test amaçlı kullanımda bir sanal makineye kurmak çoğu zaman daha pratiktir; fiziksel kurulum için <a href="ucretsiz-05-rufus.html">Rufus</a> gibi bir araç kullanabilirsiniz.</li>
 <li>Resmi sayfadaki <b>sağlama (checksum)</b> değeriyle dosyanızı karşılaştırın. Nasıl yapılacağı <a href="linux-01-linux-dagitimi-secme-ve-kurulum-usb.html">giriş yazısında</a> anlatılıyor.</li>
 <li>USB’yi hazırlayıp bilgisayarı ondan başlatın; mümkünse önce <b>canlı modda</b> deneyin, beğenirseniz kurun.</li>
 </ol>
+<h2 id="b6">Kurulumdan sonra ilk adımlar</h2>
+<ol>
+<li>Sistemi güncelleyin; sürekli teslim modeli nedeniyle güncellemeleri sık yapmanız önerilir:
+<pre>sudo dnf upgrade</pre></li>
+<li>Kullandığınız ana Stream sürümünün destek bitiş tarihini resmi sayfadan not edin; süre dolmadan yeni ana sürüme geçişi planlayın.</li>
+<li>Uzaktan erişim açacaksanız firewalld ve SSH ayarlarını gözden geçirin.</li>
+</ol>
+<p>dnf komutları için <a href="linux-rehber-07-paket-yonetimi-apt-dnf-pacman.html">paket yönetimi rehberine</a> bakabilirsiniz.</p>
 <p>Diğer dağıtımlara göz atmak için <a href="linux-01-linux-dagitimi-secme-ve-kurulum-usb.html">dağıtım seçme rehberine</a> bakabilirsiniz.</p>
 </div>
 </article>

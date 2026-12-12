@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>AlmaLinux</title>
-<meta name="description" content="RHEL uyumlu, vakıf destekli sunucu dağıtımı. AlmaLinux nedir, kimler için uygundur ve resmi indirme bağlantısı.">
+<meta name="description" content="Vakıf destekli, RHEL uyumlu AlmaLinux: CentOS Linux sonrası sunucu seçeneği, ABI uyumluluğu, DNF ve EPEL, ELevate ile yükseltme, ilk adımlar ve resmi indirme.">
 <meta name="kategori" content="linuxgelismis">
 <meta name="tarih" content="2026-09-27 11:23">
 <link rel="stylesheet" href="../assets/css/linux.css">
@@ -34,18 +34,35 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#0ea5e9;--b:#7dd3fc">
-<!--px--><div class="lx-hero"><div class="lx-bar"><i></i><i></i><i></i><span>terminal</span></div><div class="lx-scr"><p><b>$</b> whoami</p><p class="o">AlmaLinux</p><p><b>$</b> cat hakkinda.txt</p><p class="o">RHEL uyumlu, vakıf destekli sunucu dağıtımı</p><p><b>$</b> <span class="cur"></span></p></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">AlmaLinux kimler için uygun?</a></li><li><a href="#b2">Öne çıkan özellikler</a></li><li><a href="#b3">Resmi indirme bağlantısı</a></li><li><a href="#b4">İndirdikten sonra</a></li></ol></nav><div class="lx-spec"><div><small>Taban</small><b>RHEL uyumlu</b></div><div><small>Paket yöneticisi</small><b>DNF</b></div><div><small>Masaüstü</small><b>Masaüstü isteğe bağlı</b></div><div><small>Yayın modeli</small><b>Sabit (uzun destek)</b></div><div><small>Zorluk</small><b><span class="lx-meter" role="img" aria-label="Zorluk: Orta"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><small>Orta</small></b></div></div><div class="lx-tags"><span>Sunucu</span><span>Kurumsal</span></div><!--/px-->
+<!--px--><div class="lx-hero"><div class="lx-bar"><i></i><i></i><i></i><span>terminal</span></div><div class="lx-scr"><p><b>$</b> whoami</p><p class="o">AlmaLinux</p><p><b>$</b> cat hakkinda.txt</p><p class="o">RHEL uyumlu, vakıf destekli sunucu dağıtımı</p><p><b>$</b> <span class="cur"></span></p></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">AlmaLinux kimler için uygun?</a></li><li><a href="#b2">Öne çıkan özellikler</a></li><li><a href="#b3">Sistem gereksinimleri (yaklaşık)</a></li><li><a href="#b4">Resmi indirme bağlantısı</a></li><li><a href="#b5">İndirdikten sonra</a></li><li><a href="#b6">Kurulumdan sonra ilk adımlar</a></li></ol></nav><div class="lx-spec"><div><small>Taban</small><b>RHEL uyumlu</b></div><div><small>Paket yöneticisi</small><b>DNF</b></div><div><small>Masaüstü</small><b>Masaüstü isteğe bağlı</b></div><div><small>Yayın modeli</small><b>Sabit (uzun destek)</b></div><div><small>Zorluk</small><b><span class="lx-meter" role="img" aria-label="Zorluk: Orta"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><small>Orta</small></b></div></div><div class="lx-tags"><span>Sunucu</span><span>Kurumsal</span></div><!--/px-->
 <p>AlmaLinux, Red Hat Enterprise Linux ile uyumlu olmayı hedefleyen, kâr amacı gütmeyen bir vakıf tarafından yönetilen ücretsiz bir kurumsal dağıtımdır.</p>
+<p>Proje, klasik CentOS Linux’un sonlandırılacağının duyurulmasının ardından CloudLinux tarafından başlatıldı; bugün <b>AlmaLinux OS Foundation</b> adlı kâr amacı gütmeyen vakıf tarafından yönetilir. CentOS Linux 7 ve 8’in desteği sona erdiği için, <a href="linux-16-rocky-linux.html">Rocky Linux</a> ile birlikte eski CentOS sunucularının en çok taşındığı RHEL uyumlu seçeneklerden biridir.</p>
 <h2 id="b1">AlmaLinux kimler için uygun?</h2>
 <p>Sunucu yönetenler, kurumsal uyumluluk arayanlar.</p>
+<h3>Uygun olduğu durumlar</h3>
+<ul>
+<li>Uzun süre aynı ana sürümde kalacak üretim sunucuları ve sanal makineler.</li>
+<li>Desteği biten CentOS Linux sunucularını taşımak veya RHEL uyumlu bir sistemi lisans ücreti ödemeden kullanmak isteyenler.</li>
+<li>Barındırma panelleri ve kurumsal yazılımlar gibi RHEL ailesini destekleyen ürünleri çalıştıranlar.</li>
+</ul>
+<h3>Uygun olmayabileceği durumlar</h3>
+<ul>
+<li>Günlük masaüstü kullanımı ve oyun; masaüstü için <a href="linux-05-fedora-workstation.html">Fedora Workstation</a> daha günceldir.</li>
+<li>En yeni yazılım sürümlerine ihtiyaç duyan geliştirme ortamları.</li>
+<li>Üretici desteği ve sertifika şartı olan ortamlar; bunlar için ücretli RHEL aboneliği gerekebilir.</li>
+</ul>
 <h2 id="b2">Öne çıkan özellikler</h2>
 <ul>
-<li>RHEL ile uyumluluk hedefler.</li>
-<li>DNF paket yöneticisini kullanır.</li>
-<li>Topluluk odaklı bir vakıf tarafından yönetilir.</li>
-<li>Uzun süreli destek sunar.</li>
+<li><b>Masaüstü ortamı</b>: Varsayılan olarak yoktur; kurulumda <b>Server with GUI</b> veya <b>Workstation</b> seçilirse GNOME kurulur. Sunucularda genellikle masaüstüsüz kurulum tercih edilir.</li>
+<li><b>Paket yönetimi ve yazılım kaynakları</b>: DNF ve RPM paketleri; temel depolar <b>BaseOS</b> ve <b>AppStream</b>’dir. Ek yazılımlar için <b>EPEL</b> deposu eklenebilir.</li>
+<li><b>Güncelleme modeli</b>: Sabit sürüm (uzun destek). Her ana sürüm RHEL’in yaşam döngüsünü izler ve yaklaşık on yıl güncelleme alır.</li>
+<li><b>Uyumluluk hedefi</b>: Red Hat’in RHEL kaynak kodu paylaşımını kısıtlamasının ardından AlmaLinux, hedefini RHEL ile birebir aynı olmaktan <b>ABI uyumluluğuna</b> çevirdi: RHEL için derlenmiş yazılımların çalışması hedeflenir, ancak bazı paketlerde küçük farklar ve ek düzeltmeler bulunabilir.</li>
+<li><b>Taşıma ve yükseltme araçları</b>: <code>almalinux-deploy</code> betiği başka RHEL uyumlu sistemleri AlmaLinux’a geçirir; <b>ELevate</b> projesi ana sürümler arası yerinde yükseltmeye yardım eder.</li>
+<li><b>AlmaLinux Kitten</b>: CentOS Stream’e dayanan, gelecekteki AlmaLinux sürümlerini önceden denemeye yarayan geliştirme dalıdır; üretim için değildir.</li>
 </ul>
-<h2 id="b3">Resmi indirme bağlantısı</h2>
+<h2 id="b3">Sistem gereksinimleri (yaklaşık)</h2>
+<p>Masaüstüsüz kurulum az kaynakla çalışır; GNOME eklenirse ihtiyaç artar. x86_64 dışında ARM (aarch64) gibi başka mimariler de desteklenir. RHEL’in yeni ana sürümleri daha yeni işlemci özellikleri isteyebilir; AlmaLinux bu durumda eski işlemciler için ayrı derlemeler de sunabilmektedir. Güncel durumu resmi sayfadan kontrol edin.</p>
+<h2 id="b4">Resmi indirme bağlantısı</h2>
 <table>
 <thead><tr><th>Seçenek</th><th>Bağlantı</th></tr></thead>
 <tbody>
@@ -53,12 +70,22 @@
 </tbody>
 </table>
 <blockquote>Bağlantı, yazının hazırlandığı tarihte geçerliydi. Sayfa adresi veya sürüm numarası zamanla değişebilir; sürüm ve gereksinim bilgilerini her zaman resmi sayfadan kontrol edin. Üçüncü taraf "indirme" sitelerinden uzak durun.</blockquote>
-<h2 id="b4">İndirdikten sonra</h2>
+<h2 id="b5">İndirdikten sonra</h2>
 <ol>
-<li>İndirdiğiniz dosya bir <b>ISO</b> imajıdır; bunu doğrudan çalıştıramazsınız, USB belleğe yazman gerekir.</li>
+<li>İndirdiğiniz dosya bir <b>ISO</b> imajıdır; bunu doğrudan çalıştıramazsınız, USB belleğe yazmanız gerekir (sanal makinede doğrudan ISO kullanılır). Fiziksel kurulum için <a href="ucretsiz-05-rufus.html">Rufus</a> gibi bir araç kullanabilirsiniz. İndirme sayfasında genellikle tam (DVD), küçük (minimal) ve ağdan kurulum (boot) imajları bulunur.</li>
 <li>Resmi sayfadaki <b>sağlama (checksum)</b> değeriyle dosyanızı karşılaştırın. Nasıl yapılacağı <a href="linux-01-linux-dagitimi-secme-ve-kurulum-usb.html">giriş yazısında</a> anlatılıyor.</li>
 <li>USB’yi hazırlayıp bilgisayarı ondan başlatın; mümkünse önce <b>canlı modda</b> deneyin, beğenirseniz kurun.</li>
 </ol>
+<h2 id="b6">Kurulumdan sonra ilk adımlar</h2>
+<ol>
+<li>Sistemi güncelleyin:
+<pre>sudo dnf upgrade</pre></li>
+<li>Ek paketler gerekiyorsa CRB deposunu ve EPEL’i etkinleştirin:
+<pre>sudo dnf config-manager --set-enabled crb
+sudo dnf install epel-release</pre></li>
+<li>SSH için anahtarla giriş ayarlayın; firewalld’de yalnızca kullandığınız servislere izin verin ve SELinux’u kapatmak yerine doğru biçimde yapılandırın.</li>
+</ol>
+<p>Güvenlik duvarı için <a href="linux-rehber-15-ufw-ve-firewalld-ile-guvenlik-duvari.html">ufw ve firewalld rehberine</a>, dnf komutları için <a href="linux-rehber-07-paket-yonetimi-apt-dnf-pacman.html">paket yönetimi rehberine</a> bakabilirsiniz.</p>
 <p>Diğer dağıtımlara göz atmak için <a href="linux-01-linux-dagitimi-secme-ve-kurulum-usb.html">dağıtım seçme rehberine</a> bakabilirsiniz.</p>
 </div>
 </article>

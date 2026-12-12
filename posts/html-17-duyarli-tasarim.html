@@ -80,6 +80,14 @@ img    { max-width: 100%; height: auto; }</pre>
 @media (prefers-color-scheme: dark) { }       /* koyu tema tercihi */
 @media (prefers-reduced-motion: reduce) { }   /* animasyonu azaltma tercihi */
 @media print { }                              /* yazdırma */</pre>
+<p><code>prefers-color-scheme</code> ile otomatik koyu tema yapmanın tamamı <a href="html-26-css-degiskenleri-ve-koyu-tema.html">CSS değişkenleri ve koyu tema</a> yazısında anlatılıyor.</p>
+<h3>Kapsayıcı sorguları: @container</h3>
+<p><code>@media</code> pencerenin genişliğine bakar. Aynı kart bileşeni bazen geniş ana içerikte, bazen dar kenar çubuğunda kullanılıyorsa, düzenin kapsayıcının genişliğine göre değişmesi daha doğrudur. Güncel tarayıcıların tamamında desteklenen kapsayıcı sorguları bunu sağlar:</p>
+<pre>.kart-alani { container-type: inline-size; }
+
+@container (min-width: 500px) {
+  .kart { display: flex; gap: 1rem; }
+}</pre>
 <h2 id="b4">4. Akıcı yazı boyutu: clamp()</h2>
 <p><code>clamp(en küçük, tercih edilen, en büyük)</code> ile yazı boyutu ekran genişliğiyle birlikte, belirlenen sınırlar içinde değişir:</p>
 <pre>h1 {
@@ -99,7 +107,7 @@ img    { max-width: 100%; height: auto; }</pre>
 </ul>
 <h2 id="b7">Test etme</h2>
 <ol>
-<li>Tarayıcıda <code>F12</code> tuşuyla geliştirici araçları açılır.</li>
+<li>Tarayıcıda <code>F12</code> tuşuyla <a href="html-22-gelistirici-araclari.html">geliştirici araçları</a> açılır.</li>
 <li><code>Ctrl + Shift + M</code> ile cihaz modu açılır; telefon ve tablet boyutları seçilebilir veya genişlik elle değiştirilebilir.</li>
 <li>Yatay kaydırma çubuğu çıkıyorsa taşan bir öğe vardır; çoğunlukla sabit genişlikli bir öğe nedenidir.</li>
 <li>Mümkünse sayfa gerçek bir telefonda da kontrol edilmelidir.</li>
@@ -109,7 +117,7 @@ img    { max-width: 100%; height: auto; }</pre>
 <li><code>viewport</code> etiketi her sayfada bulunmalıdır.</li>
 <li>Sabit genişlik yerine <code>max-width</code> ve yüzde kullanılır; görsellere <code>max-width: 100%</code> verilir.</li>
 <li>Önce mobil görünüm yazılır, <code>@media (min-width: ...)</code> ile geniş ekranlar için eklemeler yapılır.</li>
-<li>Esnek düzenler için Flexbox ve Grid (<code>auto-fit</code>, <code>minmax</code>) kullanılır.</li>
+<li>Esnek düzenler için <a href="html-15-flexbox.html">Flexbox</a> ve <a href="html-16-css-grid.html">Grid</a> (<code>auto-fit</code>, <code>minmax</code>) kullanılır.</li>
 </ul>
 </div>
 </article>

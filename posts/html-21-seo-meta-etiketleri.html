@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>HTML Rehberi: Arama Motoru Uyumu (SEO) ve Meta Etiketleri</title>
-<meta name="description" content="title, meta description, başlık yapısı, canonical, robots, Open Graph, JSON-LD yapılandırılmış veri, sitemap.xml ve robots.txt ile sayfanın arama sonuçlarında doğru görünmesi.">
+<meta name="description" content="title, meta description, başlık yapısı, canonical, robots, Open Graph, JSON-LD, sitemap.xml ve robots.txt ile sayfanın arama sonuçlarında doğru görünmesi.">
 <meta name="kategori" content="html">
 <meta name="tarih" content="2026-08-29 09:13">
 </head>
@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#e44d26;--b:#f0a04b">
-<!--px--><div class="px-hero"><small>HTML Rehberi</small><p>title, meta description, başlık yapısı, canonical, robots, Open Graph, JSON-LD yapılandırılmış veri, sitemap.xml ve robots.txt ile sayfanın arama sonuçlarında doğru görünmesi.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">1. Sayfa başlığı: title</a></li><li><a href="#b2">2. Açıklama: meta description</a></li><li><a href="#b3">3. Başlık yapısı</a></li><li><a href="#b4">4. Dil ve karakter kodlaması</a></li><li><a href="#b5">5. Kanonik adres: canonical</a></li><li><a href="#b6">6. Dizine eklenmeyi denetleme: robots</a></li><li><a href="#b7">7. Paylaşım önizlemesi: Open Graph</a></li><li><a href="#b8">8. Yapılandırılmış veri: JSON-LD</a></li><li><a href="#b9">9. Bağlantı ve görsel düzeni</a></li><li><a href="#b10">10. sitemap.xml ve robots.txt</a></li><li><a href="#b11">11. Google Search Console</a></li><li><a href="#b12">Özet</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>HTML Rehberi</small><p>title, meta description, başlık yapısı, canonical, robots, Open Graph, JSON-LD, sitemap.xml ve robots.txt ile sayfanın arama sonuçlarında doğru görünmesi.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">1. Sayfa başlığı: title</a></li><li><a href="#b2">2. Açıklama: meta description</a></li><li><a href="#b3">3. Başlık yapısı</a></li><li><a href="#b4">4. Dil ve karakter kodlaması</a></li><li><a href="#b5">5. Kanonik adres: canonical</a></li><li><a href="#b6">6. Dizine eklenmeyi denetleme: robots</a></li><li><a href="#b7">7. Paylaşım önizlemesi: Open Graph</a></li><li><a href="#b8">8. Yapılandırılmış veri: JSON-LD</a></li><li><a href="#b9">9. Bağlantı ve görsel düzeni</a></li><li><a href="#b10">10. sitemap.xml ve robots.txt</a></li><li><a href="#b11">11. Google Search Console</a></li><li><a href="#b12">Özet</a></li></ol></nav><!--/px-->
 <p>Arama motoru uyumu (SEO), bir sayfanın arama motorları tarafından doğru anlaşılmasını ve uygun aramalarda gösterilmesini kolaylaştıran çalışmaların tümüdür. Hiçbir teknik ayar sıralamayı garanti etmez; ancak aşağıdaki temel öğeler eksik olduğunda sayfa, doğru içeriğe sahip olsa bile doğru biçimde gösterilemeyebilir.</p>
 <h2 id="b1">1. Sayfa başlığı: title</h2>
 <pre>&lt;title&gt;HTML Formları: input Türleri ve Doğrulama | Sabri Aydın&lt;/title&gt;</pre>
@@ -53,7 +53,7 @@
 <ul>
 <li>Her sayfada bir adet <code>&lt;h1&gt;</code> bulunmalı ve sayfanın konusunu anlatmalıdır.</li>
 <li>Alt bölümler <code>&lt;h2&gt;</code>, onların alt bölümleri <code>&lt;h3&gt;</code> ile sıralanır; seviye atlanmaz.</li>
-<li>Başlıklar anahtar sözcüklerle doldurulmaz, içeriği doğru yansıtır.</li>
+<li>Başlıklar anahtar sözcüklerle doldurulmaz, içeriği doğru yansıtır. Başlık etiketlerinin temeli <a href="html-02-basliklar-paragraflar.html">başlıklar ve paragraflar</a> dersinde anlatılıyor.</li>
 </ul>
 <h2 id="b4">4. Dil ve karakter kodlaması</h2>
 <pre>&lt;html lang="tr"&gt;
@@ -76,7 +76,7 @@
 &lt;meta property="og:url" content="https://kullanici.github.io/blog/formlar.html"&gt;
 &lt;meta property="og:image" content="https://kullanici.github.io/blog/img/kapak.jpg"&gt;
 &lt;meta name="twitter:card" content="summary_large_image"&gt;</pre>
-<p>Paylaşım görseli için yaklaşık 1200x630 piksel boyutu önerilir. <code>og:image</code> tam (mutlak) adres olmalıdır.</p>
+<p>Paylaşım görseli için yaklaşık 1200x630 piksel boyutu önerilir. <code>og:image</code> tam (mutlak) adres olmalıdır. Bu bölümdeki etiketleri tek tek yazmak yerine <a href="html-arac-13-meta-etiketi-olusturucu.html">Meta Etiketi Oluşturucu</a> ile formu doldurup hazır kodu alabilirsiniz.</p>
 <h2 id="b8">8. Yapılandırılmış veri: JSON-LD</h2>
 <p>Sayfanın ne olduğunu (makale, ürün, tarif vb.) arama motorlarına makine okuyabilir biçimde bildirir. Uygun olduğunda arama sonuçlarında zengin görünüm sağlanabilir.</p>
 <pre>&lt;script type="application/ld+json"&gt;

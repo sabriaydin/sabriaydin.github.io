@@ -100,6 +100,12 @@ sayidanKutu('755');ciz('755');
 <tr><td>0</td><td><code>---</code></td><td>Hiçbir izin yok</td></tr>
 </tbody>
 </table>
+<p>Klasörlerde aynı harfler farklı anlam taşır: <b>r</b> klasörün içeriğini listelemeyi, <b>w</b> içinde dosya oluşturup silmeyi, <b>x</b> ise klasöre girmeyi (<code>cd</code>) ve içindeki dosyalara erişmeyi sağlar. Bu yüzden klasörlerde okuma izni verilen her sınıfa genellikle çalıştırma izni de verilir (ör. 755). Çalıştırma izni olmayan bir klasördeki dosyalar, dosyanın kendi izni uygun olsa bile açılamaz.</p>
+<p>Sekizli değer yerine sembolik biçim de kullanılabilir; bu biçim mevcut izinleri tamamen değiştirmek yerine yalnızca belirtilen kısmı ekler veya kaldırır:</p>
+<pre>chmod +x betik.sh        # herkese calistirma izni ekler
+chmod u+x,go-w betik.sh  # sahibe calistirma ekler, grup ve digerlerinden yazmayi kaldirir
+chmod o= gizli.txt       # digerlerinin tum izinlerini kaldirir
+ls -l betik.sh           # sonucu kontrol eder</pre>
 <h2 id="b3">Sık kullanılan değerler</h2>
 <table>
 <thead><tr><th>Değer</th><th>Gösterim</th><th>Nerede kullanılır?</th></tr></thead>
@@ -117,7 +123,8 @@ sayidanKutu('755');ciz('755');
 <pre>find proje/ -type d -exec chmod 755 {} +
 find proje/ -type f -exec chmod 644 {} +</pre>
 <blockquote>Bir sorunu çözmek için <code>chmod 777</code> kullanmak, herkesin dosyayı değiştirmesine izin verdiği için güvenlik açığı oluşturur. Sorunun asıl nedeni çoğunlukla yanlış dosya sahibidir; önce <code>ls -l</code> ile sahibi kontrol edip gerekirse <code>chown</code> kullanın.</blockquote>
-<p>İzin modelinin ayrıntılı anlatımı için <a href="linux-rehber-05-izinler-ve-sahiplik-chmod-chown.html">Dosya izinleri ve sahiplik (chmod, chown)</a> yazısına bakabilirsiniz.</p>
+<p>İzin modelinin ayrıntılı anlatımı için <a href="linux-rehber-05-izinler-ve-sahiplik-chmod-chown.html">Dosya izinleri ve sahiplik (chmod, chown)</a> yazısına, grup üyeliği ve <code>sudo</code> için <a href="linux-rehber-06-kullanici-grup-ve-sudo-yonetimi.html">kullanıcı, grup ve sudo yönetimi</a> yazısına bakabilirsiniz.</p>
+<p>Windows'un NTFS dosya sistemi bu sekizli izin modelini kullanmaz; izinler erişim denetim listeleriyle (ACL) yönetilir ve komut satırındaki karşılığı <code>icacls</code> komutudur (ör. <code>icacls dosya.txt</code> mevcut izinleri listeler). <a href="windows-29-wsl-ile-windowsta-linux-kullanma.html">WSL</a> içinde <code>/mnt/c</code> altındaki Windows dosyalarına <code>chmod</code> uygulandığında, varsayılan ayarlarda değişiklik kalıcı olmayabilir; Linux izinlerinin önemli olduğu projeleri WSL'in kendi dosya sisteminde (ör. <code>~/proje</code>) tutun.</p>
 <script src="../assets/js/arac.js"></script>
 </div>
 </article>

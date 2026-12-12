@@ -35,7 +35,7 @@
 <div class="body" style="--a:#0e6655;--b:#1abc9c">
 <!--px--><div class="px-hero"><small>Batch Uygulamaları</small><p>Program açılışında büyük harflerle çizilmiş ASCII sanatı ve özel bir başlıkla karşılama ekranı gösteren batch programı.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Nasıl kullanılır?</a></li><li><a href="#b2">Kod nasıl çalışıyor?</a></li><li><a href="#b3">Özelleştirme</a></li></ol></nav><!--/px-->
 <p>Bu program, konsol penceresi açıldığında metin karakterlerinden oluşturulmuş büyük bir yazı ve kısa bir karşılama mesajı gösterir.</p>
-<div class="uyari"><p><b>Önemli:</b> Bu program tamamen görsel bir gösteridir; hiçbir dosyayı silmez, hiçbir ayarı değiştirmez ve internete bağlanmaz. Yalnızca ekran yazısını, rengini ve bir pencere başlığını değiştirir; pencereyi kapattığınızda bilgisayarınızda hiçbir iz kalmaz. Şaka amaçlı kullanırken karşındaki kişiyi gerçekten korkutmamaya dikkat et.</p></div>
+<div class="uyari"><p><b>Önemli:</b> Bu program tamamen görsel bir gösteridir; hiçbir dosyayı silmez, hiçbir ayarı değiştirmez ve internete bağlanmaz. Yalnızca ekran yazısını, rengini ve bir pencere başlığını değiştirir; pencereyi kapattığınızda bilgisayarınızda hiçbir iz kalmaz. Şaka amaçlı kullanırken karşınızdaki kişiyi gerçekten korkutmamaya dikkat edin.</p></div>
 <h2 id="b1">Nasıl kullanılır?</h2>
 <ol>
 <li>Aşağıdaki kodu Not Defteri'ne yapıştırın ve <code>program-19-ascii-karsilama.bat</code> adıyla kaydedin (Kayıt türü: <b>Tüm dosyalar</b>).</li>
@@ -56,9 +56,14 @@ echo             Sisteme hos geldin.
 echo.
 pause >nul</pre>
 <h2 id="b2">Kod nasıl çalışıyor?</h2>
-<p>Burada hiçbir hesaplama yoktur; her <code>echo</code> satırı sabit bir metin bloğunu ekrana yazar. Harfleri <code>#</code> karakterleriyle çizerek büyük bir başlık oluşturulur. İsterseniz bu deseni kendi isminle veya farklı bir kelimeyle yeniden çizebilirsiniz.</p>
+<p>Burada hiçbir hesaplama yoktur; her <code>echo</code> satırı sabit bir metin bloğunu ekrana yazar. Harfleri <code>#</code> karakterleriyle çizerek büyük bir başlık oluşturulur. İsterseniz bu deseni kendi adınızla veya farklı bir kelimeyle yeniden çizebilirsiniz. Son satırdaki <code>pause &gt;nul</code>, ekranda "Devam etmek için bir tuşa basın" yazısı çıkmadan bir tuşa basılmasını bekler.</p>
 <h2 id="b3">Özelleştirme</h2>
-<p>Kodun başındaki <b>AYARLAR</b> bölümündeki (varsa) değerleri değiştirerek metni, rengi veya hızı kendinize göre ayarlayabilirsiniz. <code>color 0a</code> komutundaki ilk rakam zemin, ikinci rakam yazı rengidir (0: siyah, a: açık yeşil, b: açık camgöbeği, c: açık kırmızı, e: sarı, f: beyaz).</p>
+<ul>
+<li><b>Renk</b>: Bu örnek <code>color 0b</code> (siyah zemin, açık camgöbeği yazı) kullanır. İlk rakam zemin, ikinci rakam yazı rengidir (0: siyah, a: açık yeşil, b: açık camgöbeği, c: açık kırmızı, e: sarı, f: beyaz).</li>
+<li><b>Desen</b>: Harfleri Not Defteri'nde çizerken eş aralıklı görünmesi için <b>Biçim &gt; Yazı Tipi</b> bölümünden Consolas gibi sabit genişlikli bir yazı tipi seçin. Desende <code>&lt;</code>, <code>&gt;</code>, <code>|</code>, <code>&amp;</code> veya <code>^</code> karakterlerini kullanırsanız önlerine <code>^</code> koymanız gerekir; aksi halde komut istemi bunları komut olarak yorumlar.</li>
+<li><b>Karşılama mesajı</b>: Koddaki mesaj bilerek Türkçe karakter içermez; ğ, ş, ı gibi harfler konsolda bozuk görünebilir.</li>
+</ul>
+<blockquote><code>^</code> ile kaçış ve özel karakterler <a href="egitim-10-ileri-seviye.html">gecikmeli değişken ve kaçış karakterleri</a> rehberinde, Türkçe karakter sorunu ise <a href="egitim-20-karakter-kodlamasi.html">Türkçe karakterler ve kodlama (chcp)</a> rehberinde anlatılır. Aynı tarzda büyük harfli bir bitiş ekranı için <a href="program-22-erisim-saglandi.html">Erişim Sağlandı final ekranı</a> örneğine bakabilirsiniz.</blockquote>
 </div>
 </article>
 </main>

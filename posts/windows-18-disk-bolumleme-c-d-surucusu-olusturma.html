@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Disk bölümleme: C ve D sürücüsü oluşturma</title>
-<meta name="description" content="Disk Yönetimi ile bölüm küçültme, yeni sürücü oluşturma ve birleştirme.">
+<meta name="description" content="Windows 11 ve 10'da Disk Yönetimi, Ayarlar ve diskpart ile C sürücüsünü küçültüp D sürücüsü oluşturma, bölüm genişletme, yeni disk başlatma ve sık sorunlar.">
 <meta name="kategori" content="windows">
 <meta name="tarih" content="2026-09-21 19:40">
 </head>
@@ -33,31 +33,75 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#0067c0;--b:#00a4ef">
-<!--px--><div class="px-hero"><small>Windows Rehber</small><p>Disk Yönetimi ile bölüm küçültme, yeni sürücü oluşturma ve birleştirme.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Önce yedek alma</a></li><li><a href="#b2">C sürücüsünü küçültme</a></li><li><a href="#b3">Yeni bölüm oluşturma</a></li><li><a href="#b4">Bölümü büyütme veya silme</a></li><li><a href="#b5">Yeni disk kullanıma alma</a></li><li><a href="#b6">Küçültme az alan veriyorsa</a></li></ol></nav><!--/px-->
-<p>Verilerin sistemden ayrı bir bölümde tutulması, yeniden kurulumda dosyaları korumayı kolaylaştırır. Windows'un Disk Yönetimi aracı, veri kaybetmeden bölüm oluşturabilir.</p>
+<!--px--><div class="px-hero"><small>Windows Rehber</small><p>Windows 11 ve 10&#x27;da Disk Yönetimi, Ayarlar ve diskpart ile C sürücüsünü küçültüp D sürücüsü oluşturma, bölüm genişletme, yeni disk başlatma ve sık sorunlar.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Önce yedek alma</a></li><li><a href="#b2">C sürücüsünü küçültme</a></li><li><a href="#b3">Yeni bölüm oluşturma</a></li><li><a href="#b4">Bölümü büyütme veya silme</a></li><li><a href="#b5">Yeni disk kullanıma alma</a></li><li><a href="#b6">Küçültme az alan veriyorsa</a></li><li><a href="#b7">Komut satırından bölümleme</a></li></ol></nav><!--/px-->
+<p>Verilerin sistemden ayrı bir bölümde tutulması, yeniden kurulumda dosyaları korumayı kolaylaştırır. Windows'un Disk Yönetimi aracı, veri kaybetmeden bölüm oluşturabilir. Anlatılan adımlar Windows 11 ve Windows 10'da aynıdır.</p>
 <h2 id="b1">Önce yedek alma</h2>
 <p>Bölümleme işlemleri nadiren sorun çıkarır ama önemli dosyaları yine de yedekleyin.</p>
+<ul>
+<li>Disk BitLocker veya cihaz şifrelemesiyle korunuyorsa kurtarma anahtarının elinizde olduğundan emin olun.</li>
+<li>Dizüstü bilgisayarı şarja takın; işlem sırasında elektrik kesilmesi bölüm tablosuna zarar verebilir.</li>
+<li>Disk Yönetimi'nde görünen <b>EFI Sistem Bölümü</b> ve <b>Kurtarma Bölümü</b> gibi küçük bölümlere dokunmayın; Windows'un açılması ve onarılması için gereklidirler.</li>
+</ul>
 <h2 id="b2">C sürücüsünü küçültme</h2>
 <ol>
 <li>Başlat'a sağ tıklayın > <b>Disk Yönetimi</b>.</li>
 <li>C: bölümüne sağ tıklayın > <b>Birimi Küçült</b>.</li>
 <li>Ayrılacak alanı MB cinsinden yazın (örneğin 100 GB için <code>102400</code>) &gt; <b>Küçült</b>.</li>
 </ol>
+<p>Disk Yönetimi <code>Win + R</code> ile <code>diskmgmt.msc</code> yazarak da açılır. Windows 11'de <b>Ayarlar &gt; Sistem &gt; Depolama &gt; Gelişmiş depolama ayarları &gt; Diskler ve birimler</b>, Windows 10'da <b>Ayarlar &gt; Sistem &gt; Depolama &gt; Diskleri ve birimleri yönet</b> sayfası da boyut değiştirme ve birim oluşturma için daha sade bir arayüz sunar.</p>
+<p>C: sürücüsüne güncellemeler, programlar ve geçici dosyalar için bol yer bırakın; günümüzde en az 100-150 GB makul bir alt sınırdır. Yalnızca NTFS biçimli bölümler küçültülebilir.</p>
 <h2 id="b3">Yeni bölüm oluşturma</h2>
 <ol>
 <li>Ortaya çıkan <b>Ayrılmamış</b> alana sağ tıklayın > <b>Yeni Basit Birim</b>.</li>
 <li>Sihirbazda sürücü harfini (D:) seçin.</li>
 <li>Dosya sistemini <b>NTFS</b> bırakıp bir ad yazın > <b>Son</b>.</li>
 </ol>
+<p>D: harfi DVD sürücüsü veya bir kart okuyucu tarafından kullanılıyorsa önce o aygıta sağ tıklayıp <b>Sürücü Harfini ve Yollarını Değiştir</b> ile başka bir harf verin.</p>
+<table>
+<thead><tr><th>Dosya sistemi</th><th>Ne zaman seçilir?</th></tr></thead>
+<tbody>
+<tr><td><b>NTFS</b></td><td>Windows'un kullandığı dahili diskler ve bölümler. İzinler, sıkıştırma ve BitLocker desteklenir.</td></tr>
+<tr><td><b>exFAT</b></td><td>Windows ile macOS arasında taşınan USB bellek ve harici diskler.</td></tr>
+<tr><td><b>FAT32</b></td><td>Yalnızca eski cihazlar istiyorsa. Tek dosya 4 GB'ı geçemez.</td></tr>
+</tbody>
+</table>
 <h2 id="b4">Bölümü büyütme veya silme</h2>
 <ul>
 <li>Bir bölümü silerseniz boşalan alan, yalnızca <b>hemen sağındaki</b> bölüm <b>Birimi Genişlet</b> ile büyütülebilir.</li>
 <li>Bölüm silmek içindeki tüm verileri siler; dikkatli olun.</li>
+<li>Pek çok bilgisayarda C: ile boş alan arasında Windows'un <b>Kurtarma Bölümü</b> bulunur. Bu durumda <b>Birimi Genişlet</b> gri görünür; Disk Yönetimi bölümleri yer değiştiremez. Kurtarma bölümünü silmek yerine D: bölümünü olduğu gibi kullanmak en güvenlisidir.</li>
 </ul>
+<p><b>İşlemi geri almak için</b>: D: bölümündeki dosyaları başka bir yere taşıyın, D: bölümüne sağ tıklayıp <b>Birimi Sil</b> deyin, ardından C: bölümüne sağ tıklayıp <b>Birimi Genişlet</b> ile boşalan alanı geri ekleyin. Bu yalnızca D: bölümü C:'nin hemen sağındaysa çalışır.</p>
 <h2 id="b5">Yeni disk kullanıma alma</h2>
 <p>Yeni takılan boş disk için Disk Yönetimi bir <b>Diski Başlat</b> penceresi açar. <b>GPT</b> seçip tamam deyin, sonra disk üzerinde yeni basit birim oluşturun.</p>
+<p>GPT, 2 TB'tan büyük diskleri ve UEFI ile önyüklemeyi destekler; MBR yalnızca çok eski sistemler için gerekir. Var olan bir diski Disk Yönetimi'nde <b>GPT Diskine Dönüştür</b> ile çevirmek için diskin tamamen boş olması gerekir. Windows'un kurulu olduğu diski veri kaybetmeden dönüştürmek için <code>mbr2gpt</code> aracı kullanılır; ayrıntılar <a href="windows-20-windows-11-sistem-gereksinimleri-tpm-ve-guvenli-onyukleme.html">Windows 11 sistem gereksinimleri</a> yazısında.</p>
+<p>Yeni disk Dosya Gezgini'nde görünmüyorsa Disk Yönetimi'nde "Çevrimdışı" veya "Başlatılmadı" olarak işaretli olabilir; diske sağ tıklayıp <b>Çevrimiçi</b> veya <b>Diski Başlat</b>'ı seçin.</p>
 <h2 id="b6">Küçültme az alan veriyorsa</h2>
 <p>Hazırda bekletme dosyasını ve sayfa dosyasını geçici olarak kapatmak, sistem geri yükleme noktalarını silmek ve disk birleştirme yapmak küçültülebilir alanı artırabilir.</p>
+<ul>
+<li>Windows, taşınamayan bir dosyanın (genellikle sayfa dosyası, hazırda bekletme dosyası veya gölge kopyalar) bulunduğu yerin ötesine küçültme yapamaz. Hangi dosyanın engel olduğu, Olay Görüntüleyicisi'nde <b>Windows Günlükleri &gt; Uygulama</b> altındaki 259 kimlikli olayda yazar.</li>
+<li>Hazırda bekletmeyi yönetici terminalinde <code>powercfg /h off</code> ile kapatın, işlem bitince <code>powercfg /h on</code> ile geri açın.</li>
+<li>Sayfa dosyası <b>Sistem Özellikleri &gt; Gelişmiş &gt; Performans Ayarları &gt; Gelişmiş &gt; Sanal bellek &gt; Değiştir</b> yolundan geçici olarak kapatılır. Bilgisayarı yeniden başlatıp küçültmeyi yapın, sonra ayarı mutlaka eski haline getirin.</li>
+<li>Gereksiz dosyaları silerek yer açmak için <a href="windows-04-disk-temizleme-ve-depolama-duyarliligi.html">disk temizleme ve Depolama Duyarlılığı</a> rehberine, en çok yer kaplayan klasörleri bulmak için <a href="program-35-disk-doluluk-raporu.html">Disk Doluluk Raporu</a> aracına bakabilirsiniz.</li>
+<li>Birleştirme yalnızca HDD'lerde anlamlıdır; SSD'lerde gerekmez.</li>
+</ul>
+<h2 id="b7">Komut satırından bölümleme</h2>
+<p>Aynı işlemler yönetici Komut İstemi'nde <code>diskpart</code> ile yapılabilir. Komutları tek tek yazın ve her adımda doğru birimi seçtiğinizden emin olun; yanlış seçim veri kaybına yol açar:</p>
+<pre>diskpart
+list volume
+select volume C
+shrink querymax
+shrink desired=102400
+create partition primary
+format fs=ntfs quick label="Veri"
+assign letter=D
+exit</pre>
+<p><code>shrink querymax</code> en fazla ne kadar küçültülebileceğini MB olarak gösterir. Bir bölümü sağındaki boş alanla büyütmek için <code>select volume D</code> ardından <code>extend</code> yazılır. diskpart'taki <code>clean</code> komutu seçili diskteki tüm bölümleri siler; ne yaptığınızdan emin değilseniz kullanmayın.</p>
+<p>PowerShell karşılığı (<code>-Size</code> bölümün yeni toplam boyutudur, disk numarası <code>Get-Disk</code> ile bulunur):</p>
+<pre>Get-PartitionSupportedSize -DriveLetter C
+Resize-Partition -DriveLetter C -Size 200GB
+New-Partition -DiskNumber 0 -UseMaximumSize -DriveLetter D | Format-Volume -FileSystem NTFS -NewFileSystemLabel "Veri"</pre>
+<blockquote>Windows'u sıfırdan kuracaksanız bölümleri kurulum ekranında oluşturmak daha kolaydır; bunun için <a href="windows-01-windows-11-format-atma-ve-temiz-kurulum.html">Windows 11 temiz kurulum</a> rehberine bakın.</blockquote>
 </div>
 </article>
 </main>

@@ -34,7 +34,7 @@
 <article class="post">
 <div class="body" style="--a:#0e6655;--b:#1abc9c">
 <!--px--><div class="px-hero"><small>Batch Uygulamaları</small><p>Windows Defender, güvenlik duvarı, UAC, BitLocker, Secure Boot, SMBv1 ve Uzak Masaüstü ayarlarını tek seferde denetleyip riskli bulguları listeleyen batch uygulaması.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne yapar?</a></li><li><a href="#b2">Nasıl kullanılır?</a></li><li><a href="#b3">Kod nasıl çalışıyor?</a></li><li><a href="#b4">Sonuçların yorumlanması</a></li></ol></nav><!--/px-->
-<p>Bir bilgisayarınızın güvenliği, tek bir ayardan değil birbirini tamamlayan birçok korumadan oluşur. Bu uygulama, en önemli on koruma ayarını sırayla denetler, her birini <b>[+] güvenli</b>, <b>[!] risk</b> veya <b>[?] belirlenemedi</b> olarak işaretler ve sonda özet verir. Beyaz şapkalı güvenlik uzmanlarının "önce kendi sistemini denetle" yaklaşımından esinlenmiştir ve yalnızca okuma yapar.</p>
+<p>Bilgisayarınızın güvenliği, tek bir ayardan değil birbirini tamamlayan birçok korumadan oluşur. Bu uygulama, en önemli on koruma ayarını sırayla denetler, her birini <b>[+] güvenli</b>, <b>[!] risk</b> veya <b>[?] belirlenemedi</b> olarak işaretler ve sonda özet verir. Beyaz şapkalı güvenlik uzmanlarının "önce kendi sistemini denetle" yaklaşımından esinlenmiştir ve yalnızca okuma yapar.</p>
 <h2 id="b1">Ne yapar?</h2>
 <ul>
 <li>Microsoft Defender gerçek zamanlı koruma durumunu ve virüs imzalarının yaşını kontrol eder.</li>
@@ -164,7 +164,7 @@ exit /b</pre>
 <ul>
 <li><b>Yönetici denetimi:</b> <code>net session</code> komutu yalnızca yönetici yetkisiyle başarılı olur; başarısız olursa betik açıklama yazıp çıkar.</li>
 <li><b><code>:ps</code> alt programı:</b> Verilen PowerShell ifadesini çalıştırıp çıktısını bir değişkene yazar. Çıktı alınamazsa değişken <code>Bilinmiyor</code> olarak kalır; böylece desteklenmeyen özellikler (örneğin Windows Home'da BitLocker) betiği bozmaz.</li>
-<li><b><code>:reg</code> alt programı:</b> <code>reg query</code> ile kayıt defteri değerini okur. <code>tokens=3</code> çıktı satırının üçüncü parçasını (değeri) alır.</li>
+<li><b><code>:reg</code> alt programı:</b> <code>reg query</code> ile kayıt defteri değerini okur. <code>tokens=3</code> çıktı satırının üçüncü parçasını (değeri) alır. <code>reg query</code> kullanımının ayrıntıları <a href="egitim-18-kayit-defteri.html">kayıt defteri komutları</a> rehberinde.</li>
 <li><b><code>:degerlendir</code> alt programı:</b> Bulunan değeri beklenen güvenli değerle karşılaştırır, sonucu işaretler ve sayaçları günceller.</li>
 <li><b>Dilden bağımsızlık:</b> Türkçe Windows'ta komut çıktıları Türkçe olabileceği için betik, çıktı metnini ayrıştırmak yerine PowerShell nesnelerinin değerlerini ve kayıt defteri değerlerini okur.</li>
 </ul>
@@ -174,6 +174,8 @@ exit /b</pre>
 <li><code>[!]</code> risk: ilgili ayar önerilen değerden farklı. Parantez içinde bulunan değer gösterilir.</li>
 <li><code>[?]</code> belirlenemedi: özellik sistemde bulunmuyor veya okunamadı (örneğin üçüncü taraf antivirüs kullanıldığında Defender bilgisi alınamaz). Bu bir risk anlamına gelmez.</li>
 <li>Uzak Masaüstü ve SMBv1 gerçekten kullanılmıyorsa kapalı olması önerilir. Kullanılıyorsa yalnızca güvenilir ağlarda ve güçlü parolayla açık tutulmalıdır.</li>
+<li>Defender koruması kapalı veya imzalar eskiyse <a href="windows-12-windows-defender-ile-virus-taramasi.html">Windows Defender ile virüs taraması</a> yazısındaki adımlarla korumayı açıp güncelleyebilirsiniz.</li>
+<li>BitLocker kapalı görünüyorsa ve cihaz destekliyorsa <a href="windows-23-bitlocker-ile-disk-sifreleme.html">BitLocker ve cihaz şifreleme</a> yazısına bakın. Secure Boot kapalıysa bunun anlamı ve UEFI ayarı <a href="windows-20-windows-11-sistem-gereksinimleri-tpm-ve-guvenli-onyukleme.html">TPM ve Güvenli Önyükleme</a> yazısında anlatılıyor.</li>
 </ul>
 <blockquote>Bu denetim bir güvenlik sertifikası değildir; yalnızca yaygın ayarları kontrol eder. Betik yalnızca okuma ve raporlama yapar; sistem ayarlarını değiştirmez.</blockquote>
 </div>

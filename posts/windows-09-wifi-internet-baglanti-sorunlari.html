@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Wi-Fi ve internet bağlantı sorunlarını çözme</title>
-<meta name="description" content="&quot;Bağlı ama internet yok&quot;, Wi-Fi'ın görünmemesi gibi sorunlarda sıralı çözümler.">
+<meta name="description" content="Bağlı ama internet yok, Wi-Fi görünmüyor veya sık kopuyorsa: sorunun yerini bulan komutlar, sorun giderici, ağ sıfırlama, DNS değiştirme, sürücü ve güç ayarları.">
 <meta name="kategori" content="windows">
 <meta name="tarih" content="2026-06-04 15:09">
 </head>
@@ -33,35 +33,67 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#0067c0;--b:#00a4ef">
-<!--px--><div class="px-hero"><small>Windows Rehber</small><p>&quot;Bağlı ama internet yok&quot;, Wi-Fi&#x27;ın görünmemesi gibi sorunlarda sıralı çözümler.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Hızlı kontroller</a></li><li><a href="#b2">Sorun gidericiyi çalıştırma</a></li><li><a href="#b3">Ağı sıfırlama komutları</a></li><li><a href="#b4">DNS değiştirme</a></li><li><a href="#b5">Sürücü ve ağ sıfırlama</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Windows Rehber</small><p>Bağlı ama internet yok, Wi-Fi görünmüyor veya sık kopuyorsa: sorunun yerini bulan komutlar, sorun giderici, ağ sıfırlama, DNS değiştirme, sürücü ve güç ayarları.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Hızlı kontroller</a></li><li><a href="#b2">Sorunun nerede olduğunu bulma</a></li><li><a href="#b3">Sorun gidericiyi çalıştırma</a></li><li><a href="#b4">Ağı sıfırlama komutları</a></li><li><a href="#b5">DNS değiştirme</a></li><li><a href="#b6">Sürücü ve ağ sıfırlama</a></li><li><a href="#b7">Wi-Fi görünmüyor veya sık kopuyor</a></li></ol></nav><!--/px-->
 <p>İnternet sorunu bilgisayardan mı, modemden mi yoksa servis sağlayıcıdan mı kaynaklandığını bulmak ilk adımdır. Telefon aynı Wi-Fi'da çalışıyorsa sorun büyük olasılıkla bilgisayardadır.</p>
 <h2 id="b1">Hızlı kontroller</h2>
 <ul>
-<li>Uçak modunun kapalı, Wi-Fi düğmesinin açık olduğundan emin olun.</li>
+<li>Uçak modunun kapalı, Wi-Fi düğmesinin açık olduğundan emin olun. Windows 11'de <b>Win + A</b> ile Hızlı ayarlar'dan, Windows 10'da görev çubuğunun sağındaki İşlem Merkezi'nden bakabilirsiniz. Bazı dizüstülerde Wi-Fi'ı kapatan bir <b>Fn</b> tuşu veya fiziksel düğme vardır.</li>
 <li>Modemi 30 saniye kapatıp yeniden açın.</li>
 <li>Bilgisayarı yeniden başlatın.</li>
+<li>VPN veya ara sunucu (proxy) kullanıyorsanız geçici olarak kapatın. Proxy ayarı <b>Ayarlar &gt; Ağ ve internet &gt; Ara sunucu</b> sayfasındadır.</li>
+<li><b>Win + R</b> &gt; <code>ncpa.cpl</code> ile Ağ Bağlantıları'nı açın; Wi-Fi bağdaştırıcısı gri ve "Devre dışı" görünüyorsa sağ tıklayıp <b>Etkinleştir</b>'i seçin.</li>
 </ul>
-<h2 id="b2">Sorun gidericiyi çalıştırma</h2>
+<h2 id="b2">Sorunun nerede olduğunu bulma</h2>
+<p>Komut İstemi'nde önce bağlantı bilgilerine bakın, ardından adım adım uzaklaşan adreslere ping atın (<code>192.168.1.1</code> yerine <code>ipconfig</code> çıktısındaki <b>Varsayılan Ağ Geçidi</b> adresini yazın):</p>
+<pre>ipconfig /all
+ping 192.168.1.1
+ping 1.1.1.1
+ping microsoft.com</pre>
+<table>
+<thead><tr><th>Sonuç</th><th>Anlamı</th></tr></thead>
+<tbody>
+<tr><td>IPv4 adresi <code>169.254.x.x</code> ile başlıyor</td><td>Bilgisayar modemden adres alamamış. Modemi yeniden başlatın ve aşağıdaki sıfırlama komutlarını uygulayın.</td></tr>
+<tr><td>Ağ geçidine ping gitmiyor</td><td>Sorun bilgisayar ile modem arasında: Wi-Fi sürücüsü, sinyal veya modem.</td></tr>
+<tr><td>Ağ geçidi yanıt veriyor, <code>1.1.1.1</code> vermiyor</td><td>Modemin internet bağlantısı yok; servis sağlayıcınızla görüşün.</td></tr>
+<tr><td><code>1.1.1.1</code> yanıt veriyor, alan adı vermiyor</td><td>DNS sorunu. DNS önbelleğini temizleyin veya DNS sunucusunu değiştirin.</td></tr>
+</tbody>
+</table>
+<p>Bu denetimleri otomatik yapıp rapor çıkarmak için sitedeki <a href="program-04-ag-tanilama-raporu.html">Ağ Tanılama ve Rapor Aracı</a>'nı kullanabilirsiniz.</p>
+<h2 id="b3">Sorun gidericiyi çalıştırma</h2>
 <p><b>Ayarlar &gt; Sistem &gt; Sorun Gider &gt; Diğer sorun gidericiler &gt; İnternet Bağlantıları</b></p>
-<h2 id="b3">Ağı sıfırlama komutları</h2>
+<p>Windows 10'da yol <b>Ayarlar &gt; Güncelleştirme ve Güvenlik &gt; Sorun Gider &gt; Ek sorun gidericiler &gt; İnternet Bağlantıları</b>'dır. Güncel Windows 11 sürümlerinde sorun giderici <b>Yardım Al</b> uygulamasında açılır.</p>
+<h2 id="b4">Ağı sıfırlama komutları</h2>
 <p>Yönetici terminalinde sırayla çalıştırın:</p>
 <pre>ipconfig /release
 ipconfig /renew
 ipconfig /flushdns
 netsh winsock reset
 netsh int ip reset</pre>
-<p>Ardından bilgisayarı yeniden başlatın.</p>
-<h2 id="b4">DNS değiştirme</h2>
+<p>Ardından bilgisayarı yeniden başlatın. Bu komutlar dosyalarınıza ve kayıtlı Wi-Fi ağlarına dokunmaz; elle girilmiş sabit IP ayarları varsa sıfırlanabilir. <code>netsh int ip reset</code> bazı kayıtlarda "Erişim engellendi" uyarısı verebilir; diğer satırlar başarılıysa yeniden başlatmanız yeterlidir.</p>
+<h2 id="b5">DNS değiştirme</h2>
 <ol>
 <li><b>Ayarlar &gt; Ağ ve internet &gt; Wi-Fi &gt; Donanım özellikleri</b></li>
 <li><b>DNS sunucu ataması &gt; Düzenle &gt; Elle</b></li>
 <li>IPv4'ü açın; tercih edilen DNS: <code>8.8.8.8</code>, alternatif: <code>1.1.1.1</code></li>
 </ol>
-<h2 id="b5">Sürücü ve ağ sıfırlama</h2>
+<p>Windows 10'da aynı ayar <b>Win + R</b> &gt; <code>ncpa.cpl</code> &gt; bağdaştırıcıya sağ tık &gt; <b>Özellikler &gt; İnternet Protokolü Sürüm 4 (TCP/IPv4)</b> penceresinden yapılır. Komutla değiştirme, şifreli DNS ve eski ayara dönme için <a href="windows-28-dns-sunucusu-degistirme-ve-sifreli-dns.html">DNS sunucusu değiştirme yazısına</a> bakın.</p>
+<h2 id="b6">Sürücü ve ağ sıfırlama</h2>
 <ul>
-<li>Aygıt Yöneticisi &gt; <b>Ağ bağdaştırıcıları</b> altında Wi-Fi kartının sürücüsünü güncelleyin veya kaldırıp yeniden başlatın.</li>
-<li><b>Ayarlar &gt; Ağ ve internet &gt; Gelişmiş ağ ayarları &gt; Ağ sıfırlama</b>, tüm ağ ayarlarını varsayılana döndürür. Kayıtlı Wi-Fi parolaları silinir.</li>
+<li>Aygıt Yöneticisi &gt; <b>Ağ bağdaştırıcıları</b> altında Wi-Fi kartının sürücüsünü güncelleyin veya kaldırıp yeniden başlatın. Sorun bir güncellemeden sonra başladıysa <b>Sürücüyü geri al</b>'ı deneyin (<a href="windows-07-surucu-driver-guncelleme-ve-sorun-giderme.html">sürücü yazısı</a>).</li>
+<li><b>Ayarlar &gt; Ağ ve internet &gt; Gelişmiş ağ ayarları &gt; Ağ sıfırlama</b>, tüm ağ ayarlarını varsayılana döndürür. Kayıtlı Wi-Fi parolaları silinir. Windows 10'da yol <b>Ayarlar &gt; Ağ ve İnternet &gt; Durum &gt; Ağ sıfırlama</b>'dır. İşlemden önce gerekli şifreleri <a href="windows-27-kayitli-wifi-sifresini-gorme.html">kayıtlı Wi-Fi şifresini görme</a> yazısındaki yöntemle not edin.</li>
 </ul>
+<h2 id="b7">Wi-Fi görünmüyor veya sık kopuyor</h2>
+<ul>
+<li><b>Ağ listede yok</b>: Eski Wi-Fi kartları 5 GHz veya 6 GHz bantlarını desteklemeyebilir; bazı kartlar 2,4 GHz'te 12 ve 13. kanalları görmez. Modemin arayüzünden 2,4 GHz ağını açık tutun veya kanalı 1, 6 ya da 11 yapın. Gizli ağlar listede adı olmadan görünür.</li>
+<li><b>Bağlanıyor ama hemen kopuyor</b>: Ağı unutup yeniden bağlanın: <b>Ayarlar &gt; Ağ ve internet &gt; Wi-Fi &gt; Bilinen ağları yönet</b> (Windows 10'da <b>Bilinen ağları yönetme</b>) &gt; <b>Unut</b>.</li>
+<li><b>Bir süre sonra kopuyor</b>: Aygıt Yöneticisi'nde Wi-Fi bağdaştırıcısının <b>Özellikler &gt; Güç Yönetimi</b> sekmesinde bilgisayarın bu aygıtı güç tasarrufu için kapatmasına izin veren kutunun işaretini kaldırın.</li>
+<li><b>Modem MAC filtresi kullanıyorsa</b>: Windows'un rastgele donanım adresi özelliği bağlantıyı engelleyebilir; Wi-Fi ayarlarında <b>Rastgele donanım adresleri</b>'ni bu ağ için kapatın.</li>
+</ul>
+<p>Sinyal gücünü ve bağlantı geçmişini görmek için:</p>
+<pre>netsh wlan show interfaces
+netsh wlan show wlanreport
+netsh wlan delete profile name="AgAdi"</pre>
+<p>İlk komut <b>Sinyal</b> yüzdesini gösterir; %50'nin altı kopmalara yol açabilir. İkincisi (yönetici terminalinde) son günlerdeki bağlantı ve kopmaları içeren bir HTML raporu <code>C:\ProgramData\Microsoft\Windows\WlanReport\wlan-report-latest.html</code> konumuna kaydeder. Üçüncüsü adı verilen kayıtlı ağı siler; ağ adını tırnak içinde yazın.</p>
 </div>
 </article>
 </main>

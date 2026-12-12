@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Gpg4win: E-posta ve Dosya Şifreleme Aracı</title>
-<meta name="description" content="Gpg4win nedir, Kleopatra ne işe yarar ve resmi indirme bağlantıları.">
+<meta name="description" content="Gpg4win ve Kleopatra ile OpenPGP anahtar çifti oluşturma, dosya şifreleme ve imzalama, indirilen dosyanın imzasını doğrulama, anahtar yedekleme ve resmi indirme bağlantıları.">
 <meta name="kategori" content="guvenlik">
 <meta name="tarih" content="2026-06-27 17:18">
 </head>
@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#b71c1c;--b:#ef5350">
-<!--px--><div class="px-hero"><small>Güvenlik ve Gizlilik</small><p>Gpg4win nedir, Kleopatra ne işe yarar ve resmi indirme bağlantıları.</p><div class="prog-icon pi-float" style="--hue:105"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="14" height="12" rx="2"/><path d="M3 7l6 5 6-5"/><circle cx="19" cy="15" r="2.2"/><path d="M19 12.7V11"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Güvenlik ve Gizlilik</small><p>Gpg4win ve Kleopatra ile OpenPGP anahtar çifti oluşturma, dosya şifreleme ve imzalama, indirilen dosyanın imzasını doğrulama, anahtar yedekleme ve resmi indirme bağlantıları.</p><div class="prog-icon pi-float" style="--hue:105"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="14" height="12" rx="2"/><path d="M3 7l6 5 6-5"/><circle cx="19" cy="15" r="2.2"/><path d="M19 12.7V11"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
 <p><b>Gpg4win</b>, Windows için OpenPGP tabanlı şifreleme ve imzalama araçlarını (Kleopatra dahil) bir araya getiren ücretsiz ve açık kaynaklı bir pakettir.</p>
 <h2 id="b1">Ne işe yarar?</h2>
 <ul>
@@ -41,9 +41,11 @@
 <li><b>Kleopatra</b> ile anahtarları yönetir.</li>
 <li>E-posta istemcileriyle bütünleşme seçenekleri sunar.</li>
 <li>Genel ve özel anahtar çifti oluşturur.</li>
+<li>Yazılım geliştiricilerin yayımladığı <code>.sig</code> / <code>.asc</code> imza dosyalarıyla, indirdiğiniz bir programın gerçekten o geliştiriciden geldiğini doğrulamaya yarar.</li>
+<li><b>GpgEX</b> bileşeni sayesinde Dosya Gezgini'nde sağ tık menüsünden şifreleme ve imzalama yapılabilir; <b>GpgOL</b> bileşeni Outlook ile birlikte çalışır.</li>
 </ul>
 <h2 id="b2">Desteklenen platformlar</h2>
-<p>Windows için geliştirilmiştir.</p>
+<p>Windows için geliştirilmiştir. macOS ve Linux'ta aynı işler GnuPG ve dağıtımların kendi araçlarıyla yapılır; Linux'ta Kleopatra paket yöneticisinden kurulabilir.</p>
 <h2 id="b3">Resmi indirme bağlantıları</h2>
 <table>
 <thead><tr><th>Seçenek</th><th>Bağlantı</th></tr></thead>
@@ -51,21 +53,31 @@
 <tr><td>Resmi indirme sayfası</td><td><a href="https://www.gpg4win.org/download.html">gpg4win.org/download.html</a></td></tr>
 </tbody>
 </table>
+<p>winget ile kurmak için: <code>winget install --id GnuPG.Gpg4win -e</code></p>
 <h2 id="b4">Kurulum</h2>
 <ol>
-<li>Resmi sayfadan Gpg4win yükleyicisini indirin.</li>
-<li>Kurulumu tamamla ve <b>Kleopatra</b>’yı açın.</li>
-<li>Yeni anahtar çifti oluşturun; genel anahtarını paylaş, özel anahtarını saklayın.</li>
+<li>Resmi sayfadan Gpg4win yükleyicisini indirin. İndirme sayfası bağış ekranıyla açılabilir; bağış yapmak zorunlu değildir.</li>
+<li>Kurulumu tamamlayın ve <b>Kleopatra</b>’yı açın.</li>
+<li>Yeni anahtar çifti oluşturun; genel anahtarınızı paylaşın, özel anahtarınızı saklayın.</li>
 </ol>
+<h3>Temel kullanım</h3>
+<ul>
+<li><b>Genel anahtarı paylaşma:</b> Kleopatra'da anahtarınızı seçip dışa aktarın. Oluşan <code>.asc</code> dosyası, size şifreli dosya göndermek isteyenlere verilebilir.</li>
+<li><b>Başkasının anahtarını ekleme:</b> Aldığınız genel anahtar dosyasını içe aktarın. Anahtarın gerçekten o kişiye ait olduğunu parmak izini (fingerprint) başka bir kanaldan karşılaştırarak doğrulayın.</li>
+<li><b>Dosya şifreleme:</b> Dosyayı Kleopatra'nın imzala/şifrele seçeneğiyle veya Dosya Gezgini'ndeki sağ tık menüsüyle şifreleyin; alıcı olarak karşı tarafın anahtarını seçin. Dosyayı yalnızca o kişi açabilir.</li>
+<li><b>İmza doğrulama:</b> Program dosyasını ve imza dosyasını aynı klasöre koyup Kleopatra'da çöz/doğrula seçeneğiyle imza dosyasını açın. Doğrulama için geliştiricinin genel anahtarının önceden içe aktarılmış olması gerekir.</li>
+</ul>
 <h2 id="b5">Güvenli indirme ve notlar</h2>
 <ul>
 <li>Özel anahtarı ve parolasını asla paylaşmayın.</li>
-<li>Anahtar yedeğini güvenli bir ortamda saklayın.</li>
+<li>Anahtar yedeğini güvenli bir ortamda saklayın. Özel anahtarı kaybederseniz size gönderilen şifreli dosyaları bir daha açamazsınız.</li>
+<li>Anahtarı oluşturduktan sonra bir <b>iptal sertifikası</b> (revocation certificate) saklayın; anahtar ele geçirilirse veya kaybolursa geçersiz ilan etmek için gerekir.</li>
+<li>Anahtarların bir son kullanma tarihi olabilir; süresi dolmadan Kleopatra'dan uzatabilirsiniz.</li>
 <li>Yalnızca resmi sayfadan indirin.</li>
 </ul>
 <h2 id="b6">Güvenlik Geçmişi</h2>
 <div class="sec-card sec-ok"><span class="sec-pill ok">Bilinen önemli bir güvenlik olayı yok</span><p>2018'deki "EFAIL" açığı PGP/S-MIME e-posta şifrelemesini genel olarak etkilemiştir; GnuPG/Gpg4win ekibi sorunun esas olarak e-posta istemcilerinin HTML işleme biçiminden kaynaklandığını, Gpg4win'in doğrudan etkilenmediğini belirtmiştir.</p><p class="sec-note"><b>Not:</b> E-posta istemcisinde HTML içerik gösteriminin devre dışı bırakılması, EFAIL benzeri risklere karşı önerilir.</p></div>
-<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır.</blockquote>
+<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır. <a href="ucretsiz-13-thunderbird.html">Thunderbird</a> OpenPGP desteğini kendi içinde barındırdığı için e-posta şifrelemek için Gpg4win gerekmez. Yalnızca dosyanın bozulmadan indiğini kontrol etmek için <a href="arac-11-dosya-hash-hesaplayici.html">hash hesaplayıcı</a> yeterlidir; şifreli bir veri kasası için <a href="ucretsiz-34-veracrypt.html">VeraCrypt</a> yazısına bakabilirsiniz.</blockquote>
 </div>
 </article>
 </main>

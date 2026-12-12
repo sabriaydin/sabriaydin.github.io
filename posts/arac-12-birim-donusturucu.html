@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Birim Dönüştürücü: Uzunluk, Ağırlık, Sıcaklık, Hacim</title>
-<meta name="description" content="Metre, kilometre, mil, kilogram, pound, santigrat, fahrenhayt, litre, galon gibi birimler arasında anında dönüştürme yapın.">
+<meta name="description" content="Metre, mil, kilogram, pound, santigrat, fahrenhayt, litre ve galon gibi birimler arasında anında dönüştürme yapın; kesin katsayıları ve sıcaklık formüllerini görün.">
 <meta name="kategori" content="araclar">
 <meta name="tarih" content="2026-05-03 09:36">
 </head>
@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#6d4c41;--b:#bcaaa4">
-<!--px--><div class="px-hero"><small>Araçlar</small><p>Metre, kilometre, mil, kilogram, pound, santigrat, fahrenhayt, litre, galon gibi birimler arasında anında dönüştürme yapın.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Aracı deneyin</a></li><li><a href="#b2">Nasıl kullanılır?</a></li><li><a href="#b3">Desteklenen birimler</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Araçlar</small><p>Metre, mil, kilogram, pound, santigrat, fahrenhayt, litre ve galon gibi birimler arasında anında dönüştürme yapın; kesin katsayıları ve sıcaklık formüllerini görün.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Aracı deneyin</a></li><li><a href="#b2">Nasıl kullanılır?</a></li><li><a href="#b3">Desteklenen birimler</a></li><li><a href="#b4">Dönüşüm katsayıları</a></li><li><a href="#b5">Dikkat edilecekler</a></li></ol></nav><!--/px-->
 <p>Tarif, seyahat veya teknik bir belge okurken karşılaşılan farklı ölçü birimlerini (mil, pound, fahrenhayt, galon vb.) hızlıca Türkiye'de kullanılan metrik birimlere çevirmek için bu aracı kullanın.</p>
 <h2 id="b1">Aracı deneyin</h2>
 <div class="arac">
@@ -113,6 +113,39 @@ kategoriDegisti();
 <tr><td>Hacim</td><td>Mililitre, litre, metreküp, ABD galonu, ABD pinti</td></tr>
 </tbody>
 </table>
+<p>Sonuç, değer büyüklüğüne göre en fazla 6 ondalık basamağa yuvarlanır ve ondalık ayırıcı olarak nokta gösterilir. Ton, metrik tondur (1000 kg).</p>
+<h2 id="b4">Dönüşüm katsayıları</h2>
+<p>Araç aşağıdaki katsayıları kullanır. İnç, fit, yarda, mil ve pound için verilen değerler uluslararası anlaşmayla tanımlanmış kesin değerlerdir.</p>
+<table>
+<thead><tr><th>Birim</th><th>Metrik karşılığı</th></tr></thead>
+<tbody>
+<tr><td>1 inç (in)</td><td>2,54 cm</td></tr>
+<tr><td>1 fit (ft)</td><td>30,48 cm (12 inç)</td></tr>
+<tr><td>1 yarda (yd)</td><td>0,9144 m (3 fit)</td></tr>
+<tr><td>1 mil (mi)</td><td>1,609344 km</td></tr>
+<tr><td>1 pound (lb)</td><td>0,45359237 kg</td></tr>
+<tr><td>1 ons (oz)</td><td>yaklaşık 28,35 g (1/16 pound)</td></tr>
+<tr><td>1 ABD galonu (gal)</td><td>3,785411784 litre</td></tr>
+<tr><td>1 ABD pinti (pt)</td><td>yaklaşık 0,473 litre (1/8 galon)</td></tr>
+</tbody>
+</table>
+<h3>Sıcaklık formülleri</h3>
+<p>Sıcaklık birimleri arasında yalnızca çarpma yetmez; sıfır noktaları farklı olduğu için toplama da gerekir:</p>
+<ul>
+<li>°F = °C × 9/5 + 32 (örnek: 37 °C = 98,6 °F; fırındaki 180 °C = 356 °F)</li>
+<li>°C = (°F − 32) × 5/9 (örnek: 68 °F = 20 °C)</li>
+<li>K = °C + 273,15 (örnek: 0 °C = 273,15 K)</li>
+</ul>
+<p>−40 derecede santigrat ve fahrenhayt değerleri eşittir. Kelvin ölçeği mutlak sıfırdan (0 K = −273,15 °C) başladığı için negatif Kelvin değeri fiziksel olarak anlamsızdır; araç böyle bir girişi engellemez.</p>
+<h2 id="b5">Dikkat edilecekler</h2>
+<ul>
+<li><b>ABD ve İngiliz birimleri farklıdır.</b> Araçtaki galon ve pinti ABD birimleridir. İngiliz (imperial) galonu 4,54609 litre, İngiliz pintisi yaklaşık 0,568 litredir. İngiltere kaynaklı tariflerde ve yakıt tüketimi değerlerinde bu farka dikkat edin.</li>
+<li><b>Ons</b> burada gündelik ağırlık onsudur. Altın ve değerli metallerde kullanılan troy ons yaklaşık 31,10 gramdır. ABD'de sıvılar için kullanılan sıvı ons (fl oz) ise bir hacim birimidir (yaklaşık 29,57 ml).</li>
+<li>ABD'de gündelik kullanımda geçen <b>ton</b> (short ton) 2000 pound, yani yaklaşık 907 kg'dır; araçtaki metrik tonla karıştırmayın.</li>
+<li>Denizcilik ve havacılıkta kullanılan <b>deniz mili</b> 1852 metredir ve araçtaki kara milinden farklıdır.</li>
+</ul>
+<p>Batch betiklerinde <code>set /a</code> yalnızca tam sayılarla hesap yapar; örneğin <code>set /a F=C*9/5+32</code> sonucu küçük kesirleri atar. Ayrıntılar için <a href="egitim-14-aritmetik-rastgele.html">aritmetik işlemler ve rastgele sayılar</a> rehberine bakın.</p>
+<blockquote>Web tasarımındaki px, rem ve em gibi birimler için <a href="html-arac-14-css-birim-donusturucu.html">CSS birim dönüştürücü</a>, internet hızı ve dosya boyutu birimleri (Mbps, MB/s) için <a href="arac-25-indirme-suresi-hesaplayici.html">indirme süresi hesaplayıcı</a>, ikili ve onaltılı sayılar için <a href="arac-27-sayi-tabani-donusturucu.html">sayı tabanı dönüştürücü</a> kullanılabilir.</blockquote>
 <script src="../assets/js/arac.js"></script>
 </div>
 </article>

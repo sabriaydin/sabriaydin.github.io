@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Tampermonkey: Kullanıcı Betikleri Yöneticisi</title>
-<meta name="description" content="Tampermonkey nedir, ne işe yarar ve resmi indirme sayfası.">
+<meta name="description" content="Tampermonkey ile sitelerde kullanıcı betikleri (userscript) çalıştırma: kurulum, Chrome'da gereken betik izni, betik ekleme, yönetme ve güvenlik uyarıları.">
 <meta name="kategori" content="eklentiler">
 <meta name="tarih" content="2026-05-10 23:25">
 </head>
@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#00838f;--b:#4dd0e1">
-<!--px--><div class="px-hero"><small>Tarayıcı Eklentileri</small><p>Tampermonkey nedir, ne işe yarar ve resmi indirme sayfası.</p><div class="prog-icon pi-spin pi-l" style="--hue:167"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3"/><circle cx="16" cy="9" r="1.6"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">İndirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Tarayıcı Eklentileri</small><p>Tampermonkey ile sitelerde kullanıcı betikleri (userscript) çalıştırma: kurulum, Chrome'da gereken betik izni, betik ekleme, yönetme ve güvenlik uyarıları.</p><div class="prog-icon pi-spin pi-l" style="--hue:167"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3"/><circle cx="16" cy="9" r="1.6"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">İndirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
 <p><b>Tampermonkey</b>, web sitelerinde çalışan küçük JavaScript betiklerini (kullanıcı betikleri) yöneten bir tarayıcı eklentisidir.</p>
 <h2 id="b1">Ne işe yarar?</h2>
 <ul>
@@ -58,10 +58,18 @@
 <li>Tarayıcınıza uygun bağlantıdan eklentiyi ekleyin.</li>
 <li>Betikleri yalnızca güvendiğiniz kaynaklardan kurun.</li>
 </ol>
+<p><b>Chrome ve diğer Chromium tabanlı tarayıcılarda ek izin:</b> Manifest V3'e geçişle birlikte Chrome, kullanıcı betiklerinin çalışması için ayrı bir izin ister. Tampermonkey kurulduğu halde betikler çalışmıyorsa eklentiler sayfasında Tampermonkey'in <b>Ayrıntılar</b> bölümünü açın ve kullanıcı betiklerine izin veren seçeneği (İngilizce arayüzde "Allow User Scripts") etkinleştirin. Bazı tarayıcı sürümlerinde bunun yerine eklentiler sayfasındaki <b>Geliştirici modu</b>nun açık olması gerekir. Güncel yönergeler Tampermonkey'in resmi sitesindeki SSS bölümünde yer alır.</p>
+<p><b>Betik ekleme ve yönetme:</b></p>
+<ul>
+<li>Bir betik sayfasındaki kurulum bağlantısına tıkladığınızda Tampermonkey, betiğin kodunu ve hangi sitelerde çalışacağını gösteren bir onay sayfası açar. Kurmadan önce bu listeyi okuyun.</li>
+<li>Kendi betiğinizi yazmak için eklenti simgesinden <b>Yeni betik oluştur</b> seçeneğini kullanın. Betiğin çalışacağı adresler başlıktaki <code>@match</code> satırlarıyla belirlenir.</li>
+<li><b>Gösterge Paneli</b> üzerinden betikleri tek tek açıp kapatabilir, güncelleyebilir veya silebilirsiniz. Ayarlardaki yedekleme seçeneğiyle tüm betiklerinizi dışa aktarabilirsiniz.</li>
+</ul>
+<p>Kullanıcı betikleri JavaScript ile yazılır; temel bilgiler için <a href="html-19-javascript-giris.html">JavaScript'e giriş</a> rehberine, betiğinizi denerken hataları görmek için <a href="html-22-gelistirici-araclari.html">tarayıcı geliştirici araçları</a> yazısına bakabilirsiniz.</p>
 <h2 id="b5">Güvenli indirme ve notlar</h2>
 <ul>
-<li><b>Güvenilmeyen betikler verilerini çalabilir</b>; yalnızca kaynağını bildiğin betikleri kurun.</li>
-<li>Kullanmadığın betikleri devre dışı bırakın.</li>
+<li><b>Güvenilmeyen betikler verilerinizi çalabilir</b>; yalnızca kaynağını bildiğiniz betikleri kurun. Bankacılık ve e-posta gibi hassas sitelerde çalışan betiklerden kaçının.</li>
+<li>Kullanmadığınız betikleri devre dışı bırakın.</li>
 <li>Yalnızca resmi siteden yönlendirilen mağaza sayfasından kurun.</li>
 </ul>
 <h2 id="b6">Güvenlik Geçmişi</h2>

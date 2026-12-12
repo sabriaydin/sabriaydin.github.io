@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>HTML Rehberi: Başlıklar, Paragraflar ve Metin Biçimlendirme</title>
-<meta name="description" content="h1-h6 başlıkları, paragraflar, satır sonu, kalın ve eğik yazı, alt/üst simge ve özel karakterlerin yazımı.">
+<meta name="description" content="h1-h6 başlıkları, paragraflar, br ve hr, strong ve em ile kalın ve eğik yazı, alt/üst simge, pre ile biçim koruma ve özel karakterlerin HTML'de yazımı.">
 <meta name="kategori" content="html">
 <meta name="tarih" content="2026-03-11 11:42">
 </head>
@@ -33,8 +33,8 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#e44d26;--b:#f0a04b">
-<!--px--><div class="px-hero"><small>HTML Rehberi</small><p>h1-h6 başlıkları, paragraflar, satır sonu, kalın ve eğik yazı, alt/üst simge ve özel karakterlerin yazımı.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Başlıklar</a></li><li><a href="#b2">Paragraflar ve satır sonu</a></li><li><a href="#b3">Metin biçimlendirme</a></li><li><a href="#b4">Biçimi olduğu gibi göstermek: pre</a></li><li><a href="#b5">Özel karakterler</a></li><li><a href="#b6">Uygulama</a></li></ol></nav><!--/px-->
-<p>Bir web sayfasının büyük kısmı metindir. HTML'de metne yapı kazandıran temel etiketler başlıklar, paragraflar ve biçimlendirme etiketleridir.</p>
+<!--px--><div class="px-hero"><small>HTML Rehberi</small><p>h1-h6 başlıkları, paragraflar, br ve hr, strong ve em ile kalın ve eğik yazı, alt/üst simge, pre ile biçim koruma ve özel karakterlerin HTML'de yazımı.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Başlıklar</a></li><li><a href="#b2">Paragraflar ve satır sonu</a></li><li><a href="#b3">Metin biçimlendirme</a></li><li><a href="#b4">Biçimi olduğu gibi göstermek: pre</a></li><li><a href="#b5">Özel karakterler</a></li><li><a href="#b6">Uygulama</a></li></ol></nav><!--/px-->
+<p>Bir web sayfasının büyük kısmı metindir. HTML'de metne yapı kazandıran temel etiketler başlıklar, paragraflar ve biçimlendirme etiketleridir. Etiket ve nitelik kavramlarını henüz bilmiyorsanız önce <a href="html-01-html-nedir.html">HTML nedir ve ilk sayfanızı oluşturma</a> dersine göz atın.</p>
 <h2 id="b1">Başlıklar</h2>
 <p><code>&lt;h1&gt;</code> en büyük, <code>&lt;h6&gt;</code> en küçük başlıktır. Başlıklar yalnızca yazıyı büyütmek için değil, <b>sayfanın bölüm yapısını</b> belirtmek için kullanılır. Arama motorları ve ekran okuyucular bu yapıdan yararlanır.</p>
 <pre>&lt;h1&gt;Ana başlık&lt;/h1&gt;
@@ -70,7 +70,7 @@ Kodda alt satırda ama ekranda aynı satırda görünür.&lt;/p&gt;
 <pre>&lt;p&gt;Bu cümlede &lt;strong&gt;çok önemli&lt;/strong&gt; bir uyarı var.&lt;/p&gt;
 &lt;p&gt;Su formülü H&lt;sub&gt;2&lt;/sub&gt;O, alan birimi m&lt;sup&gt;2&lt;/sup&gt; olarak yazılır.&lt;/p&gt;
 &lt;p&gt;Komutu çalıştırmak için &lt;code&gt;npm start&lt;/code&gt; yaz.&lt;/p&gt;</pre>
-<p><code>&lt;b&gt;</code> (kalın) ve <code>&lt;i&gt;</code> (eğik) etiketleri de vardır; ancak yalnızca görünüş verirler. Anlam taşımasını istediğiniz yerde <code>&lt;strong&gt;</code> ve <code>&lt;em&gt;</code> kullanın.</p>
+<p><code>&lt;b&gt;</code> (kalın) ve <code>&lt;i&gt;</code> (eğik) etiketleri de vardır; ancak önem ya da vurgu bildirmezler. Güncel HTML'de <code>&lt;b&gt;</code> önem taşımadan dikkat çekilen sözcükler (ör. ürün adı), <code>&lt;i&gt;</code> ise yabancı sözcük veya terim gibi farklı tonda okunan metin için düşünülmüştür. Önem ve vurgu bildirmek istediğiniz yerde <code>&lt;strong&gt;</code> ve <code>&lt;em&gt;</code> kullanın. Yalnızca görünüşü değiştirmek istiyorsanız CSS kullanın; <code>&lt;font&gt;</code>, <code>&lt;center&gt;</code> ve <code>&lt;u&gt;</code> ile süsleme gibi eski yöntemler artık önerilmez.</p>
 <h2 id="b4">Biçimi olduğu gibi göstermek: pre</h2>
 <p>Boşlukları ve satır sonlarını korumak isterseniz <code>&lt;pre&gt;</code> kullanırsınız. Kod örnekleri için idealdir.</p>
 <pre>&lt;pre&gt;
@@ -106,7 +106,7 @@ Kodda alt satırda ama ekranda aynı satırda görünür.&lt;/p&gt;
   &lt;p&gt;Telif hakkı &amp;copy; 2026&lt;/p&gt;
 &lt;/body&gt;
 &lt;/html&gt;</pre>
-<p>Sonraki derste sayfalar arasında dolaşmayı sağlayan bağlantıları (<code>&lt;a&gt;</code>) öğreneceksiniz.</p>
+<p>Sonraki derste sayfalar arasında dolaşmayı sağlayan <a href="html-03-baglantilar.html">bağlantıları (<code>&lt;a&gt;</code>)</a> öğreneceksiniz.</p>
 </div>
 </article>
 </main>

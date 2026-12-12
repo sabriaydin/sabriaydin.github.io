@@ -34,7 +34,7 @@
 <article class="post">
 <div class="body" style="--a:#0e6655;--b:#1abc9c">
 <!--px--><div class="px-hero"><small>Batch Uygulamaları</small><p>İnternet gitmediğinde sorunun modemde mi, internet hattında mı yoksa DNS&#x27;te mi olduğunu bulan ve rapor çıkaran batch programı.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Nasıl kullanılır?</a></li><li><a href="#b2">Kod nasıl çalışıyor?</a></li><li><a href="#b3">Özelleştirme</a></li></ol></nav><!--/px-->
-<p>"İnternet gitti" dediğinde sorun üç yerden biri olabilir: <b>bilgisayar-modem arası</b>, <b>modem-internet arası</b> ya da <b>alan adı çözümleme (DNS)</b>. Bu program üçünü sırayla dener, sonucu sade bir Türkçe yorumla söyler ve ayrıntılı bir rapor dosyasını masaüstüne kaydeder. Destek hattını arayacaksanız bu raporu paylaşmak işinizi hızlandırır.</p>
+<p>"İnternet gitti" dediğinizde sorun üç yerden biri olabilir: <b>bilgisayar-modem arası</b>, <b>modem-internet arası</b> ya da <b>alan adı çözümleme (DNS)</b>. Bu program üçünü sırayla dener, sonucu sade bir Türkçe yorumla söyler ve ayrıntılı bir rapor dosyasını masaüstüne kaydeder. Destek hattını arayacaksanız bu raporu paylaşmak işinizi hızlandırır.</p>
 <h2 id="b1">Nasıl kullanılır?</h2>
 <ol>
 <li>Kodu <code>ag-kontrol.bat</code> adıyla kaydedin.</li>
@@ -142,7 +142,7 @@ exit /b 0</pre>
 <ul>
 <li><b>Ping ile test</b>: <code>ping ... | find "TTL="</code> yanıt gelip gelmediğini anlar. "TTL=" ifadesi Windows'un hangi dilde olduğundan bağımsız olarak yanıtlarda yer alır. <code>-4</code> ise IPv6 yerine IPv4 kullanır; çünkü IPv6 yanıtlarında TTL yazmaz.</li>
 <li><b>&amp;&amp;</b>: Soldaki komut başarılıysa sağdaki çalışır. Yani <code>find</code> "TTL=" bulursa durum <code>VAR</code> olur, bulamazsa varsayılan <code>YOK</code> kalır.</li>
-<li><b>Üç ayrı test</b>: <code>8.8.8.8</code> bir IP adresidir ve DNS gerektirmez. <code>google.com</code> ise DNS gerektirir. İkisi arasındaki fark sorunun DNS olup olmadığını gösterir.</li>
+<li><b>Üç ayrı test</b>: <code>8.8.8.8</code> bir IP adresidir ve DNS gerektirmez. <code>google.com</code> ise DNS gerektirir. İkisi arasındaki fark sorunun DNS olup olmadığını gösterir. <code>ping</code>, <code>nslookup</code> ve <code>tracert</code> komutlarının ayrıntılı anlatımı <a href="egitim-23-ag-komutlari.html">Batch ağ komutları</a> rehberinde.</li>
 <li><b>Modem adresi</b>: <code>route print</code> yönlendirme tablosunu yazar; <code>0.0.0.0</code> hedefli satırın 3. sütunu varsayılan ağ geçididir. Bu yöntem Windows dilinden etkilenmez.</li>
 <li><b>Rapor bloğu</b>: <code>( ... ) &gt; dosya 2&gt;&amp;1</code> yapısı, parantezin içindeki tüm komutların çıktısını tek dosyaya yazar. Hata mesajları da (<code>2&gt;&amp;1</code>) dosyaya girer.</li>
 <li><b>Yorum bölümü</b>: <code>if ... if ... goto</code> art arda yazılınca "ve" anlamı taşır. Sırayla her durum kontrol edilir ve ilk uyan bölüme gidilir.</li>
@@ -150,9 +150,10 @@ exit /b 0</pre>
 <h2 id="b3">Özelleştirme</h2>
 <ul>
 <li>Farklı bir siteyi sınamak için <code>google.com</code> yerine kendi sitenizin adresini yazın.</li>
-<li>Rapora Wi-Fi bilgisi eklemek için blok içine <code>netsh wlan show interfaces</code> satırı ekleyebilirsiniz.</li>
+<li>Rapora Wi-Fi bilgisi eklemek için blok içine <code>netsh wlan show interfaces</code> satırı ekleyebilirsiniz. Bu komut sinyal gücünü ve bağlı olunan kanalı da gösterir.</li>
+<li>Başka ağ komutlarını hazır biçimde üretmek için <a href="arac-05-ag-komutlari-olusturucu.html">ağ komutları oluşturucu</a> aracını kullanabilirsiniz.</li>
 </ul>
-<blockquote>Dikkat: Bazı modemler ping yanıtını kapatır. "Modeme erişim: ULAŞILAMIYOR" yazsa bile internet çalışıyorsa sorun yoktur; yorum her zaman <code>INTERNET</code> sonucuna öncelik verir. Rapor IP ve bilgisayar adı gibi bilgiler içerir; herkese açık bir yerde paylaşmadan önce göz at.</blockquote>
+<blockquote>Dikkat: Bazı modemler ping yanıtını kapatır. "Modeme erişim: ULAŞILAMIYOR" yazsa bile internet çalışıyorsa sorun yoktur; yorum her zaman <code>INTERNET</code> sonucuna öncelik verir. Rapor IP ve bilgisayar adı gibi bilgiler içerir; herkese açık bir yerde paylaşmadan önce göz atın. Sonuç DNS sorununa işaret ediyorsa <a href="windows-28-dns-sunucusu-degistirme-ve-sifreli-dns.html">DNS sunucusu değiştirme</a>, bağlantı hiç kurulamıyorsa <a href="windows-09-wifi-internet-baglanti-sorunlari.html">Wi-Fi ve internet bağlantı sorunları</a> yazısındaki adımları izleyebilirsiniz.</blockquote>
 </div>
 </article>
 </main>

@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Sayaçlı Geri Sayım Ekranı (Şaka Amaçlı)</title>
-<meta name="description" content="10'dan 0'a kadar büyük rakamlarla geri sayan, ardından şakayı açıklayan zararsız bir batch programı.">
+<meta name="description" content="Kırmızı ekranda 10'dan 1'e kadar saniye saniye geri sayan, ardından yeşile dönüp bunun yalnızca bir şaka olduğunu açıklayan zararsız batch programı.">
 <meta name="kategori" content="batchornek">
 <meta name="tarih" content="2026-09-19 14:40">
 </head>
@@ -33,9 +33,9 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#0e6655;--b:#1abc9c">
-<!--px--><div class="px-hero"><small>Batch Uygulamaları</small><p>10'dan 0'a kadar büyük rakamlarla geri sayan, ardından şakayı açıklayan zararsız bir batch programı.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Nasıl kullanılır?</a></li><li><a href="#b2">Kod nasıl çalışıyor?</a></li><li><a href="#b3">Özelleştirme</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Batch Uygulamaları</small><p>Kırmızı ekranda 10'dan 1'e kadar saniye saniye geri sayan, ardından yeşile dönüp bunun yalnızca bir şaka olduğunu açıklayan zararsız batch programı.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Nasıl kullanılır?</a></li><li><a href="#b2">Kod nasıl çalışıyor?</a></li><li><a href="#b3">Özelleştirme</a></li></ol></nav><!--/px-->
 <p>Bu program, dikkat çekici bir geri sayım gösterir ve sonunda hiçbir şey olmadığını, bunun yalnızca bir şaka olduğunu açıklar. Hiçbir dosyaya veya ayara dokunmaz.</p>
-<div class="uyari"><p><b>Önemli:</b> Bu program tamamen görsel bir gösteridir; hiçbir dosyayı silmez, hiçbir ayarı değiştirmez ve internete bağlanmaz. Yalnızca ekran yazısını, rengini ve bir pencere başlığını değiştirir; pencereyi kapattığınızda bilgisayarınızda hiçbir iz kalmaz. Şaka amaçlı kullanırken karşındaki kişiyi gerçekten korkutmamaya dikkat et.</p></div>
+<div class="uyari"><p><b>Önemli:</b> Bu program tamamen görsel bir gösteridir; hiçbir dosyayı silmez, hiçbir ayarı değiştirmez ve internete bağlanmaz. Yalnızca ekran yazısını, rengini ve bir pencere başlığını değiştirir; pencereyi kapattığınızda bilgisayarınızda hiçbir iz kalmaz. Şaka amaçlı kullanırken karşınızdaki kişiyi gerçekten korkutmamaya dikkat edin.</p></div>
 <h2 id="b1">Nasıl kullanılır?</h2>
 <ol>
 <li>Aşağıdaki kodu Not Defteri'ne yapıştırın ve <code>program-29-geri-sayim-sakasi.bat</code> adıyla kaydedin (Kayıt türü: <b>Tüm dosyalar</b>).</li>
@@ -62,9 +62,14 @@ echo        Bilgisayarinda hicbir sey degismedi.
 echo.
 pause >nul</pre>
 <h2 id="b2">Kod nasıl çalışıyor?</h2>
-<p><code>for /l %%i in (10,-1,1)</code> döngüsü 10'dan başlayıp her adımda 1 azalarak 1'e kadar sayar. Gerilim yaratan kırmızı renk (<code>color 0c</code>), geri sayım bitince yeşile (<code>color 0a</code>) dönerek şakanın açıklandığı rahatlatıcı bölüme geçiş yapar. Karşındaki kişiyi gerçekten endişelendirmemek için şaka olduğunu hemen ardından belirtmeyi unutmayın.</p>
+<p><code>for /l %%i in (10,-1,1)</code> döngüsü 10'dan başlayıp her adımda 1 azalarak 1'e kadar sayar. Gerilim yaratan kırmızı renk (<code>color 0c</code>), geri sayım bitince yeşile (<code>color 0a</code>) dönerek şakanın açıklandığı rahatlatıcı bölüme geçiş yapar. Karşınızdaki kişiyi gerçekten endişelendirmemek için şaka olduğunu hemen ardından belirtmeyi unutmayın.</p>
 <h2 id="b3">Özelleştirme</h2>
-<p>Kodun başındaki <b>AYARLAR</b> bölümündeki (varsa) değerleri değiştirerek metni, rengi veya hızı kendinize göre ayarlayabilirsiniz. <code>color 0a</code> komutundaki ilk rakam zemin, ikinci rakam yazı rengidir (0: siyah, a: açık yeşil, b: açık camgöbeği, c: açık kırmızı, e: sarı, f: beyaz).</p>
+<ul>
+<li><b>Süre</b>: Geri sayımı 5 saniyeye indirmek için döngüyü <code>(5,-1,1)</code> yapın ve ilk <code>echo</code> satırındaki <code>10 SANIYE</code> ifadesini de güncelleyin.</li>
+<li><b>Atlanamayan bekleme</b>: <code>timeout</code>, bir tuşa basıldığında beklemeyi erken bitirir. Her saniyenin tam beklenmesini istiyorsanız komutu <code>timeout /t 1 /nobreak &gt;nul</code> biçiminde yazın.</li>
+<li><b>Renk</b>: <code>color</code> komutunda ilk rakam zemin, ikinci rakam yazı rengidir (0: siyah, a: açık yeşil, c: açık kırmızı, e: sarı, f: beyaz). Daha az ürkütücü bir görünüm için geri sayımda <code>color 0e</code> (sarı) kullanabilirsiniz.</li>
+</ul>
+<blockquote>Geriye doğru sayan <code>for /l</code> döngüsü <a href="egitim-04-for-donguleri.html">for döngüleri</a> rehberinde, <code>timeout</code>, <code>cls</code> ve <code>color</code> ile ekran düzeni <a href="egitim-09-menu-yapimi.html">menü yapımı</a> rehberinde anlatılır. Kırmızı uyarı etkisini artırmak için <a href="program-20-yanip-sonen-uyari.html">yanıp sönen uyarı ekranı</a> örneğine de bakabilirsiniz.</blockquote>
 </div>
 </article>
 </main>

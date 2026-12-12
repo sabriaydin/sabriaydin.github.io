@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>CSS Flexbox Oyun Alanı</title>
-<meta name="description" content="Flexbox özelliklerini değiştirip kutuların nasıl dizildiğini canlı görün, CSS kodunu kopyalayın.">
+<meta name="description" content="flex-direction, justify-content, align-items, flex-wrap ve gap ayarlarını değiştirip kutuların nasıl dizildiğini canlı görün, hazır Flexbox CSS kodunu kopyalayın.">
 <meta name="kategori" content="htmlaraclari">
 <meta name="tarih" content="2026-07-18 23:13">
 </head>
@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#c0392b;--b:#ff7e5f">
-<!--px--><div class="px-hero"><small>HTML Uygulamaları</small><p>Flexbox özelliklerini değiştirip kutuların nasıl dizildiğini canlı görün, CSS kodunu kopyalayın.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Aracı deneyin</a></li><li><a href="#b2">Özellikler ne yapar?</a></li><li><a href="#b3">Örnek kullanım</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>HTML Uygulamaları</small><p>flex-direction, justify-content, align-items, flex-wrap ve gap ayarlarını değiştirip kutuların nasıl dizildiğini canlı görün, hazır Flexbox CSS kodunu kopyalayın.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Aracı deneyin</a></li><li><a href="#b2">Özellikler ne yapar?</a></li><li><a href="#b3">Örnek kullanım</a></li><li><a href="#b4">Öğelere verilen özellikler</a></li><li><a href="#b5">Dikkat edilecekler</a></li></ol></nav><!--/px-->
 <p>Flexbox, öğeleri satır ya da sütun halinde hizalamanın en pratik yoludur. Menüler, kart sıraları ve ortalama işleri için kullanılır. Özellikleri ezberlemek yerine bu oyun alanında deneyin; ne olduğunu görerek öğrenirsiniz.</p>
 <h2 id="b1">Aracı deneyin</h2>
 <div class="arac">
@@ -92,7 +92,36 @@ guncelle();
   align-items: center;
   gap: 10px;
 }</pre>
-<blockquote>Bir öğeyi tam ortalamak için kapsayıcıya <code>display: flex; justify-content: center; align-items: center;</code> yazman yeterlidir.</blockquote>
+<blockquote>Bir öğeyi tam ortalamak için kapsayıcıya <code>display: flex; justify-content: center; align-items: center;</code> yazmanız yeterlidir.</blockquote>
+<p><code>row</code> yönünde <code>justify-content</code> yatay, <code>align-items</code> dikey hizalamayı yapar. <code>column</code> seçince roller yer değiştirir: <code>justify-content</code> dikey, <code>align-items</code> yatay çalışır. Oyun alanında yönü değiştirip aynı ayarları deneyerek bu farkı görebilirsiniz.</p>
+<h2 id="b4">Öğelere verilen özellikler</h2>
+<p>Oyun alanı kapsayıcının (üst öğenin) ayarlarını gösterir. İçerideki öğelerin her birine de ayrı özellikler verilebilir:</p>
+<table>
+<thead><tr><th>Özellik</th><th>Görevi</th></tr></thead>
+<tbody>
+<tr><td><code>flex: 1</code></td><td>Öğe kalan boş alanı doldurur. Birden fazla öğeye verilirse alan aralarında eşit paylaşılır.</td></tr>
+<tr><td><code>flex: 0 0 200px</code></td><td>Öğe 200 piksel genişlikte kalır; büyümez ve küçülmez (sırasıyla <code>flex-grow</code>, <code>flex-shrink</code>, <code>flex-basis</code>).</td></tr>
+<tr><td><code>align-self</code></td><td>Yalnızca o öğenin dik yöndeki hizasını değiştirir.</td></tr>
+<tr><td><code>margin-left: auto</code></td><td>Öğeyi ve ondan sonrakileri satırın sonuna iter. Menüde son bağlantıyı sağa yaslamak için kullanılır.</td></tr>
+<tr><td><code>order</code></td><td>Öğenin görünen sırasını değiştirir.</td></tr>
+</tbody>
+</table>
+<p>Ekran genişliğine göre kendiliğinden alt satıra geçen eşit genişlikte kartlar için şu kalıp sık kullanılır:</p>
+<pre>.kartlar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.kartlar &gt; .kart {
+  flex: 1 1 220px;   /* en az 220px, sığdığı kadar genişle */
+}</pre>
+<h2 id="b5">Dikkat edilecekler</h2>
+<ul>
+<li><b>Sıra ve erişilebilirlik:</b> <code>order</code> ve <code>row-reverse</code> yalnızca görünen sırayı değiştirir; klavyeyle Tab tuşunda gezinme ve ekran okuyucular HTML'deki sırayı izler. Anlamı değiştiren sıralamayı HTML'de yapın.</li>
+<li><b>Taşan uzun içerik:</b> İçinde uzun bir kelime veya adres olan öğe küçülmeyi reddedip kapsayıcıdan taşabilir. Öğeye <code>min-width: 0</code> vermek bu sorunu çözer.</li>
+<li><b>Tek yön mü, iki yön mü:</b> Flexbox öğeleri tek bir eksende (satır veya sütun) dizer. Hem satırları hem sütunları birlikte hizalamanız gerekiyorsa CSS Grid daha uygundur.</li>
+</ul>
+<blockquote>Flexbox'ın tüm özellikleri örnekleriyle <a href="html-15-flexbox.html">Flexbox ile yerleşim</a> rehberinde anlatılıyor. İki boyutlu düzenler için <a href="html-arac-12-css-grid-oyun-alani.html">CSS Grid Oyun Alanı</a> aracını ve <a href="html-16-css-grid.html">CSS Grid</a> rehberini, düzenin telefona uyarlanması için <a href="html-17-duyarli-tasarim.html">duyarlı tasarım</a> rehberini inceleyebilirsiniz.</blockquote>
 <script src="../assets/js/arac.js"></script>
 </div>
 </article>

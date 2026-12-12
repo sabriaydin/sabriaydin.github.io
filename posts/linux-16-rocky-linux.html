@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Rocky Linux</title>
-<meta name="description" content="RHEL ile uyumlu, sunucu odaklı topluluk dağıtımı. Rocky Linux nedir, kimler için uygundur ve resmi indirme bağlantısı.">
+<meta name="description" content="RHEL uyumlu Rocky Linux: CentOS Linux sonrası sunucu seçeneği, kimlere uygun olduğu, DNF ve EPEL, uzun destek modeli, ilk güvenlik adımları ve resmi indirme bağlantısı.">
 <meta name="kategori" content="linuxgelismis">
 <meta name="tarih" content="2026-08-23 09:04">
 <link rel="stylesheet" href="../assets/css/linux.css">
@@ -34,18 +34,35 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#10b981;--b:#6ee7b7">
-<!--px--><div class="lx-hero"><div class="lx-bar"><i></i><i></i><i></i><span>terminal</span></div><div class="lx-scr"><p><b>$</b> whoami</p><p class="o">Rocky Linux</p><p><b>$</b> cat hakkinda.txt</p><p class="o">RHEL ile uyumlu, sunucu odaklı topluluk dağıtımı</p><p><b>$</b> <span class="cur"></span></p></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Rocky Linux kimler için uygun?</a></li><li><a href="#b2">Öne çıkan özellikler</a></li><li><a href="#b3">Resmi indirme bağlantısı</a></li><li><a href="#b4">İndirdikten sonra</a></li></ol></nav><div class="lx-spec"><div><small>Taban</small><b>RHEL uyumlu</b></div><div><small>Paket yöneticisi</small><b>DNF</b></div><div><small>Masaüstü</small><b>Masaüstü isteğe bağlı</b></div><div><small>Yayın modeli</small><b>Sabit (uzun destek)</b></div><div><small>Zorluk</small><b><span class="lx-meter" role="img" aria-label="Zorluk: Orta"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><small>Orta</small></b></div></div><div class="lx-tags"><span>Sunucu</span><span>Kurumsal</span></div><!--/px-->
+<!--px--><div class="lx-hero"><div class="lx-bar"><i></i><i></i><i></i><span>terminal</span></div><div class="lx-scr"><p><b>$</b> whoami</p><p class="o">Rocky Linux</p><p><b>$</b> cat hakkinda.txt</p><p class="o">RHEL ile uyumlu, sunucu odaklı topluluk dağıtımı</p><p><b>$</b> <span class="cur"></span></p></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Rocky Linux kimler için uygun?</a></li><li><a href="#b2">Öne çıkan özellikler</a></li><li><a href="#b3">Sistem gereksinimleri (yaklaşık)</a></li><li><a href="#b4">Resmi indirme bağlantısı</a></li><li><a href="#b5">İndirdikten sonra</a></li><li><a href="#b6">Kurulumdan sonra ilk adımlar</a></li></ol></nav><div class="lx-spec"><div><small>Taban</small><b>RHEL uyumlu</b></div><div><small>Paket yöneticisi</small><b>DNF</b></div><div><small>Masaüstü</small><b>Masaüstü isteğe bağlı</b></div><div><small>Yayın modeli</small><b>Sabit (uzun destek)</b></div><div><small>Zorluk</small><b><span class="lx-meter" role="img" aria-label="Zorluk: Orta"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><small>Orta</small></b></div></div><div class="lx-tags"><span>Sunucu</span><span>Kurumsal</span></div><!--/px-->
 <p>Rocky Linux, Red Hat Enterprise Linux ile ikili uyumlu olmayı hedefleyen, topluluk tarafından geliştirilen kurumsal sınıf bir dağıtımdır.</p>
+<p>Proje, Red Hat’in klasik CentOS Linux’u sonlandırıp odağı <a href="linux-18-centos-stream.html">CentOS Stream</a>’e kaydırmasının ardından, CentOS’un kurucularından Gregory Kurtzer öncülüğünde başlatıldı. CentOS Linux 7 ve 8’in desteği sona erdiği için, eski CentOS sunucularının taşındığı başlıca seçeneklerden biridir.</p>
 <h2 id="b1">Rocky Linux kimler için uygun?</h2>
 <p>Sunucu yönetenler, RHEL ekosistemini ücretsiz kullanmak isteyenler.</p>
+<h3>Uygun olduğu durumlar</h3>
+<ul>
+<li>Uzun yıllar aynı ana sürümde kalacak üretim sunucuları (web, veritabanı, dosya sunucusu).</li>
+<li>Desteği biten CentOS Linux sunucularını RHEL uyumlu bir sisteme taşımak isteyenler.</li>
+<li>RHEL için hazırlanmış yazılımları ve belgeleri lisans ücreti ödemeden kullanmak isteyenler; RHCSA gibi sınavlara hazırlananlar.</li>
+</ul>
+<h3>Uygun olmayabileceği durumlar</h3>
+<ul>
+<li>Günlük masaüstü kullanımı; masaüstü yazılımları eski kalır, oyun ve multimedya desteği sınırlıdır. Masaüstü için <a href="linux-05-fedora-workstation.html">Fedora Workstation</a> daha uygundur.</li>
+<li>En yeni dil ve kütüphane sürümlerine ihtiyaç duyan projeler.</li>
+<li>Resmi üretici desteği ve sertifika zorunlu olan ortamlar; bu durumda ücretli RHEL aboneliği gerekebilir.</li>
+</ul>
 <h2 id="b2">Öne çıkan özellikler</h2>
 <ul>
-<li>RHEL ile uyumluluk hedefler.</li>
-<li>DNF paket yöneticisini kullanır.</li>
-<li>Uzun süreli destek ve kararlı yapı sunar.</li>
-<li>Sunucu ve kurumsal ortamlarda yaygındır.</li>
+<li><b>Masaüstü ortamı</b>: Varsayılan olarak yoktur; kurulumda <b>Server with GUI</b> veya <b>Workstation</b> seçilirse GNOME kurulur. Sunucularda genellikle masaüstüsüz kurulum tercih edilir.</li>
+<li><b>Paket yönetimi ve yazılım kaynakları</b>: DNF ve RPM paketleri. Temel depolar <b>BaseOS</b> ve <b>AppStream</b>’dir; ek yazılımlar için Fedora topluluğunun <b>EPEL</b> deposu yaygın olarak eklenir.</li>
+<li><b>Güncelleme modeli</b>: Sabit sürüm (uzun destek). Her ana sürüm RHEL’i izler ve yaklaşık on yıl güncelleme alır; ara sürümler (küçük sürüm yükseltmeleri) normal <code>dnf</code> güncellemesiyle gelir.</li>
+<li><b>RHEL ile ikili uyumluluk</b>: RHEL için derlenmiş yazılımların değiştirilmeden çalışması hedeflenir. Rocky Enterprise Software Foundation (RESF) tarafından yönetilir.</li>
+<li><b>Güvenlik</b>: SELinux ve firewalld varsayılan olarak etkindir.</li>
+<li><b>Taşıma aracı</b>: <code>migrate2rocky</code> betiği; CentOS, AlmaLinux gibi RHEL uyumlu sistemleri yeniden kurmadan Rocky Linux’a geçirmek için kullanılır (önce mutlaka yedek alın).</li>
 </ul>
-<h2 id="b3">Resmi indirme bağlantısı</h2>
+<h2 id="b3">Sistem gereksinimleri (yaklaşık)</h2>
+<p>Masaüstüsüz bir sunucu kurulumu oldukça az kaynakla çalışır; masaüstü (GNOME) eklenirse ihtiyaç belirgin biçimde artar. x86_64 dışında ARM (aarch64) gibi başka mimariler de desteklenir. Yeni ana sürümler, RHEL’de olduğu gibi daha yeni işlemci özellikleri isteyebilir; eski bir sunucuya kurmadan önce resmi belgelerdeki donanım gereksinimlerini kontrol edin.</p>
+<h2 id="b4">Resmi indirme bağlantısı</h2>
 <table>
 <thead><tr><th>Seçenek</th><th>Bağlantı</th></tr></thead>
 <tbody>
@@ -53,12 +70,23 @@
 </tbody>
 </table>
 <blockquote>Bağlantı, yazının hazırlandığı tarihte geçerliydi. Sayfa adresi veya sürüm numarası zamanla değişebilir; sürüm ve gereksinim bilgilerini her zaman resmi sayfadan kontrol edin. Üçüncü taraf "indirme" sitelerinden uzak durun.</blockquote>
-<h2 id="b4">İndirdikten sonra</h2>
+<h2 id="b5">İndirdikten sonra</h2>
 <ol>
-<li>İndirdiğiniz dosya bir <b>ISO</b> imajıdır; bunu doğrudan çalıştıramazsınız, USB belleğe yazman gerekir.</li>
+<li>İndirdiğiniz dosya bir <b>ISO</b> imajıdır; bunu doğrudan çalıştıramazsınız, USB belleğe yazmanız gerekir (sanal makinede doğrudan ISO kullanılır). Fiziksel kurulum için <a href="ucretsiz-05-rufus.html">Rufus</a> gibi bir araç kullanabilirsiniz. İndirme sayfasında genellikle tam (DVD), küçük (minimal) ve ağdan kurulum (boot) imajları bulunur.</li>
 <li>Resmi sayfadaki <b>sağlama (checksum)</b> değeriyle dosyanızı karşılaştırın. Nasıl yapılacağı <a href="linux-01-linux-dagitimi-secme-ve-kurulum-usb.html">giriş yazısında</a> anlatılıyor.</li>
 <li>USB’yi hazırlayıp bilgisayarı ondan başlatın; mümkünse önce <b>canlı modda</b> deneyin, beğenirseniz kurun.</li>
 </ol>
+<h2 id="b6">Kurulumdan sonra ilk adımlar</h2>
+<ol>
+<li>Sistemi güncelleyin:
+<pre>sudo dnf upgrade</pre></li>
+<li>Ek paketlere ihtiyacınız varsa EPEL deposunu ve onun gerektirdiği CRB deposunu etkinleştirin:
+<pre>sudo dnf config-manager --set-enabled crb
+sudo dnf install epel-release</pre></li>
+<li>SSH ile uzaktan yönetecekseniz parola yerine anahtarla giriş ayarlayın; açtığınız servisler için yalnızca gerekli portlara firewalld’de izin verin.</li>
+<li>SELinux’u kapatmak yerine, sorun çıkaran servis için doğru SELinux ayarını yapın.</li>
+</ol>
+<p>Güvenlik duvarı ayarları için <a href="linux-rehber-15-ufw-ve-firewalld-ile-guvenlik-duvari.html">ufw ve firewalld rehberine</a>, dnf komutları için <a href="linux-rehber-07-paket-yonetimi-apt-dnf-pacman.html">paket yönetimi rehberine</a> bakabilirsiniz. Benzer bir alternatif için <a href="linux-17-almalinux.html">AlmaLinux</a> yazısını da okuyabilirsiniz.</p>
 <p>Diğer dağıtımlara göz atmak için <a href="linux-01-linux-dagitimi-secme-ve-kurulum-usb.html">dağıtım seçme rehberine</a> bakabilirsiniz.</p>
 </div>
 </article>

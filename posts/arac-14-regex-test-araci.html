@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#6d4c41;--b:#bcaaa4">
-<!--px--><div class="px-hero"><small>Araçlar</small><p>Bir düzenli ifadeyi (regex) bir metin üzerinde deneyin, eşleşmeleri renkli olarak görün ve yakalanan grupları listeleyin.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Aracı deneyin</a></li><li><a href="#b2">Nasıl kullanılır?</a></li><li><a href="#b3">Sık kullanılan kalıp bayrakları</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Araçlar</small><p>Bir düzenli ifadeyi (regex) bir metin üzerinde deneyin, eşleşmeleri renkli olarak görün ve yakalanan grupları listeleyin.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Aracı deneyin</a></li><li><a href="#b2">Nasıl kullanılır?</a></li><li><a href="#b3">Sık kullanılan kalıp bayrakları</a></li><li><a href="#b4">Temel sözdizimi</a></li><li><a href="#b5">Komut satırında regex</a></li></ol></nav><!--/px-->
 <p>Düzenli ifadeler (regex), bir metinde belirli bir kalıba uyan parçaları bulmak veya değiştirmek için kullanılır. Kalıbı yazarken denemeden ne eşleştiğini görmek zordur; bu araç eşleşen parçaları metin üzerinde işaretler.</p>
 <h2 id="b1">Aracı deneyin</h2>
 <div class="arac">
@@ -102,7 +102,7 @@ calistir();
 <h2 id="b2">Nasıl kullanılır?</h2>
 <ol>
 <li><b>Kalıp</b> kutusuna regex yazın (örn. <code>\d{3}-\d{4}</code> üç rakam, tire, dört rakam demektir).</li>
-<li>Gerekli <b>bayrakları</b> işaretleyin; <code>g</code> işaretliyken metindeki tüm eşleşmeler bulunur, kapalıyken yalnızca ilki aranır.</li>
+<li>Gerekli <b>bayrakları</b> işaretleyin. Araç, eşleşme listesinde her durumda tüm eşleşmeleri gösterir; <code>g</code> bayrağı ise kalıbı kendi kodunuzda (ör. JavaScript'te <code>replace</code> ile) kullanırken yalnızca ilk eşleşmenin mi, hepsinin mi işleneceğini belirler.</li>
 <li><b>Test metnine</b> denenecek metni yazın; eşleşen parçalar anında vurgulanır ve altta listelenir.</li>
 <li>Kalıp geçersizse (örn. kapanmamış parantez) hata satırında neden gösterilir.</li>
 </ol>
@@ -116,7 +116,42 @@ calistir();
 <tr><td><code>s</code></td><td><code>.</code> karakterinin satır sonu (yeni satır) karakterini de eşleştirmesini sağlar.</td></tr>
 </tbody>
 </table>
-<blockquote>Sık kullanılan bazı kalıplar: e-posta için yaklaşık olarak <code>[^\s@]+@[^\s@]+\.[^\s@]+</code>, Türkiye telefon numarası için <code>0?5\d{2}[ -]?\d{3}[ -]?\d{2}[ -]?\d{2}</code>.</blockquote>
+<h2 id="b4">Temel sözdizimi</h2>
+<table>
+<thead><tr><th>İfade</th><th>Anlamı</th><th>Örnek</th></tr></thead>
+<tbody>
+<tr><td><code>.</code></td><td>Satır sonu dışında herhangi bir karakter</td><td><code>a.c</code> → abc, a-c</td></tr>
+<tr><td><code>\d</code>, <code>\w</code>, <code>\s</code></td><td>Rakam; harf, rakam veya alt çizgi; boşluk karakteri</td><td><code>\d\d</code> → 42</td></tr>
+<tr><td><code>[abc]</code>, <code>[^abc]</code>, <code>[a-z]</code></td><td>Listedeki bir karakter; listede olmayan bir karakter; aralık</td><td><code>[0-9a-f]</code> → onaltılık rakam</td></tr>
+<tr><td><code>*</code>, <code>+</code>, <code>?</code></td><td>0 veya daha fazla; 1 veya daha fazla; 0 veya 1 kez</td><td><code>\d+</code> → 7, 2026</td></tr>
+<tr><td><code>{n}</code>, <code>{n,m}</code></td><td>Tam n kez; n ile m arası</td><td><code>\d{4}</code> → 2026</td></tr>
+<tr><td><code>^</code>, <code>$</code></td><td>Metnin (m bayrağıyla satırın) başı ve sonu</td><td><code>^Hata</code></td></tr>
+<tr><td><code>\b</code></td><td>Kelime sınırı</td><td><code>\bkedi\b</code> "kediler"i eşleştirmez</td></tr>
+<tr><td><code>(...)</code>, <code>(?:...)</code></td><td>Yakalayan grup; yakalamayan grup</td><td><code>(\d{3})-(\d{4})</code></td></tr>
+<tr><td><code>a|b</code></td><td>a veya b</td><td><code>jpe?g|png</code></td></tr>
+<tr><td><code>\.</code>, <code>\(</code></td><td>Özel karakterin kendisi (kaçış)</td><td><code>\.txt$</code></td></tr>
+</tbody>
+</table>
+<p>Dikkat edilecekler:</p>
+<ul>
+<li><code>*</code> ve <code>+</code> "açgözlü"dür, yani olabildiğince uzun parçayı alır. <code>&lt;.+&gt;</code> kalıbı bir satırdaki ilk <code>&lt;</code> ile son <code>&gt;</code> arasındaki her şeyi yakalar; en kısa eşleşme için <code>&lt;.+?&gt;</code> yazın.</li>
+<li><code>\w</code> ve <code>\b</code> JavaScript'te yalnızca İngilizce harfleri tanır; <code>\w+</code> "çalışma" kelimesini parçalara böler. Türkçe metinlerde <code>[a-zçğıöşü]+</code> gibi açık bir karakter listesi kullanın.</li>
+<li><code>i</code> bayrağı Türkçedeki <b>İ/i</b> ve <b>I/ı</b> eşleşmesini Türkçe kurallarına göre yapmaz; büyük-küçük harf farkı olan Türkçe aramalarda sonucu deneyerek kontrol edin.</li>
+<li>Bu araç tarayıcının JavaScript regex motorunu kullanır. PowerShell, Python ve grep gibi araçların sözdizimi büyük ölçüde benzerdir ama tamamen aynı değildir.</li>
+</ul>
+<h2 id="b5">Komut satırında regex</h2>
+<pre>rem CMD: findstr yalnizca sinirli bir regex destekler
+findstr /r /n "^Hata" kayit.txt
+findstr /r "[0-9][0-9]*-[0-9][0-9]*" siparis.txt
+
+# PowerShell: Select-String ve -match tam .NET regex kullanir
+Select-String -Path .\kayit.txt -Pattern '\d{3}-\d{4}'
+'Siparis 123-4567' -match '(\d{3})-(\d{4})'; $Matches[1]
+
+# Linux
+grep -E '[0-9]{3}-[0-9]{4}' siparis.txt</pre>
+<p><code>findstr</code>; <code>.</code>, <code>*</code>, <code>^</code>, <code>$</code> ve <code>[...]</code> karakter sınıflarını tanır, ancak <code>+</code>, <code>?</code>, <code>{n}</code>, <code>|</code> ve parantezli grupları desteklemez. Bu yüzden karmaşık kalıpları bu araçta deneyip PowerShell'in <code>Select-String</code> komutuyla kullanmak daha sağlıklıdır. <code>Select-String</code> varsayılan olarak büyük-küçük harf ayrımı yapmaz; ayrım için <code>-CaseSensitive</code> ekleyin.</p>
+<blockquote>Sık kullanılan bazı kalıplar: e-posta için yaklaşık olarak <code>[^\s@]+@[^\s@]+\.[^\s@]+</code>, Türkiye telefon numarası için <code>0?5\d{2}[ -]?\d{3}[ -]?\d{2}[ -]?\d{2}</code>. <code>findstr</code> ve boru (|) ile filtrelemeyi <a href="egitim-12-yonlendirme-filtreleme.html">yönlendirme ve filtreleme</a> rehberinde, Batch'te metin parçalamayı <a href="egitim-13-metin-islemleri.html">metin işlemleri</a> rehberinde, Linux'ta <code>grep</code>, <code>sed</code> ve <code>awk</code> kullanımını <a href="linux-rehber-10-metin-isleme-ve-kabuk-betikleri.html">metin işleme ve kabuk betikleri</a> yazısında bulabilirsiniz.</blockquote>
 <script src="../assets/js/arac.js"></script>
 </div>
 </article>

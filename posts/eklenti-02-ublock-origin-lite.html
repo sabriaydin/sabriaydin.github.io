@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>uBlock Origin Lite: İndirme Bağlantıları</title>
-<meta name="description" content="Reklam engelleyici uBlock Origin Lite için Chrome, Edge ve Firefox resmi indirme bağlantıları ve tam sürümden farkı.">
+<meta name="description" content="Chrome ve Edge'de klasik uBlock Origin'in yerini alan Manifest V3 uyumlu uBlock Origin Lite: resmi indirme bağlantıları, filtreleme modları ve tam sürümden farkları.">
 <meta name="kategori" content="eklentiler">
 <meta name="tarih" content="2026-04-29 16:38">
 </head>
@@ -33,8 +33,9 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#00838f;--b:#4dd0e1">
-<!--px--><div class="px-hero"><small>Tarayıcı Eklentileri</small><p>Reklam engelleyici uBlock Origin Lite için Chrome, Edge ve Firefox resmi indirme bağlantıları ve tam sürümden farkı.</p><div class="prog-icon pi-pulse pi-l" style="--hue:97"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-4 8-8 10-4-2-8-5-8-10V6z"/><path d="M9 9l6 6M15 9l-6 6"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">İndirme bağlantıları</a></li><li><a href="#b2">Opera için</a></li><li><a href="#b3">Lite ile tam sürüm arasındaki fark</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Tarayıcı Eklentileri</small><p>Chrome ve Edge'de klasik uBlock Origin'in yerini alan Manifest V3 uyumlu uBlock Origin Lite: resmi indirme bağlantıları, filtreleme modları ve tam sürümden farkları.</p><div class="prog-icon pi-pulse pi-l" style="--hue:97"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-4 8-8 10-4-2-8-5-8-10V6z"/><path d="M9 9l6 6M15 9l-6 6"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">İndirme bağlantıları</a></li><li><a href="#b2">Opera için</a></li><li><a href="#b3">Lite ile tam sürüm arasındaki fark</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
 <p><b>uBlock Origin Lite</b> (uBOL), Raymond Hill'in geliştirdiği uBlock Origin'in Manifest V3 uyumlu, hafif sürümüdür. Reklamları ve izleyicileri engeller, açık kaynaktır.</p>
+<p>Google, Chrome'da eski eklenti altyapısı Manifest V2'yi 2025 yılında kademeli olarak kapattı; bu nedenle klasik <a href="eklenti-20-ublock-origin.html">uBlock Origin</a> güncel Chrome sürümlerinde artık çalışmıyor. Microsoft da Edge'de Manifest V2 desteğini bireysel kullanıcılar için 2026 sonbaharında sonlandırdı. Bu iki tarayıcıda geliştiricinin resmî olarak sunduğu seçenek uBlock Origin Lite'tır. Firefox'ta ise klasik uBlock Origin çalışmaya devam ediyor.</p>
 <h2 id="b1">İndirme bağlantıları</h2>
 <table>
 <thead><tr><th>Tarayıcı</th><th>Bağlantı</th></tr></thead>
@@ -55,13 +56,16 @@
 <li>Bazı gelişmiş filtreler Lite'ta çalışmaz ve YouTube gibi sitelerde reklam engelleme her zaman garanti değildir.</li>
 <li>İkisini aynı anda kurmana gerek yok; biri yeterli.</li>
 </ul>
-<p>Tam sürümü kullanmak isterseniz Firefox için <a href="https://addons.mozilla.org/en-US/firefox/addon/ublock-origin/">uBlock Origin</a> bağlantısını kullanabilirsiniz.</p>
+<p>Tam sürümü kullanmak isterseniz Firefox için <a href="https://addons.mozilla.org/en-US/firefox/addon/ublock-origin/">uBlock Origin</a> bağlantısını kullanabilirsiniz. Firefox'ta Lite yerine tam sürümü tercih etmek genellikle daha mantıklıdır.</p>
 <h2 id="b4">Kurulum</h2>
 <ol>
 <li>Tarayıcınıza uygun bağlantıyı açın ve <b>Ekle</b> düğmesine tıklayın.</li>
 <li>Eklenti simgesine tıklayın; filtreleme modunu seçin (Optimal çoğu kişi için yeterlidir).</li>
 <li>Daha güçlü engelleme için <b>Complete</b> modu seçilebilir; bu mod, sitelerde sayfa verilerine erişim izni ister.</li>
+<li>Bir site düzgün çalışmazsa (giriş, ödeme veya video oynatma bozulursa) eklenti simgesine tıklayıp yalnızca o site için filtrelemeyi kapatın veya daha hafif bir mod seçin. Bu ayar siteye özeldir, diğer siteleri etkilemez.</li>
+<li>Varsayılan modu ve etkin filtre listelerini eklentinin ayarlar (Options) sayfasından değiştirebilirsiniz. Sık ziyaret ettiğiniz sitelerin diline uygun bölgesel bir liste varsa onu da etkinleştirmek engelleme oranını artırabilir.</li>
 </ol>
+<p>Reklam engelleyiciyle birlikte izleyici engelleme için <a href="eklenti-04-privacy-badger.html">Privacy Badger</a> kullanılabilir. Tarayıcıdan bağımsız olarak belirli alan adlarını tüm sistemde engellemek isterseniz <a href="windows-30-hosts-dosyasi-duzenleme.html">hosts dosyası rehberine</a> bakabilirsiniz.</p>
 <h2 id="b5">Güvenlik Geçmişi</h2>
 <div class="sec-card sec-ok"><span class="sec-pill ok">Bilinen önemli bir güvenlik olayı yok</span><p>Google'ın Manifest V2'yi kaldırmasının ardından orijinal uBlock Origin geliştiricisi tarafından sunulan resmî Manifest V3 sürümüdür; bilinen bir veri skandalı veya kötü niyetli el değiştirme kaydı yoktur. Manifest V3 mimarisi nedeniyle filtre gücü klasik sürüme göre kısıtlıdır; bu teknik bir sınırlamadır, güvenlik ihlali değildir.</p></div>
 <blockquote>Yalnızca bu resmi mağaza sayfalarından kurun. Aynı ada benzeyen başka eklentiler zararlı olabilir. Bağlantılar yazının hazırlandığı tarihte geçerliydi. Mağaza sayfaları veya eklenti sürümleri zamanla değişebilir; kurmadan önce eklentinin adını ve yayıncısını kontrol edin.</blockquote>

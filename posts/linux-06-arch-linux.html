@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Arch Linux</title>
-<meta name="description" content="Sistemi sıfırdan siz kurarsınız. Arch Linux nedir, rolling release mantığı, Arch Wiki ve resmi indirme bağlantısı.">
+<meta name="description" content="Arch Linux nedir, kimlere uygun: archinstall ile kurulum, pacman ve AUR, rolling güncelleme mantığı, Arch Wiki, kurulum sonrası bakım adımları ve resmi indirme.">
 <meta name="kategori" content="linuxgelismis">
 <meta name="tarih" content="2026-05-11 22:18">
 <link rel="stylesheet" href="../assets/css/linux.css">
@@ -34,13 +34,26 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#e95420;--b:#f39c12">
-<!--px--><div class="lx-hero"><div class="lx-bar"><i></i><i></i><i></i><span>terminal</span></div><div class="lx-scr"><p><b>$</b> whoami</p><p class="o">Arch Linux</p><p><b>$</b> cat hakkinda.txt</p><p class="o">Sistemi sıfırdan siz kurarsınız</p><p><b>$</b> <span class="cur"></span></p></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Arch Linux kimler için uygun?</a></li><li><a href="#b2">Öne çıkan özellikler</a></li><li><a href="#b3">Sistem gereksinimleri (yaklaşık)</a></li><li><a href="#b4">Resmi indirme bağlantısı</a></li><li><a href="#b5">İndirdikten sonra</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><div class="lx-spec"><div><small>Taban</small><b>Bağımsız</b></div><div><small>Paket yöneticisi</small><b>pacman</b></div><div><small>Masaüstü</small><b>Kurulumda seçilir</b></div><div><small>Yayın modeli</small><b>Sürekli güncel (rolling)</b></div><div><small>Zorluk</small><b><span class="lx-meter" role="img" aria-label="Zorluk: Uzman"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><small>Uzman</small></b></div></div><div class="lx-tags"><span>Deneyimli kullanıcı</span><span>Öğrenmek isteyenler</span></div><!--/px-->
+<!--px--><div class="lx-hero"><div class="lx-bar"><i></i><i></i><i></i><span>terminal</span></div><div class="lx-scr"><p><b>$</b> whoami</p><p class="o">Arch Linux</p><p><b>$</b> cat hakkinda.txt</p><p class="o">Sistemi sıfırdan siz kurarsınız</p><p><b>$</b> <span class="cur"></span></p></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Arch Linux kimler için uygun?</a></li><li><a href="#b2">Öne çıkan özellikler</a></li><li><a href="#b3">Sistem gereksinimleri (yaklaşık)</a></li><li><a href="#b4">Resmi indirme bağlantısı</a></li><li><a href="#b5">İndirdikten sonra</a></li><li><a href="#b6">Kurulumdan sonra ilk adımlar</a></li><li><a href="#b7">Güvenlik Geçmişi</a></li></ol></nav><div class="lx-spec"><div><small>Taban</small><b>Bağımsız</b></div><div><small>Paket yöneticisi</small><b>pacman</b></div><div><small>Masaüstü</small><b>Kurulumda seçilir</b></div><div><small>Yayın modeli</small><b>Sürekli güncel (rolling)</b></div><div><small>Zorluk</small><b><span class="lx-meter" role="img" aria-label="Zorluk: Uzman"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><small>Uzman</small></b></div></div><div class="lx-tags"><span>Deneyimli kullanıcı</span><span>Öğrenmek isteyenler</span></div><!--/px-->
 <p>Arch Linux, sade ve kullanıcıya kontrol veren bir dağıtımdır. Hazır masaüstü getirmez; neyin kurulacağına siz karar verirsiniz. Sürekli güncellenen "rolling release" modelini kullanır.</p>
 <h2 id="b1">Arch Linux kimler için uygun?</h2>
 <p>Sistemin nasıl çalıştığını öğrenmek isteyen, terminalden korkmayan deneyimli kullanıcılar. Yeni başlayanlara ilk dağıtım olarak önerilmez.</p>
+<h3>Uygun olduğu durumlar</h3>
+<ul>
+<li>Sistemde yalnızca kendi seçtiği paketlerin bulunmasını isteyenler.</li>
+<li>En güncel çekirdek, sürücü ve uygulamalara ihtiyaç duyanlar.</li>
+<li>Belgeleri okuyarak sorun çözmeyi seven, Linux’u derinlemesine öğrenmek isteyenler.</li>
+</ul>
+<h3>Uygun olmayabileceği durumlar</h3>
+<ul>
+<li>Kurup unutmak istenen, uzun süre güncellenmeden kalacak bilgisayarlar.</li>
+<li>Grafik kurulum ve hazır masaüstü isteyenler; Arch tabanlı ama kurulumu kolay bir seçenek için <a href="linux-14-endeavouros.html">EndeavourOS</a>’a bakabilirsiniz.</li>
+</ul>
 <h2 id="b2">Öne çıkan özellikler</h2>
 <ul>
 <li><b>Masaüstü ortamı</b>: Yok; istediğiniz masaüstü ortamını siz kurarsınız.</li>
+<li><b>Paket yönetimi ve yazılım kaynakları</b>: <b>pacman</b> ve resmi depolar (core, extra). Resmi depolarda olmayan yazılımlar için topluluğun <b>AUR</b> (Arch User Repository) deposu vardır; AUR paketleri resmi olarak denetlenmez.</li>
+<li><b>Güncelleme modeli</b>: Sürekli güncel (rolling). Sürüm numarası yoktur; tek bir komutla sistem en yeni paketlere yükselir. Aylık yayımlanan ISO yalnızca kurulum içindir.</li>
 <li>Kurulum bir <b>ISO</b> ile terminal üzerinden yapılır; <b>archinstall</b> adlı yardımcı betik süreci kolaylaştırır.</li>
 <li>En büyük artısı olağanüstü kapsamlı <b>Arch Wiki</b> belgeleridir; başka dağıtım kullananlar bile ona başvurur.</li>
 <li>İndirme sayfasında ISO, torrent ve <b>imza/sağlama</b> bilgileri bulunur; indirdikten sonra doğrulama yapılması önerilir.</li>
@@ -56,11 +69,20 @@
 </table>
 <h2 id="b5">İndirdikten sonra</h2>
 <ol>
-<li>İndirdiğiniz dosya bir <b>ISO</b> imajıdır; bunu doğrudan çalıştıramazsınız, USB belleğe yazman gerekir.</li>
+<li>İndirdiğiniz dosya bir <b>ISO</b> imajıdır; bunu doğrudan çalıştıramazsınız, USB belleğe yazmanız gerekir. Bunun için <a href="ucretsiz-05-rufus.html">Rufus</a> veya birden fazla ISO’yu tek bellekte tutmanızı sağlayan <a href="ucretsiz-60-ventoy.html">Ventoy</a> kullanabilirsiniz.</li>
 <li>Resmi sayfadaki <b>sağlama (checksum)</b> değeriyle dosyanızı karşılaştırın. Nasıl yapılacağı <a href="linux-01-linux-dagitimi-secme-ve-kurulum-usb.html">giriş yazısında</a> anlatılıyor.</li>
 <li>USB'yi hazırlayıp bilgisayarı ondan başlatın; önce <b>canlı modda</b> deneyip beğenirseniz kurun.</li>
 </ol>
-<h2 id="b6">Güvenlik Geçmişi</h2>
+<h2 id="b6">Kurulumdan sonra ilk adımlar</h2>
+<ol>
+<li>Sistemi düzenli olarak güncelleyin; tek komut yeterlidir:
+<pre>sudo pacman -Syu</pre></li>
+<li>Güncellemeden önce <a href="https://archlinux.org/news/">Arch Linux haberlerine</a> bakın; elle müdahale gerektiren değişiklikler burada duyurulur.</li>
+<li>Kısmi güncelleme yapmayın: <code>pacman -Sy paket</code> gibi depoyu yenileyip yalnızca tek paket kurmak kütüphane uyumsuzluğuna yol açabilir.</li>
+<li>Sistem anlık görüntüsü için Btrfs ile Snapper ya da Timeshift gibi bir araç kurmayı düşünün; AUR kullanacaksanız PKGBUILD dosyalarını okumayı alışkanlık edinin.</li>
+</ol>
+<p>Komutların ayrıntıları için <a href="linux-rehber-07-paket-yonetimi-apt-dnf-pacman.html">paket yönetimi rehberine</a> ve <a href="linux-rehber-02-terminal-ve-kabuk-temelleri.html">terminal temelleri rehberine</a> bakabilirsiniz.</p>
+<h2 id="b7">Güvenlik Geçmişi</h2>
 <p>Aşağıdaki olaylar kamuya açık haber ve güvenlik kaynaklarından derlenmiştir. Bu bilgiler yazının hazırlandığı tarihe göredir; güncel durum için ilgili kaynak ve resmi sayfa kontrol edilmelidir.</p>
 <table>
 <thead><tr><th style="min-width:108px">Tarih</th><th>Olay</th><th>Etkisi ve alınacak önlem</th></tr></thead>

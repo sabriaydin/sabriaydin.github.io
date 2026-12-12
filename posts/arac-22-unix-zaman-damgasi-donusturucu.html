@@ -85,7 +85,9 @@ $('uz-cikti-s').textContent=Math.floor(d.getTime()/1000);$('uz-cikti-ms').textCo
 <li><b>10 haneli</b> değerler (ör. <code>1767225600</code>) genellikle <b>saniyedir</b>. Linux, PHP, Python'un <code>time.time()</code> değeri (tam kısmı) ve çoğu veritabanı bunu kullanır.</li>
 <li><b>13 haneli</b> değerler (ör. <code>1767225600000</code>) genellikle <b>milisaniyedir</b>. JavaScript'teki <code>Date.now()</code> ve Java'daki <code>System.currentTimeMillis()</code> bunu döndürür.</li>
 <li>Araç, 100 milyardan büyük değerleri milisaniye kabul eder; bu sınır 1973 ile 5138 yılları arasındaki tarihler için doğru sonuç verir.</li>
+<li><b>16 haneli</b> değerler genellikle <b>mikrosaniyedir</b> (bazı veritabanları ve programlama dilleri bu hassasiyeti kullanır). Araç bunları milisaniye sanacağı için son üç haneyi silerek girin.</li>
 </ul>
+<p>Örnek: <code>1767225600</code> değeri <b>1 Ocak 2026 00:00:00 UTC</b> anıdır. Türkiye 2016'dan bu yana yıl boyu UTC+3 kullandığı için bu an Türkiye saatiyle 1 Ocak 2026 03:00'tür. Zaman damgası her zaman UTC'ye göre sayıldığı için dünyanın her yerinde aynıdır; yalnızca ekranda gösterilen yerel saat değişir.</p>
 <h2 id="b5">Komut satırında dönüştürme</h2>
 <pre># Linux: şu anki zaman damgası ve geri dönüşüm
 date +%s
@@ -93,9 +95,14 @@ date -d @1767225600
 
 # PowerShell: şu anki zaman damgası ve geri dönüşüm
 [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
-[DateTimeOffset]::FromUnixTimeSeconds(1767225600).LocalDateTime</pre>
+[DateTimeOffset]::FromUnixTimeSeconds(1767225600).LocalDateTime
+
+rem Batch: zaman damgasini degiskene alma
+for /f %%t in ('powershell -NoProfile -Command "[DateTimeOffset]::UtcNow.ToUnixTimeSeconds()"') do set "ZD=%%t"</pre>
+<p>Excel veya LibreOffice Calc'ta A1 hücresindeki saniye cinsinden zaman damgasını tarihe çevirmek için <code>=A1/86400+25569</code> formülünü yazıp hücreyi tarih-saat biçimine getirin. Sonuç UTC'dir; Türkiye saati için formüle <code>+3/24</code> ekleyin.</p>
 <h2 id="b6">2038 sorunu</h2>
 <p>Zaman damgasını <b>32 bitlik işaretli tam sayı</b> olarak saklayan eski sistemler, 19 Ocak 2038 03:14:07 UTC anından sonra taşma yaşar ve tarih 1901'e döner. Güncel işletim sistemleri ve diller 64 bitlik değer kullandığından etkilenmez; ancak eski gömülü cihazlarda ve eski veritabanı şemalarında bu sorun hâlâ dikkate alınmalıdır.</p>
+<blockquote>Batch betiklerinde tarih ve saati bölge ayarından bağımsız almayı <a href="egitim-15-tarih-saat.html">tarih ve saat işlemleri</a> rehberinde bulabilirsiniz. İki tarih arasındaki gün farkı için <a href="arac-17-tarih-hesaplayici.html">tarih hesaplayıcı</a>, Linux günlüklerini belirli bir zaman aralığına göre süzmek için <a href="linux-rehber-14-journalctl-ile-sistem-gunluklerini-okuma.html">journalctl rehberi</a> işinize yarar.</blockquote>
 <script src="../assets/js/arac.js"></script>
 </div>
 </article>

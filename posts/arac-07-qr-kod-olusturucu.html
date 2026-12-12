@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#6d4c41;--b:#bcaaa4">
-<!--px--><div class="px-hero"><small>Araçlar</small><p>Web adresi, Wi-Fi bilgisi, e-posta, telefon, SMS veya kişi kartı için QR kod oluşturun; PNG veya SVG olarak indirin.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Aracı deneyin</a></li><li><a href="#b2">İçerik türleri</a></li><li><a href="#b3">İyi bir QR kod için</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Araçlar</small><p>Web adresi, Wi-Fi bilgisi, e-posta, telefon, SMS veya kişi kartı için QR kod oluşturun; PNG veya SVG olarak indirin.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Aracı deneyin</a></li><li><a href="#b2">İçerik türleri</a></li><li><a href="#b3">İyi bir QR kod için</a></li><li><a href="#b4">Güvenlik ve dikkat edilecekler</a></li></ol></nav><!--/px-->
 <p>QR kodlar; web adreslerini, Wi-Fi bilgilerini ve iletişim kartlarını telefon kamerasıyla hızlıca aktarmak için kullanılır. Bu araç, kodu tarayıcıda oluşturur; girilen bilgiler hiçbir sunucuya gönderilmez. Sonuç PNG (baskı ve paylaşım) veya SVG (her boyutta net, tasarım programları için) olarak indirilebilir.</p>
 <h2 id="b1">Aracı deneyin</h2>
 <style>.gg{display:grid;gap:14px}.gg[hidden],.arac .satir[hidden]{display:none}</style>
@@ -177,6 +177,14 @@ ciz();
 <li>Baskıda kodun kenarı en az 2 cm olmalıdır. Basılacak kod için SVG biçimi tercih edilmelidir.</li>
 <li>Kod yayına alınmadan önce en az iki farklı telefonla okutularak denenmelidir.</li>
 </ul>
+<h2 id="b4">Güvenlik ve dikkat edilecekler</h2>
+<ul>
+<li><b>Wi-Fi QR kodu parolayı açık metin olarak içerir.</b> Kodu okuyan herhangi bir uygulama parolayı görebilir. Misafirlere vermek için ana ağınız yerine modemdeki misafir ağını kullanmak daha güvenlidir. Bilgisayarınızda kayıtlı ağın parolasını bilmiyorsanız <a href="windows-27-kayitli-wifi-sifresini-gorme.html">kayıtlı Wi-Fi şifresini görme</a> rehberine bakın; yeni bir parola için <a href="arac-01-guclu-parola-uretici.html">güçlü parola üretici</a> kullanılabilir.</li>
+<li>QR kod oluşturulduktan sonra değiştirilemez. Basılı kodun gösterdiği adres değişecekse kendi sitenizde, içeriğini sonradan güncelleyebileceğiniz bir sayfanın adresini kodlayın.</li>
+<li>Kod içeriği uzadıkça modüller küçülür ve okuma zorlaşır. Uzun web adresleri yerine kısa adresler tercih edin.</li>
+<li>Başkasından gelen bir QR kodu okuttuğunuzda telefonun gösterdiği adresi açmadan önce kontrol edin. Sahte kodlar, gerçek sitelere benzeyen dolandırıcılık sayfalarına yönlendirmek için kullanılabilir.</li>
+</ul>
+<p>Linux'ta QR kod komut satırından <code>qrencode</code> paketiyle de üretilebilir: <code>qrencode -o kod.png "https://example.com"</code>. Üretilen PNG dosyasını bir web sayfasına eklemek için <a href="html-04-gorseller.html">HTML'de görseller</a> rehberine bakabilirsiniz.</p>
 <p>Kod üretimi, MIT lisanslı <a href="https://github.com/kazuhikoarase/qrcode-generator">qrcode-generator</a> kütüphanesiyle yapılır.</p>
 <script src="../assets/js/arac.js"></script>
 </div>

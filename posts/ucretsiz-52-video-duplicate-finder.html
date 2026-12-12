@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Video Duplicate Finder: Yinelenen Video Bulucu</title>
-<meta name="description" content="Video Duplicate Finder nedir, benzer veya yinelenen video dosyalarını nasıl bulur ve Windows, macOS, Linux için indirme bağlantısı.">
+<meta name="description" content="Video Duplicate Finder ile farklı çözünürlük veya biçimdeki aynı videoları ve benzer resimleri bulma, benzerlik eşiği, güvenli silme adımları ve GitHub indirme bağlantısı.">
 <meta name="kategori" content="sistemaraclari">
 <meta name="tarih" content="2026-10-07 23:15">
 </head>
@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#5b3fa0;--b:#9b6bd9">
-<!--px--><div class="px-hero"><small>Sistem ve Bakım Araçları</small><p>Video Duplicate Finder nedir, benzer veya yinelenen video dosyalarını nasıl bulur ve Windows, macOS, Linux için indirme bağlantısı.</p><div class="prog-icon pi-pulse pi-l" style="--hue:304"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="12" height="9" rx="1.4"/><path d="M2 9h12M6 5v9M10 5v9"/><path d="M16 16l5 5"/><circle cx="17" cy="11" r="4"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Resmi indirme bağlantısı</a></li><li><a href="#b3">Güvenli indirme</a></li><li><a href="#b4">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Sistem ve Bakım Araçları</small><p>Video Duplicate Finder ile farklı çözünürlük veya biçimdeki aynı videoları ve benzer resimleri bulma, benzerlik eşiği, güvenli silme adımları ve GitHub indirme bağlantısı.</p><div class="prog-icon pi-pulse pi-l" style="--hue:304"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="12" height="9" rx="1.4"/><path d="M2 9h12M6 5v9M10 5v9"/><path d="M16 16l5 5"/><circle cx="17" cy="11" r="4"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Resmi indirme bağlantısı</a></li><li><a href="#b3">Güvenli indirme</a></li><li><a href="#b4">Kullanım</a></li><li><a href="#b5">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
 <p><b>Video Duplicate Finder</b>, diskteki benzer veya yinelenen video (ve resim) dosyalarını içerik benzerliğine göre bulan, ücretsiz ve açık kaynaklı bir programdır.</p>
 <h2 id="b1">Ne işe yarar?</h2>
 <ul>
@@ -43,16 +43,26 @@
 <table>
 <thead><tr><th>Platform</th><th>Bağlantı</th><th>Not</th></tr></thead>
 <tbody>
-<tr><td>Tüm platformlar</td><td><a href="https://github.com/0x90d/videoduplicatefinder/releases">GitHub Releases sayfası</a></td><td>Güncel sürüm: 4.1.x</td></tr>
+<tr><td>Tüm platformlar</td><td><a href="https://github.com/0x90d/videoduplicatefinder/releases">GitHub Releases sayfası</a></td><td>Windows, Linux ve macOS paketleri</td></tr>
 </tbody>
 </table>
+<p>Program kurulum gerektirmez; indirdiğiniz arşivi bir klasöre çıkarıp çalıştırmanız yeterlidir. Video karşılaştırması için FFmpeg ve FFprobe gerekir; her platformda bunların nasıl sağlanacağı depo sayfasında açıklanır. Yazının hazırlandığı tarihte winget'te yalnızca programın komut satırı sürümü bulunduğu için masaüstü sürümünü Releases sayfasından indirin.</p>
 <h2 id="b3">Güvenli indirme</h2>
 <ul>
-<li>Programı yalnızca resmi GitHub deposundaki <b>Releases</b> sayfasından indirin.</li><li>Büyük video klasörlerinde tarama süresi uzun olabilir; toplu silmeden önce sonuçları mutlaka gözden geçir.</li>
+<li>Programı yalnızca resmi GitHub deposundaki <b>Releases</b> sayfasından indirin.</li><li>Büyük video klasörlerinde tarama süresi uzun olabilir; toplu silmeden önce sonuçları mutlaka gözden geçirin.</li>
 </ul>
-<h2 id="b4">Güvenlik Geçmişi</h2>
+<h2 id="b4">Kullanım</h2>
+<ol>
+<li>Programı açıp taranacak klasörleri ekleyin. İsterseniz taramanın dışında tutulacak klasörleri de belirleyin.</li>
+<li>Benzerlik eşiğini ayarlayın. Yüksek eşik yalnızca çok benzeyen kopyaları bulur; eşiği düşürdükçe daha fazla sonuç ama daha çok yanlış eşleşme çıkar.</li>
+<li>Taramayı başlatın. İlk taramada program her videodan kareler çıkarıp bir veritabanına kaydeder; bu yüzden ilk tarama uzun sürer, sonraki taramalar daha hızlıdır.</li>
+<li>Sonuçlar gruplar hâlinde ve küçük resimlerle listelenir. Çözünürlük, süre ve dosya boyutunu karşılaştırarak saklamak istediğiniz kopyayı belirleyin, diğerlerini işaretleyin.</li>
+<li>İşaretli dosyaları kalıcı olarak silmeden önce başka bir klasöre taşıyın veya Geri Dönüşüm Kutusu'na gönderin; birkaç gün kontrol ettikten sonra silin.</li>
+</ol>
+<p>Aynı dizinin farklı bölümleri, ortak jenerik veya giriş sahneleri nedeniyle benzer bulunabilir. Bu tür sonuçları silmeden önce videoyu açıp kontrol edin.</p>
+<h2 id="b5">Güvenlik Geçmişi</h2>
 <div class="sec-card sec-ok"><span class="sec-pill ok">Bilinen önemli bir güvenlik olayı yok</span><p>Açık kaynaklı bir araçtır ve geliştirici tarafından güncel sürümlerle aktif şekilde sürdürülmektedir. Bilinen önemli bir CVE veya güvenlik olayı tespit edilmemiştir.</p></div>
-<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır.</blockquote>
+<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır. Belge, müzik ve fotoğraf kopyaları için <a href="ucretsiz-48-dupeguru.html">dupeGuru</a> yazısına, saklamaya karar verdiğiniz videoları daha küçük boyuta dönüştürmek için <a href="ucretsiz-09-handbrake.html">HandBrake</a> yazısına, videoları açıp karşılaştırmak için <a href="ucretsiz-06-vlc-media-player.html">VLC Media Player</a> yazısına bakabilirsiniz.</blockquote>
 </div>
 </article>
 </main>

@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Bitwarden: Bulut Tabanlı Parola Yöneticisi</title>
-<meta name="description" content="Bitwarden nedir, tarayıcı eklentisi ve mobil uygulamalarıyla nasıl kullanılır ve resmi indirme bağlantısı.">
+<meta name="description" content="Bitwarden ile parolaları tüm cihazlarda şifreli eşitleme; ücretsiz plan, tarayıcı eklentisi, iki adımlı doğrulama, ana parola uyarısı, winget kurulumu ve indirme bağlantısı.">
 <meta name="kategori" content="guvenlik">
 <meta name="tarih" content="2026-05-12 11:34">
 </head>
@@ -33,8 +33,8 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#b71c1c;--b:#ef5350">
-<!--px--><div class="px-hero"><small>Güvenlik ve Gizlilik</small><p>Bitwarden nedir, tarayıcı eklentisi ve mobil uygulamalarıyla nasıl kullanılır ve resmi indirme bağlantısı.</p><div class="prog-icon pi-pulse pi-l" style="--hue:105"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-4 8-8 10-4-2-8-5-8-10V6z"/><rect x="9" y="10" width="6" height="5" rx="1"/><path d="M10 10V8a2 2 0 1 1 4 0v2"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
-<p><b>Bitwarden</b>, parolaları şifreli olarak saklayan ve cihazlar arasında eşitleyen bir parola yöneticisidir. Ücretsiz bir plan sunar; ücretli planlar da vardır.</p>
+<!--px--><div class="px-hero"><small>Güvenlik ve Gizlilik</small><p>Bitwarden ile parolaları tüm cihazlarda şifreli eşitleme; ücretsiz plan, tarayıcı eklentisi, iki adımlı doğrulama, ana parola uyarısı, winget kurulumu ve indirme bağlantısı.</p><div class="prog-icon pi-pulse pi-l" style="--hue:105"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-4 8-8 10-4-2-8-5-8-10V6z"/><rect x="9" y="10" width="6" height="5" rx="1"/><path d="M10 10V8a2 2 0 1 1 4 0v2"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
+<p><b>Bitwarden</b>, parolaları şifreli olarak saklayan ve cihazlar arasında eşitleyen bir parola yöneticisidir. Ücretsiz plan, sınırsız sayıda parolanın sınırsız cihaz arasında eşitlenmesine izin verir; ek özellikler için ücretli planlar da vardır. Kaynak kodu açıktır ve kasa verileri cihazınızda şifrelendikten sonra sunucuya gönderilir.</p>
 <h2 id="b1">Ne işe yarar?</h2>
 <ul>
 <li>Parolaları tüm cihazlarda eşitler.</li>
@@ -51,16 +51,19 @@
 <tr><td>Resmi indirme sayfası</td><td><a href="https://bitwarden.com/download/">bitwarden.com/download</a></td></tr>
 </tbody>
 </table>
+<p>winget ile kurmak için: <code>winget install --id Bitwarden.Bitwarden -e</code> (Windows masaüstü uygulaması)</p>
 <h2 id="b4">Kurulum</h2>
 <ol>
-<li>Hesabı bitwarden.com adresinde oluşturun.</li>
+<li>Hesabı bitwarden.com adresinde oluşturun. Kayıt sırasında verilerin ABD veya AB bölgesindeki sunucularda tutulmasını seçebilirsiniz; uygulamalarda oturum açarken de aynı bölgeyi seçmeniz gerekir.</li>
 <li>Kullanılan cihaz için uygulamayı veya tarayıcı eklentisini kurun.</li>
-<li>Oturum aç ve <b>iki adımlı doğrulamayı</b> etkinleştirin.</li>
+<li>Oturum açın ve <b>iki adımlı doğrulamayı</b> etkinleştirin.</li>
+<li>Tarayıcınızın kendi parola yöneticisindeki parolaları dışa aktarıp Bitwarden'a içe aktarabilirsiniz. İşlem bitince dışa aktarılan şifresiz dosyayı silin ve tarayıcının parola kaydetme özelliğini kapatın.</li>
 </ol>
 <h2 id="b5">Güvenli indirme ve notlar</h2>
 <ul>
-<li>Ana parola unutulursa hesaba erişim zorlaşır; parola ipucu ve kurtarma seçenekleri önceden ayarlanmalıdır.</li>
-<li>Hesap güvenliği için iki adımlı doğrulama etkinleştirilmelidir.</li>
+<li>Bitwarden ana parolanızı bilmez ve sıfırlayamaz; ana parola unutulursa kasadaki veriler kurtarılamaz. Parola ipucu yalnızca hatırlatma içindir. Ana parolayı hatırlayabileceğiniz ama tahmin edilemeyecek bir parola olarak seçin ve gerekirse güvenli bir yerde not edin.</li>
+<li>Hesap güvenliği için iki adımlı doğrulama etkinleştirilmelidir. Bu sırada verilen <b>kurtarma kodunu</b> saklayın; doğrulama cihazı kaybolursa hesaba bu kodla girilir.</li>
+<li>Kasanızın zaman zaman dışa aktarılmış, tercihen parola korumalı bir yedeğini alın ve güvenli bir yerde saklayın.</li>
 <li>Tarayıcı eklentisi ve mobil uygulama yalnızca resmi mağazalardan kurulmalıdır.</li>
 </ul>
 <h2 id="b6">Güvenlik Geçmişi</h2>
@@ -72,7 +75,7 @@
 <tr><td colspan="3" style="font-size:.9em"><b>Kaynak:</b> <a href="https://bleepingcomputer.com/news/security/bitwarden-cli-npm-package-compromised-to-steal-developer-credentials">BleepingComputer</a></td></tr>
 </tbody>
 </table>
-<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır.</blockquote>
+<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır. Tarayıcı eklentisinin kurulumu için <a href="eklenti-05-bitwarden-tarayici-eklentisi.html">Bitwarden tarayıcı eklentisi</a> yazısına, parolaları buluta göndermeden yalnızca kendi bilgisayarınızda saklamak için <a href="ucretsiz-15-keepassxc.html">KeePassXC</a> yazısına, ana parola fikri edinmek için <a href="arac-01-guclu-parola-uretici.html">Güçlü Parola Üretici</a> aracına bakabilirsiniz.</blockquote>
 </div>
 </article>
 </main>

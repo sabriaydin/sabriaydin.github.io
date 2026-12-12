@@ -104,7 +104,7 @@ if %errorlevel%==0 (
     net start Spooler
 )
 pause</pre>
-<p><code>sc</code> komutlarında hizmetin <b>kısa adı</b> (örneğin <code>Spooler</code>), <code>net</code> komutlarında hem kısa ad hem görünen ad kullanılabilir. Kısa ad <code>sc query</code> çıktısındaki <code>SERVICE_NAME</code> satırından öğrenilir.</p>
+<p><code>sc</code> komutlarında hizmetin <b>kısa adı</b> (örneğin <code>Spooler</code>), <code>net</code> komutlarında hem kısa ad hem görünen ad kullanılabilir. Kısa ad <code>sc query</code> çıktısındaki <code>SERVICE_NAME</code> satırından öğrenilir. Yukarıdaki biriktirici örneği, takılan yazdırma işlerinde sık başvurulan bir çözümdür; diğer adımlar için <a href="windows-11-yazici-tanima-ve-paylasma-sorunlari.html">Yazıcı tanınmıyor: ekleme ve paylaşma çözümleri</a> yazısına bakabilirsiniz.</p>
 <blockquote>Hizmet başlatma ve durdurma işlemleri yönetici yetkisi ister. Betiğin yönetici olarak çalıştığını denetleyen kod için <a href="egitim-24-dagitim-yonetici.html">Dağıtım ve Yönetici Yetkisi</a> yazısına bakılabilir.</blockquote>
 <h2 id="b5">Çıkış koduna göre işlem</h2>
 <pre>start /wait "" kurulum.exe /sessiz
@@ -120,6 +120,7 @@ echo Kurulum tamamlandi.</pre>
 <li><code>tasklist</code> listeler, <code>find</code> ile denetim yapılır; <code>taskkill /f</code> zorla sonlandırır.</li>
 <li>Hizmetler <code>sc query</code> ile sorgulanır, <code>net start</code> ve <code>net stop</code> ile yönetilir (yönetici gerekir).</li>
 </ul>
+<blockquote>Bu komutların PowerShell (<code>Get-Process</code>, <code>Stop-Process</code>, <code>Get-Service</code>) ve Linux karşılıklarını <a href="arac-24-komut-karsiliklari-rehberi.html">Komut Karşılıkları Rehberi</a> aracında yan yana görebilirsiniz.</blockquote>
 </div>
 </article>
 </main>

@@ -35,21 +35,22 @@
 <div class="body" style="--a:#0e6655;--b:#1abc9c">
 <!--px--><div class="px-hero"><small>Batch Uygulamaları</small><p>Koordinat benzeri rastgele sayılar üreterek bir uydu bağlantısı kuruluyormuş görünümü veren eğlenceli batch programı.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Nasıl kullanılır?</a></li><li><a href="#b2">Kod nasıl çalışıyor?</a></li><li><a href="#b3">Özelleştirme</a></li></ol></nav><!--/px-->
 <p>Bu program, rastgele enlem ve boylam benzeri sayılar üreterek bir uyduya bağlanılıyormuş görünümü oluşturur.</p>
-<div class="uyari"><p><b>Önemli:</b> Bu program tamamen görsel bir gösteridir; hiçbir dosyayı silmez, hiçbir ayarı değiştirmez ve internete bağlanmaz. Yalnızca ekran yazısını, rengini ve bir pencere başlığını değiştirir; pencereyi kapattığınızda bilgisayarınızda hiçbir iz kalmaz. Şaka amaçlı kullanırken karşındaki kişiyi gerçekten korkutmamaya dikkat et.</p></div>
+<div class="uyari"><p><b>Önemli:</b> Bu program tamamen görsel bir gösteridir; hiçbir dosyayı silmez, hiçbir ayarı değiştirmez ve internete bağlanmaz. Yalnızca ekran yazısını, rengini ve bir pencere başlığını değiştirir; pencereyi kapattığınızda bilgisayarınızda hiçbir iz kalmaz. Şaka amaçlı kullanırken karşınızdaki kişiyi gerçekten korkutmamaya dikkat edin.</p></div>
 <h2 id="b1">Nasıl kullanılır?</h2>
 <ol>
 <li>Aşağıdaki kodu Not Defteri'ne yapıştırın ve <code>program-26-sahte-uydu-baglantisi.bat</code> adıyla kaydedin (Kayıt türü: <b>Tüm dosyalar</b>).</li>
 <li>Çift tıklayarak çalıştırın. Kapatmak için pencereyi normal şekilde kapatın veya <code>Ctrl+C</code> kullanın.</li>
 </ol>
 <pre>@echo off
+setlocal enabledelayedexpansion
 title Uydu Baglantisi
 color 0a
 cls
 echo UYDU BAGLANTISI KURULUYOR
 echo.
 for /l %%i in (1,1,6) do (
-  set /a "enlem=%random% %% 180 - 90"
-  set /a "boylam=%random% %% 360 - 180"
+  set /a "enlem=!random! %% 180 - 90"
+  set /a "boylam=!random! %% 360 - 180"
   call echo Konum taraniyor: %%enlem%%, %%boylam%%
   timeout /t 1 >nul
 )
@@ -57,9 +58,11 @@ echo.
 echo BAGLANTI KURULDU. SINYAL GUCLU.
 pause >nul</pre>
 <h2 id="b2">Kod nasıl çalışıyor?</h2>
-<p><code>%random%</code> ile üretilen sayılardan 90 ve 180 çıkarılarak negatif değerler de dahil, gerçekçi görünen enlem/boylam aralıkları elde edilir. <code>call echo</code> kullanımı, döngü içindeki değişkenlerin her adımda doğru okunmasını sağlar.</p>
+<p><code>%random%</code> ile üretilen sayılardan 90 ve 180 çıkarılarak negatif değerler de dahil, gerçekçi görünen enlem/boylam aralıkları elde edilir. <code>call echo</code> kullanımı, döngü içindeki değişkenlerin her adımda doğru okunmasını sağlar. <code>set /a</code> önce mod (<code>%%</code>) işlemini, sonra çıkarmayı yapar; bu yüzden enlem -90 ile 89, boylam -180 ile 179 arasında çıkar.</p>
+<p>Döngü içinde her turda yeni bir rastgele sayı almak için <code>!random!</code> kullanılır. Parantez içindeki <code>for</code> bloğu çalışmadan önce tek seferde okunduğundan, <code>%random%</code> yazılsaydı bloğun bütün turlarında aynı değer çıkardı. <code>!...!</code> biçimi, dosyanın başındaki <code>setlocal enabledelayedexpansion</code> satırı sayesinde değeri her turda yeniden okur.</p>
 <h2 id="b3">Özelleştirme</h2>
-<p>Kodun başındaki <b>AYARLAR</b> bölümündeki (varsa) değerleri değiştirerek metni, rengi veya hızı kendinize göre ayarlayabilirsiniz. <code>color 0a</code> komutundaki ilk rakam zemin, ikinci rakam yazı rengidir (0: siyah, a: açık yeşil, b: açık camgöbeği, c: açık kırmızı, e: sarı, f: beyaz).</p>
+<p><code>for /l %%i in (1,1,6)</code> satırındaki <code>6</code> taranan konum sayısı, <code>timeout /t 1</code> satırlar arasındaki bekleme süresidir (saniye). Mesajları <code>echo</code> satırlarından değiştirebilirsiniz; Türkçe karakter kullanmamanız konsolda bozuk görünmelerini önler. <code>color 0a</code> komutundaki ilk rakam zemin, ikinci rakam yazı rengidir (0: siyah, a: açık yeşil, b: açık camgöbeği, c: açık kırmızı, e: sarı, f: beyaz).</p>
+<blockquote><code>set /a</code> ile mod alma ve rastgele aralık hesaplama <a href="egitim-14-aritmetik-rastgele.html">aritmetik işlemler ve rastgele sayılar</a> rehberinde, <code>!değişken!</code> ile gecikmeli genişletme <a href="egitim-10-ileri-seviye.html">gecikmeli değişken ve kaçış karakterleri</a> rehberinde anlatılır. Aynı teknikle IP adresi üreten <a href="program-17-rastgele-ip-port.html">rastgele IP ve port ekranı</a> örneğine de bakabilirsiniz.</blockquote>
 </div>
 </article>
 </main>

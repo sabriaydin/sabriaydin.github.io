@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>qBittorrent: Reklamsız Açık Kaynak Torrent İstemcisi</title>
-<meta name="description" content="qBittorrent nedir, µTorrent'e açık kaynak alternatifi nasıl sunar ve Windows, macOS, Linux için resmi indirme bağlantısı.">
+<meta name="description" content="qBittorrent ile reklamsız torrent ve magnet indirme, hız sınırı ve zamanlama, port ayarı, yavaş indirme sorunları, güvenli kullanım ve Windows, macOS, Linux için resmi indirme bağlantısı.">
 <meta name="kategori" content="sistemaraclari">
 <meta name="tarih" content="2026-07-08 13:05">
 </head>
@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#5b3fa0;--b:#9b6bd9">
-<!--px--><div class="px-hero"><small>Sistem ve Bakım Araçları</small><p>qBittorrent nedir, µTorrent'e açık kaynak alternatifi nasıl sunar ve Windows, macOS, Linux için resmi indirme bağlantısı.</p><div class="prog-icon pi-float pi-l" style="--hue:340"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v6a6 6 0 0 0 12 0V4"/><path d="M6 4H3M6 10H3M18 4h3M18 10h3"/><path d="M12 15v6m0 0-3-3m3 3 3-3"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Resmi indirme bağlantısı</a></li><li><a href="#b3">Güvenli indirme</a></li><li><a href="#b4">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Sistem ve Bakım Araçları</small><p>qBittorrent ile reklamsız torrent ve magnet indirme, hız sınırı ve zamanlama, port ayarı, yavaş indirme sorunları, güvenli kullanım ve Windows, macOS, Linux için resmi indirme bağlantısı.</p><div class="prog-icon pi-float pi-l" style="--hue:340"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v6a6 6 0 0 0 12 0V4"/><path d="M6 4H3M6 10H3M18 4h3M18 10h3"/><path d="M12 15v6m0 0-3-3m3 3 3-3"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Resmi indirme bağlantısı</a></li><li><a href="#b3">Güvenli indirme</a></li><li><a href="#b4">Kullanım</a></li><li><a href="#b5">İndirme yavaşsa veya başlamıyorsa</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
 <p><b>qBittorrent</b>, Qt araç takımı ve libtorrent kütüphanesi üzerine kurulu, açık kaynaklı ve reklamsız bir BitTorrent istemcisidir. µTorrent'e ücretsiz bir alternatif olarak geliştirilir.</p>
 <h2 id="b1">Ne işe yarar?</h2>
 <ul>
@@ -46,13 +46,30 @@
 <tr><td>Tüm platformlar</td><td><a href="https://www.qbittorrent.org/download">qbittorrent.org/download</a></td><td>Windows, macOS ve Linux kurulum dosyaları</td></tr>
 </tbody>
 </table>
+<p>Windows'ta winget ile kurmak için: <code>winget install --id qBittorrent.qBittorrent -e</code></p>
 <h2 id="b3">Güvenli indirme</h2>
 <ul>
-<li>Programı yalnızca <b>qbittorrent.org</b> üzerinden indirin; arama motorlarındaki reklam bağlantılarına dikkat et.</li><li>İndirdiğiniz torrent içeriklerinin güvenliğinden ve yasallığından siz sorumlusunuz; tanımadığınız kaynaklardan gelen dosyaları antivirüs ile tarayın.</li><li>Gereksiz port yönlendirmelerini (port forwarding) yalnızca ihtiyaç duyduğunda açın.</li>
+<li>Programı yalnızca <b>qbittorrent.org</b> üzerinden indirin; arama motorlarındaki reklam bağlantılarına dikkat edin.</li><li>İndirdiğiniz torrent içeriklerinin güvenliğinden ve yasallığından siz sorumlusunuz; tanımadığınız kaynaklardan gelen dosyaları antivirüs ile tarayın.</li><li>Port yönlendirmesini (port forwarding) yalnızca ihtiyaç duyduğunuzda açın.</li><li>Torrent ağında IP adresiniz, aynı dosyayı paylaşan herkes tarafından görülebilir.</li><li>Uzaktan yönetim için <b>Web Kullanıcı Arayüzü</b> özelliğini açarsanız güçlü bir parola belirleyin ve bu arayüzü internete açmayın.</li>
 </ul>
-<h2 id="b4">Güvenlik Geçmişi</h2>
+<h2 id="b4">Kullanım</h2>
+<ol>
+<li>Programı kurup açın. İlk açılışta yasal uyarıyı onaylamanız istenir.</li>
+<li><b>Dosya &gt; Torrent dosyası ekle</b> ile <code>.torrent</code> dosyasını açın veya <b>Dosya &gt; Torrent bağlantıları ekle</b> ile magnet bağlantısını yapıştırın.</li>
+<li>Açılan pencerede kayıt klasörünü seçin; torrent birden fazla dosya içeriyorsa yalnızca istediğiniz dosyaları işaretleyin.</li>
+<li>İndirme bitince program dosyayı paylaşmaya (seed) devam eder. Paylaşımı durdurmak için torrente sağ tıklayıp duraklatabilir veya <b>Araçlar &gt; Seçenekler &gt; BitTorrent</b> bölümünden paylaşım oranı sınırı koyabilirsiniz.</li>
+<li>İnternet bağlantınızı yormamak için <b>Araçlar &gt; Seçenekler &gt; Hız</b> bölümünden indirme ve gönderme hızına sınır koyabilir, belirli saatlerde geçerli olacak alternatif hız sınırı tanımlayabilirsiniz.</li>
+</ol>
+<p>Dahili arama motoru varsayılan olarak kapalıdır; kullanmak için bilgisayarda Python kurulu olmalı ve arama eklentileri ayrıca eklenmelidir.</p>
+<h2 id="b5">İndirme yavaşsa veya başlamıyorsa</h2>
+<ul>
+<li><b>Paylaşan (seed) sayısı az:</b> Torrent listesindeki kaynak sayısı düşükse hız yazılımdan bağımsız olarak düşük kalır.</li>
+<li><b>Güvenlik duvarı:</b> Windows ilk açılışta izin sorduğunda qBittorrent'e izin verin. Yanlışlıkla engellediyseniz güvenlik duvarı ayarlarından izin verilen uygulamalar listesini kontrol edin.</li>
+<li><b>Port:</b> <b>Araçlar &gt; Seçenekler &gt; Bağlantı</b> bölümündeki dinleme portunun modemde açık olması bağlantı sayısını artırır. Modem destekliyorsa aynı sayfadaki UPnP / NAT-PMP seçeneği bunu otomatik yapar.</li>
+<li><b>VPN kullanıyorsanız:</b> <b>Araçlar &gt; Seçenekler &gt; Gelişmiş</b> bölümündeki ağ arayüzü seçeneğiyle programı yalnızca VPN bağlantısını kullanacak şekilde ayarlayabilirsiniz; VPN koparsa indirme de durur. Bazı VPN hizmetleri, özellikle ücretsiz planlar, P2P trafiğine izin vermez.</li>
+</ul>
+<h2 id="b6">Güvenlik Geçmişi</h2>
 <div class="sec-card sec-warn"><span class="sec-pill warn">Geçmişte bilinen açık/olay var — dikkat edilmeli</span><p>Nisan 2010'da eklenen bir kod hatası nedeniyle indirilen dosyalar için SSL sertifika doğrulaması atlanmakta, bu araya girme saldırılarına yol açabiliyordu. Açık 14 yıl fark edilmeden kaldı ve Ekim 2024'te 5.0.1 sürümüyle tamamen giderildi.</p><p class="sec-note"><b>Not:</b> Güncellemesi yapılmamış eski sürümlerin kullanılmaması, programın güncel sürüme yükseltilmesi önerilir.</p></div>
-<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır.</blockquote>
+<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır. Bir dosyanın ne kadar sürede ineceğini <a href="arac-25-indirme-suresi-hesaplayici.html">indirme süresi hesaplayıcı</a> ile tahmin edebilir, bir programın internet erişimini kısıtlamak için <a href="windows-26-guvenlik-duvari-ile-programin-internetini-engelleme.html">güvenlik duvarı rehberine</a>, indirdiğiniz videoları oynatmak için <a href="ucretsiz-06-vlc-media-player.html">VLC Media Player</a> yazısına bakabilirsiniz.</blockquote>
 </div>
 </article>
 </main>

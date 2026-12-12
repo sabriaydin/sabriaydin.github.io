@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Joplin: Notlar ve Yapılacaklar Uygulaması</title>
-<meta name="description" content="Joplin nedir, notlar cihazlar arasında nasıl eşitlenir ve resmi indirme bağlantısı.">
+<meta name="description" content="Joplin ile Markdown notlar ve yapılacaklar listesi tutma; Joplin Cloud, Dropbox veya WebDAV ile eşitleme, uçtan uca şifreleme, winget kurulumu ve indirme bağlantısı.">
 <meta name="kategori" content="ofis">
 <meta name="tarih" content="2026-08-28 09:47">
 </head>
@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#1565c0;--b:#42a5f5">
-<!--px--><div class="px-hero"><small>Ofis ve Üretkenlik</small><p>Joplin nedir, notlar cihazlar arasında nasıl eşitlenir ve resmi indirme bağlantısı.</p><div class="prog-icon pi-float pi-l" style="--hue:50"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12l1.5 1.5L12 11M8 17h5"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Ofis ve Üretkenlik</small><p>Joplin ile Markdown notlar ve yapılacaklar listesi tutma; Joplin Cloud, Dropbox veya WebDAV ile eşitleme, uçtan uca şifreleme, winget kurulumu ve indirme bağlantısı.</p><div class="prog-icon pi-float pi-l" style="--hue:50"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12l1.5 1.5L12 11M8 17h5"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
 <p><b>Joplin</b>, not almak ve yapılacaklar listesi tutmak için geliştirilmiş ücretsiz ve açık kaynaklı bir uygulamadır. Notlar birden fazla cihaz arasında eşitlenebilir.</p>
 <h2 id="b1">Ne işe yarar?</h2>
 <ul>
@@ -41,6 +41,10 @@
 <li>Notları cihazlar arasında eşitler.</li>
 <li>Masaüstü, mobil ve terminal sürümleri bulunur.</li>
 <li>Taşınabilir sürümü vardır.</li>
+<li>Notlar Markdown biçiminde veya zengin metin (WYSIWYG) düzenleyiciyle yazılabilir; resim ve dosya eklenebilir.</li>
+<li>Eşitlenen notlar isteğe bağlı uçtan uca şifreleme (E2EE) ile korunabilir.</li>
+<li>Web Clipper tarayıcı eklentisiyle web sayfalarını not olarak kaydeder.</li>
+<li>Evernote'tan dışa aktarılan ENEX dosyalarını içe aktarabilir.</li>
 </ul>
 <h2 id="b2">Desteklenen platformlar</h2>
 <p>Masaüstü: Windows, macOS (Intel ve Apple Silicon) ve Linux (AppImage). Mobil: Android ve iOS.</p>
@@ -51,11 +55,14 @@
 <tr><td>Resmi indirme sayfası</td><td><a href="https://joplinapp.org/download/">joplinapp.org/download</a></td></tr>
 </tbody>
 </table>
+<p>winget ile kurmak için: <code>winget install --id Joplin.Joplin -e</code></p>
 <h2 id="b4">Kurulum</h2>
 <ol>
 <li>İşletim sisteminize uygun sürümü indirin ve kurun.</li>
 <li>Uygulamayı açın ve ilk not defterini oluşturun.</li>
-<li>Eşitleme gerekiyorsa <b>Araçlar &gt; Seçenekler &gt; Eşitleme</b> bölümünden hedefi ayarlayın.</li>
+<li>Eşitleme gerekiyorsa <b>Araçlar &gt; Seçenekler &gt; Eşitleme</b> bölümünden hedefi ayarlayın. Joplin Cloud dışında Dropbox, OneDrive, Nextcloud, WebDAV ve S3 uyumlu depolama gibi hedefler de desteklenir.</li>
+<li>Notları üçüncü taraf bir buluta eşitliyorsanız <b>Seçenekler</b> içindeki <b>Şifreleme</b> bölümünden uçtan uca şifrelemeyi etkinleştirin. Bu parolayı güvenli bir yerde saklayın; parola olmadan diğer cihazlar notları çözemez.</li>
+<li>Diğer cihazlarda aynı eşitleme hedefini ve aynı şifreleme parolasını girerek notlara erişin.</li>
 </ol>
 <h2 id="b5">Güvenli indirme ve notlar</h2>
 <ul>
@@ -65,7 +72,7 @@
 </ul>
 <h2 id="b6">Güvenlik Geçmişi</h2>
 <div class="sec-card sec-warn"><span class="sec-pill warn">Geçmişte bilinen açık(lar) var — güncel sürüm güvenli</span><p>CVE-2023-39517, CVE-2023-45673 ve CVE-2024-55630 gibi, genellikle not içeriğinde kötü amaçlı kod çalıştırma veya XSS türü sınırlı kapsamlı açıklar bildirilmiş ve giderilmiştir. Büyük çaplı bir güvenlik ihlali kaydedilmemiştir.</p></div>
-<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır.</blockquote>
+<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır. Notlarını yerel Markdown dosyaları olarak tutmak isteyenler için <a href="ucretsiz-32-obsidian.html">Obsidian</a> yazısına, Markdown yazımını tarayıcıda denemek için <a href="arac-15-markdown-onizleyici.html">Markdown Önizleyici</a> aracına bakabilirsiniz.</blockquote>
 </div>
 </article>
 </main>

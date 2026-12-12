@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>HandBrake: Video Dönüştürücü</title>
-<meta name="description" content="HandBrake nedir, videolar nasıl dönüştürülür ve resmi indirme bağlantısı.">
+<meta name="description" content="HandBrake ile videoları MP4 veya MKV biçimine dönüştürme ve küçültme; hazır ayarlar, RF kalite değeri, donanım kodlayıcıları, winget kurulumu ve resmi indirme bağlantısı.">
 <meta name="kategori" content="medya">
 <meta name="tarih" content="2026-06-23 20:34">
 </head>
@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#c2185b;--b:#ff6f91">
-<!--px--><div class="px-hero"><small>Medya Programları</small><p>HandBrake nedir, videolar nasıl dönüştürülür ve resmi indirme bağlantısı.</p><div class="prog-icon pi-float" style="--hue:285"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="9" height="7" rx="1"/><path d="M13 10h5m0 0-2-2m2 2-2 2"/><rect x="13" y="12" width="9" height="7" rx="1"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Medya Programları</small><p>HandBrake ile videoları MP4 veya MKV biçimine dönüştürme ve küçültme; hazır ayarlar, RF kalite değeri, donanım kodlayıcıları, winget kurulumu ve resmi indirme bağlantısı.</p><div class="prog-icon pi-float" style="--hue:285"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="9" height="7" rx="1"/><path d="M13 10h5m0 0-2-2m2 2-2 2"/><rect x="13" y="12" width="9" height="7" rx="1"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
 <p><b>HandBrake</b>, video dosyalarını başka biçimlere dönüştüren ücretsiz ve açık kaynaklı bir programdır. Dosya boyutunu küçültmek veya videoyu telefon, TV gibi cihazlara uygun biçime çevirmek için kullanılır. Hesap gerektirmez ve tüm işlem bilgisayarda yapılır.</p>
 <h2 id="b1">Ne işe yarar?</h2>
 <ul>
@@ -51,12 +51,21 @@
 <tr><td>Resmi indirme sayfası</td><td><a href="https://handbrake.fr/downloads.php">handbrake.fr/downloads.php</a></td></tr>
 </tbody>
 </table>
+<p>winget ile kurmak için: <code>winget install --id HandBrake.HandBrake -e</code></p>
 <h2 id="b4">Kurulum</h2>
 <ol>
-<li>İşletim sisteminize uygun sürümü indirip kurun.</li>
+<li>İşletim sisteminize uygun sürümü indirip kurun. Windows sürümü Microsoft .NET Masaüstü Çalışma Zamanı'na ihtiyaç duyar; eksikse program bunu bildirir.</li>
 <li><b>Open Source</b> düğmesiyle videoyu seçin.</li>
 <li>Bir <b>Preset</b> seçin, hedef dosya adını belirleyin ve <b>Start Encode</b> düğmesine basın.</li>
+<li>Birden fazla dosyayı dönüştürmek için her birini ayarladıktan sonra <b>Add to Queue</b> ile sıraya ekleyin ve sırayı tek seferde başlatın.</li>
 </ol>
+<p>Kalite ve boyut ayarları:</p>
+<ul>
+<li><b>Video</b> sekmesindeki <b>Constant Quality (RF)</b> değeri düştükçe kalite ve dosya boyutu artar. HandBrake belgeleri H.264 ile 1080p videolar için yaklaşık 20–24 aralığını başlangıç olarak önerir.</li>
+<li>H.265 (HEVC) ve AV1 kodlayıcıları aynı kalitede daha küçük dosya üretir, ancak kodlama daha uzun sürer ve eski cihazlar bu biçimleri oynatamayabilir.</li>
+<li>Ekran kartının donanım kodlayıcıları (NVIDIA NVENC, Intel QSV, AMD VCN) çok daha hızlıdır; buna karşılık aynı görüntü kalitesi için genellikle daha büyük dosya üretir.</li>
+<li>Önce videonun kısa bir bölümüyle deneme yapıp sonucu izlemek, uzun dönüştürmelerde zaman kazandırır.</li>
+</ul>
 <h2 id="b5">Güvenli indirme ve notlar</h2>
 <ul>
 <li>Sayfada indirme bütünlüğünü doğrulamak için sağlama değerleri ve OpenPGP imzaları yayımlanır.</li>
@@ -72,7 +81,7 @@
 <tr><td colspan="3" style="font-size:.9em"><b>Kaynak:</b> <a href="https://www.welivesecurity.com/2017/05/08/malware-warning-mac-users-handbrake-mirror-download-server-hacked/">WeLiveSecurity</a></td></tr>
 </tbody>
 </table>
-<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır.</blockquote>
+<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır. Dönüştürülen videoları izlemek için <a href="ucretsiz-06-vlc-media-player.html">VLC media player</a>, kesip birleştirmek için <a href="ucretsiz-27-kdenlive.html">Kdenlive</a>, arşivdeki aynı videoları bulmak için <a href="ucretsiz-52-video-duplicate-finder.html">Video Duplicate Finder</a> yazısına bakabilirsiniz.</blockquote>
 </div>
 </article>
 </main>

@@ -107,7 +107,7 @@ exit /b</pre>
 <h2 id="b3">Kod nasıl çalışıyor?</h2>
 <ul>
 <li><b>Rapor dosyası:</b> <code>&gt;"%RAPOR%"</code> dosyayı sıfırdan oluşturur, <code>&gt;&gt;</code> ile sonraki satırlar eklenir. Her bölüm başlığı <code>:bolum</code> alt programıyla yazılır.</li>
-<li><b>Kayıt defteri:</b> <code>for %%k in (...)</code> ile beş anahtar sırayla <code>reg query</code> komutuna verilir. Bu anahtarlar, programların oturum açılışında otomatik çalışması için en sık kullanılan yerlerdir.</li>
+<li><b>Kayıt defteri:</b> <code>for %%k in (...)</code> ile beş anahtar sırayla <code>reg query</code> komutuna verilir. Bu anahtarlar, programların oturum açılışında otomatik çalışması için en sık kullanılan yerlerdir. <code>reg</code> komutlarının ayrıntıları <a href="egitim-18-kayit-defteri.html">kayıt defteri komutları</a> rehberinde.</li>
 <li><b>Hizmet filtresi:</b> <code>Win32_Service</code> sınıfı, <code>StartMode</code> değeri <code>Auto</code> olanlar için sorgulanır. Yolu <code>Windows</code>, <code>Microsoft</code> veya <code>svchost</code> içerenler çıkarılarak liste kısaltılır.</li>
 <li><b>Görev filtresi:</b> Görev yolu <code>\Microsoft\</code> ile başlayanlar ve devre dışı görevler çıkarılır; geriye kullanıcı veya üçüncü taraf yazılımlarca eklenenler kalır.</li>
 <li><b><code>2&gt;&amp;1</code>:</b> Hata mesajlarını da rapora yazar; böylece erişilemeyen bir anahtar raporda görünür.</li>
@@ -117,7 +117,8 @@ exit /b</pre>
 <li>Tanınan yazılımların (sürücü yardımcıları, bulut depolama istemcileri, güncelleyiciler) girişleri normaldir.</li>
 <li>Rastgele harflerden oluşan adlar, <code>Temp</code> klasöründen çalışan programlar veya yazım hatası içeren sistem adları (örneğin <code>svch0st</code>) şüphelidir.</li>
 <li>Bir girişin güvenli olup olmadığına karar verilemiyorsa program adı ve yolu arama motorunda araştırılmalı, dosya <a href="https://www.virustotal.com/">VirusTotal</a> gibi hizmetlerde taranabilir.</li>
-<li>Şüpheli girişi silmeden önce adı ve yolu not alınmalıdır; yanlış silinen bir giriş programın çalışmasını bozabilir.</li>
+<li>Şüpheli girişi silmeden önce adı ve yolu not alınmalıdır; yanlış silinen bir giriş programın çalışmasını bozabilir. Tanıdığınız ama gereksiz bulduğunuz programları kapatmanın güvenli yolu <b>Görev Yöneticisi &gt; Başlangıç uygulamaları</b> sekmesidir; adımlar <a href="windows-06-baslangic-programlarini-kapatma.html">başlangıç programlarını kapatma</a> yazısında anlatılıyor.</li>
+<li>Bu betik en sık kullanılan yerlere bakar; tarayıcı eklentileri, WMI abonelikleri veya sürücüler gibi daha az bilinen başlangıç noktalarını kapsamaz. Daha ayrıntılı inceleme için <a href="ucretsiz-25-sysinternals-suite.html">Sysinternals Suite</a> içindeki Autoruns aracı kullanılabilir.</li>
 </ul>
 <blockquote>Rapor yalnızca bilgi verir; hiçbir girişi silmez veya değiştirmez. Raporda bilgisayar adı gibi kişisel bilgiler bulunduğundan başkalarıyla paylaşılırken dikkat edilmelidir.</blockquote>
 </div>

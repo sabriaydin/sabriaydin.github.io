@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Disk temizleme ve Depolama Duyarlılığı ile yer açma</title>
-<meta name="description" content="C sürücüsünde yer açmak için Disk Temizleme, Depolama Duyarlılığı ve geçici dosyaların silinmesi.">
+<meta name="description" content="C sürücüsünde yer açma: geçici dosyalar, Depolama Duyarlılığı, Disk Temizleme, WinSxS bileşen deposu temizliği, hazırda bekletme dosyası ve büyük dosyaları bulma.">
 <meta name="kategori" content="windows">
 <meta name="tarih" content="2026-04-06 18:19">
 </head>
@@ -33,10 +33,13 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#0067c0;--b:#00a4ef">
-<!--px--><div class="px-hero"><small>Windows Rehber</small><p>C sürücüsünde yer açmak için Disk Temizleme, Depolama Duyarlılığı ve geçici dosyaların silinmesi.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Nerede yer harcandığını görme</a></li><li><a href="#b2">Geçici dosyaları silme</a></li><li><a href="#b3">Depolama Duyarlılığı</a></li><li><a href="#b4">Klasik Disk Temizleme</a></li><li><a href="#b5">Ek ipuçları</a></li></ol></nav><!--/px-->
-<p>C: sürücüsü dolduğunda Windows yavaşlar ve güncellemeler yüklenemez. Yer açmak için yerleşik araçlar yeterlidir.</p>
+<!--px--><div class="px-hero"><small>Windows Rehber</small><p>C sürücüsünde yer açma: geçici dosyalar, Depolama Duyarlılığı, Disk Temizleme, WinSxS bileşen deposu temizliği, hazırda bekletme dosyası ve büyük dosyaları bulma.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Nerede yer harcandığını görme</a></li><li><a href="#b2">Geçici dosyaları silme</a></li><li><a href="#b3">Depolama Duyarlılığı</a></li><li><a href="#b4">Klasik Disk Temizleme</a></li><li><a href="#b5">Ek ipuçları</a></li><li><a href="#b6">Bileşen deposunu (WinSxS) küçültme</a></li><li><a href="#b7">Büyük dosyaları bulma</a></li><li><a href="#b8">Silinmemesi gerekenler</a></li></ol></nav><!--/px-->
+<p>C: sürücüsü dolduğunda Windows yavaşlar ve güncellemeler yüklenemez. Yer açmak için yerleşik araçlar yeterlidir. Sistem sürücüsünde en az %15 veya 20 GB boş alan bırakmak iyi bir hedeftir.</p>
 <h2 id="b1">Nerede yer harcandığını görme</h2>
-<p><b>Ayarlar &gt; Sistem &gt; Depolama</b> sayfasında uygulamaların, geçici dosyaların ve belgelerin kapladığı alan kategori bazında listelenir.</p>
+<p><b>Ayarlar &gt; Sistem &gt; Depolama</b> sayfasında (Windows 10 ve 11'de aynı yol) uygulamaların, geçici dosyaların ve belgelerin kapladığı alan kategori bazında listelenir. Daha fazla kategori görmek için <b>Daha fazla kategori göster</b>'e tıklayın.</p>
+<p>Windows 11'de aynı sayfadaki <b>Temizleme önerileri</b> bölümü; büyük veya kullanılmayan dosyaları, buluta yedeklenmiş dosyaları ve kullanılmayan uygulamaları tek listede toplar.</p>
+<p>Sürücülerin doluluk durumunu komutla görmek için PowerShell'de:</p>
+<pre>Get-PSDrive -PSProvider FileSystem</pre>
 <h2 id="b2">Geçici dosyaları silme</h2>
 <ol>
 <li>Depolama sayfasında <b>Geçici dosyalar</b>'a tıklayın.</li>
@@ -44,20 +47,54 @@
 <li><b>Dosyaları kaldır</b>'a basın.</li>
 </ol>
 <h2 id="b3">Depolama Duyarlılığı</h2>
-<p><b>Ayarlar &gt; Sistem &gt; Depolama &gt; Depolama Duyarlılığı</b> bölümünü açıp <b>Açık</b> yapın. Böylece Windows geçici dosyaları ve geri dönüşüm kutusunu belirlenen sürede otomatik temizler.</p>
+<p><b>Ayarlar &gt; Sistem &gt; Depolama &gt; Depolama Duyarlılığı</b> bölümünü açıp <b>Açık</b> yapın. Böylece Windows geçici dosyaları ve geri dönüşüm kutusunu belirlenen sürede otomatik temizler. Windows 10'un bazı sürümlerinde bu özelliğin adı <b>Depolama Algısı</b> olarak geçer.</p>
+<p>Ayar sayfasında şunları belirleyebilirsiniz:</p>
+<ul>
+<li>Temizliğin ne zaman çalışacağı (her gün, hafta, ay veya disk alanı azaldığında).</li>
+<li>Geri Dönüşüm Kutusu'ndaki dosyaların kaç gün sonra silineceği.</li>
+<li>İndirilenler klasöründeki dosyaların silinip silinmeyeceği. Varsayılan <b>Hiçbir zaman</b>'dır; kendi dosyalarınızı kaybetmemek için böyle bırakmanız önerilir.</li>
+<li>OneDrive kullanıyorsanız, uzun süre açılmayan dosyaların yalnızca çevrimiçi kalması.</li>
+</ul>
+<p>Hemen çalıştırmak için aynı sayfadaki <b>Depolama Duyarlılığını şimdi çalıştır</b> düğmesini kullanın.</p>
 <h2 id="b4">Klasik Disk Temizleme</h2>
 <ol>
 <li>Başlat'ta <b>Disk Temizleme</b> yazın ve açın.</li>
 <li>C: sürücüsünü seçin.</li>
 <li><b>Sistem dosyalarını temizle</b> düğmesine basın; "Windows Update Temizleme" ve "Önceki Windows kurulumları" gibi büyük kalemler çıkar.</li>
 </ol>
+<p>Disk Temizleme komutla da çalıştırılabilir. İlk komut temizlenecek kalemleri seçeceğiniz pencereyi açar ve seçiminizi 1 numarayla kaydeder; ikincisi bu seçimle temizliği yapar (yönetici terminalinde çalıştırırsanız sistem dosyaları da listelenir):</p>
+<pre>cleanmgr /sageset:1
+cleanmgr /sagerun:1</pre>
 <h2 id="b5">Ek ipuçları</h2>
 <ul>
-<li>Kullanmadığınız programları <b>Ayarlar &gt; Uygulamalar &gt; Yüklü uygulamalar</b>'dan kaldırın.</li>
+<li>Kullanmadığınız programları <b>Ayarlar &gt; Uygulamalar &gt; Yüklü uygulamalar</b>'dan (Windows 10'da <b>Ayarlar &gt; Uygulamalar &gt; Uygulamalar ve özellikler</b>) kaldırın.</li>
 <li>Büyük video ve arşivleri harici diske taşıyın.</li>
-<li>Hazırda Bekletme dosyası (hiberfil.sys) büyükse, yönetici terminalinde <code>powercfg /h off</code> ile kapatılabilir (hızlı başlatma da kapanır).</li>
+<li>Hazırda Bekletme dosyası (hiberfil.sys) büyükse, yönetici terminalinde <code>powercfg /h off</code> ile kapatılabilir (hızlı başlatma da kapanır). Hızlı başlatmayı korumak istiyorsanız dosyayı küçültmek yeterlidir; geri açmak için <code>powercfg /h on</code> kullanılır:</li>
+</ul>
+<pre>powercfg /h /type reduced</pre>
+<ul>
+<li>Sistem geri yükleme noktaları da yer kaplar. <b>Win + R</b> &gt; <code>SystemPropertiesProtection</code> &gt; C: &gt; <b>Yapılandır</b> ile en fazla kullanım oranını düşürebilirsiniz; tümünü silmek geri dönüş imkânınızı da kaldırır.</li>
+<li>Önceki Windows kurulumu (Windows.old), büyük bir sürüm yükseltmesinden sonra genellikle 10 gün içinde kendiliğinden silinir.</li>
+<li>C: sürücüsü sürekli küçük geliyorsa yanındaki bölümden yer aktarmak için <a href="windows-18-disk-bolumleme-c-d-surucusu-olusturma.html">disk bölümleme yazısına</a> bakın.</li>
 </ul>
 <blockquote>Önceki Windows kurulumu silindikten sonra eski sürüme dönülemez.</blockquote>
+<h2 id="b6">Bileşen deposunu (WinSxS) küçültme</h2>
+<p><code>C:\Windows\WinSxS</code> klasörü güncellemelerin eski sürümlerini saklar ve zamanla büyür. Bu klasörü <b>asla elle silmeyin</b>; Windows'un açılmamasına yol açar. Bunun yerine yönetici terminalinde DISM kullanın:</p>
+<pre>DISM /Online /Cleanup-Image /AnalyzeComponentStore
+DISM /Online /Cleanup-Image /StartComponentCleanup</pre>
+<p>İlk komut deponun boyutunu ve temizlik önerilip önerilmediğini gösterir; ikincisi eski bileşenleri temizler. Komutun sonuna <code>/ResetBase</code> eklenirse daha fazla yer açılır ama yüklü güncellemeler artık kaldırılamaz. DISM'in diğer kullanımları için <a href="windows-22-sfc-ve-dism-ile-sistem-dosyalarini-onarma.html">SFC ve DISM yazısına</a> bakın.</p>
+<h2 id="b7">Büyük dosyaları bulma</h2>
+<p>Kullanıcı klasörünüzdeki en büyük 20 dosyayı PowerShell ile listeleyebilirsiniz (büyük klasörlerde birkaç dakika sürebilir):</p>
+<pre>Get-ChildItem $env:USERPROFILE -Recurse -File -ErrorAction SilentlyContinue |
+  Sort-Object Length -Descending |
+  Select-Object -First 20 @{n='MB';e={[math]::Round($_.Length/1MB)}}, FullName</pre>
+<p>Tüm sürücüleri tek raporda görmek için sitedeki <a href="program-35-disk-doluluk-raporu.html">Disk Doluluk ve Büyük Dosya Raporu</a> aracını, aynı fotoğraf veya videonun birden fazla kopyasını bulmak için <a href="ucretsiz-48-dupeguru.html">dupeGuru</a>'yu kullanabilirsiniz.</p>
+<h2 id="b8">Silinmemesi gerekenler</h2>
+<ul>
+<li><code>C:\Windows</code> ve içindeki <code>WinSxS</code>, <code>System32</code>, <code>Installer</code> klasörleri.</li>
+<li><code>pagefile.sys</code> (sanal bellek) ve <code>hiberfil.sys</code>: elle silinmez, yalnızca yukarıdaki ayarlarla küçültülür.</li>
+<li><code>C:\ProgramData</code> içindeki program klasörleri: programlar ayarlarını burada tutar.</li>
+</ul>
 </div>
 </article>
 </main>

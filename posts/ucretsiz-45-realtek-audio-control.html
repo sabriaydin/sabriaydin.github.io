@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Realtek Audio Control: Realtek Ses Ayar Uygulaması</title>
-<meta name="description" content="Realtek Audio Control nedir, ses aygıtı efektlerini nasıl yönetir ve resmi indirme bağlantısı.">
+<meta name="description" content="Realtek Audio Control ile hoparlör, kulaklık ve mikrofon efektleri, ekolayzer ve jak algılama ayarları, uygulama açılmıyorsa çözüm yolları ve Microsoft Store indirme bağlantısı.">
 <meta name="kategori" content="sistemaraclari">
 <meta name="tarih" content="2026-08-03 20:12">
 </head>
@@ -33,12 +33,13 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#5b3fa0;--b:#9b6bd9">
-<!--px--><div class="px-hero"><small>Sistem ve Bakım Araçları</small><p>Realtek Audio Control nedir, ses aygıtı efektlerini nasıl yönetir ve resmi indirme bağlantısı.</p><div class="prog-icon pi-pulse" style="--hue:347"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l5 4V6l-5 4z"/><path d="M15 9a4 4 0 0 1 0 6"/><path d="M18 7a7 7 0 0 1 0 10"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Resmi indirme bağlantısı</a></li><li><a href="#b3">Güvenli indirme</a></li><li><a href="#b4">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Sistem ve Bakım Araçları</small><p>Realtek Audio Control ile hoparlör, kulaklık ve mikrofon efektleri, ekolayzer ve jak algılama ayarları, uygulama açılmıyorsa çözüm yolları ve Microsoft Store indirme bağlantısı.</p><div class="prog-icon pi-pulse" style="--hue:347"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l5 4V6l-5 4z"/><path d="M15 9a4 4 0 0 1 0 6"/><path d="M18 7a7 7 0 0 1 0 10"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Resmi indirme bağlantısı</a></li><li><a href="#b3">Güvenli indirme</a></li><li><a href="#b4">Kullanım</a></li><li><a href="#b5">Uygulama açılmıyor veya görünmüyorsa</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
 <p><b>Realtek Audio Control</b>, Realtek ses kodeği (codec) bulunan bilgisayarlarda ses aygıtı efektlerini ve ayarlarını yönetmenizi sağlayan, Microsoft Store üzerinden dağıtılan ücretsiz bir uygulamadır.</p>
 <h2 id="b1">Ne işe yarar?</h2>
 <ul>
-<li>Hoparlör, kulaklık ve mikrofon için ayrı ayrı ses efektleri sunar.</li><li>Eşitleyici (equalizer) ve ortam sesi (ambient) ayarlarını içerir.</li><li>Bağlı ses aygıtlarını ve çıkış düzenini yönetir.</li>
+<li>Hoparlör, kulaklık ve mikrofon için ayrı ayrı ses efektleri sunar.</li><li>Eşitleyici (equalizer) ve ortam sesi (ambient) ayarlarını içerir.</li><li>Bağlı ses aygıtlarını ve çıkış düzenini yönetir.</li><li>Ön ve arka paneldeki ses girişlerinin (jak) algılanma biçimini ayarlamaya imkân tanır.</li>
 </ul>
+<p>Bilgisayarınızda uygulamanın adı <b>Realtek Audio Console</b> olarak da görünebilir. Bazı üreticiler Realtek kodeği kullansa da kendi ses uygulamalarını (ör. Dolby, Waves, Nahimic) sunar; bu durumda ayarlar o uygulamadan yapılır.</p>
 <h2 id="b2">Resmi indirme bağlantısı</h2>
 <table>
 <thead><tr><th>Platform</th><th>Bağlantı</th><th>Not</th></tr></thead>
@@ -46,13 +47,28 @@
 <tr><td>Microsoft Store</td><td><a href="https://apps.microsoft.com/detail/9p2b8mcsvpln?hl=tr-TR&gl=TR">Realtek Audio Control — Microsoft Store</a></td><td>Resmi uygulama sayfası</td></tr>
 </tbody>
 </table>
+<p>winget ile kurmak için: <code>winget install --id 9P2B8MCSVPLN -e</code> (Microsoft Store kaynağından kurulur).</p>
 <h2 id="b3">Güvenli indirme</h2>
 <ul>
-<li>Uygulamayı yalnızca Microsoft Store üzerinden kurun.</li><li>Bu uygulama yalnızca Realtek ses kodeği bulunan bilgisayarlarda anlamlı şekilde çalışır.</li>
+<li>Uygulamayı yalnızca Microsoft Store üzerinden kurun.</li><li>Bu uygulama yalnızca Realtek ses kodeği bulunan bilgisayarlarda anlamlı şekilde çalışır.</li><li>Ses sürücüsünü bilgisayarınızın veya anakartınızın üreticisinin destek sayfasından indirin; Realtek'in genel sürücüleri bazı cihazlarda üreticiye özel ayarları içermeyebilir.</li>
 </ul>
-<h2 id="b4">Güvenlik Geçmişi</h2>
+<h2 id="b4">Kullanım</h2>
+<ol>
+<li>Başlat menüsünde <b>Realtek Audio Console</b> veya <b>Realtek Audio Control</b> yazarak uygulamayı açın.</li>
+<li>Üstteki sekmelerden ayarlamak istediğiniz aygıtı (hoparlör, kulaklık, mikrofon) seçin.</li>
+<li>Ses efektleri, ekolayzer ve ortam ayarlarını değiştirin; değişiklikler anında uygulanır.</li>
+<li>Kulaklık takıldığında hoparlörden ses gelmeye devam ediyorsa veya ön panel girişi algılanmıyorsa <b>Gelişmiş aygıt ayarları</b> (Advanced Device Settings) bölümündeki jak algılama seçeneklerini kontrol edin.</li>
+</ol>
+<p>Ses bozuk veya cızırtılı geliyorsa önce tüm efektleri kapatıp sorunun devam edip etmediğini deneyin.</p>
+<h2 id="b5">Uygulama açılmıyor veya görünmüyorsa</h2>
+<ul>
+<li>Bu uygulama tek başına çalışmaz; Realtek'in Windows için yeni nesil (DCH/UAD) ses sürücüsü ve sürücüyle gelen arka plan hizmeti gerekir. Store'dan kurulup <b>RPC hizmetine bağlanılamıyor</b> benzeri bir hata veriyorsa, sürücü bu bileşeni içermiyordur.</li>
+<li>Çözüm için bilgisayar veya anakart üreticisinin destek sayfasından modelinize uygun ses sürücüsünü kurun; uygulama çoğu zaman sürücüyle birlikte otomatik gelir.</li>
+<li>Eski tip (HDA) Realtek sürücüsü kullanan bilgisayarlarda bu uygulama yerine eski <b>Realtek HD Ses Yöneticisi</b> bulunur.</li>
+</ul>
+<h2 id="b6">Güvenlik Geçmişi</h2>
 <div class="sec-card sec-ok"><span class="sec-pill ok">Bilinen önemli bir güvenlik olayı yok</span><p>Kamuya açık kaynaklarda bu Microsoft Store uygulamasına özgü bilinen önemli bir güvenlik olayı veya CVE tespit edilmemiştir.</p><p class="sec-note"><b>Not:</b> Ses sürücü ve kontrol yazılımları genellikle üreticinin resmî destek sayfasından indirilmelidir; üçüncü parti "sürücü güncelleme" sitelerinde sahte paketler yaygındır.</p></div>
-<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır.</blockquote>
+<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır. Hiç ses gelmiyorsa <a href="windows-10-ses-gelmiyor-sorunu-cozumu.html">ses gelmiyor sorunu</a> rehberine, sürücü kurulumu için <a href="windows-07-surucu-driver-guncelleme-ve-sorun-giderme.html">sürücü güncelleme ve sorun giderme</a> rehberine bakabilirsiniz.</blockquote>
 </div>
 </article>
 </main>

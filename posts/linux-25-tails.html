@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Tails</title>
-<meta name="description" content="İz bırakmayan, Tor ile çalışan canlı sistem. Tails nedir, kimler için uygundur ve resmi indirme bağlantısı.">
+<meta name="description" content="Tails nedir: USB’den açılan, trafiği Tor’dan geçiren canlı sistem. Kimlere uygun, Kalıcı Depolama, güncelleme, gereksinimler ve resmi indirme.">
 <meta name="kategori" content="linuxgelismis">
 <meta name="tarih" content="2026-05-28 09:14">
 <link rel="stylesheet" href="../assets/css/linux.css">
@@ -34,18 +34,32 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#475569;--b:#cbd5e1">
-<!--px--><div class="lx-hero"><div class="lx-bar"><i></i><i></i><i></i><span>terminal</span></div><div class="lx-scr"><p><b>$</b> whoami</p><p class="o">Tails</p><p><b>$</b> cat hakkinda.txt</p><p class="o">İz bırakmayan, Tor ile çalışan canlı sistem</p><p><b>$</b> <span class="cur"></span></p></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Tails kimler için uygun?</a></li><li><a href="#b2">Öne çıkan özellikler</a></li><li><a href="#b3">Resmi indirme bağlantısı</a></li><li><a href="#b4">İndirdikten sonra</a></li></ol></nav><div class="lx-spec"><div><small>Taban</small><b>Debian</b></div><div><small>Paket yöneticisi</small><b>APT</b></div><div><small>Masaüstü</small><b>GNOME</b></div><div><small>Yayın modeli</small><b>Sabit</b></div><div><small>Zorluk</small><b><span class="lx-meter" role="img" aria-label="Zorluk: Kolay"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><small>Kolay</small></b></div></div><div class="lx-tags"><span>Gizlilik</span><span>Canlı USB</span></div><!--/px-->
-<p>Tails, USB bellekten başlatılan, ağ trafiğini Tor üzerinden yönlendiren ve kapatıldığında iz bırakmamayı hedefleyen, Debian tabanlı bir canlı işletim sistemidir.</p>
+<!--px--><div class="lx-hero"><div class="lx-bar"><i></i><i></i><i></i><span>terminal</span></div><div class="lx-scr"><p><b>$</b> whoami</p><p class="o">Tails</p><p><b>$</b> cat hakkinda.txt</p><p class="o">İz bırakmayan, Tor ile çalışan canlı sistem</p><p><b>$</b> <span class="cur"></span></p></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Tails kimler için uygun?</a></li><li><a href="#b2">Öne çıkan özellikler</a></li><li><a href="#b3">Sistem gereksinimleri (yaklaşık)</a></li><li><a href="#b4">Resmi indirme bağlantısı</a></li><li><a href="#b5">İndirdikten sonra</a></li><li><a href="#b6">Kurulumdan sonra ilk adımlar</a></li></ol></nav><div class="lx-spec"><div><small>Taban</small><b>Debian</b></div><div><small>Paket yöneticisi</small><b>APT</b></div><div><small>Masaüstü</small><b>GNOME</b></div><div><small>Yayın modeli</small><b>Sabit</b></div><div><small>Zorluk</small><b><span class="lx-meter" role="img" aria-label="Zorluk: Kolay"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><small>Kolay</small></b></div></div><div class="lx-tags"><span>Gizlilik</span><span>Canlı USB</span></div><!--/px-->
+<p>Tails, USB bellekten başlatılan, ağ trafiğini Tor üzerinden yönlendiren ve kapatıldığında iz bırakmamayı hedefleyen, Debian tabanlı bir canlı işletim sistemidir. Bilgisayarın diskine kurulmaz; her açılışta temiz bir oturumla başlar. Proje 2024’te Tor Project çatısı altına katılmıştır.</p>
 <h2 id="b1">Tails kimler için uygun?</h2>
-<p>Gizlilik ve anonimliğe ihtiyaç duyan gazeteciler, aktivistler ve gizliliğe önem verenler.</p>
+<h3>Uygun olduğu durumlar</h3>
+<ul>
+<li>Kaynaklarını korumak zorunda olan gazeteciler, aktivistler ve hak savunucuları.</li>
+<li>Ortak veya güvenmediğiniz bir bilgisayarda, iz bırakmadan internete çıkmak isteyenler.</li>
+<li>Sansürlü bir ağda Tor ile güvenli bağlantı kurması gerekenler.</li>
+</ul>
+<h3>Uygun olmayabileceği durumlar</h3>
+<ul>
+<li>Günlük kullanım için kalıcı bir ana işletim sistemi arıyorsanız; bunun için <a href="linux-04-debian.html">Debian</a> gibi bir dağıtımı diske kurmak daha uygundur.</li>
+<li>Oyun, video düzenleme gibi yüksek performans isteyen işler.</li>
+<li>Kişisel hesaplarınıza giriş yapacaksanız: Tails ağ trafiğini gizler, ama kendi adınızla oturum açtığınızda anonimlik ortadan kalkar.</li>
+</ul>
 <h2 id="b2">Öne çıkan özellikler</h2>
 <ul>
-<li>Debian tabanlıdır.</li>
-<li>USB bellekten çalışır; bilgisayara yerleşmeyi hedeflemez.</li>
-<li>Ağ trafiğini varsayılan olarak Tor üzerinden geçirir.</li>
-<li>Kapatıldığında bellekteki verileri silmeyi hedefler.</li>
+<li><b>Masaüstü ortamı</b>: Sade bir GNOME masaüstü; Tor Browser, Thunderbird, KeePassXC ve OnionShare gibi gizlilik odaklı uygulamalar hazır gelir.</li>
+<li><b>Paket yönetimi ve yazılım kaynakları</b>: Debian tabanlı olduğu için APT kullanılır; ancak eklenen yazılımlar yeniden başlatınca kaybolur. Kalıcı olmasını istediğiniz programlar <b>Ek Yazılımlar (Additional Software)</b> özelliğiyle her açılışta yeniden kurulur.</li>
+<li><b>Güncelleme modeli</b>: Düzenli aralıklarla yeni sürüm yayımlanır; Tor’a bağlandığınızda Tails güncelleme olup olmadığını kendisi denetler.</li>
+<li><b>Unutkan yapı</b>: Kapatıldığında bellekteki veriler silinir; diskteki mevcut işletim sistemine dokunulmaz.</li>
+<li><b>Kalıcı Depolama (Persistent Storage)</b>: İsterseniz USB bellekte parolayla şifrelenmiş bir alan açıp belgelerinizi, Wi-Fi ayarlarını ve ek yazılımları saklayabilirsiniz.</li>
 </ul>
-<h2 id="b3">Resmi indirme bağlantısı</h2>
+<h2 id="b3">Sistem gereksinimleri (yaklaşık)</h2>
+<p>Resmi belgelere göre 64 bit x86-64 uyumlu bir bilgisayar, en az 2 GB RAM ve en az 8 GB’lık bir USB bellek gerekir. ARM işlemcili cihazlar (ör. Apple Silicon Mac’ler) desteklenmez. Güncel liste için resmi kurulum sayfasına bakın.</p>
+<h2 id="b4">Resmi indirme bağlantısı</h2>
 <table>
 <thead><tr><th>Seçenek</th><th>Bağlantı</th></tr></thead>
 <tbody>
@@ -53,11 +67,19 @@
 </tbody>
 </table>
 <blockquote>Bağlantı, yazının hazırlandığı tarihte geçerliydi. Sayfa adresi veya sürüm numarası zamanla değişebilir; sürüm ve gereksinim bilgilerini her zaman resmi sayfadan kontrol edin. Üçüncü taraf "indirme" sitelerinden uzak durun.</blockquote>
-<h2 id="b4">İndirdikten sonra</h2>
+<h2 id="b5">İndirdikten sonra</h2>
 <ol>
-<li>İndirdiğiniz dosya bir <b>ISO</b> imajıdır; bunu doğrudan çalıştıramazsınız, USB belleğe yazman gerekir.</li>
-<li>Resmi sayfadaki <b>sağlama (checksum)</b> değeriyle dosyanızı karşılaştırın. Nasıl yapılacağı <a href="linux-01-linux-dagitimi-secme-ve-kurulum-usb.html">giriş yazısında</a> anlatılıyor.</li>
+<li>USB bellek için sunulan dosya bir <b>USB imajıdır</b> (sanal makine ve DVD için ayrıca ISO sunulur); bunu doğrudan çalıştıramazsınız, USB belleğe yazmanız gerekir. Hangi aracı kullanacağınızı resmi kurulum sayfası işletim sisteminize göre adım adım gösterir; o talimatları izleyin.</li>
+<li>Resmi sayfadaki <b>sağlama (checksum)</b> değeriyle dosyanızı karşılaştırın. Nasıl yapılacağı <a href="linux-01-linux-dagitimi-secme-ve-kurulum-usb.html">giriş yazısında</a> anlatılıyor. Tails’in indirme sayfası ayrıca dosyayı doğrulamanız için kendi yöntemini sunar.</li>
 <li>USB’yi hazırlayıp bilgisayarı ondan başlatın; Tails iç diske <b>kurulmaz</b>, her oturumda USB’den <b>canlı modda</b> çalıştırılması amaçlanır.</li>
+</ol>
+<h2 id="b6">Kurulumdan sonra ilk adımlar</h2>
+<ol>
+<li>Açılış ekranında dil ve klavye düzenini seçin; gerekiyorsa yönetici parolasını yalnızca o oturum için belirleyin.</li>
+<li><b>Tor Bağlantısı</b> yardımcısıyla Tor ağına bağlanın. Tor’un engellendiği bir ağdaysanız köprü (bridge) kullanma seçeneğini değerlendirin.</li>
+<li>Güncelleme bildirimi gelirse uygulayın. Otomatik güncelleme mümkün değilse Tails sizi elle yükseltme talimatlarına yönlendirir; eski bir sürümü kullanmaya devam etmeyin.</li>
+<li>Belgelerinizi saklamanız gerekiyorsa <b>Kalıcı Depolama</b>’yı güçlü bir parolayla oluşturun ve yalnızca ihtiyacınız olan özellikleri açın.</li>
+<li>İşiniz bitince sistemi kapatın; bellekteki veriler bu sırada silinir.</li>
 </ol>
 <p>Diğer dağıtımlara göz atmak için <a href="linux-01-linux-dagitimi-secme-ve-kurulum-usb.html">dağıtım seçme rehberine</a> bakabilirsiniz.</p>
 </div>

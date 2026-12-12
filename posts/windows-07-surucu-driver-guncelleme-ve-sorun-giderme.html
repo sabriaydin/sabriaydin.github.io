@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Sürücü (driver) güncelleme ve sorun giderme</title>
-<meta name="description" content="Aygıt Yöneticisi ile sürücü güncelleme, geri alma ve doğru sürücüyü bulma.">
+<meta name="description" content="Aygıt Yöneticisi ve Windows Update ile sürücü güncelleme, geri alma, donanım kimliğiyle doğru sürücüyü bulma, pnputil komutları ve sık görülen aygıt hata kodları.">
 <meta name="kategori" content="windows">
 <meta name="tarih" content="2026-05-13 19:01">
 </head>
@@ -33,29 +33,65 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#0067c0;--b:#00a4ef">
-<!--px--><div class="px-hero"><small>Windows Rehber</small><p>Aygıt Yöneticisi ile sürücü güncelleme, geri alma ve doğru sürücüyü bulma.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Aygıt Yöneticisi&#x27;ni açma</a></li><li><a href="#b2">Sürücüyü güncelleme</a></li><li><a href="#b3">Doğru sürücüyü bulma</a></li><li><a href="#b4">Güncelleme sorun çıkarırsa</a></li></ol></nav><!--/px-->
-<p>Ses, ekran, ağ ve yazıcı sorunlarının çoğu eksik veya hatalı sürücüden kaynaklanır.</p>
+<!--px--><div class="px-hero"><small>Windows Rehber</small><p>Aygıt Yöneticisi ve Windows Update ile sürücü güncelleme, geri alma, donanım kimliğiyle doğru sürücüyü bulma, pnputil komutları ve sık görülen aygıt hata kodları.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Aygıt Yöneticisi&#x27;ni açma</a></li><li><a href="#b2">Sürücüyü güncelleme</a></li><li><a href="#b3">Doğru sürücüyü bulma</a></li><li><a href="#b4">Güncelleme sorun çıkarırsa</a></li><li><a href="#b5">Sık görülen hata kodları</a></li><li><a href="#b6">Komutla sürücü yönetimi</a></li><li><a href="#b7">Windows&#x27;un sürücüyü değiştirmesini engelleme</a></li></ol></nav><!--/px-->
+<p>Ses, ekran, ağ ve yazıcı sorunlarının çoğu eksik veya hatalı sürücüden kaynaklanır. Önemli bir sürücüyü değiştirmeden önce <a href="windows-14-sistem-geri-yukleme-ile-eski-haline-donme.html">sistem geri yükleme noktası</a> oluşturmanız, sorun çıkarsa geri dönmenizi kolaylaştırır.</p>
 <h2 id="b1">Aygıt Yöneticisi'ni açma</h2>
-<p><b>Başlat</b>'a sağ tıklayın ve <b>Aygıt Yöneticisi</b>'ni seçin. Sarı ünlem işaretli aygıtlar sorunludur.</p>
+<p><b>Başlat</b>'a sağ tıklayın ve <b>Aygıt Yöneticisi</b>'ni seçin (veya <b>Win + R</b> &gt; <code>devmgmt.msc</code>). Sarı ünlem işaretli aygıtlar sorunludur; aşağı ok işareti aygıtın devre dışı bırakıldığını gösterir. Takılı olmayan aygıtları da görmek için <b>Görünüm &gt; Gizli aygıtları göster</b>'i seçin.</p>
 <h2 id="b2">Sürücüyü güncelleme</h2>
 <ol>
-<li>Aygıta sağ tıklayın > <b>Sürücüyü güncelleştir</b>.</li>
+<li>Aygıta sağ tıklayın &gt; <b>Sürücüyü güncelleştir</b>.</li>
 <li><b>Sürücüleri otomatik olarak ara</b>'yı seçin.</li>
 </ol>
-<p>Bulunamazsa üreticinin sitesinden elle indirin.</p>
+<p>Bulunamazsa üreticinin sitesinden elle indirin. İndirdiğiniz paket bir kurulum programı değil de klasör hâlindeyse aynı pencerede <b>Sürücüler için bilgisayarıma gözat</b>'ı seçip klasörü gösterin.</p>
+<p>Windows Update de üreticilerin sürücülerini dağıtır; bunlar isteğe bağlı olarak listelenir:</p>
+<ul>
+<li><b>Windows 11</b>: <b>Ayarlar &gt; Windows Update &gt; Gelişmiş seçenekler &gt; İsteğe bağlı güncelleştirmeler &gt; Sürücü güncelleştirmeleri</b></li>
+<li><b>Windows 10</b>: <b>Ayarlar &gt; Güncelleştirme ve Güvenlik &gt; Windows Update &gt; İsteğe bağlı güncelleştirmeleri görüntüle</b></li>
+</ul>
+<p>Buradaki sürücüleri yalnızca bir sorununuz varsa yükleyin; sorunsuz çalışan aygıtın sürücüsünü güncellemek zorunlu değildir.</p>
 <h2 id="b3">Doğru sürücüyü bulma</h2>
 <ul>
 <li><b>Ekran kartı</b>: NVIDIA, AMD veya Intel'in kendi sitesi.</li>
 <li><b>Dizüstü bilgisayar</b>: Marka destek sayfasında model numarasını (alt kapakta yazar) aratıp sürücüleri indirin.</li>
 <li><b>Ana kart</b>: Ana kart üreticisinin destek sayfası.</li>
 </ul>
+<p>Aygıtın ne olduğu bilinmiyorsa (ör. "Bilinmeyen aygıt"), çift tıklayıp <b>Ayrıntılar</b> sekmesinde <b>Özellik</b> listesinden <b>Donanım Kimlikleri</b>'ni seçin. <code>VEN_10EC&amp;DEV_8168</code> gibi bir değer görürsünüz: <b>VEN</b> üreticiyi, <b>DEV</b> modeli belirtir. Bu değeri üreticinin destek sayfasında veya arama motorunda aratarak aygıtı tanımlayabilirsiniz. Sürücüyü yine yalnızca üreticinin resmî sitesinden indirin.</p>
 <h2 id="b4">Güncelleme sorun çıkarırsa</h2>
 <ol>
-<li>Aygıta çift tıklayın > <b>Sürücü</b> sekmesi.</li>
+<li>Aygıta çift tıklayın &gt; <b>Sürücü</b> sekmesi.</li>
 <li><b>Sürücüyü geri al</b>'ı kullanın.</li>
 </ol>
-<p>Düzelmezse aygıtı <b>Kaldır</b> deyip bilgisayarı yeniden başlatın; Windows sürücüyü yeniden yükler.</p>
+<p>Düzelmezse aygıtı <b>Kaldır</b> deyip bilgisayarı yeniden başlatın; Windows sürücüyü yeniden yükler. Kaldırma penceresinde <b>Bu aygıtın sürücüsünü kaldırmayı dene</b> kutusunu işaretlerseniz sürücü paketi de silinir ve Windows varsayılan sürücüyü kurar.</p>
+<p>Ekran kartı sürücüsü sonrası ekran siyah kalıyor veya Windows açılmıyorsa <a href="windows-15-guvenli-mod-ile-windows-i-acma.html">güvenli modda</a> açıp sürücüyü oradan geri alın veya kaldırın. NVIDIA ve AMD kurulum programlarının sunduğu <b>temiz kurulum</b> seçeneği, eski ayarları sıfırlayarak yükler.</p>
 <blockquote>"Sürücü güncelleyici" adlı üçüncü taraf programlardan uzak durun; yanlış veya zararlı sürücü yükleyebilir.</blockquote>
+<h2 id="b5">Sık görülen hata kodları</h2>
+<p>Aygıtın <b>Özellikler &gt; Genel</b> sekmesindeki <b>Aygıt durumu</b> kutusunda bir kod yazar:</p>
+<table>
+<thead><tr><th>Kod</th><th>Anlamı</th><th>Çözüm</th></tr></thead>
+<tbody>
+<tr><td>Kod 10</td><td>Aygıt başlatılamıyor</td><td>Sürücüyü güncelleyin veya kaldırıp yeniden kurun.</td></tr>
+<tr><td>Kod 28</td><td>Aygıtın sürücüsü yüklü değil</td><td>Donanım kimliğiyle doğru sürücüyü bulup kurun.</td></tr>
+<tr><td>Kod 43</td><td>Windows, sorun bildirdiği için aygıtı durdurdu</td><td>Sürücüyü yeniden kurun; USB aygıtında başka port veya kablo deneyin. Sürerse donanım arızası olabilir.</td></tr>
+<tr><td>Kod 45</td><td>Aygıt şu anda bilgisayara bağlı değil</td><td>Takılı olmayan aygıtın eski kaydıdır; aygıtı takın veya kaydı kaldırın.</td></tr>
+<tr><td>Kod 52</td><td>Sürücünün dijital imzası doğrulanamıyor</td><td>Üreticinin imzalı güncel sürücüsünü kurun.</td></tr>
+</tbody>
+</table>
+<h2 id="b6">Komutla sürücü yönetimi</h2>
+<p>Yönetici terminalinde kullanılabilecek yerleşik komutlar:</p>
+<pre>pnputil /enum-devices /problem
+pnputil /enum-drivers
+driverquery /v
+pnputil /add-driver C:\Surucu\*.inf /subdirs /install
+dism /online /export-driver /destination:D:\SurucuYedek</pre>
+<ul>
+<li><code>/enum-devices /problem</code>: yalnızca sorunlu aygıtları listeler.</li>
+<li><code>/enum-drivers</code>: sürücü deposundaki üçüncü taraf paketleri <code>oem12.inf</code> gibi adlarla gösterir.</li>
+<li><code>/add-driver</code>: klasördeki <code>.inf</code> sürücülerini kurar.</li>
+<li><code>/export-driver</code>: kurulu sürücüleri yedekler; format öncesi işe yarar.</li>
+</ul>
+<p>Sürücü deposunda biriken eski sürücü sürümlerini görsel arayüzle incelemek ve temizlemek için <a href="ucretsiz-53-driverstore-explorer.html">DriverStore Explorer</a> kullanılabilir.</p>
+<h2 id="b7">Windows'un sürücüyü değiştirmesini engelleme</h2>
+<p>Elle kurduğunuz sürücünün Windows Update tarafından değiştirilmesini istemiyorsanız <b>Win + R</b> &gt; <code>sysdm.cpl</code> &gt; <b>Donanım &gt; Aygıt Yükleme Ayarları</b>'nda <b>Hayır</b>'ı seçin. Bu ayar her durumda kesin sonuç vermeyebilir ve diğer aygıtların sürücü güncellemelerini de durdurur; sorun çözüldükten sonra yeniden <b>Evet</b>'e almanız önerilir.</p>
 </div>
 </article>
 </main>

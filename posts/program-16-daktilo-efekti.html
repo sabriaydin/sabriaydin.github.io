@@ -35,7 +35,7 @@
 <div class="body" style="--a:#0e6655;--b:#1abc9c">
 <!--px--><div class="px-hero"><small>Batch Uygulamaları</small><p>Yazdığı metni harf harf, daktilo yazar gibi ekrana döken, konuşan bir yapay zekâ görünümü veren batch programı.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Nasıl kullanılır?</a></li><li><a href="#b2">Kod nasıl çalışıyor?</a></li><li><a href="#b3">Özelleştirme</a></li></ol></nav><!--/px-->
 <p>Bu program, PowerShell'in yazma hızını ayarlama özelliğinden yararlanarak metni tek seferde değil, harf harf ekrana yazdırır. Böylece biri sanki canlı yazıyormuş gibi bir görünüm oluşur.</p>
-<div class="uyari"><p><b>Önemli:</b> Bu program tamamen görsel bir gösteridir; hiçbir dosyayı silmez, hiçbir ayarı değiştirmez ve internete bağlanmaz. Yalnızca ekran yazısını, rengini ve bir pencere başlığını değiştirir; pencereyi kapattığınızda bilgisayarınızda hiçbir iz kalmaz. Şaka amaçlı kullanırken karşındaki kişiyi gerçekten korkutmamaya dikkat et.</p></div>
+<div class="uyari"><p><b>Önemli:</b> Bu program tamamen görsel bir gösteridir; hiçbir dosyayı silmez, hiçbir ayarı değiştirmez ve internete bağlanmaz. Yalnızca ekran yazısını, rengini ve bir pencere başlığını değiştirir; pencereyi kapattığınızda bilgisayarınızda hiçbir iz kalmaz. Şaka amaçlı kullanırken karşınızdaki kişiyi gerçekten korkutmamaya dikkat edin.</p></div>
 <h2 id="b1">Nasıl kullanılır?</h2>
 <ol>
 <li>Aşağıdaki kodu Not Defteri'ne yapıştırın ve <code>program-16-daktilo-efekti.bat</code> adıyla kaydedin (Kayıt türü: <b>Tüm dosyalar</b>).</li>
@@ -53,7 +53,12 @@ pause >nul</pre>
 <h2 id="b2">Kod nasıl çalışıyor?</h2>
 <p>Batch dosyası burada kısa bir PowerShell komutu çalıştırır. <code>Start-Sleep -Milliseconds 40</code> her harften sonra çok kısa bir bekleme ekleyerek daktilo etkisini oluşturur. <code>^</code> işareti, uzun bir komutu birden fazla satıra bölmek için kullanılır.</p>
 <h2 id="b3">Özelleştirme</h2>
-<p>Kodun başındaki <b>AYARLAR</b> bölümündeki (varsa) değerleri değiştirerek metni, rengi veya hızı kendinize göre ayarlayabilirsiniz. <code>color 0a</code> komutundaki ilk rakam zemin, ikinci rakam yazı rengidir (0: siyah, a: açık yeşil, b: açık camgöbeği, c: açık kırmızı, e: sarı, f: beyaz).</p>
+<ul>
+<li><b>Metin</b>: <code>$m='...'</code> içindeki cümleyi değiştirin. Metin tek tırnak içinde olduğu için cümlede kesme işareti (<code>'</code>) gerekiyorsa iki kez yazın (<code>''</code>).</li>
+<li><b>Hız</b>: <code>Start-Sleep -Milliseconds 40</code> değerini büyütürseniz yazı yavaşlar (ör. 80), küçültürseniz hızlanır.</li>
+<li><b>Renk</b>: <code>color 0a</code> komutundaki ilk rakam zemin, ikinci rakam yazı rengidir (0: siyah, a: açık yeşil, b: açık camgöbeği, c: açık kırmızı, e: sarı, f: beyaz).</li>
+</ul>
+<blockquote>Batch içinden PowerShell komutu çalıştırmanın kuralları <a href="egitim-21-powershell-araclar.html">PowerShell ve yardımcı araçlar</a> rehberinde anlatılır. Metne Türkçe karakter eklerseniz konsolda bozuk görünebilir; nedeni için <a href="egitim-20-karakter-kodlamasi.html">Türkçe karakterler ve kodlama</a> rehberine bakın. Açılışta büyük yazılı bir başlık göstermek için <a href="program-19-ascii-karsilama.html">ASCII sanatlı karşılama ekranı</a> ile birlikte kullanabilirsiniz.</blockquote>
 </div>
 </article>
 </main>

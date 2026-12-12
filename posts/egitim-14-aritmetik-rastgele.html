@@ -85,8 +85,8 @@ set /a MB=BAYT/1048576</pre>
 <p>Başında <code>0</code> bulunan sayılar <code>set /a</code> içinde <b>sekizlik</b> (octal) kabul edilir. <code>08</code> ve <code>09</code> geçersiz rakamlar içerdiği için hata verir. Bu durum özellikle <code>%time%</code> veya <code>%date%</code> içindeki saat ve dakika değerleri sayı olarak kullanıldığında sorun çıkarır:</p>
 <pre>set "DAKIKA=08"
 set /a TOPLAM=DAKIKA+5            &amp; rem HATA: gecersiz sayi
-set /a TOPLAM=1%DAKIKA% %% 100 + 5 rem DOGRU: 108 mod 100 = 8, sonuc 13</pre>
-<p>Çözümde sayının önüne <code>1</code> eklenerek <code>108</code> elde edilir, <code>%% 100</code> ile baştaki <code>1</code> atılır. <code>0x</code> ile başlayan sayılar onaltılık kabul edilir: <code>set /a X=0xFF</code> sonucu 255'tir.</p>
+set /a TOPLAM=1%DAKIKA% %% 100 + 5 &amp; rem DOGRU: 108 mod 100 = 8, sonuc 13</pre>
+<p>Çözümde sayının önüne <code>1</code> eklenerek <code>108</code> elde edilir, <code>%% 100</code> ile baştaki <code>1</code> atılır. <code>0x</code> ile başlayan sayılar onaltılık kabul edilir: <code>set /a X=0xFF</code> sonucu 255'tir. İkili, sekizlik ve onaltılık değerleri birbirine çevirip kontrol etmek için <a href="arac-27-sayi-tabani-donusturucu.html">Sayı Tabanı Dönüştürücü</a> aracını kullanabilirsiniz.</p>
 <h2 id="b6">Ondalık sayılar</h2>
 <p><code>set /a</code> ondalık sayıyı desteklemez. İki çözüm vardır:</p>
 <h3>1. Sayıyı 100 ile çarpıp metin olarak ayırmak</h3>
@@ -139,12 +139,16 @@ set /a TOPLAM=SAYI1+SAYI2
 set /a CARPIM=SAYI1*SAYI2
 echo Toplam: %TOPLAM%
 echo Carpim: %CARPIM%
-if %SAYI2% NEQ 0 (
-    set /a BOLUM=SAYI1/SAYI2
-    set /a KALAN=SAYI1%%SAYI2
-    echo Bolum: %BOLUM% Kalan: %KALAN%
+if %SAYI2% EQU 0 (
+    echo Sifira bolme yapilamaz.
+    pause
+    exit /b
 )
+set /a BOLUM=SAYI1/SAYI2
+set /a KALAN=SAYI1%%SAYI2
+echo Bolum: %BOLUM% Kalan: %KALAN%
 pause</pre>
+<p>Bölme satırları bilerek <code>if</code> bloğunun dışına yazılmıştır: blok içinde <code>set /a</code> ile hesaplanan bir değeri aynı blokta <code>%BOLUM%</code> diye yazdırmak, gecikmeli genişletme açılmadıkça boş ya da eski değeri gösterir.</p>
 <h2 id="b10">Özet</h2>
 <ul>
 <li><code>set /a</code> yalnızca tamsayı ile, 32 bit sınırları içinde çalışır; bölme sonucu küçülür.</li>

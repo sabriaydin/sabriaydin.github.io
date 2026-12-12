@@ -59,7 +59,7 @@ set "YIL=%BUGUN:~0,4%"
 set "AY=%BUGUN:~4,2%"
 set "GUN=%BUGUN:~6,2%"
 echo %GUN%.%AY%.%YIL%</pre>
-<blockquote>Eski rehberlerde tarih almak için <code>wmic os get localdatetime</code> komutu yer alır. WMIC, Microsoft tarafından kullanımdan kaldırılmıştır ve yeni Windows 11 sürümlerinde varsayılan olarak yüklü değildir; bu nedenle PowerShell kullanılmalıdır.</blockquote>
+<blockquote>Eski rehberlerde tarih almak için <code>wmic os get localdatetime</code> komutu yer alır. WMIC, Microsoft tarafından kullanımdan kaldırılmıştır ve Windows 11 24H2 ile sonraki sürümlerde varsayılan olarak kurulu değildir; bu nedenle PowerShell kullanılmalıdır. Aynı bilgiyi WMI üzerinden almak gerekirse karşılığı <code>Get-CimInstance</code> cmdlet'idir: <code>powershell -NoProfile -Command "(Get-CimInstance Win32_OperatingSystem).LocalDateTime.ToString('yyyyMMddHHmmss')"</code> (WMIC'in verdiği <code>20261013213005</code> benzeri biçimi üretir). Ancak dosya adı için yukarıdaki <code>Get-Date -Format</code> yöntemi daha kısadır.</blockquote>
 <h2 id="b3">Geçen süreyi ölçme</h2>
 <p>Bir işlemin kaç saniye sürdüğünü ölçmek için başlangıç ve bitiş saatleri <b>yüzde saniyeye</b> çevrilip çıkarılır:</p>
 <pre>@echo off
@@ -117,12 +117,13 @@ pause</pre>
 <blockquote>Silme komutu çalıştırılmadan önce aynı filtreyle önce yalnızca listeleme yapılmalıdır. Hedef klasörün doğru olduğundan emin olunmalıdır.</blockquote>
 <h2 id="b6">Gün sayısı ve tarih hesabı</h2>
 <p>Tarih aritmetiği (örneğin 7 gün öncesi) batch ile zordur; PowerShell kullanılır:</p>
-<pre>for /f %%i in ('powershell -NoProfile -Command "(Get-Date).AddDays(-7).ToString(''yyyy-MM-dd'')"') do set "GECEN_HAFTA=%%i"
+<pre>for /f %%i in ('powershell -NoProfile -Command "Get-Date (Get-Date).AddDays(-7) -Format yyyy-MM-dd"') do set "GECEN_HAFTA=%%i"
 echo %GECEN_HAFTA%
 
 for /f %%i in ('powershell -NoProfile -Command "(Get-Date).DayOfWeek.value__"') do set "HAFTANIN_GUNU=%%i"
 rem 0 = Pazar, 1 = Pazartesi ... 6 = Cumartesi
 echo %HAFTANIN_GUNU%</pre>
+<p>İki tarih arasındaki gün farkını betik yazmadan görmek veya sonucu kontrol etmek için <a href="arac-17-tarih-hesaplayici.html">Tarih Hesaplayıcı</a> aracını kullanabilirsiniz. Zaman damgasının log dosyalarında kullanımı ise <a href="egitim-26-gunluk-log-dosyasi-tutma.html">Günlük (Log) Dosyası Tutma</a> dersinde anlatılıyor.</p>
 <h2 id="b7">Özet</h2>
 <ul>
 <li><code>%DATE%</code> ve <code>%TIME%</code> bölgesel ayara bağlıdır; dosya adı gibi kritik işlerde PowerShell ile <code>Get-Date -Format</code> kullanılır.</li>

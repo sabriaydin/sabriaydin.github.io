@@ -34,8 +34,8 @@
 <article class="post">
 <div class="body" style="--a:#0e6655;--b:#1abc9c">
 <!--px--><div class="px-hero"><small>Batch Uygulamaları</small><p>Ekranda rastgele noktalarla dolu bir yıldız alanı görünümü oluşturan, uzay gemisi kontrol paneli havasında batch programı.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Nasıl kullanılır?</a></li><li><a href="#b2">Kod nasıl çalışıyor?</a></li><li><a href="#b3">Özelleştirme</a></li></ol></nav><!--/px-->
-<p>Bu program, ekrana rastgele konumlarda noktalar ve yıldız sembolleri dağıtarak bir uzay / yıldız alanı görünümü oluşturur; bilim kurgu filmlerindeki kontrol paneli ekranlarını anımsatır.</p>
-<div class="uyari"><p><b>Önemli:</b> Bu program tamamen görsel bir gösteridir; hiçbir dosyayı silmez, hiçbir ayarı değiştirmez ve internete bağlanmaz. Yalnızca ekran yazısını, rengini ve bir pencere başlığını değiştirir; pencereyi kapattığınızda bilgisayarınızda hiçbir iz kalmaz. Şaka amaçlı kullanırken karşındaki kişiyi gerçekten korkutmamaya dikkat et.</p></div>
+<p>Bu program, ekrana rastgele konumlarda nokta karakterleri dağıtarak bir uzay / yıldız alanı görünümü oluşturur; bilim kurgu filmlerindeki kontrol paneli ekranlarını anımsatır.</p>
+<div class="uyari"><p><b>Önemli:</b> Bu program tamamen görsel bir gösteridir; hiçbir dosyayı silmez, hiçbir ayarı değiştirmez ve internete bağlanmaz. Yalnızca ekran yazısını, rengini ve bir pencere başlığını değiştirir; pencereyi kapattığınızda bilgisayarınızda hiçbir iz kalmaz. Şaka amaçlı kullanırken karşınızdaki kişiyi gerçekten korkutmamaya dikkat edin.</p></div>
 <h2 id="b1">Nasıl kullanılır?</h2>
 <ol>
 <li>Aşağıdaki kodu Not Defteri'ne yapıştırın ve <code>program-33-yildiz-alani-ekran.bat</code> adıyla kaydedin (Kayıt türü: <b>Tüm dosyalar</b>).</li>
@@ -49,7 +49,7 @@ mode con cols=80 lines=25
 :dongu
 cls
 for /l %%i in (1,1,18) do (
-  set /a "bosluk=%random% %% 78"
+  set /a "bosluk=!random! %% 78"
   set "satir="
   for /l %%k in (1,1,!bosluk!) do set "satir=!satir! "
   echo !satir!.
@@ -57,9 +57,11 @@ for /l %%i in (1,1,18) do (
 timeout /t 0 >nul
 goto dongu</pre>
 <h2 id="b2">Kod nasıl çalışıyor?</h2>
-<p>Bu örnek, önceki kodlara göre biraz daha karmaşıktır: her satırda rastgele bir boşluk miktarı hesaplanıp bir "yıldız" (<code>.</code> karakteri) o kadar boşluktan sonra yazdırılır. Dosyanın başındaki <code>setlocal enabledelayedexpansion</code> satırı bunun için gereklidir. Daha basit bir alternatif isterseniz, her satırı rastgele sayıda boşluktan sonra tek bir <code>*</code> karakteri yazacak şekilde de düzenleyebilirsiniz.</p>
+<p>Bu örnek, önceki kodlara göre biraz daha karmaşıktır: rastgele bir boşluk miktarı hesaplanır, içteki döngü <code>satir</code> değişkenine o kadar boşluk ekler ve ardından bir "yıldız" (<code>.</code> karakteri) yazdırılır. Dosyanın başındaki <code>setlocal enabledelayedexpansion</code> satırı bunun için gereklidir. İsterseniz <code>echo !satir!.</code> satırındaki noktayı <code>*</code> karakteriyle değiştirerek daha belirgin yıldızlar elde edebilirsiniz. <code>goto dongu</code> ile ekran sürekli temizlenip yeniden çizilir.</p>
+<p>Döngü içinde her turda yeni bir rastgele sayı almak için <code>!random!</code> kullanılır. Parantez içindeki <code>for</code> bloğu çalışmadan önce tek seferde okunduğundan, <code>%random%</code> yazılsaydı bloğun bütün turlarında aynı değer çıkardı. <code>!...!</code> biçimi, dosyanın başındaki <code>setlocal enabledelayedexpansion</code> satırı sayesinde değeri her turda yeniden okur.</p>
 <h2 id="b3">Özelleştirme</h2>
-<p>Kodun başındaki <b>AYARLAR</b> bölümündeki (varsa) değerleri değiştirerek metni, rengi veya hızı kendinize göre ayarlayabilirsiniz. <code>color 0a</code> komutundaki ilk rakam zemin, ikinci rakam yazı rengidir (0: siyah, a: açık yeşil, b: açık camgöbeği, c: açık kırmızı, e: sarı, f: beyaz).</p>
+<p>Bu örnek <code>color 0f</code> (siyah zemin, parlak beyaz yazı) kullanır; ilk rakam zemin, ikinci rakam yazı rengidir (0: siyah, 1: mavi, b: açık camgöbeği, e: sarı, f: beyaz). Gece mavisi bir gökyüzü için <code>color 1f</code> deneyebilirsiniz. Ekranda kaç satır yıldız olacağı <code>for /l %%i in (1,1,18)</code> satırındaki <code>18</code> ile belirlenir; bu değer <code>mode con cols=80 lines=25</code> satırındaki satır sayısından küçük kalmalıdır. <code>%% 78</code> değeri de pencere genişliğinden (80) küçük olmalıdır, aksi halde satırlar alta kayar.</p>
+<blockquote>İç içe <code>for /l</code> döngüleri <a href="egitim-04-for-donguleri.html">for döngüleri</a> rehberinde, döngü içinde <code>!değişken!</code> ile güncel değer okuma <a href="egitim-10-ileri-seviye.html">gecikmeli değişken ve kaçış karakterleri</a> rehberinde anlatılır. Sürekli akan başka bir ekran efekti için <a href="program-14-matrix-yagmuru.html">Matrix yağmuru ekranı</a> örneğine bakabilirsiniz.</blockquote>
 </div>
 </article>
 </main>

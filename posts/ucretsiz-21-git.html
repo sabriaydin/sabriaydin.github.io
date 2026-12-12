@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Git: Sürüm Kontrol Sistemi</title>
-<meta name="description" content="Git nedir, kod sürümleri nasıl takip edilir ve resmi indirme bağlantısı.">
+<meta name="description" content="Git ile dosya değişikliklerini sürümleme; Windows kurulum seçenekleri, ad ve e-posta ayarı, temel komutlar, GitHub kimlik doğrulaması, winget kurulumu ve indirme bağlantısı.">
 <meta name="kategori" content="gelistirici">
 <meta name="tarih" content="2026-04-29 18:47">
 </head>
@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#283593;--b:#7986cb">
-<!--px--><div class="px-hero"><small>Geliştirici Araçları</small><p>Git nedir, kod sürümleri nasıl takip edilir ve resmi indirme bağlantısı.</p><div class="prog-icon pi-draw pi-l" style="--hue:92"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="12" r="2"/><path d="M6 8v8"/><path d="M6 10c0 4 4 2 10 2"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Geliştirici Araçları</small><p>Git ile dosya değişikliklerini sürümleme; Windows kurulum seçenekleri, ad ve e-posta ayarı, temel komutlar, GitHub kimlik doğrulaması, winget kurulumu ve indirme bağlantısı.</p><div class="prog-icon pi-draw pi-l" style="--hue:92"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="12" r="2"/><path d="M6 8v8"/><path d="M6 10c0 4 4 2 10 2"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
 <p><b>Git</b>, dosya değişikliklerini takip eden ücretsiz ve açık kaynaklı bir sürüm kontrol sistemidir. Yazılım projelerinde kodun geçmişini saklamak, farklı sürümlere dönmek ve ekip çalışması yapmak için kullanılır. GitHub gibi hizmetlerin temelinde de Git bulunur.</p>
 <h2 id="b1">Ne işe yarar?</h2>
 <ul>
@@ -51,21 +51,41 @@
 <tr><td>Resmi indirme sayfası</td><td><a href="https://git-scm.com/downloads">git-scm.com/downloads</a></td></tr>
 </tbody>
 </table>
+<p>winget ile kurmak için: <code>winget install --id Git.Git -e</code></p>
 <h2 id="b4">Kurulum</h2>
 <ol>
 <li>İşletim sisteminize uygun kurulum paketini indirin.</li>
-<li>Windows kurulumunda varsayılan seçeneklerle devam edin.</li>
+<li>Windows kurulumunda varsayılan seçeneklerle devam edin. Varsayılan metin düzenleyici olarak Vim yerine Notepad++ veya Visual Studio Code seçebilir, ilk dalın adını <code>main</code> olarak belirleyebilirsiniz.</li>
 <li>Terminalde <code>git --version</code> komutu ile kurulumu doğrulayın.</li>
+<li>İlk kullanımdan önce kayıtlarda görünecek adınızı ve e-posta adresinizi ayarlayın:</li>
 </ol>
+<pre>git config --global user.name "Adınız Soyadınız"
+git config --global user.email "eposta@ornek.com"</pre>
+<p>Sık kullanılan temel komutlar:</p>
+<table>
+<thead><tr><th>Komut</th><th>Ne yapar?</th></tr></thead>
+<tbody>
+<tr><td><code>git init</code></td><td>Bulunduğunuz klasörde yeni bir depo oluşturur.</td></tr>
+<tr><td><code>git clone ADRES</code></td><td>Uzaktaki bir depoyu bilgisayara kopyalar.</td></tr>
+<tr><td><code>git status</code></td><td>Değişen ve kayda eklenmeyi bekleyen dosyaları gösterir.</td></tr>
+<tr><td><code>git add .</code></td><td>Tüm değişiklikleri bir sonraki kayda (commit) hazırlar.</td></tr>
+<tr><td><code>git commit -m "Açıklama"</code></td><td>Hazırlanan değişiklikleri açıklamasıyla kaydeder.</td></tr>
+<tr><td><code>git log --oneline</code></td><td>Kayıt geçmişini kısa biçimde listeler.</td></tr>
+<tr><td><code>git pull</code> / <code>git push</code></td><td>Uzak depodan değişiklikleri alır / yerel kayıtları uzak depoya gönderir.</td></tr>
+</tbody>
+</table>
 <h2 id="b5">Güvenli indirme ve notlar</h2>
 <ul>
 <li>Git, komut satırı tabanlıdır; grafik arayüz için ayrı istemciler bulunur.</li>
 <li>Linux'ta çoğu dağıtımın paket yöneticisi ile kurulur (örneğin Debian ve Ubuntu için <code>sudo apt install git</code>).</li>
 <li>Programı yalnızca git-scm.com adresinden veya işletim sisteminin resmi paket yöneticisinden edinmek gerekir.</li>
+<li>GitHub, HTTPS üzerinden gönderimde (push) hesap parolasını kabul etmez. Git for Windows ile gelen Git Credential Manager ilk gönderimde tarayıcıda oturum açmanızı ister; alternatif olarak kişisel erişim belirteci (token) veya SSH anahtarı kullanılır.</li>
+<li>Windows ve Linux satır sonları farklıdır. Windows kurulumundaki varsayılan satır sonu ayarı çoğu kullanıcı için uygundur; ekip içinde farklı ayarlar kullanılırsa dosyaların tamamı değişmiş gibi görünebilir.</li>
+<li>Parola, API anahtarı ve <code>.env</code> gibi gizli bilgiler içeren dosyaları depoya eklemeyin; bunları <code>.gitignore</code> dosyasına yazarak takip dışında bırakın.</li>
 </ul>
 <h2 id="b6">Güvenlik Geçmişi</h2>
 <div class="sec-card sec-warn"><span class="sec-pill warn">Geçmişte bilinen açık(lar) var — güncel sürüm güvenli</span><p>CVE-2022-24765 (Git for Windows), aynı diskte yazma yetkisi olan başka bir kullanıcının belirli bir klasör oluşturarak kurbanın komut çalıştırmasını sağlayabildiği bir açıktır; sorun v2.35.2 ile giderilmiştir. Proje hâlâ aktif ve düzenli güncellenmektedir.</p><p class="sec-note"><b>Not:</b> Git'in her zaman en güncel sürümde tutulması önerilir.</p></div>
-<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır.</blockquote>
+<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır. Git'i bir web projesinde adım adım kullanmak için <a href="html-25-git-github.html">Git ve GitHub</a> dersine, Git ile tümleşik çalışan bir düzenleyici için <a href="ucretsiz-19-visual-studio-code.html">Visual Studio Code</a> yazısına, Linux'ta paket kurulumu için <a href="linux-rehber-07-paket-yonetimi-apt-dnf-pacman.html">paket yönetimi</a> rehberine bakabilirsiniz.</blockquote>
 </div>
 </article>
 </main>

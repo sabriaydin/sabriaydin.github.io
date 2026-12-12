@@ -82,7 +82,7 @@ schtasks /end /tn "GunlukYedek"           rem calisiyorsa durdur
 schtasks /change /tn "GunlukYedek" /disable
 schtasks /change /tn "GunlukYedek" /enable
 schtasks /delete /tn "GunlukYedek" /f     rem sil</pre>
-<blockquote>Zamanlanmış görev, kullanıcı oturumunda görünen bir pencere açmaz (arka planda çalışır). Bu nedenle betikte <code>pause</code> veya kullanıcıdan girdi bekleyen komutlar bulunmamalıdır; aksi halde görev sonsuza kadar bekler.</blockquote>
+<blockquote><code>/ru</code> verilmeden oluşturulan görev, yalnızca kullanıcı oturumu açıkken ve o kullanıcının masaüstünde çalışır; bu durumda komut penceresi görünür. <code>/ru SYSTEM</code> ile ya da oturum açık olmasa da çalışacak biçimde oluşturulan görevler ise görünür bir pencere açmadan arka planda çalışır. Her iki durumda da betikte <code>pause</code> veya kullanıcıdan girdi bekleyen komutlar bulunmamalıdır; görünmeyen bir pencerede girdi bekleyen görev, Görev Zamanlayıcı'nın süre sınırına kadar takılı kalır.</blockquote>
 <h2 id="b5">Zamanlanmış betik için kurallar</h2>
 <ul>
 <li><b>Tam yol kullanılmalı.</b> Görev, betiğin klasöründe çalışmaz; ilk satırlara <code>cd /d "%~dp0"</code> eklenmelidir.</li>
@@ -116,7 +116,7 @@ echo [%BUGUN%] Yedekleme tamamlandi &gt;&gt; "%LOG%"
 rem 30 gunden eski yedek klasorlerini temizle
 forfiles /p "%HEDEF%" /d -30 /c "cmd /c if @isdir==TRUE rd /s /q @path" 2&gt;nul
 exit /b 0</pre>
-<p>Bu betik kaydedildikten sonra şu komutla her gün 22:00'de çalışacak biçimde zamanlanabilir:</p>
+<p>Aynı mantıkla çalışan, tarih damgalı klasörlere yedek alıp günlük tutan ve eski yedekleri kendiliğinden silen hazır bir program için <a href="program-01-yedekleme-araci.html">Otomatik Yedekleme Aracı</a> programına bakabilirsiniz. Bu betik kaydedildikten sonra şu komutla her gün 22:00'de çalışacak biçimde zamanlanabilir:</p>
 <pre>schtasks /create /tn "GunlukYedek" /tr "C:\Betikler\yedek.bat" /sc daily /st 22:00 /f</pre>
 <blockquote><code>forfiles</code> ile silme satırı yedek klasörlerini kalıcı olarak siler. Önce <code>rd</code> yerine <code>echo</code> ile denenmelidir (bkz. <a href="egitim-15-tarih-saat.html">Tarih ve Saat İşlemleri</a>).</blockquote>
 <h2 id="b7">Özet</h2>

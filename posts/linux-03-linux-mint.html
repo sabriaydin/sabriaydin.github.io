@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Linux Mint</title>
-<meta name="description" content="Windows'tan geçenlere rahat alışma. Linux Mint nedir, Cinnamon, MATE ve Xfce sürümleri, gereksinimler ve resmi indirme bağlantısı.">
+<meta name="description" content="Windows'tan geçenlere Linux Mint: Cinnamon, MATE ve Xfce sürümleri, Yazılım ve Güncelleme Yöneticisi, Timeshift, kimlere uygun olduğu ve resmi indirme bağlantısı.">
 <meta name="kategori" content="linuxos">
 <meta name="tarih" content="2026-04-25 19:42">
 <link rel="stylesheet" href="../assets/css/linux.css">
@@ -34,16 +34,31 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#e95420;--b:#f39c12">
-<!--px--><div class="lx-hero"><div class="lx-bar"><i></i><i></i><i></i><span>terminal</span></div><div class="lx-scr"><p><b>$</b> whoami</p><p class="o">Linux Mint</p><p><b>$</b> cat hakkinda.txt</p><p class="o">Windows'tan geçenlere rahat alışma</p><p><b>$</b> <span class="cur"></span></p></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Linux Mint kimler için uygun?</a></li><li><a href="#b2">Öne çıkan özellikler</a></li><li><a href="#b3">Sistem gereksinimleri (yaklaşık)</a></li><li><a href="#b4">Resmi indirme bağlantısı</a></li><li><a href="#b5">İndirdikten sonra</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><div class="lx-spec"><div><small>Taban</small><b>Ubuntu (LMDE: Debian)</b></div><div><small>Paket yöneticisi</small><b>APT (Flatpak destekli)</b></div><div><small>Masaüstü</small><b>Cinnamon, MATE, Xfce</b></div><div><small>Yayın modeli</small><b>Sabit</b></div><div><small>Zorluk</small><b><span class="lx-meter" role="img" aria-label="Zorluk: Çok kolay"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><small>Çok kolay</small></b></div></div><div class="lx-tags"><span>Windows’tan geçenler</span><span>Günlük kullanım</span></div><!--/px-->
+<!--px--><div class="lx-hero"><div class="lx-bar"><i></i><i></i><i></i><span>terminal</span></div><div class="lx-scr"><p><b>$</b> whoami</p><p class="o">Linux Mint</p><p><b>$</b> cat hakkinda.txt</p><p class="o">Windows'tan geçenlere rahat alışma</p><p><b>$</b> <span class="cur"></span></p></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Linux Mint kimler için uygun?</a></li><li><a href="#b2">Öne çıkan özellikler</a></li><li><a href="#b3">Sistem gereksinimleri (yaklaşık)</a></li><li><a href="#b4">Resmi indirme bağlantısı</a></li><li><a href="#b5">İndirdikten sonra</a></li><li><a href="#b6">Kurulumdan sonra ilk adımlar</a></li><li><a href="#b7">Güvenlik Geçmişi</a></li></ol></nav><div class="lx-spec"><div><small>Taban</small><b>Ubuntu (LMDE: Debian)</b></div><div><small>Paket yöneticisi</small><b>APT (Flatpak destekli)</b></div><div><small>Masaüstü</small><b>Cinnamon, MATE, Xfce</b></div><div><small>Yayın modeli</small><b>Sabit</b></div><div><small>Zorluk</small><b><span class="lx-meter" role="img" aria-label="Zorluk: Çok kolay"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><small>Çok kolay</small></b></div></div><div class="lx-tags"><span>Windows’tan geçenler</span><span>Günlük kullanım</span></div><!--/px-->
 <p>Linux Mint, Ubuntu tabanlı (ayrıca Debian tabanlı LMDE sürümü de var) sade ve kullanımı kolay bir dağıtımdır. Başlat menüsü ve görev çubuğu gibi Windows'a benzer bir düzen sunar.</p>
 <h2 id="b1">Linux Mint kimler için uygun?</h2>
 <p>Windows'tan geçen kullanıcılar, eski bilgisayarı yeniden canlandırmak isteyenler ve sade, sorunsuz bir sistem arayanlar.</p>
+<h3>Uygun olduğu durumlar</h3>
+<ul>
+<li>Başlat menüsü, görev çubuğu ve sistem tepsisi düzenine alışkın Windows kullanıcıları.</li>
+<li>Terminal kullanmadan güncelleme, program kurma ve sürücü seçme işlerini grafik araçlarla yapmak isteyenler.</li>
+<li>Ev, okul ve ofis bilgisayarları gibi uzun süre sorunsuz çalışması beklenen sistemler.</li>
+</ul>
+<h3>Uygun olmayabileceği durumlar</h3>
+<ul>
+<li>Çok yeni donanımlar: Ubuntu LTS tabanı nedeniyle çekirdek ve sürücüler biraz geride kalabilir; kurmadan önce canlı modda deneyin.</li>
+<li>En yeni yazılım sürümlerini isteyenler; bunun için <a href="linux-05-fedora-workstation.html">Fedora Workstation</a> gibi daha sık güncellenen bir dağıtım uygun olabilir.</li>
+<li>Snap paketlerine bağımlı olanlar; Mint’te Snap varsayılan olarak kapalıdır (istenirse elle etkinleştirilebilir).</li>
+</ul>
 <h2 id="b2">Öne çıkan özellikler</h2>
 <ul>
 <li><b>Masaüstü ortamı</b>: Cinnamon (önerilen), MATE ve Xfce sürümleri.</li>
 <li>Üç sürüm vardır: <b>Cinnamon</b> modern ve şık, <b>MATE</b> klasik, <b>Xfce</b> hafif ve eski bilgisayarlar için uygundur.</li>
+<li><b>Paket yönetimi ve yazılım kaynakları</b>: APT ve Ubuntu depoları kullanılır. <b>Yazılım Yöneticisi</b> hem depo paketlerini hem de Flathub’daki Flatpak uygulamalarını tek pencerede gösterir.</li>
+<li><b>Güncelleme modeli</b>: Sabit sürüm. Ana sürümler Ubuntu LTS’yi izler ve o LTS’nin destek süresi boyunca güncelleme alır; ara sürümlere yükseltme grafik araçla yapılır.</li>
 <li>Medya codec'leri ve sürücü yöneticisi gibi araçlar hazır gelir.</li>
-<li>Güncelleme yöneticisi yeni başlayanı yanlış güncelleme yapmaktan korur.</li>
+<li>Güncelleme yöneticisi yeni başlayanı yanlış güncelleme yapmaktan korur; ilk açılışta <b>Timeshift</b> ile sistem anlık görüntüsü ayarlamanızı önerir.</li>
+<li><b>LMDE</b> (Linux Mint Debian Edition), aynı deneyimi Ubuntu yerine doğrudan Debian tabanıyla sunar.</li>
 </ul>
 <h2 id="b3">Sistem gereksinimleri (yaklaşık)</h2>
 <p>En az 2 GB RAM (4 GB önerilir) ve yaklaşık 20 GB disk alanı. Xfce sürümü daha az kaynak kullanır.</p>
@@ -56,11 +71,20 @@
 </table>
 <h2 id="b5">İndirdikten sonra</h2>
 <ol>
-<li>İndirdiğiniz dosya bir <b>ISO</b> imajıdır; bunu doğrudan çalıştıramazsınız, USB belleğe yazman gerekir.</li>
+<li>İndirdiğiniz dosya bir <b>ISO</b> imajıdır; bunu doğrudan çalıştıramazsınız, USB belleğe yazmanız gerekir. Bunun için <a href="ucretsiz-05-rufus.html">Rufus</a> veya birden fazla ISO’yu tek bellekte tutmanızı sağlayan <a href="ucretsiz-60-ventoy.html">Ventoy</a> kullanabilirsiniz.</li>
 <li>Resmi sayfadaki <b>sağlama (checksum)</b> değeriyle dosyanızı karşılaştırın. Nasıl yapılacağı <a href="linux-01-linux-dagitimi-secme-ve-kurulum-usb.html">giriş yazısında</a> anlatılıyor.</li>
 <li>USB'yi hazırlayıp bilgisayarı ondan başlatın; önce <b>canlı modda</b> deneyip beğenirseniz kurun.</li>
 </ol>
-<h2 id="b6">Güvenlik Geçmişi</h2>
+<h2 id="b6">Kurulumdan sonra ilk adımlar</h2>
+<ol>
+<li>Açılışta gelen <b>Hoş Geldiniz</b> ekranındaki ilk adımları izleyin.</li>
+<li><b>Güncelleme Yöneticisi</b>’ni açın, Timeshift anlık görüntüsünü ayarlayın ve güncellemeleri yükleyin. Terminalden aynı işlem:
+<pre>sudo apt update &amp;&amp; sudo apt upgrade</pre></li>
+<li>NVIDIA ekran kartı veya bazı Wi-Fi kartları için <b>Sürücü Yöneticisi</b>’ni açıp önerilen sürücüyü kurun.</li>
+<li>Programları <b>Yazılım Yöneticisi</b>’nden kurun; aynı uygulamanın hem depo hem Flatpak sürümü varsa açıklamasına bakarak seçin.</li>
+</ol>
+<p>APT komutlarının ayrıntıları için <a href="linux-rehber-07-paket-yonetimi-apt-dnf-pacman.html">paket yönetimi rehberine</a> bakabilirsiniz.</p>
+<h2 id="b7">Güvenlik Geçmişi</h2>
 <p>Aşağıdaki olaylar kamuya açık haber ve güvenlik kaynaklarından derlenmiştir. Bu bilgiler yazının hazırlandığı tarihe göredir; güncel durum için ilgili kaynak ve resmi sayfa kontrol edilmelidir.</p>
 <table>
 <thead><tr><th style="min-width:108px">Tarih</th><th>Olay</th><th>Etkisi ve alınacak önlem</th></tr></thead>

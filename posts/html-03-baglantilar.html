@@ -39,7 +39,7 @@
 <p>Etiketin içindeki yazı (<b>bağlantı metni</b>) tıklanabilir olur. Kullanıcı bu metni okuyarak nereye gideceğini anlamalıdır: "buraya tıkla" yerine "HTML rehberini oku" gibi açıklayıcı bir metin yazın.</p>
 <h2 id="b1">Yeni sekmede açma</h2>
 <pre>&lt;a href="https://www.wikipedia.org" target="_blank" rel="noopener"&gt;Yeni sekmede aç&lt;/a&gt;</pre>
-<p><code>target="_blank"</code> bağlantıyı yeni sekmede açar. Yanına <code>rel="noopener"</code> yazmak, açılan sayfanın sizinkine müdahale etmesini önleyen güvenlik önlemidir.</p>
+<p><code>target="_blank"</code> bağlantıyı yeni sekmede açar. Yanına <code>rel="noopener"</code> yazmak, açılan sayfanın sizinkine müdahale etmesini önleyen güvenlik önlemidir. Güncel tarayıcılar <code>target="_blank"</code> bağlantılarında bu davranışı artık kendiliğinden uygular; yine de eski tarayıcılar için niteliği yazmak zararsız ve yaygın bir alışkanlıktır.</p>
 <h2 id="b2">Mutlak ve göreli adresler</h2>
 <ul>
 <li><b>Mutlak adres</b>: Başka bir siteye giderken <code>https://</code> ile başlayan tam adres yazılır.</li>
@@ -54,7 +54,7 @@
 <tr><td><code>href="/iletisim.html"</code></td><td>Sitenin ana klasöründeki iletisim.html</td></tr>
 </tbody>
 </table>
-<p>Dosya adlarında Türkçe karakter, boşluk ve büyük harf kullanmamak en güvenlisidir: <code>hakkimda.html</code>, <code>ilk-yazi.html</code>.</p>
+<p>Dosya adlarında Türkçe karakter, boşluk ve büyük harf kullanmamak en güvenlisidir: <code>hakkimda.html</code>, <code>ilk-yazi.html</code>. Bu karakterler adreste <code>%20</code>, <code>%C4%B1</code> gibi kodlanmış biçimlere dönüşür; bir adresin nasıl kodlandığını <a href="arac-28-url-kodlayici-ve-ayristirici.html">URL Kodlayıcı ve Ayrıştırıcı</a> ile görebilirsiniz.</p>
 <h2 id="b3">Sayfa içi bağlantılar</h2>
 <p>Uzun sayfalarda belirli bir bölüme atlamak için o bölüme <code>id</code> verilir, bağlantıda <code>#</code> ile çağrılır.</p>
 <pre>&lt;a href="#iletisim"&gt;İletişim bölümüne git&lt;/a&gt;
@@ -75,9 +75,9 @@
 <ul>
 <li>Dış adresin başına <code>https://</code> yazmayı unutmak: <code>href="www.google.com"</code> sitenin kendi içinde bir dosya gibi aranır.</li>
 <li>Dosya adındaki büyük/küçük harf farkı: GitHub Pages gibi sunucularda <code>Resim.jpg</code> ile <code>resim.jpg</code> farklı dosyalardır.</li>
-<li>Bağlantı metnini "tıkla" gibi anlamsız bırakmak.</li>
+<li>Bağlantı metnini "tıkla" gibi anlamsız bırakmak. Ekran okuyucu kullananlar bağlantıları çoğu zaman liste halinde dolaşır; açıklayıcı metnin önemi <a href="html-20-erisilebilirlik.html">erişilebilirlik</a> dersinde ayrıca anlatılıyor.</li>
 </ul>
-<p>Sonraki derste sayfalara resim eklemeyi öğreneceksiniz.</p>
+<p>Sonraki derste sayfalara <a href="html-04-gorseller.html">resim eklemeyi</a> öğreneceksiniz.</p>
 </div>
 </article>
 </main>

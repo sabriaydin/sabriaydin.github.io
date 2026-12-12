@@ -85,7 +85,8 @@ a[href$=".pdf"] { }    /* .pdf ile biten */</pre>
 .dugme:focus-visible { outline: 3px solid #1a73e8; }
 li:nth-child(even) { background: #f3f3f3; }
 .not::before { content: "Not: "; font-weight: 700; }</pre>
-<blockquote>Klavyeyle gezinenler için <code>:focus</code> biçimlendirmesi kaldırılmamalıdır. <code>outline: none</code> yazılacaksa yerine görünür başka bir odak göstergesi tanımlanmalıdır.</blockquote>
+<p>Güncel tarayıcıların tamamında desteklenen üç sahte sınıf daha işinizi kolaylaştırır: <code>:is(h1, h2, h3) a</code> uzun seçici listelerini kısaltır, <code>:where()</code> aynı işi özgüllüğü sıfır tutarak yapar, <code>:has()</code> ise içindekine göre üst öğeyi seçer (ör. <code>.kart:has(img)</code> yalnızca resim içeren kartları hedefler).</p>
+<blockquote>Klavyeyle gezinenler için <code>:focus</code> biçimlendirmesi kaldırılmamalıdır. <code>outline: none</code> yazılacaksa yerine görünür başka bir odak göstergesi tanımlanmalıdır. Odak ve klavye erişimi <a href="html-20-erisilebilirlik.html">erişilebilirlik</a> dersinde ayrıntılı anlatılıyor.</blockquote>
 <h2 id="b5">Özgüllük: hangi kural kazanır?</h2>
 <p>Aynı öğeyi ve aynı özelliği hedefleyen birden fazla kural varsa, tarayıcı <b>özgüllüğü</b> yüksek olanı uygular. Özgüllük eşitse dosyada <b>sonra gelen</b> kural geçerli olur.</p>
 <table>
@@ -105,6 +106,7 @@ p.vurgu      { color: blue; }    /* (0,1,1) */
 <p>Yukarıdaki kuralların hepsi aynı öğeye uygulanırsa, 1. sütunda (kimlik sayısı) en yüksek değere sahip olan <code>id</code> değeri <code>ozel</code> olan öğe kırmızı görünür; onun dışındakiler arasında 2. sütunda (sınıf sayısı) daha yüksek değere sahip olan <code>p.vurgu</code> kuralı devreye girip öğeyi mavi yapar.</p>
 <h3>!important</h3>
 <p>Bir değerin sonuna <code>!important</code> eklenirse normal özgüllük hesabı geçersiz kalır. Ancak bu, kodun yönetilmesini zorlaştırır; yalnızca başka çözüm yoksa kullanılmalıdır.</p>
+<p>Bir öğeye hangi kuralın uygulandığını tahmin etmek yerine tarayıcının <a href="html-22-gelistirici-araclari.html">geliştirici araçlarında</a> öğeyi seçip <b>Styles</b> panelinde görebilirsiniz; geçersiz kalan değerler üstü çizili gösterilir.</p>
 <h2 id="b6">Kalıtım</h2>
 <p><code>color</code>, <code>font-family</code>, <code>font-size</code> ve <code>line-height</code> gibi bazı özellikler alt öğelere otomatik olarak geçer. <code>border</code>, <code>margin</code> ve <code>padding</code> gibi özellikler geçmez. Bu nedenle yazı tipi ve renk çoğunlukla <code>body</code> için bir kez tanımlanır.</p>
 <h2 id="b7">CSS değişkenleri</h2>
@@ -117,6 +119,7 @@ p.vurgu      { color: blue; }    /* (0,1,1) */
   background: var(--ana-renk);
   padding: var(--bosluk);
 }</pre>
+<p>Değişkenlerle koyu tema yapmak ve temayı JavaScript ile değiştirmek <a href="html-26-css-degiskenleri-ve-koyu-tema.html">CSS değişkenleri ve koyu tema</a> yazısında adım adım anlatılıyor.</p>
 <h2 id="b8">Özet</h2>
 <ul>
 <li>Biçimlendirme için çoğunlukla sınıf seçicisi kullanılır.</li>
@@ -124,6 +127,7 @@ p.vurgu      { color: blue; }    /* (0,1,1) */
 <li><code>:hover</code>, <code>:focus</code> ve <code>:nth-child()</code> gibi sahte sınıflar öğenin durumuna göre stil verir.</li>
 <li>Tekrar eden değerler için CSS değişkenleri kullanılır.</li>
 </ul>
+<p>Sonraki derste her öğenin bir kutu olarak nasıl ölçüldüğünü ve yerleştirildiğini, yani <a href="html-14-kutu-modeli-konumlandirma.html">kutu modeli ve konumlandırmayı</a> öğreneceksiniz.</p>
 </div>
 </article>
 </main>

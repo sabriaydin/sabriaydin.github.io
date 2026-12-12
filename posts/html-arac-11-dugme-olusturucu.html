@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>CSS Düğme (Button) Oluşturucu</title>
-<meta name="description" content="Renk, boyut ve köşe ayarlarıyla kendi düğme tasarımını yapın, HTML ve CSS kodunu kopyalayın.">
+<meta name="description" content="Yazı, renk, boyut, iç boşluk, kenarlık ve köşe ayarlarıyla kendi düğme tasarımınızı yapın; üzerine gelince efektiyle birlikte hazır CSS kodunu kopyalayın.">
 <meta name="kategori" content="htmlaraclari">
 <meta name="tarih" content="2026-09-15 14:31">
 </head>
@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#c0392b;--b:#ff7e5f">
-<!--px--><div class="px-hero"><small>HTML Uygulamaları</small><p>Renk, boyut ve köşe ayarlarıyla kendi düğme tasarımını yapın, HTML ve CSS kodunu kopyalayın.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Aracı deneyin</a></li><li><a href="#b2">Nasıl kullanılır?</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>HTML Uygulamaları</small><p>Yazı, renk, boyut, iç boşluk, kenarlık ve köşe ayarlarıyla kendi düğme tasarımınızı yapın; üzerine gelince efektiyle birlikte hazır CSS kodunu kopyalayın.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Aracı deneyin</a></li><li><a href="#b2">Nasıl kullanılır?</a></li><li><a href="#b3">Düğmeyi tamamlayan durumlar</a></li><li><a href="#b4">Dikkat edilecekler</a></li></ol></nav><!--/px-->
 <p>Düğme, sitenin en çok tıklanan öğesidir. Bu araçla yazı, renk, boyut ve köşe yuvarlaklığını ayarlayıp tasarımı canlı görürsünüz; CSS kodu hazır olur.</p>
 <h2 id="b1">Aracı deneyin</h2>
 <div class="arac">
@@ -79,7 +79,30 @@ guncelle();
 <li>HTML tarafında düğmeye aynı sınıfı verin:</li>
 </ol>
 <pre>&lt;button type="button" class="dugme"&gt;Satın al&lt;/button&gt;</pre>
-<blockquote>Yazı rengi ile arka plan arasında yeterli fark olduğundan emin olun. Kontrolü <a href="html-arac-10-renk-kontrast-denetleyicisi.html">Renk Kontrast Denetleyicisi</a> ile yapabilirsiniz.</blockquote>
+<h2 id="b3">Düğmeyi tamamlayan durumlar</h2>
+<p>Araç düğmenin normal ve üzerine gelince görünümünü üretir. İyi bir düğmede klavye odağı, basılma anı ve devre dışı hali de tanımlanır. Kopyaladığınız kodun altına şunları ekleyebilirsiniz:</p>
+<pre>.dugme {
+  transition: background 0.15s, transform 0.1s;
+}
+.dugme:focus-visible {          /* klavyeyle Tab tuşuyla gelince */
+  outline: 3px solid #1e1e21;
+  outline-offset: 2px;
+}
+.dugme:active {                 /* basılı tutulurken */
+  transform: translateY(1px);
+}
+.dugme:disabled {               /* devre dışıyken */
+  opacity: 0.5;
+  cursor: not-allowed;
+}</pre>
+<h2 id="b4">Dikkat edilecekler</h2>
+<ul>
+<li><b>Düğme mi, bağlantı mı:</b> Başka bir sayfaya götüren öğe için <code>&lt;a href="..."&gt;</code>, sayfada bir işlem yapan (formu gönderen, pencere açan) öğe için <code>&lt;button&gt;</code> kullanın. Aynı <code>.dugme</code> sınıfını ikisine de verebilirsiniz; görünüm aynı olur, ekran okuyucular doğru türü bildirir.</li>
+<li><b>Odak çerçevesini silmeyin:</b> <code>outline: none</code> yazarsanız klavye kullanıcıları hangi düğmede olduklarını göremez. Çerçeve görüntüsü hoşunuza gitmiyorsa silmek yerine <code>:focus-visible</code> ile kendi stilinizi verin.</li>
+<li><b>Dokunma alanı:</b> Telefonda rahat basılabilmesi için düğmenin yüksekliği ve genişliği yaklaşık 44 pikselden az olmamalıdır. İç boşluğu çok küçük tutmayın.</li>
+<li><b>Düğme türü:</b> Form içindeki <code>&lt;button&gt;</code> türü belirtilmezse <code>submit</code> sayılır ve formu gönderir. Yalnızca işlem yapan düğmelere <code>type="button"</code> yazın.</li>
+</ul>
+<blockquote>Yazı rengi ile arka plan arasında yeterli fark olduğundan emin olun. Kontrolü <a href="html-arac-10-renk-kontrast-denetleyicisi.html">Renk Kontrast Denetleyicisi</a> ile yapabilirsiniz. Düğmeye gölge eklemek için <a href="html-arac-07-kutu-golgesi-olusturucu.html">Kutu Gölgesi Oluşturucu</a>, yumuşak renk değişimi için <a href="html-18-gecisler-animasyonlar.html">CSS geçişler ve animasyonlar</a> rehberinden yararlanabilirsiniz.</blockquote>
 <script src="../assets/js/arac.js"></script>
 </div>
 </article>

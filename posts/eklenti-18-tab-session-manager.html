@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Tab Session Manager</title>
-<meta name="description" content="Tab Session Manager nedir, sekme oturumlarını kaydetmeyi nasıl sağlar ve resmi indirme bağlantıları.">
+<meta name="description" content="Tab Session Manager ile açık sekmeleri adlandırılmış oturumlar olarak kaydedip geri yükleme: Firefox ve Chrome kurulumu, otomatik kaydetme, yedekleme ve taşıma.">
 <meta name="kategori" content="eklentiler">
 <meta name="tarih" content="2026-09-17 21:04">
 </head>
@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#00838f;--b:#4dd0e1">
-<!--px--><div class="px-hero"><small>Tarayıcı Eklentileri</small><p>Tab Session Manager nedir, sekme oturumlarını kaydetmeyi nasıl sağlar ve resmi indirme bağlantıları.</p><div class="prog-icon pi-float pi-l" style="--hue:185"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="1.4"/><path d="M4 7l2-3h5l2 3"/><path d="M13 7l2-3h3l2 3"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">İndirme bağlantıları</a></li><li><a href="#b3">Kurulum</a></li><li><a href="#b4">Notlar</a></li><li><a href="#b5">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Tarayıcı Eklentileri</small><p>Tab Session Manager ile açık sekmeleri adlandırılmış oturumlar olarak kaydedip geri yükleme: Firefox ve Chrome kurulumu, otomatik kaydetme, yedekleme ve taşıma.</p><div class="prog-icon pi-float pi-l" style="--hue:185"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="1.4"/><path d="M4 7l2-3h5l2 3"/><path d="M13 7l2-3h3l2 3"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">İndirme bağlantıları</a></li><li><a href="#b3">Kurulum</a></li><li><a href="#b4">Notlar</a></li><li><a href="#b5">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
 <p><b>Tab Session Manager</b> (geliştirici: sienori), açık olan tüm sekmeleri bir "oturum" olarak kaydedip istendiğinde aynı sekmeleri tek tıkla yeniden açmayı sağlayan bir eklentidir.</p>
 <h2 id="b1">Ne işe yarar?</h2>
 <ul>
@@ -46,14 +46,22 @@
 <thead><tr><th>Tarayıcı</th><th>Bağlantı</th></tr></thead>
 <tbody>
 <tr><td>Mozilla Firefox</td><td><a href="https://addons.mozilla.org/en-US/firefox/addon/tab-session-manager/">Firefox Add-ons</a></td></tr>
-<tr><td>Google Chrome</td><td>Mağazada arama yaparken "Tab Session Manager" adını ve geliştirici olarak <b>sienori</b> yazdığını doğrula</td></tr>
+<tr><td>Google Chrome</td><td>Mağazada arama yaparken "Tab Session Manager" adını ve geliştirici olarak <b>sienori</b> yazdığını doğrulayın</td></tr>
 </tbody>
 </table>
 <h2 id="b3">Kurulum</h2>
 <ol>
 <li>Tarayıcınıza uygun bağlantıdan eklentiyi ekleyin.</li>
 <li>Araç çubuğundaki simgeye tıklayıp mevcut sekmeleri bir oturum olarak kaydedin.</li>
+<li>Oturuma anlaşılır bir ad verin (ör. "Proje araştırması"). İsterseniz yalnızca o anki pencereyi veya tüm pencereleri kaydetmeyi seçebilirsiniz.</li>
+<li>Kayıtlı bir oturumu açmak için simgeye tıklayın ve listeden oturumu seçin. Oturumu mevcut pencereye veya yeni bir pencereye açabilirsiniz.</li>
 </ol>
+<p><b>Önerilen ayarlar:</b></p>
+<ul>
+<li><b>Otomatik kaydetme:</b> Ayarlardan belirli aralıklarla ve tarayıcı kapanırken otomatik kayıt seçeneğini açın. Tarayıcı çökse bile son açık sekmelerinize ulaşabilirsiniz.</li>
+<li><b>Yedekleme ve taşıma:</b> Ayarlardaki dışa aktarma seçeneğiyle oturumlarınızı bir dosyaya kaydedin. Bu dosyayı başka bir bilgisayardaki eklentiye içe aktararak sekmelerinizi taşıyabilirsiniz. Yedek dosyalarını düzenli olarak kopyalamak için <a href="program-01-yedekleme-araci.html">Batch yedekleme aracı</a> işinize yarayabilir.</li>
+<li><b>Bellek kullanımı:</b> Çok sayıda sekme içeren bir oturumu açarken sekmeleri hemen yüklememe seçeneği bilgisayarın yavaşlamasını önler.</li>
+</ul>
 <h2 id="b4">Notlar</h2>
 <ul>
 <li>Oturum verileri tarayıcıda yerel olarak saklanır; isteğe bağlı olarak bulut senkronizasyonu açılabilir.</li>
@@ -61,7 +69,7 @@
 </ul>
 <h2 id="b5">Güvenlik Geçmişi</h2>
 <div class="sec-card sec-ok"><span class="sec-pill ok">Bilinen önemli bir güvenlik olayı yok</span><p>Açık kaynaklı bir uzantı olup bilinen bir sahiplik değişikliği, veri satışı skandalı veya kötü amaçlı güncelleme vakası tespit edilememiştir.</p><p class="sec-note"><b>Not:</b> Oturum verileri yerel olarak saklandığından, dışa aktarılan yedek dosyaları paylaşılırken dikkatli olunmalıdır.</p></div>
-<blockquote>Yalnızca resmi mağaza sayfalarından ve doğru geliştiriciden kurun. Aynı ada benzeyen başka eklentiler zararlı olabilir. Bağlantılar yazının hazırlandığı tarihte geçerliydi. Mağaza sayfaları veya eklenti sürümleri zamanla değişebilir; kurmadan önce eklentinin adını ve yayıncısını kontrol edin.</blockquote>
+<blockquote>Firefox kullanıyorsanız iş ve kişisel sekmelerinizi birbirinden ayırmak için <a href="eklenti-07-firefox-multi-account-containers.html">Multi-Account Containers</a> eklentisine de göz atabilirsiniz. Yalnızca resmi mağaza sayfalarından ve doğru geliştiriciden kurun. Aynı ada benzeyen başka eklentiler zararlı olabilir. Bağlantılar yazının hazırlandığı tarihte geçerliydi. Mağaza sayfaları veya eklenti sürümleri zamanla değişebilir; kurmadan önce eklentinin adını ve yayıncısını kontrol edin.</blockquote>
 </div>
 </article>
 </main>

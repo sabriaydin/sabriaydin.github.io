@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Windows Update güncelleme hataları ve çözümleri</title>
-<meta name="description" content="Güncelleme takılması, yükleme hatası ve indirme sorunları için sıralı çözüm adımları.">
+<meta name="description" content="Windows Update takılması ve hata kodlarında sorun giderici, bileşen sıfırlama, SFC ve DISM, elle KB yükleme, sorunlu güncellemeyi kaldırma ve yerinde onarım adımları.">
 <meta name="kategori" content="windows">
 <meta name="tarih" content="2026-04-17 15:04">
 </head>
@@ -33,14 +33,17 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#0067c0;--b:#00a4ef">
-<!--px--><div class="px-hero"><small>Windows Rehber</small><p>Güncelleme takılması, yükleme hatası ve indirme sorunları için sıralı çözüm adımları.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">1. Sorun gidericiyi çalıştırma</a></li><li><a href="#b2">2. Yer ve bağlantı kontrolü</a></li><li><a href="#b3">3. Güncelleme bileşenlerini sıfırlama</a></li><li><a href="#b4">4. Sistem dosyalarını onarma</a></li><li><a href="#b5">5. Güncellemeyi elle yükleme</a></li><li><a href="#b6">6. Son çare</a></li></ol></nav><!--/px-->
-<p>Güncellemeler "%0'da takıldı", "Yükleme başarısız" veya 0x80070002 gibi hata kodlarıyla durabilir. Aşağıdaki yöntemler sırayla denenmelidir.</p>
+<!--px--><div class="px-hero"><small>Windows Rehber</small><p>Windows Update takılması ve hata kodlarında sorun giderici, bileşen sıfırlama, SFC ve DISM, elle KB yükleme, sorunlu güncellemeyi kaldırma ve yerinde onarım adımları.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">1. Sorun gidericiyi çalıştırma</a></li><li><a href="#b2">2. Yer ve bağlantı kontrolü</a></li><li><a href="#b3">3. Güncelleme bileşenlerini sıfırlama</a></li><li><a href="#b4">4. Sistem dosyalarını onarma</a></li><li><a href="#b5">5. Güncellemeyi elle yükleme</a></li><li><a href="#b6">6. Son çare</a></li><li><a href="#b7">Sık görülen hata kodları</a></li><li><a href="#b8">Sorun çıkaran güncellemeyi kaldırma</a></li></ol></nav><!--/px-->
+<p>Güncellemeler "%0'da takıldı", "Yükleme başarısız" veya 0x80070002 gibi hata kodlarıyla durabilir. Aşağıdaki yöntemler sırayla denenmelidir. Hata kodunu Windows 11'de <b>Ayarlar &gt; Windows Update &gt; Güncelleştirme geçmişi</b>, Windows 10'da <b>Ayarlar &gt; Güncelleştirme ve Güvenlik &gt; Windows Update &gt; Güncelleştirme geçmişini görüntüle</b> sayfasında görebilirsiniz.</p>
+<blockquote>Ekranda "Güncelleştirmeler üzerinde çalışılıyor, bilgisayarınızı kapatmayın" yazarken bilgisayarı zorla kapatmayın. Bu aşama yavaş disklerde bir saati bulabilir; yarıda kesmek sistemin açılmamasına yol açabilir. Windows 10 desteği 14 Ekim 2025'te sona erdiğinden Windows 10'da artık düzenli güvenlik güncellemesi gelmez.</blockquote>
 <h2 id="b1">1. Sorun gidericiyi çalıştırma</h2>
-<p><b>Ayarlar &gt; Sistem &gt; Sorun Gider &gt; Diğer sorun gidericiler</b> bölümünde <b>Windows Update</b> yanındaki <b>Çalıştır</b>'a basın.</p>
+<p><b>Ayarlar &gt; Sistem &gt; Sorun Gider &gt; Diğer sorun gidericiler</b> bölümünde <b>Windows Update</b> yanındaki <b>Çalıştır</b>'a basın. Güncel Windows 11 sürümlerinde bu düğme <b>Yardım Al</b> uygulamasındaki sorun gidericiyi açar. Windows 10'da yol <b>Ayarlar &gt; Güncelleştirme ve Güvenlik &gt; Sorun Gider &gt; Ek sorun gidericiler &gt; Windows Update</b>'tir.</p>
 <h2 id="b2">2. Yer ve bağlantı kontrolü</h2>
 <ul>
-<li>C: sürücüsünde en az 10 GB boş alan olmalıdır.</li>
+<li>C: sürücüsünde en az 10 GB boş alan olmalıdır; yer açmak için <a href="windows-04-disk-temizleme-ve-depolama-duyarliligi.html">disk temizleme yazısına</a> bakın. Büyük sürüm yükseltmeleri (ör. Windows 11'in yıllık güncellemesi) daha fazla alan isteyebilir.</li>
 <li>VPN'i kapatın, internet bağlantısını yenileyin.</li>
+<li>Bilgisayarın tarih, saat ve saat diliminin doğru olduğundan emin olun; yanlış saat güvenli bağlantıyı bozar.</li>
+<li>Ara sunucu (proxy) kullanmıyorsanız <b>Ayarlar &gt; Ağ ve internet &gt; Ara sunucu</b> sayfasında elle ayarlanmış bir sunucu olmadığını kontrol edin.</li>
 <li>Gereksiz USB cihazlarını çıkarın.</li>
 </ul>
 <h2 id="b3">3. Güncelleme bileşenlerini sıfırlama</h2>
@@ -51,14 +54,62 @@ ren C:\Windows\SoftwareDistribution SoftwareDistribution.old
 net start wuauserv
 net start bits</pre>
 <p>Ardından bilgisayarı yeniden başlatıp güncellemeleri yeniden arayın.</p>
+<p>Sorun sürerse şifreleme hizmetini ve imza veritabanı klasörünü (catroot2) de sıfırlayan daha kapsamlı sürümü kullanın:</p>
+<pre>net stop wuauserv
+net stop bits
+net stop cryptsvc
+net stop msiserver
+ren C:\Windows\SoftwareDistribution SoftwareDistribution.old2
+ren C:\Windows\System32\catroot2 catroot2.old
+net start cryptsvc
+net start msiserver
+net start bits
+net start wuauserv</pre>
+<ul>
+<li>Klasör zaten varsa <code>ren</code> "dosya zaten var" hatası verir; bu durumda adın sonundaki sayıyı değiştirin.</li>
+<li>"Erişim engellendi" görürseniz terminali yönetici olarak açmadığınız veya bir hizmetin durmadığı anlaşılır; komutları tekrarlayın.</li>
+<li>Bu işlem güncelleme geçmişi listesini boşaltabilir ama yüklü güncellemeleri kaldırmaz. Güncellemeler sorunsuz yüklendikten sonra <code>.old</code> klasörlerini silebilirsiniz.</li>
+</ul>
 <h2 id="b4">4. Sistem dosyalarını onarma</h2>
-<pre>sfc /scannow
-DISM /Online /Cleanup-Image /RestoreHealth</pre>
+<p>Önce DISM ile onarım kaynağını, ardından SFC ile sistem dosyalarını onarın (ayrıntılar ve sonuçların yorumu <a href="windows-22-sfc-ve-dism-ile-sistem-dosyalarini-onarma.html">SFC ve DISM yazısında</a>):</p>
+<pre>DISM /Online /Cleanup-Image /RestoreHealth
+sfc /scannow</pre>
 <p>İki komut da bittikten sonra yeniden başlatın.</p>
 <h2 id="b5">5. Güncellemeyi elle yükleme</h2>
 <p>Hata veren güncellemenin <b>KB</b> numarasını not edin ve <a href="https://www.catalog.update.microsoft.com/">Microsoft Update Kataloğu</a>'ndan indirip çalıştırın.</p>
+<ul>
+<li>Arama sonuçlarında Windows sürümünüze (Windows 11 sürüm 24H2, 25H2 gibi) ve mimarinize (x64 veya ARM64) uyan satırı seçin. Sürümünüzü <b>Win + R</b> &gt; <code>winver</code> ile öğrenebilirsiniz.</li>
+<li>İnen <code>.msu</code> dosyasına çift tıklamak yeterlidir.</li>
+</ul>
+<p>Hangi güncellemelerin yüklü olduğunu PowerShell ile görebilirsiniz:</p>
+<pre>Get-HotFix | Sort-Object InstalledOn -Descending | Select-Object -First 10</pre>
 <h2 id="b6">6. Son çare</h2>
-<p>Yerinde yükseltme için Microsoft'un Medya Oluşturma Aracı'nı çalıştırıp <b>Bu bilgisayarı şimdi yükselt</b> seçeneğini kullanın; dosyalar korunur.</p>
+<p>Yerinde onarım, dosyalarınızı ve programlarınızı koruyarak Windows'u yeniden yükler:</p>
+<ul>
+<li><b>Windows 11</b>: Güncel sürümlerde <b>Ayarlar &gt; Sistem &gt; Kurtarma</b> sayfasındaki Windows Update ile sorunları düzeltme (<b>Şimdi yeniden yükle</b>) seçeneği bu işi internetten yapar; seçeneğin adı sürüme göre biraz farklı olabilir. Alternatif olarak Microsoft'un sitesinden kurulu sürümle aynı Windows 11 ISO'sunu indirin, çift tıklayarak bağlayın ve <code>setup.exe</code>'yi çalıştırıp <b>Kişisel dosyaları ve uygulamaları sakla</b> seçeneğiyle devam edin. Windows 11'in Medya Oluşturma Aracı yalnızca kurulum medyası hazırlar; Windows içinden yükseltme seçeneği yoktur.</li>
+<li><b>Windows 10</b>: Microsoft'un Windows 10 Medya Oluşturma Aracı'nı çalıştırıp <b>Bu bilgisayarı şimdi yükselt</b> seçeneğini kullanın; dosyalar korunur.</li>
+</ul>
+<h2 id="b7">Sık görülen hata kodları</h2>
+<table>
+<thead><tr><th>Kod</th><th>Olası neden</th><th>Ne yapılmalı?</th></tr></thead>
+<tbody>
+<tr><td><code>0x80070002</code></td><td>Güncelleme dosyaları eksik veya bozuk</td><td>Bileşenleri sıfırlayın (adım 3).</td></tr>
+<tr><td><code>0x80070070</code></td><td>Disk alanı yetersiz</td><td>C: sürücüsünde yer açın.</td></tr>
+<tr><td><code>0x800f081f</code></td><td>Onarım için gereken kaynak dosyalar bulunamadı</td><td>DISM ve SFC'yi çalıştırın (adım 4).</td></tr>
+<tr><td><code>0x80073712</code></td><td>Bileşen deposu bozuk</td><td>DISM ve SFC'yi çalıştırın (adım 4).</td></tr>
+<tr><td><code>0x8024402c</code></td><td>Güncelleme sunucusuna ulaşılamıyor (proxy, DNS, güvenlik duvarı)</td><td>Ara sunucu ve DNS ayarlarını denetleyin, VPN'i kapatın.</td></tr>
+<tr><td><code>0x800f0922</code></td><td>Güncelleme sunucusuna bağlantı kesildi veya sistem ayrılmış bölümü yetersiz</td><td>VPN'i kapatın, bağlantıyı denetleyin, adım 6'yı deneyin.</td></tr>
+</tbody>
+</table>
+<h2 id="b8">Sorun çıkaran güncellemeyi kaldırma</h2>
+<p>Bir güncellemeden sonra bilgisayar hatalı çalışmaya başladıysa o güncellemeyi kaldırabilirsiniz:</p>
+<ul>
+<li><b>Windows 11</b>: <b>Ayarlar &gt; Windows Update &gt; Güncelleştirme geçmişi &gt; Güncelleştirmeleri kaldır</b></li>
+<li><b>Windows 10</b>: <b>Ayarlar &gt; Güncelleştirme ve Güvenlik &gt; Windows Update &gt; Güncelleştirme geçmişini görüntüle &gt; Güncelleştirmeleri kaldır</b></li>
+</ul>
+<p>Komutla kaldırmak için (KB numarasını kendi güncellemenizinkiyle değiştirin; bazı birleşik toplu güncellemeler bu yolla kaldırılamaz):</p>
+<pre>wusa /uninstall /kb:5000000</pre>
+<p>Ardından aynı güncellemenin hemen yeniden yüklenmemesi için Windows Update sayfasından güncellemeleri birkaç haftalığına <b>duraklatın</b>. Windows açılmıyorsa Gelişmiş başlangıç menüsündeki <b>Güncelleştirmeleri kaldır</b> seçeneği veya <a href="windows-14-sistem-geri-yukleme-ile-eski-haline-donme.html">sistem geri yükleme</a> kullanılabilir.</p>
 </div>
 </article>
 </main>

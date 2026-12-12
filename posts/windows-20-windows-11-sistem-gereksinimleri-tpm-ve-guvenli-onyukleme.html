@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Windows 11 sistem gereksinimleri, TPM ve Güvenli Önyükleme</title>
-<meta name="description" content="Bilgisayarınızın Windows 11'e uygunluğunu kontrol etme, TPM 2.0 ve Secure Boot ayarları.">
+<meta name="description" content="Windows 11'e uygunluğu denetleme: işlemci, TPM 2.0, UEFI ve Güvenli Önyükleme gereksinimleri, komutla kontrol, BIOS ayarları ve MBR'den GPT'ye geçiş.">
 <meta name="kategori" content="windows">
 <meta name="tarih" content="2026-10-14 12:28">
 </head>
@@ -33,36 +33,64 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#0067c0;--b:#00a4ef">
-<!--px--><div class="px-hero"><small>Windows Rehber</small><p>Bilgisayarınızın Windows 11&#x27;e uygunluğunu kontrol etme, TPM 2.0 ve Secure Boot ayarları.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Temel gereksinimler</a></li><li><a href="#b2">Uygunluk kontrolü</a></li><li><a href="#b3">TPM durumunu görme</a></li><li><a href="#b4">TPM ve Secure Boot&#x27;u açma</a></li><li><a href="#b5">Desteklenmeyen bilgisayar</a></li></ol></nav><!--/px-->
-<p>Windows 11, Windows 10'a göre daha sıkı donanım şartları ister. Uygun olup olmadığınız birkaç adımda anlaşılır.</p>
+<!--px--><div class="px-hero"><small>Windows Rehber</small><p>Windows 11&#x27;e uygunluğu denetleme: işlemci, TPM 2.0, UEFI ve Güvenli Önyükleme gereksinimleri, komutla kontrol, BIOS ayarları ve MBR&#x27;den GPT&#x27;ye geçiş.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Temel gereksinimler</a></li><li><a href="#b2">Uygunluk kontrolü</a></li><li><a href="#b3">TPM durumunu görme</a></li><li><a href="#b4">TPM ve Secure Boot&#x27;u açma</a></li><li><a href="#b5">Desteklenmeyen bilgisayar</a></li></ol></nav><!--/px-->
+<p>Windows 11, Windows 10'a göre daha sıkı donanım şartları ister. Uygun olup olmadığınız birkaç adımda anlaşılır. Çoğu zaman eksik görünen şey donanımın kendisi değil, BIOS'ta kapalı bırakılmış TPM veya Güvenli Önyükleme ayarıdır.</p>
 <h2 id="b1">Temel gereksinimler</h2>
 <ul>
-<li><b>İşlemci</b>: 1 GHz üzeri, 2 veya daha fazla çekirdek, desteklenen işlemci listesinde (genelde Intel 8. nesil ve sonrası, AMD Ryzen 2000 ve sonrası; bazı istisnalar hariç, tam liste Microsoft'un desteklenen işlemci listesinde yer alır).</li>
+<li><b>İşlemci</b>: 1 GHz üzeri, 2 veya daha fazla çekirdek, 64 bit, desteklenen işlemci listesinde (genelde Intel 8. nesil ve sonrası, AMD Ryzen 2000 ve sonrası; bazı istisnalar hariç, tam liste Microsoft'un desteklenen işlemci listesinde yer alır).</li>
 <li><b>RAM</b>: En az 4 GB.</li>
 <li><b>Depolama</b>: En az 64 GB.</li>
 <li><b>Bellenim</b>: UEFI, Güvenli Önyükleme (Secure Boot) destekli.</li>
 <li><b>TPM</b>: 2.0 sürümü.</li>
+<li><b>Ekran kartı</b>: DirectX 12 uyumlu, WDDM 2.0 sürücülü.</li>
 <li><b>Ekran</b>: 9 inç üzeri, 720p.</li>
+<li><b>İnternet ve Microsoft hesabı</b>: Home ve Pro sürümlerinin kişisel kullanım kurulumunda internet bağlantısı ve Microsoft hesabı istenir.</li>
 </ul>
+<p>Güncel Windows 11 sürümleri (24H2 ve sonrası) ayrıca işlemcinin SSE4.2 ve POPCNT komut setlerini desteklemesini zorunlu tutar. Bu komut setleri olmayan çok eski işlemcilerde Windows 11, gereksinim denetimleri atlatılsa bile açılmaz.</p>
+<p>Gereksinimlerin, sürümlerin ve yaşam döngüsünün özeti için <a href="winos-01-windows-11.html">Windows 11</a> tanıtım yazısına da bakabilirsiniz.</p>
 <h2 id="b2">Uygunluk kontrolü</h2>
 <ol>
 <li><b>Ayarlar &gt; Windows Update</b> sayfasında Windows 11 teklifi varsa cihaz uygundur.</li>
 <li>Microsoft'un <b>PC Sağlık Denetimi</b> uygulamasıyla ayrıntılı rapor alınır.</li>
 </ol>
+<p>PC Sağlık Denetimi uygulaması şu komutla da kurulabilir:</p>
+<pre>winget install --id Microsoft.WindowsPCHealthCheck -e</pre>
+<p>Uygulama hangi şartın karşılanmadığını tek tek gösterir. "TPM 2.0 etkin değil" veya "Güvenli Önyükleme desteklenmeli" uyarısı çoğu zaman yalnızca BIOS ayarı gerektirir; işlemci uyarısı ise donanım değişmeden giderilemez.</p>
 <h2 id="b3">TPM durumunu görme</h2>
 <p><code>Win + R</code> ile <code>tpm.msc</code> yazın. "TPM kullanıma hazır" ve "Belirtim sürümü: 2.0" görünmelidir.</p>
+<p><code>msinfo32</code> (Sistem Bilgisi) penceresindeki <b>BIOS Modu</b> satırı <b>UEFI</b>, <b>Güvenli Önyükleme Durumu</b> satırı <b>Açık</b> olmalıdır. Aynı bilgileri yönetici PowerShell'de komutla da görebilirsiniz:</p>
+<pre>Get-Tpm
+Confirm-SecureBootUEFI
+Get-Disk | Select-Object Number, FriendlyName, PartitionStyle
+Get-CimInstance Win32_Processor | Select-Object Name</pre>
+<table>
+<thead><tr><th>Komut</th><th>Beklenen sonuç</th></tr></thead>
+<tbody>
+<tr><td><code>Get-Tpm</code></td><td><code>TpmPresent</code> ve <code>TpmReady</code> değerleri <code>True</code>.</td></tr>
+<tr><td><code>Confirm-SecureBootUEFI</code></td><td><code>True</code>. <code>False</code> ise UEFI var ama Güvenli Önyükleme kapalıdır; hata veriyorsa bilgisayar eski (Legacy/CSM) modda açılıyordur.</td></tr>
+<tr><td><code>Get-Disk</code></td><td>Windows'un kurulu olduğu diskte <code>PartitionStyle</code> değeri <code>GPT</code>.</td></tr>
+<tr><td><code>Win32_Processor</code></td><td>İşlemci modelini verir; Microsoft'un listesiyle karşılaştırın.</td></tr>
+</tbody>
+</table>
+<p>Güvenlik ayarlarını (Defender, Güvenli Önyükleme, BitLocker ve diğerleri) tek raporda görmek için <a href="program-06-guvenlik-denetimi.html">Sistem Güvenlik Denetimi</a> betiğini kullanabilirsiniz.</p>
 <h2 id="b4">TPM ve Secure Boot'u açma</h2>
 <ol>
 <li>BIOS/UEFI ekranına girin (açılışta Del, F2 vb.).</li>
 <li>Intel'de <b>PTT</b>, AMD'de <b>fTPM</b> seçeneğini <b>Enabled</b> yapın.</li>
 <li><b>Secure Boot</b>'u etkinleştirin. Gerekirse disk <b>GPT</b> ve önyükleme modu <b>UEFI</b> olmalıdır.</li>
 </ol>
+<p>BIOS ekranına Windows içinden de girebilirsiniz: Windows 11'de <b>Ayarlar &gt; Sistem &gt; Kurtarma &gt; Gelişmiş başlangıç</b>, Windows 10'da <b>Ayarlar &gt; Güncelleştirme ve Güvenlik &gt; Kurtarma &gt; Gelişmiş başlangıç</b> yolundan sonra <b>Sorun Gider &gt; Gelişmiş seçenekler &gt; UEFI Üretici Yazılımı Ayarları</b>'nı seçin.</p>
 <p>Disk MBR ise Windows 11 için GPT'ye dönüştürme gerekir: yönetici terminalinde <code>mbr2gpt /validate /allowFullOS</code> ile uygunluk, <code>mbr2gpt /convert /allowFullOS</code> ile dönüşüm yapılır. Önce yedek alın.</p>
+<blockquote><b>Sıra önemlidir.</b> Önce diski GPT'ye dönüştürün, sonra BIOS'ta <b>CSM</b>/<b>Legacy</b> desteğini kapatıp önyükleme modunu <b>UEFI</b> yapın, en son Güvenli Önyükleme'yi açın. MBR diskte CSM kapatılırsa Windows açılmaz; bu durumda CSM'yi geri açmanız yeterlidir. Disk BitLocker veya cihaz şifrelemesiyle korunuyorsa BIOS ayarlarını değiştirmeden önce Denetim Masası'ndaki BitLocker sayfasından korumayı askıya alın; aksi halde açılışta kurtarma anahtarı istenir.</blockquote>
+<p>Microsoft, 2011 tarihli Güvenli Önyükleme sertifikalarının süresi 2026'da dolduğu için yenilerini Windows Update ve bilgisayar üreticilerinin BIOS güncellemeleriyle dağıtıyor. Güvenli Önyükleme açık bilgisayarlarda hem Windows'u hem BIOS'u güncel tutun.</p>
 <h2 id="b5">Desteklenmeyen bilgisayar</h2>
 <ul>
-<li>Windows 10 desteği Ekim 2025'te sona ermiştir; güvenlik güncellemeleri için Windows 11'e geçmek veya Microsoft'un sunduğu genişletilmiş güvenlik güncellemelerine bakmak gerekir.</li>
+<li>Windows 10 desteği Ekim 2025'te sona ermiştir. Bireysel kullanıcılara bir yıllığına sunulan genişletilmiş güvenlik güncellemeleri (ESU) programı da Ekim 2026'da bitmiştir; ücretli ESU yalnızca kurumlar için devam eder. Güvenlik güncellemeleri için Windows 11'e geçmek gerekir.</li>
 <li>Gereksinimleri atlatan yöntemler Microsoft tarafından desteklenmez ve güncelleme sorunları çıkarabilir.</li>
+<li>İşlemci uygunsa ama TPM yoksa, bazı masaüstü anakartlara ayrı bir TPM 2.0 modülü takılabilir. Önce BIOS'ta PTT/fTPM seçeneğinin olup olmadığına bakın; çoğu bilgisayarda ek parça gerekmez.</li>
+<li>Uygun olmayan ama sağlam çalışan bir bilgisayarı güncel ve güvenli bir işletim sistemiyle kullanmaya devam etmek için bir Linux dağıtımı iyi bir seçenektir; <a href="linux-01-linux-dagitimi-secme-ve-kurulum-usb.html">Linux dağıtımı seçme ve kurulum USB'si</a> rehberinden başlayabilirsiniz.</li>
 </ul>
+<p>Bilgisayarınız uygunsa geçişi yerinde yükseltmeyle veya <a href="windows-01-windows-11-format-atma-ve-temiz-kurulum.html">temiz kurulumla</a> yapabilirsiniz.</p>
 </div>
 </article>
 </main>

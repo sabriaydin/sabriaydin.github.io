@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Debian</title>
-<meta name="description" content="Kararlılığın adı. Debian nedir, kararlı sürüm mantığı, netinst ve canlı imajlar, resmi indirme bağlantısı.">
+<meta name="description" content="Debian nedir, kimlere uygun: kararlı, testing ve unstable dalları, netinst ve canlı imajlar, kapalı sürücüler, kurulum sonrası sudo ayarı ve resmi indirme bağlantısı.">
 <meta name="kategori" content="linuxos">
 <meta name="tarih" content="2026-05-21 12:53">
 <link rel="stylesheet" href="../assets/css/linux.css">
@@ -34,16 +34,28 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#e95420;--b:#f39c12">
-<!--px--><div class="lx-hero"><div class="lx-bar"><i></i><i></i><i></i><span>terminal</span></div><div class="lx-scr"><p><b>$</b> whoami</p><p class="o">Debian</p><p><b>$</b> cat hakkinda.txt</p><p class="o">Kararlılığın adı</p><p><b>$</b> <span class="cur"></span></p></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Debian kimler için uygun?</a></li><li><a href="#b2">Öne çıkan özellikler</a></li><li><a href="#b3">Sistem gereksinimleri (yaklaşık)</a></li><li><a href="#b4">Resmi indirme bağlantısı</a></li><li><a href="#b5">İndirdikten sonra</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><div class="lx-spec"><div><small>Taban</small><b>Bağımsız</b></div><div><small>Paket yöneticisi</small><b>APT</b></div><div><small>Masaüstü</small><b>GNOME (seçilebilir)</b></div><div><small>Yayın modeli</small><b>Sabit (stable)</b></div><div><small>Zorluk</small><b><span class="lx-meter" role="img" aria-label="Zorluk: Orta"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><small>Orta</small></b></div></div><div class="lx-tags"><span>Sunucu</span><span>Kararlılık</span></div><!--/px-->
+<!--px--><div class="lx-hero"><div class="lx-bar"><i></i><i></i><i></i><span>terminal</span></div><div class="lx-scr"><p><b>$</b> whoami</p><p class="o">Debian</p><p><b>$</b> cat hakkinda.txt</p><p class="o">Kararlılığın adı</p><p><b>$</b> <span class="cur"></span></p></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Debian kimler için uygun?</a></li><li><a href="#b2">Öne çıkan özellikler</a></li><li><a href="#b3">Sistem gereksinimleri (yaklaşık)</a></li><li><a href="#b4">Resmi indirme bağlantısı</a></li><li><a href="#b5">İndirdikten sonra</a></li><li><a href="#b6">Kurulumdan sonra ilk adımlar</a></li><li><a href="#b7">Güvenlik Geçmişi</a></li></ol></nav><div class="lx-spec"><div><small>Taban</small><b>Bağımsız</b></div><div><small>Paket yöneticisi</small><b>APT</b></div><div><small>Masaüstü</small><b>GNOME (seçilebilir)</b></div><div><small>Yayın modeli</small><b>Sabit (stable)</b></div><div><small>Zorluk</small><b><span class="lx-meter" role="img" aria-label="Zorluk: Orta"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><small>Orta</small></b></div></div><div class="lx-tags"><span>Sunucu</span><span>Kararlılık</span></div><!--/px-->
 <p>Debian, gönüllülerin geliştirdiği, 30 yılı aşkın geçmişi olan evrensel bir işletim sistemidir. Ubuntu ve Linux Mint dahil birçok dağıtımın temelidir.</p>
 <h2 id="b1">Debian kimler için uygun?</h2>
 <p>Kararlılığa ve uzun ömre önem verenler, sunucu kurulumları ve sistemi iyi tanımak isteyen orta seviye kullanıcılar.</p>
+<h3>Uygun olduğu durumlar</h3>
+<ul>
+<li>Yıllarca kesintisiz çalışacak sunucular ve ev sunucuları (dosya, medya, web).</li>
+<li>Bir şirkete bağlı olmayan, gönüllü topluluk tarafından yönetilen bir sistem isteyenler.</li>
+<li>Masaüstü ortamını ve kurulacak paketleri kendisi seçmek isteyen kullanıcılar.</li>
+</ul>
+<h3>Uygun olmayabileceği durumlar</h3>
+<ul>
+<li>Hiç Linux kullanmamış olanlar; kurulum programı daha çok soru sorar. Debian tabanlı ama daha kolay bir başlangıç için <a href="linux-03-linux-mint.html">Linux Mint</a> veya <a href="linux-12-mx-linux.html">MX Linux</a> düşünülebilir.</li>
+<li>Çok yeni donanımlar ve en yeni oyun/grafik sürücüsü isteyenler; kararlı sürümde paketler eskidir.</li>
+</ul>
 <h2 id="b2">Öne çıkan özellikler</h2>
 <ul>
 <li><b>Masaüstü ortamı</b>: GNOME, KDE Plasma, Xfce ve diğerleri (kurulum sırasında seçilir).</li>
-<li><b>Kararlı (stable)</b> sürüm çok iyi test edilir; yazılımlar yeni değil ama sağlamdır.</li>
+<li><b>Paket yönetimi ve yazılım kaynakları</b>: APT ve dünyanın en büyük paket depolarından biri. Depo <b>main</b>, <b>contrib</b>, <b>non-free</b> ve <b>non-free-firmware</b> bölümlerine ayrılır; varsayılan olarak yalnızca özgür yazılımlar ve gerekli donanım yazılımları açıktır.</li>
+<li><b>Güncelleme modeli</b>: <b>Kararlı (stable)</b> sürüm çok iyi test edilir; yazılımlar yeni değil ama sağlamdır. Yeni kararlı sürümler yaklaşık iki yılda bir çıkar; her sürüm birkaç yıl güvenlik güncellemesi alır, ardından LTS ekibi desteği uzatır. Daha yeni paketler isteyenler için <b>testing</b> ve <b>unstable</b> dalları vardır, ancak bunlar günlük kullanımda daha risklidir.</li>
 <li>İndirme sayfasında küçük <b>netinst</b> imajı (kurulum sırasında internetten paket çeker) ve masaüstü ortamlı <b>canlı (live)</b> imajlar bulunur.</li>
-<li>Tamamen özgür yazılım ilkesine bağlıdır; bazı kapalı sürücüler için ayrı seçenek gerekebilir.</li>
+<li>Özgür yazılım ilkesine bağlıdır. Son sürümlerde resmi kurulum imajları, Wi-Fi ve ekran kartı gibi donanımların çalışması için gereken kapalı aygıt yazılımlarını (non-free-firmware) içerir; NVIDIA sürücüsü gibi kapalı sürücüler için ise <b>contrib</b> ve <b>non-free</b> bölümlerini etkinleştirmeniz gerekir.</li>
 </ul>
 <h2 id="b3">Sistem gereksinimleri (yaklaşık)</h2>
 <p>Masaüstü ortamına göre değişir; 2 GB RAM ve 20 GB disk rahat bir başlangıçtır. Ayrıntı için kurulum kılavuzuna bakın.</p>
@@ -56,11 +68,21 @@
 </table>
 <h2 id="b5">İndirdikten sonra</h2>
 <ol>
-<li>İndirdiğiniz dosya bir <b>ISO</b> imajıdır; bunu doğrudan çalıştıramazsınız, USB belleğe yazman gerekir.</li>
+<li>İndirdiğiniz dosya bir <b>ISO</b> imajıdır; bunu doğrudan çalıştıramazsınız, USB belleğe yazmanız gerekir. Bunun için <a href="ucretsiz-05-rufus.html">Rufus</a> veya birden fazla ISO’yu tek bellekte tutmanızı sağlayan <a href="ucretsiz-60-ventoy.html">Ventoy</a> kullanabilirsiniz.</li>
 <li>Resmi sayfadaki <b>sağlama (checksum)</b> değeriyle dosyanızı karşılaştırın. Nasıl yapılacağı <a href="linux-01-linux-dagitimi-secme-ve-kurulum-usb.html">giriş yazısında</a> anlatılıyor.</li>
 <li>USB'yi hazırlayıp bilgisayarı ondan başlatın; önce <b>canlı modda</b> deneyip beğenirseniz kurun.</li>
 </ol>
-<h2 id="b6">Güvenlik Geçmişi</h2>
+<h2 id="b6">Kurulumdan sonra ilk adımlar</h2>
+<ol>
+<li>Kurulumda <b>root parolası belirlediyseniz</b> kullanıcınız <code>sudo</code> grubuna eklenmez. Bu durumda <code>su -</code> ile root olup kullanıcınızı ekleyin, ardından oturumu kapatıp açın:
+<pre>usermod -aG sudo kullaniciadi</pre>
+Root parolasını boş bıraktıysanız ilk kullanıcı zaten <code>sudo</code> kullanabilir.</li>
+<li>Sistemi güncelleyin:
+<pre>sudo apt update &amp;&amp; sudo apt upgrade</pre></li>
+<li>Kapalı sürücü gerekiyorsa depo tanımında (<code>/etc/apt/sources.list</code> veya <code>/etc/apt/sources.list.d/</code> altındaki dosyalar) <code>main</code> yazan bileşen listesine <code>contrib non-free</code> ekleyip <code>sudo apt update</code> çalıştırın.</li>
+</ol>
+<p>Kullanıcı ve sudo ayarları için <a href="linux-rehber-06-kullanici-grup-ve-sudo-yonetimi.html">kullanıcı, grup ve sudo rehberine</a>, APT komutları için <a href="linux-rehber-07-paket-yonetimi-apt-dnf-pacman.html">paket yönetimi rehberine</a> bakabilirsiniz.</p>
+<h2 id="b7">Güvenlik Geçmişi</h2>
 <p>Aşağıdaki olaylar kamuya açık haber ve güvenlik kaynaklarından derlenmiştir. Bu bilgiler yazının hazırlandığı tarihe göredir; güncel durum için ilgili kaynak ve resmi sayfa kontrol edilmelidir.</p>
 <table>
 <thead><tr><th style="min-width:108px">Tarih</th><th>Olay</th><th>Etkisi ve alınacak önlem</th></tr></thead>

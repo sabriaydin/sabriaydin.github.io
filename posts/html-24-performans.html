@@ -38,7 +38,7 @@
 <h2 id="b1">Önce ölçmek</h2>
 <p>Hangi sorunun çözüleceği ölçümle belirlenir. İki ücretsiz araç yeterlidir:</p>
 <ul>
-<li><b>Lighthouse:</b> Chrome geliştirici araçlarında (<code>F12</code> &gt; Lighthouse) bulunur; sayfa için puan ve öneri listesi üretir.</li>
+<li><b>Lighthouse:</b> Chrome ve Edge <a href="html-22-gelistirici-araclari.html">geliştirici araçlarında</a> (<code>F12</code> &gt; Lighthouse) bulunur; sayfa için puan ve öneri listesi üretir. Aynı araçlardaki <b>Network</b> sekmesi hangi dosyanın ne kadar büyük olduğunu gösterir.</li>
 <li><b><a href="https://pagespeed.web.dev/">PageSpeed Insights</a>:</b> Adresi girilen sayfa için hem laboratuvar ölçümü hem de gerçek kullanıcı verisini (varsa) gösterir.</li>
 </ul>
 <h3>Core Web Vitals</h3>
@@ -54,7 +54,7 @@
 <h2 id="b2">1. Görseller</h2>
 <p>Görseller çoğu sayfada toplam boyutun büyük bölümünü oluşturur, bu nedenle en çok kazanç buradadır.</p>
 <ul>
-<li><b>Boyut:</b> Ekranda 400 piksel genişliğinde görünecek görsel için 4000 piksellik fotoğraf yüklenmez; görsel gösterileceği boyuta yakın küçültülür.</li>
+<li><b>Boyut:</b> Ekranda 400 piksel genişliğinde görünecek görsel için 4000 piksellik fotoğraf yüklenmez; görsel gösterileceği boyuta yakın küçültülür. Tarayıcıda hızlıca küçültmek için <a href="arac-13-resim-boyutlandirici.html">Resim Boyutlandırıcı</a> kullanılabilir.</li>
 <li><b>Biçim:</b> Fotoğraflar için <b>WebP</b> veya <b>AVIF</b>, düz renkli çizimler ve logolar için <b>SVG</b> tercih edilir. JPEG ve PNG'ye göre aynı kalitede daha küçük dosya elde edilir.</li>
 <li><b>Sıkıştırma:</b> <a href="https://squoosh.app/">Squoosh</a> gibi ücretsiz araçlarla kalite kaybı gözle fark edilmeyecek şekilde dosya boyutu düşürülür.</li>
 <li><b><code>width</code> ve <code>height</code>:</b> Görsel etiketine boyutlar yazılırsa tarayıcı yer ayırır; görsel yüklenince içerik aşağı kaymaz (CLS düşer).</li>

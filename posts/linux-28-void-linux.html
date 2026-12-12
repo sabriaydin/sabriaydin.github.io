@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Void Linux</title>
-<meta name="description" content="Bağımsız, runit tabanlı ve sürekli güncel. Void Linux nedir, kimler için uygundur ve resmi indirme bağlantısı.">
+<meta name="description" content="Void Linux nedir: runit ve xbps kullanan bağımsız rolling dağıtım. Kimlere uygun, glibc ve musl seçenekleri, xbps-install ile güncelleme ve resmi indirme.">
 <meta name="kategori" content="linuxgelismis">
 <meta name="tarih" content="2026-04-23 13:06">
 <link rel="stylesheet" href="../assets/css/linux.css">
@@ -34,18 +34,32 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#4d7c0f;--b:#a3e635">
-<!--px--><div class="lx-hero"><div class="lx-bar"><i></i><i></i><i></i><span>terminal</span></div><div class="lx-scr"><p><b>$</b> whoami</p><p class="o">Void Linux</p><p><b>$</b> cat hakkinda.txt</p><p class="o">Bağımsız, runit tabanlı ve sürekli güncel</p><p><b>$</b> <span class="cur"></span></p></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Void Linux kimler için uygun?</a></li><li><a href="#b2">Öne çıkan özellikler</a></li><li><a href="#b3">Resmi indirme bağlantısı</a></li><li><a href="#b4">İndirdikten sonra</a></li></ol></nav><div class="lx-spec"><div><small>Taban</small><b>Bağımsız</b></div><div><small>Paket yöneticisi</small><b>xbps</b></div><div><small>Masaüstü</small><b>Yok (isteğe bağlı kurulur)</b></div><div><small>Yayın modeli</small><b>Sürekli güncel (rolling)</b></div><div><small>Zorluk</small><b><span class="lx-meter" role="img" aria-label="Zorluk: Uzman"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><small>Uzman</small></b></div></div><div class="lx-tags"><span>Deneyimli kullanıcı</span><span>Sade sistem</span></div><!--/px-->
-<p>Void Linux, sıfırdan yazılmış paket sistemine (xbps) ve runit init sistemine sahip, bağımsız ve sürekli güncellenen bir dağıtımdır.</p>
+<!--px--><div class="lx-hero"><div class="lx-bar"><i></i><i></i><i></i><span>terminal</span></div><div class="lx-scr"><p><b>$</b> whoami</p><p class="o">Void Linux</p><p><b>$</b> cat hakkinda.txt</p><p class="o">Bağımsız, runit tabanlı ve sürekli güncel</p><p><b>$</b> <span class="cur"></span></p></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Void Linux kimler için uygun?</a></li><li><a href="#b2">Öne çıkan özellikler</a></li><li><a href="#b3">Sistem gereksinimleri (yaklaşık)</a></li><li><a href="#b4">Resmi indirme bağlantısı</a></li><li><a href="#b5">İndirdikten sonra</a></li><li><a href="#b6">Kurulumdan sonra ilk adımlar</a></li></ol></nav><div class="lx-spec"><div><small>Taban</small><b>Bağımsız</b></div><div><small>Paket yöneticisi</small><b>xbps</b></div><div><small>Masaüstü</small><b>Yok (isteğe bağlı kurulur)</b></div><div><small>Yayın modeli</small><b>Sürekli güncel (rolling)</b></div><div><small>Zorluk</small><b><span class="lx-meter" role="img" aria-label="Zorluk: Uzman"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><small>Uzman</small></b></div></div><div class="lx-tags"><span>Deneyimli kullanıcı</span><span>Sade sistem</span></div><!--/px-->
+<p>Void Linux, sıfırdan yazılmış paket sistemine (xbps) ve runit init sistemine sahip, bağımsız ve sürekli güncellenen bir dağıtımdır. Başka bir dağıtımın türevi değildir ve systemd kullanmaz. Hızlı açılışı, sade yapısı ve az sayıda varsayılan paketle gelmesiyle bilinir.</p>
 <h2 id="b1">Void Linux kimler için uygun?</h2>
-<p>Sade ve bağımsız bir sistem arayan deneyimli kullanıcılar.</p>
+<h3>Uygun olduğu durumlar</h3>
+<ul>
+<li>Sade, hızlı ve systemd kullanmayan bir sistem arayan deneyimli kullanıcılar.</li>
+<li>Güncel yazılımları rolling modelle almak, ama Arch’tan farklı bir yapı denemek isteyenler.</li>
+<li>Eski veya düşük güçlü bilgisayarlarda hafif bir kurulum yapmak isteyenler.</li>
+</ul>
+<h3>Uygun olmayabileceği durumlar</h3>
+<ul>
+<li>Linux’a yeni başlıyorsanız: kurulum metin tabanlıdır ve birçok ayarı elle yapmanız gerekir. Daha kolay bir rolling deneyim için <a href="linux-14-endeavouros.html">EndeavourOS</a>’a bakabilirsiniz.</li>
+<li>systemd’ye bağımlı yazılımlar ve systemd varsayan rehberler ek uyarlama gerektirir.</li>
+<li>Paket deposu büyük dağıtımlara göre daha küçüktür; aradığınız her program hazır bulunmayabilir.</li>
+</ul>
 <h2 id="b2">Öne çıkan özellikler</h2>
 <ul>
-<li>Bağımsız bir dağıtımdır.</li>
-<li>xbps paket yöneticisini kullanır.</li>
-<li>runit init sistemiyle çalışır.</li>
-<li>Sürekli güncel (rolling) yapıdadır.</li>
+<li><b>Masaüstü ortamı</b>: Resmi canlı imajlar arasında masaüstüsüz <b>base</b> ve <b>Xfce</b> sürümleri bulunur. GNOME, KDE Plasma veya bir pencere yöneticisini kurulumdan sonra kendiniz ekleyebilirsiniz.</li>
+<li><b>Paket yönetimi ve yazılım kaynakları</b>: <b>xbps</b> hızlı bir ikili paket yöneticisidir (<code>xbps-install</code>, <code>xbps-query</code>, <code>xbps-remove</code>). Özgür olmayan yazılımlar ayrı <b>nonfree</b> deposunda tutulur; paketleri kaynaktan derlemek için <b>xbps-src</b> aracı vardır.</li>
+<li><b>Güncelleme modeli</b>: Sürekli güncel (rolling); sabit sürüm numarası yoktur, sistem düzenli güncellemeyle güncel kalır.</li>
+<li><b>glibc ve musl seçenekleri</b>: İmajlar hem yaygın glibc hem de daha küçük musl C kitaplığıyla sunulur. Uyumluluk için çoğu kullanıcıya glibc sürümü uygundur.</li>
+<li><b>runit</b>: Hizmetler basit klasörlerle yönetilir; bir hizmeti açmak için <code>/etc/sv/</code> altındaki klasörü <code>/var/service/</code> içine bağlamanız yeterlidir.</li>
 </ul>
-<h2 id="b3">Resmi indirme bağlantısı</h2>
+<h2 id="b3">Sistem gereksinimleri (yaklaşık)</h2>
+<p>Void, x86_64’ün yanında 32 bit x86 ve çeşitli ARM cihazlar için de imaj sunar. Masaüstüsüz kurulum çok az kaynakla çalışır; kesin gereksinimler için resmi belgelere bakın.</p>
+<h2 id="b4">Resmi indirme bağlantısı</h2>
 <table>
 <thead><tr><th>Seçenek</th><th>Bağlantı</th></tr></thead>
 <tbody>
@@ -53,11 +67,21 @@
 </tbody>
 </table>
 <blockquote>Bağlantı, yazının hazırlandığı tarihte geçerliydi. Sayfa adresi veya sürüm numarası zamanla değişebilir; sürüm ve gereksinim bilgilerini her zaman resmi sayfadan kontrol edin. Üçüncü taraf "indirme" sitelerinden uzak durun.</blockquote>
-<h2 id="b4">İndirdikten sonra</h2>
+<h2 id="b5">İndirdikten sonra</h2>
 <ol>
-<li>İndirdiğiniz dosya bir <b>ISO</b> imajıdır; bunu doğrudan çalıştıramazsınız, USB belleğe yazman gerekir.</li>
+<li>İndirdiğiniz dosya bir <b>ISO</b> imajıdır; bunu doğrudan çalıştıramazsınız, USB belleğe yazmanız gerekir. Bunun için <a href="ucretsiz-05-rufus.html">Rufus</a> veya birden fazla ISO’yu tek bellekte tutmanızı sağlayan <a href="ucretsiz-60-ventoy.html">Ventoy</a> kullanabilirsiniz.</li>
 <li>Resmi sayfadaki <b>sağlama (checksum)</b> değeriyle dosyanızı karşılaştırın. Nasıl yapılacağı <a href="linux-01-linux-dagitimi-secme-ve-kurulum-usb.html">giriş yazısında</a> anlatılıyor.</li>
-<li>USB’yi hazırlayıp bilgisayarı ondan başlatın; mümkünse önce <b>canlı modda</b> deneyin, beğenirseniz kurun.</li>
+<li>USB’yi hazırlayıp bilgisayarı ondan başlatın; mümkünse önce <b>canlı modda</b> deneyin, beğenirseniz kurun. Kurulum, canlı sistemde root yetkisiyle çalıştırılan metin tabanlı <code>void-installer</code> aracıyla yapılır.</li>
+</ol>
+<h2 id="b6">Kurulumdan sonra ilk adımlar</h2>
+<ol>
+<li>Paket depolarını eşitleyip tüm sistemi güncelleyin:
+<pre>sudo xbps-install -Su</pre>
+xbps kendisi güncellenmişse komutu bir kez daha çalıştırmanız istenebilir.</li>
+<li>Paket aramak için <code>xbps-query -Rs paket</code>, kurmak için <code>sudo xbps-install paket</code>, kaldırmak için <code>sudo xbps-remove -R paket</code> kullanılır. Diğer dağıtımlardaki karşılıklarıyla karşılaştırmak için <a href="linux-rehber-07-paket-yonetimi-apt-dnf-pacman.html">paket yönetimi rehberine</a> bakabilirsiniz.</li>
+<li>Özgür olmayan sürücü veya yazılımlar gerekiyorsa nonfree deposunu etkinleştirin:
+<pre>sudo xbps-install -S void-repo-nonfree</pre></li>
+<li>Ağ, ses veya masaüstü oturum yöneticisi gibi hizmetleri runit ile açın; örneğin <code>sudo ln -s /etc/sv/servis /var/service/</code>.</li>
 </ol>
 <p>Diğer dağıtımlara göz atmak için <a href="linux-01-linux-dagitimi-secme-ve-kurulum-usb.html">dağıtım seçme rehberine</a> bakabilirsiniz.</p>
 </div>

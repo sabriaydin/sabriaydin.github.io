@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#6d4c41;--b:#bcaaa4">
-<!--px--><div class="px-hero"><small>Araçlar</small><p>Bir dosyanın veya metnin SHA-256, SHA-1, SHA-384 ya da SHA-512 özetini tarayıcıda hesaplayın; dosya bütünlüğünü doğrulamak için kullanın.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Aracı deneyin</a></li><li><a href="#b2">Nasıl kullanılır?</a></li><li><a href="#b3">Hash (özet) ne işe yarar?</a></li><li><a href="#b4">Gizlilik</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Araçlar</small><p>Bir dosyanın veya metnin SHA-256, SHA-1, SHA-384 ya da SHA-512 özetini tarayıcıda hesaplayın; dosya bütünlüğünü doğrulamak için kullanın.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Aracı deneyin</a></li><li><a href="#b2">Nasıl kullanılır?</a></li><li><a href="#b3">Hash (özet) ne işe yarar?</a></li><li><a href="#b4">Hangi algoritmayı seçmeli?</a></li><li><a href="#b5">Dikkat edilecekler</a></li><li><a href="#b6">Komut satırında hash hesaplama</a></li><li><a href="#b7">Gizlilik</a></li></ol></nav><!--/px-->
 <p>Hash (özet), bir dosyanın veya metnin içeriğine göre üretilen, tek yönlü ve sabit uzunlukta bir koddur. İçerik bir bit bile değişse hash tamamen farklı çıkar; bu yüzden indirilen bir dosyanın bozulup bozulmadığını veya kaynağıyla aynı olup olmadığını doğrulamak için kullanılır.</p>
 <h2 id="b1">Aracı deneyin</h2>
 <div class="arac">
@@ -85,17 +85,49 @@ $('hs-kopyala').onclick=()=>Arac.kopyala($('hs-sonuc').textContent,$('hs-kopyala
 <h2 id="b2">Nasıl kullanılır?</h2>
 <ol>
 <li><b>Algoritmayı</b> seçin; dosya doğrulamada genellikle SHA-256 kullanılır.</li>
-<li>Bir <b>dosya seç</b> veya alttaki kutuya bir metin yapıştırın (dosya seçiliyse metin kutusu dikkate alınmaz).</li>
-<li><b>Hesapla</b> düğmesine basın, sonucu <b>Kopyala</b> ile al.</li>
-<li>Elde ettiğin özeti, kaynağın (indirme sayfası, geliştirici vb.) yayınladığı özetle karşılaştırın; ikisi birbirinin aynı olmalıdır.</li>
+<li>Bir <b>dosya seçin</b> veya alttaki kutuya bir metin yapıştırın (dosya seçiliyse metin kutusu dikkate alınmaz).</li>
+<li><b>Hesapla</b> düğmesine basın, sonucu <b>Kopyala</b> ile alın.</li>
+<li>Elde ettiğiniz özeti, kaynağın (indirme sayfası, geliştirici vb.) yayınladığı özetle karşılaştırın; ikisi birbirinin aynı olmalıdır. Büyük/küçük harf farkı önemli değildir: <code>AB12</code> ile <code>ab12</code> aynı özettir.</li>
 </ol>
 <h2 id="b3">Hash (özet) ne işe yarar?</h2>
 <ul>
 <li><b>İndirilen dosyanın bütünlüğünü doğrulama:</b> Büyük bir dosya indirirken ağ hatası dosyayı bozabilir; hesaplanan özet, kaynaktaki özetle eşleşmiyorsa dosya yeniden indirilmelidir.</li>
 <li><b>Dosyanın değiştirilip değiştirilmediğini anlama:</b> Aynı dosyanın iki farklı kopyasının özeti aynıysa içerikleri bit bit birbirinin aynısıdır.</li>
-<li><b>Parola saklama:</b> Siteler parolaları düz metin olarak değil, hash'lenmiş biçimde saklar; bu araç o işlemin basit bir gösterimidir.</li>
+<li><b>Parola saklama:</b> Siteler parolaları düz metin olarak değil, hash'lenmiş biçimde saklar. Ancak bu iş için SHA-256 gibi hızlı algoritmalar tek başına uygun değildir; parolalar her kullanıcıya özel rastgele bir değerle (tuz) birlikte, bilerek yavaş tasarlanmış algoritmalarla (ör. Argon2, bcrypt) saklanmalıdır. Bu araç yalnızca hash kavramını gösterir.</li>
 </ul>
-<h2 id="b4">Gizlilik</h2>
+<h2 id="b4">Hangi algoritmayı seçmeli?</h2>
+<table>
+<thead><tr><th>Algoritma</th><th>Özet uzunluğu</th><th>Durum</th></tr></thead>
+<tbody>
+<tr><td>SHA-1</td><td>40 onaltılık karakter (160 bit)</td><td>Çakışma saldırıları gösterildiği için güvenlik amaçlı kullanılmamalıdır; yalnızca eski kaynaklarla karşılaştırma için.</td></tr>
+<tr><td>SHA-256</td><td>64 karakter (256 bit)</td><td>Dosya doğrulamada en yaygın kullanılan algoritma.</td></tr>
+<tr><td>SHA-384</td><td>96 karakter (384 bit)</td><td>SHA-2 ailesinden, daha uzun özet.</td></tr>
+<tr><td>SHA-512</td><td>128 karakter (512 bit)</td><td>SHA-2 ailesinden, en uzun özet.</td></tr>
+</tbody>
+</table>
+<p>Tarayıcının Web Crypto arayüzü MD5'i desteklemediği için araçta MD5 yoktur. Kaynak yalnızca MD5 yayınlıyorsa aşağıdaki komut satırı yöntemlerini kullanın; ancak MD5 de SHA-1 gibi güvenlik amaçlı doğrulama için artık yeterli kabul edilmez.</p>
+<h2 id="b5">Dikkat edilecekler</h2>
+<ul>
+<li><b>Metin özetinde görünmeyen farklar önemlidir.</b> Metin UTF-8 olarak işlenir. Sondaki bir satır sonu, boşluk ya da Windows (CRLF) ve Linux (LF) satır sonu farkı tamamen farklı bir özet üretir. Bir dosyanın özetini doğrularken metni yapıştırmak yerine dosyanın kendisini seçin.</li>
+<li><b>Çok büyük dosyalar:</b> Araç dosyayı hesaplamadan önce tamamen belleğe okur. Birkaç GB'lık ISO gibi dosyalarda tarayıcı yavaşlayabilir veya hata verebilir; bu durumda komut satırı yöntemleri daha güvenilirdir.</li>
+<li>Özet yalnızca dosyanın, yayınlanan özetle aynı olduğunu kanıtlar. Özet, dosyayla aynı ele geçirilmiş sayfadan alınmışsa güvence sağlamaz; özeti mümkünse geliştiricinin resmî sayfasından alın.</li>
+</ul>
+<h2 id="b6">Komut satırında hash hesaplama</h2>
+<pre>:: CMD (Windows): SHA256, SHA1, SHA384, SHA512 veya MD5
+certutil -hashfile "C:\Indirilenler\dosya.iso" SHA256
+
+# PowerShell: varsayılan algoritma SHA256'dır
+Get-FileHash "C:\Indirilenler\dosya.iso"
+Get-FileHash "C:\Indirilenler\dosya.iso" -Algorithm SHA512
+
+# PowerShell: yayınlanan özetle doğrudan karşılaştırma (True / False)
+(Get-FileHash "C:\Indirilenler\dosya.iso").Hash -eq "yayinlanan-ozet"
+
+# Linux / macOS
+sha256sum dosya.iso
+shasum -a 256 dosya.iso</pre>
+<p>PowerShell'deki <code>-eq</code> karşılaştırması büyük/küçük harf ayrımı yapmadığı için özeti olduğu gibi yapıştırabilirsiniz. Windows kurulum dosyasını adım adım doğrulamak için <a href="winos-12-iso-dosyasi-sha256-ile-dogrulama.html">ISO dosyasını SHA-256 ile doğrulama</a> rehberine, birden fazla dosyayı bir listeye göre denetleyen hazır betik için <a href="program-09-hash-dogrulayici.html">dosya bütünlük doğrulayıcı</a> örneğine bakın.</p>
+<h2 id="b7">Gizlilik</h2>
 <p>Seçilen dosya veya yazılan metin tarayıcıdan dışarı gönderilmez; hesaplama tamamen bu sekmede, tarayıcının yerleşik şifreleme kütüphanesiyle (Web Crypto API) yapılır.</p>
 <script src="../assets/js/arac.js"></script>
 </div>

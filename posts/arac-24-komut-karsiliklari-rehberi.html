@@ -153,12 +153,13 @@ ciz();
 <li><b>Büyük/küçük harf:</b> Linux'ta dosya adları ve komutlar büyük/küçük harfe duyarlıdır (<code>Belge.txt</code> ile <code>belge.txt</code> farklı dosyalardır). Windows'ta değildir.</li>
 <li><b>Seçenek yazımı:</b> CMD'de seçenekler <code>/s</code>, Linux'ta <code>-s</code> veya <code>--uzun-ad</code>, PowerShell'de <code>-Parametre</code> biçimindedir.</li>
 <li><b>Nesne ve metin:</b> CMD ve bash komutları birbirine <b>metin</b> aktarır. PowerShell ise <b>nesne</b> aktarır; bu yüzden <code>Get-Process | Sort-Object CPU</code> gibi sütun adlarıyla çalışılabilir.</li>
-<li><b>Yönetici yetkisi:</b> Linux'ta tek bir komut <code>sudo</code> ile yetkili çalıştırılır. Windows'ta genellikle terminalin tamamı yönetici olarak açılır.</li>
+<li><b>Yönetici yetkisi:</b> Linux'ta tek bir komut <code>sudo</code> ile yetkili çalıştırılır. Windows'ta genellikle terminalin tamamı yönetici olarak açılır. Windows 11'in 24H2 sürümünden itibaren <b>Ayarlar &gt; Sistem &gt; Geliştiriciler için</b> bölümünden etkinleştirilebilen bir <code>sudo</code> komutu da bulunur.</li>
+<li><b>Satır sonları ve kodlama:</b> Windows metin dosyalarında satır sonu CRLF, Linux'ta LF'dir. Windows'ta hazırlanan bir kabuk betiği Linux'ta <code>\r</code> hatası verirse düzenleyicide satır sonunu LF olarak kaydedin.</li>
 </ul>
 <h2 id="b3">Takma adlara dikkat</h2>
 <p>PowerShell, alışkanlıkları kolaylaştırmak için <code>ls</code>, <code>cat</code>, <code>cp</code>, <code>rm</code> gibi takma adlar tanımlar. Ancak bunlar Linux komutlarıyla aynı seçenekleri kabul etmez: PowerShell'de <code>ls -la</code> hata verir, doğrusu <code>Get-ChildItem -Force</code> olur. Betik yazarken takma ad yerine tam komut adını kullanmak, betiği hem okunur hem taşınabilir yapar.</p>
 <blockquote>Silme ve taşıma komutları (<code>rm -rf</code>, <code>rmdir /s /q</code>, <code>Remove-Item -Recurse -Force</code>) geri dönüşüm kutusunu kullanmaz. Çalıştırmadan önce yolu iki kez kontrol edin.</blockquote>
-<p>Ayrıntılı anlatımlar için <a href="egitim-11-temel-komutlar.html">Batch Rehberi: Temel Komutlar</a>, <a href="egitim-21-powershell-araclar.html">Batch Rehberi: PowerShell ve Yardımcı Araçlar</a> ve <a href="linux-rehber-04-dosya-ve-dizin-komutlari.html">Linux dosya ve dizin komutları</a> yazılarına bakabilirsiniz.</p>
+<p>Ayrıntılı anlatımlar için <a href="egitim-11-temel-komutlar.html">Batch Rehberi: Temel Komutlar</a>, <a href="egitim-21-powershell-araclar.html">Batch Rehberi: PowerShell ve Yardımcı Araçlar</a> ve <a href="linux-rehber-04-dosya-ve-dizin-komutlari.html">Linux dosya ve dizin komutları</a> yazılarına bakabilirsiniz. Linux komutlarını ayrı bir bilgisayar kurmadan Windows üzerinde denemek için <a href="windows-29-wsl-ile-windowsta-linux-kullanma.html">WSL</a> kullanılabilir.</p>
 <script src="../assets/js/arac.js"></script>
 </div>
 </article>

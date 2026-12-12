@@ -104,7 +104,7 @@ pause
 exit /b 1</pre>
 <h2 id="b3">Kod nasıl çalışıyor?</h2>
 <ul>
-<li><b>Profil dışa aktarma:</b> <code>netsh wlan export profile</code> her profili XML dosyası olarak yazar. <code>key=clear</code> parametresi <b>kullanılmadığı</b> için parolalar dosyaya yazılmaz.</li>
+<li><b>Profil dışa aktarma:</b> <code>netsh wlan export profile</code> her profili XML dosyası olarak yazar. <code>key=clear</code> parametresi <b>kullanılmadığı</b> için parolalar dosyaya yazılmaz. Kendi kayıtlı ağınızın parolasını görmeniz gerekiyorsa yöntem <a href="windows-27-kayitli-wifi-sifresini-gorme.html">kayıtlı Wi-Fi şifresini görme</a> yazısında anlatılıyor.</li>
 <li><b>Dilden bağımsız okuma:</b> <code>netsh wlan show profiles</code> çıktısı Windows diline göre değiştiği için betik bu çıktıyı ayrıştırmaz; bunun yerine dili hiç değişmeyen XML etiketlerini (<code>authentication</code>, <code>encryption</code>) okur.</li>
 <li><b>Sınıflandırma:</b> PowerShell, <code>encryption</code> değeri <code>WEP</code> olanları zayıf, <code>open</code>/<code>none</code> olanları açık, <code>TKIP</code> veya <code>WPA</code>/<code>WPAPSK</code> olanları eski olarak işaretler; kalanlar iyi kabul edilir.</li>
 <li><b>Temizlik:</b> İşlem sonunda <code>rd /s /q</code> ile geçici klasör silinir.</li>
@@ -115,6 +115,8 @@ exit /b 1</pre>
 <li><b>ESKİ (WPA/TKIP):</b> Yönlendirici ayarlarından WPA2/WPA3 ve AES seçilmelidir.</li>
 <li><b>ZAYIF (WEP):</b> WEP dakikalar içinde kırılabilir. Bu ağ kullanılmamalı, yönlendirici ayarları güncellenmelidir.</li>
 <li><b>AÇIK AĞ:</b> Şifresiz ağlarda trafik başkaları tarafından izlenebilir. Hassas işlemler VPN olmadan yapılmamalı, kullanılmayan açık ağ profilleri <code>netsh wlan delete profile name="AĞ ADI"</code> komutuyla silinmelidir.</li>
+<li>Ev yönlendiricinizde WPA3 seçeneği varsa ve tüm cihazlarınız destekliyorsa onu kullanın. Eski cihazlar bağlanamıyorsa <b>WPA2/WPA3 karma</b> (geçiş) modu iyi bir ara çözümdür.</li>
+<li>Bağlantı kurulduğu halde internet yoksa <a href="windows-09-wifi-internet-baglanti-sorunlari.html">Wi-Fi ve internet bağlantı sorunları</a> yazısındaki adımlara, <code>netsh</code> ile yapılabilecek diğer işlere <a href="egitim-23-ag-komutlari.html">Batch ağ komutları</a> rehberinde bakabilirsiniz.</li>
 </ul>
 <blockquote>Betik hiçbir profili silmez veya değiştirmez. Kayıtlı Wi-Fi parolalarını başkalarının bilgisayarında görüntülemek, izinsiz erişim sayılabilir.</blockquote>
 </div>

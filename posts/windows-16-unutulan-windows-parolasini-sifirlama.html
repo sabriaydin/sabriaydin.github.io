@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Unutulan Windows parolasını sıfırlama</title>
-<meta name="description" content="Microsoft hesabı ve yerel hesap için parola sıfırlama yöntemleri.">
+<meta name="description" content="Kendi bilgisayarınızda unutulan Windows parolasını sıfırlama: Microsoft hesabı, PIN, yerel hesap, güvenlik soruları, parola sıfırlama diski ve BitLocker uyarıları.">
 <meta name="kategori" content="windows">
 <meta name="tarih" content="2026-08-27 11:21">
 </head>
@@ -33,8 +33,14 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#0067c0;--b:#00a4ef">
-<!--px--><div class="px-hero"><small>Windows Rehber</small><p>Microsoft hesabı ve yerel hesap için parola sıfırlama yöntemleri.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Microsoft hesabı</a></li><li><a href="#b2">Yerel hesap</a></li><li><a href="#b3">Şifrelenmiş disk uyarısı</a></li><li><a href="#b4">Gelecekte</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Windows Rehber</small><p>Kendi bilgisayarınızda unutulan Windows parolasını sıfırlama: Microsoft hesabı, PIN, yerel hesap, güvenlik soruları, parola sıfırlama diski ve BitLocker uyarıları.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Microsoft hesabı</a></li><li><a href="#b2">Yerel hesap</a></li><li><a href="#b3">Şifrelenmiş disk uyarısı</a></li><li><a href="#b4">Gelecekte</a></li></ol></nav><!--/px-->
 <p>Yöntem, hesabınızın türüne göre değişir: Microsoft hesabı mı, yerel hesap mı?</p>
+<ul>
+<li>Oturum açma ekranında adınızın altında bir e-posta adresi görünüyorsa hesabınız <b>Microsoft hesabı</b>dır; yalnızca ad görünüyorsa <b>yerel hesap</b>tır.</li>
+<li>Oturum açabildiğiniz başka bir hesap varsa türü <b>Ayarlar &gt; Hesaplar &gt; Bilgileriniz</b> sayfasında da görebilirsiniz (Windows 11 ve 10'da aynı yol).</li>
+<li>İş veya okul bilgisayarında kurumsal hesapla giriyorsanız parolayı kuruluşunuzun BT birimi sıfırlar; aşağıdaki yöntemler bu hesaplar için geçerli değildir.</li>
+</ul>
+<p><b>PIN ile parola aynı şey değildir.</b> PIN yalnızca o cihaza özeldir. PIN'i unuttuysanız oturum açma ekranındaki <b>PIN'imi unuttum</b> bağlantısını kullanın; Microsoft hesabınızın kimliğini doğruladıktan sonra yeni PIN belirlenir. Bunun için hesap parolanızı veya hesaba bağlı telefon ya da e-postaya erişiminizi kullanabilirsiniz.</p>
 <h2 id="b1">Microsoft hesabı</h2>
 <ol>
 <li>Başka bir cihazdan <a href="https://account.live.com/password/reset">account.live.com/password/reset</a> adresine gidin.</li>
@@ -42,19 +48,37 @@
 <li>Bilgisayarda internet bağlıyken yeni parolayla girin.</li>
 </ol>
 <p>Giriş ekranındaki <b>Parolamı unuttum</b> bağlantısı da aynı işlemi başlatır.</p>
+<ul>
+<li>Bilgisayar sıfırlama sırasında internete bağlı değilse, Windows bir süre önbellekteki eski parolayı kabul etmeye devam eder. Yeni parolanın geçerli olması için ilk girişi internet bağlantısı varken yapın.</li>
+<li>Hesaba bağlı e-posta adresine ve telefona artık ulaşamıyorsanız Microsoft'un <a href="https://account.live.com/acsr">hesap kurtarma formunu</a> doldurun. Formu, hesabı daha önce kullandığınız bir cihaz ve ağdan doldurmak başarı şansını artırır.</li>
+<li>Hesabınız parolasız (yalnızca Microsoft Authenticator ile giriş) olarak ayarlandıysa parola yerine Authenticator onayıyla kimliğinizi doğrularsınız.</li>
+</ul>
 <h2 id="b2">Yerel hesap</h2>
 <ul>
 <li>Giriş ekranında <b>Parolamı sıfırla</b> görünüyorsa, daha önce belirlediğiniz güvenlik sorularını yanıtlayın.</li>
 <li>Güvenlik soruları yoksa ve başka bir yönetici hesabı varsa onunla girip <b>Denetim Masası &gt; Kullanıcı Hesapları &gt; Başka bir hesabı yönet</b> bölümünden parolayı değiştirin.</li>
-<li>Yönetici hesabı da yoksa parola atlatma yöntemleri güvenlik riski taşır; en güvenli yol, Windows'u dosyaları koruyarak sıfırlamak veya temiz kurulum yapmaktır.</li>
+<li>Yönetici hesabı da yoksa parola atlatma yöntemleri güvenlik riski taşır; en güvenli yol, Windows'u sıfırlamak veya temiz kurulum yapmaktır (ayrıntılar aşağıda).</li>
 </ul>
+<p>Önceden bir <b>parola sıfırlama diski</b> oluşturduysanız, yanlış paroladan sonra çıkan bağlantıyla USB belleği takıp sihirbazı izleyerek yeni parola belirleyebilirsiniz.</p>
+<p>Diğer yönetici hesabıyla oturum açtıysanız parolayı yönetici olarak açılmış Komut İstemi'nden de değiştirebilirsiniz. İlk komut hesapları listeler; ikincisi yeni parolayı ekranda göstermeden iki kez sorar:</p>
+<pre>net user
+net user KullaniciAdi *</pre>
+<p>PowerShell karşılığı:</p>
+<pre>$p = Read-Host "Yeni parola" -AsSecureString
+Set-LocalUser -Name "KullaniciAdi" -Password $p</pre>
+<blockquote>Parolayı başka bir yönetici hesabından değiştirmek, o hesabın EFS ile şifrelenmiş dosyalarına ve Kimlik Bilgileri Yöneticisi'nde kayıtlı web ve ağ parolalarına erişimi kaybettirebilir. Windows bu konuda uyarı gösterir. Mümkünse kullanıcının kendi güvenlik sorularını veya sıfırlama diskini kullanın.</blockquote>
+<p><b>Başka yönetici hesabı yoksa</b>: Windows'un desteklediği yol bilgisayarı sıfırlamaktır. Oturum açma ekranındaki güç simgesinde <b>Shift</b> basılıyken <b>Yeniden başlat</b>'a tıklayın, ardından <b>Sorun Gider &gt; Bu bilgisayarı sıfırla</b>'yı seçin. <b>Dosyalarımı koru</b> seçeneği devam etmek için bir yönetici hesabının parolasını isteyebilir; parola yoksa yalnızca <b>Her şeyi kaldır</b> kalır ve bu, diskteki kişisel dosyaları siler. Disk şifreli değilse sıfırlamadan önce kendi diskinizi başka bir bilgisayara bağlayıp dosyalarınızı kopyalayabilirsiniz. Ardından <a href="windows-01-windows-11-format-atma-ve-temiz-kurulum.html">temiz kurulum</a> da yapılabilir.</p>
+<p>İnternette anlatılan, sistem dosyalarını değiştirerek giriş ekranını atlatma yöntemleri güvenlik açığı oluşturur ve şifreli disklerde işe yaramaz; bu yazıda yer verilmemiştir.</p>
 <h2 id="b3">Şifrelenmiş disk uyarısı</h2>
 <p>Disk <b>BitLocker</b> ile şifreliyse <a href="https://account.microsoft.com/devices/recoverykey">kurtarma anahtarı</a> olmadan verilere ulaşılamaz. Anahtar genellikle Microsoft hesabında saklıdır.</p>
+<p>Güncel Windows 11 sürümlerinde, kurulumda Microsoft hesabıyla oturum açılan pek çok bilgisayarda (Home sürümü dahil) <b>cihaz şifrelemesi</b> kendiliğinden açılır. Bu yüzden sıfırlama veya Kurtarma Ortamı işlemlerinde anahtar istenebilir. Anahtar yoksa ve hesap parolası da kurtarılamıyorsa disk üzerindeki veriler geri getirilemez. BitLocker'ın ayrıntıları için <a href="windows-23-bitlocker-ile-disk-sifreleme.html">BitLocker ile disk şifreleme</a> yazısına bakın.</p>
 <h2 id="b4">Gelecekte</h2>
 <ul>
 <li>Windows Hello PIN'i veya parmak izi ekleyin.</li>
-<li>Parola sıfırlama diski (USB) oluşturun: Başlat'ta <b>Parola sıfırlama diski oluştur</b> yazın.</li>
-<li>Parolayı bir parola yöneticisinde saklayın.</li>
+<li>Parola sıfırlama diski (USB) oluşturun: Başlat'ta <b>Parola sıfırlama diski oluştur</b> yazın. Bu yalnızca yerel hesaplarda çalışır ve parolanızı sonradan değiştirseniz de geçerli kalır. Sihirbaz şu komutla da açılır: <code>rundll32.exe keymgr.dll,PRShowSaveWizardExW</code>. USB'yi güvenli bir yerde saklayın; ona sahip olan herkes parolanızı sıfırlayabilir.</li>
+<li>Parolayı bir parola yöneticisinde saklayın. Çevrimdışı çalışan <a href="ucretsiz-15-keepassxc.html">KeePassXC</a> veya cihazlar arasında eşitleme yapan <a href="ucretsiz-16-bitwarden.html">Bitwarden</a> iyi seçeneklerdir.</li>
+<li>Microsoft hesabınızın güvenlik bilgilerini (yedek e-posta, telefon) güncel tutun; hesap kurtarma bunlara dayanır.</li>
+<li>BitLocker kurtarma anahtarının Microsoft hesabınızda saklandığından emin olun veya kağıda yazdırın. Oturum açıkken yönetici terminalinde <code>manage-bde -protectors -get C:</code> komutu anahtarı gösterir.</li>
 </ul>
 <blockquote>Bu bilgiler yalnızca kendi bilgisayarınız için geçerlidir. Başkasının hesabına izinsiz erişmek suçtur.</blockquote>
 </div>

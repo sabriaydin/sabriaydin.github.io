@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>WinSCP: SFTP ve FTP İstemcisi</title>
-<meta name="description" content="WinSCP nedir, hangi protokolleri destekler ve resmi indirme bağlantıları.">
+<meta name="description" content="WinSCP ile SFTP, SCP, FTP, WebDAV ve S3 üzerinden sunucuya dosya aktarma, oturum kaydetme, SSH anahtarıyla giriş, klasör eşitleme, ana parola ve resmi indirme bağlantıları.">
 <meta name="kategori" content="gelistirici">
 <meta name="tarih" content="2026-06-27 12:56">
 </head>
@@ -33,17 +33,19 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#283593;--b:#7986cb">
-<!--px--><div class="px-hero"><small>Geliştirici Araçları</small><p>WinSCP nedir, hangi protokolleri destekler ve resmi indirme bağlantıları.</p><div class="prog-icon pi-float pi-l" style="--hue:291"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M8 13h6m0 0-2-2m2 2-2 2"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Geliştirici Araçları</small><p>WinSCP ile SFTP, SCP, FTP, WebDAV ve S3 üzerinden sunucuya dosya aktarma, oturum kaydetme, SSH anahtarıyla giriş, klasör eşitleme, ana parola ve resmi indirme bağlantıları.</p><div class="prog-icon pi-float pi-l" style="--hue:291"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M8 13h6m0 0-2-2m2 2-2 2"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
 <p><b>WinSCP</b>, Windows için SFTP, SCP ve FTP protokolleriyle sunucuya dosya aktarmaya yarayan ücretsiz ve açık kaynaklı bir istemcidir.</p>
 <h2 id="b1">Ne işe yarar?</h2>
 <ul>
-<li>SFTP, SCP, FTP ve WebDAV bağlantıları kurar.</li>
-<li>İki bölmeli dosya yöneticisi arayüzü sunar.</li>
-<li>Senkronizasyon ve komut satırı desteği vardır.</li>
+<li>SFTP, SCP, FTP (FTPS dahil), WebDAV ve Amazon S3 uyumlu depolama bağlantıları kurar.</li>
+<li>İki bölmeli (Commander) veya Dosya Gezgini benzeri (Explorer) arayüz seçenekleri sunar.</li>
+<li>Senkronizasyon ve komut satırı desteği vardır; betiklerle aktarımlar otomatikleştirilebilir.</li>
+<li>Sunucudaki bir dosyayı yerel düzenleyicide açıp kaydettiğinizde değişikliği otomatik olarak sunucuya geri yükler.</li>
+<li>Dosya izinlerini (chmod) ve sahipliğini değiştirebilir; PuTTY ile birlikte çalışarak aynı oturumdan terminal açabilir.</li>
 <li>Taşınabilir sürümü bulunur.</li>
 </ul>
 <h2 id="b2">Desteklenen platformlar</h2>
-<p>Windows için geliştirilmiştir.</p>
+<p>Yalnızca Windows için geliştirilmiştir. macOS ve Linux'ta aynı işler için FileZilla gibi istemciler veya sistemle gelen <code>sftp</code> / <code>scp</code> komutları kullanılabilir.</p>
 <h2 id="b3">Resmi indirme bağlantıları</h2>
 <table>
 <thead><tr><th>Seçenek</th><th>Bağlantı</th></tr></thead>
@@ -51,16 +53,25 @@
 <tr><td>Resmi indirme sayfası</td><td><a href="https://winscp.net/eng/download.php">winscp.net/eng/download.php</a></td></tr>
 </tbody>
 </table>
+<p>winget ile kurmak için: <code>winget install --id WinSCP.WinSCP -e</code></p>
 <h2 id="b4">Kurulum</h2>
 <ol>
 <li>Resmi sayfadan yükleyici veya taşınabilir sürümü indirin.</li>
 <li>Yeni bir oturum oluşturun; sunucu adresi, kullanıcı adı ve parolayı girin.</li>
 <li>Bağlandıktan sonra dosyaları iki bölme arasında sürükleyip bırakın.</li>
+<li>Sık bağlandığınız sunucular için oturumu <b>Kaydet</b> ile saklayın; bir sonraki seferde listeden seçmeniz yeterlidir.</li>
 </ol>
+<h3>SSH anahtarıyla bağlanma ve sık sorunlar</h3>
+<ul>
+<li>Parola yerine SSH anahtarı kullanmak için oturum penceresinde <b>Gelişmiş &gt; SSH &gt; Kimlik doğrulama</b> bölümünden özel anahtar dosyasını seçin. WinSCP, OpenSSH biçimindeki anahtarları PuTTY biçimine (<code>.ppk</code>) dönüştürmeyi kendisi önerir.</li>
+<li>İlk bağlantıda sunucunun anahtar parmak izi sorulur. Bu değeri sunucu yöneticisinden aldığınız değerle karşılaştırın; sonradan aynı sunucu için uyarı çıkarsa nedenini öğrenmeden bağlanmayın.</li>
+<li><b>Permission denied</b> hatası genellikle kullanıcının o klasöre yazma izni olmadığını gösterir. Dosya izinleri için <a href="arac-19-chmod-izin-hesaplayici.html">chmod izin hesaplayıcıdan</a> yararlanabilirsiniz.</li>
+<li>Bağlantı zaman aşımına uğruyorsa doğru protokolü ve portu (SFTP için genellikle 22, FTP için 21) seçtiğinizi ve sunucu güvenlik duvarının izin verdiğini kontrol edin.</li>
+</ul>
 <h2 id="b5">Güvenli indirme ve notlar</h2>
 <ul>
 <li>Mümkünse FTP yerine şifreli <b>SFTP</b> kullanın.</li>
-<li>Parolaları kaydetmeden önce ana parola korumasını etkinleştirmeyi düşün.</li>
+<li>Parolaları kaydetmeden önce ana parola korumasını etkinleştirmeyi düşünün.</li>
 <li>Yalnızca resmi sayfadan indirin.</li>
 </ul>
 <h2 id="b6">Güvenlik Geçmişi</h2>
@@ -72,7 +83,7 @@
 <tr><td colspan="3" style="font-size:.9em"><b>Kaynak:</b> <a href="https://www.techradar.com/pro/dont-be-fooled-by-fake-ads-for-this-file-transfer-service-they-could-lead-to-malware">TechRadar</a></td></tr>
 </tbody>
 </table>
-<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır.</blockquote>
+<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır. Linux sunucuda SSH yapılandırması için <a href="linux-rehber-09-ag-yapilandirma-ve-ssh.html">ağ yapılandırma ve SSH</a> rehberine, düzenli yedekleme ve klasör eşitleme için <a href="linux-rehber-16-rsync-ile-yedekleme-ve-esitleme.html">rsync</a> rehberine bakabilirsiniz.</blockquote>
 </div>
 </article>
 </main>

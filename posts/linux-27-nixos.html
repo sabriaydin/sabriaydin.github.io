@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>NixOS</title>
-<meta name="description" content="Tüm sistemi tek dosyayla tanımlayan bildirimsel dağıtım. NixOS nedir, kimler için uygundur ve resmi indirme bağlantısı.">
+<meta name="description" content="NixOS nedir: sistemi configuration.nix dosyasıyla tanımlayan dağıtım. Kimlere uygun, nesillerle geri alma, nixos-rebuild ile güncelleme ve resmi indirme.">
 <meta name="kategori" content="linuxgelismis">
 <meta name="tarih" content="2026-04-05 11:36">
 <link rel="stylesheet" href="../assets/css/linux.css">
@@ -34,18 +34,32 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#4f46e5;--b:#a5b4fc">
-<!--px--><div class="lx-hero"><div class="lx-bar"><i></i><i></i><i></i><span>terminal</span></div><div class="lx-scr"><p><b>$</b> whoami</p><p class="o">NixOS</p><p><b>$</b> cat hakkinda.txt</p><p class="o">Tüm sistemi tek dosyayla tanımlayan bildirimsel dağıtım</p><p><b>$</b> <span class="cur"></span></p></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">NixOS kimler için uygun?</a></li><li><a href="#b2">Öne çıkan özellikler</a></li><li><a href="#b3">Resmi indirme bağlantısı</a></li><li><a href="#b4">İndirdikten sonra</a></li></ol></nav><div class="lx-spec"><div><small>Taban</small><b>Bağımsız</b></div><div><small>Paket yöneticisi</small><b>Nix</b></div><div><small>Masaüstü</small><b>Yapılandırmada seçilir</b></div><div><small>Yayın modeli</small><b>Kararlı sürüm ve unstable</b></div><div><small>Zorluk</small><b><span class="lx-meter" role="img" aria-label="Zorluk: Uzman"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><small>Uzman</small></b></div></div><div class="lx-tags"><span>Geliştirici</span><span>Yapılandırma yönetimi</span></div><!--/px-->
-<p>NixOS, Nix paket yöneticisini temel alan; sistem yapılandırmasının bildirimsel olarak tanımlandığı ve geri alınabilir güncellemeler sunan bir dağıtımdır.</p>
+<!--px--><div class="lx-hero"><div class="lx-bar"><i></i><i></i><i></i><span>terminal</span></div><div class="lx-scr"><p><b>$</b> whoami</p><p class="o">NixOS</p><p><b>$</b> cat hakkinda.txt</p><p class="o">Tüm sistemi tek dosyayla tanımlayan bildirimsel dağıtım</p><p><b>$</b> <span class="cur"></span></p></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">NixOS kimler için uygun?</a></li><li><a href="#b2">Öne çıkan özellikler</a></li><li><a href="#b3">Sistem gereksinimleri (yaklaşık)</a></li><li><a href="#b4">Resmi indirme bağlantısı</a></li><li><a href="#b5">İndirdikten sonra</a></li><li><a href="#b6">Kurulumdan sonra ilk adımlar</a></li></ol></nav><div class="lx-spec"><div><small>Taban</small><b>Bağımsız</b></div><div><small>Paket yöneticisi</small><b>Nix</b></div><div><small>Masaüstü</small><b>Yapılandırmada seçilir</b></div><div><small>Yayın modeli</small><b>Kararlı sürüm ve unstable</b></div><div><small>Zorluk</small><b><span class="lx-meter" role="img" aria-label="Zorluk: Uzman"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><small>Uzman</small></b></div></div><div class="lx-tags"><span>Geliştirici</span><span>Yapılandırma yönetimi</span></div><!--/px-->
+<p>NixOS, Nix paket yöneticisini temel alan; sistem yapılandırmasının bildirimsel olarak tanımlandığı ve geri alınabilir güncellemeler sunan bir dağıtımdır. Hangi paketlerin kurulu olacağını, hangi hizmetlerin çalışacağını ve kullanıcı hesaplarını tek bir yapılandırma dosyasına yazarsınız; sistem bu tanıma göre kurulur. Aynı dosyayla başka bir bilgisayarda birebir aynı sistemi yeniden oluşturabilirsiniz.</p>
 <h2 id="b1">NixOS kimler için uygun?</h2>
-<p>Tekrarlanabilir sistem kurulumu isteyen geliştiriciler ve deneyimli kullanıcılar.</p>
+<h3>Uygun olduğu durumlar</h3>
+<ul>
+<li>Birden fazla bilgisayarı veya sunucuyu aynı yapılandırmayla kurmak isteyenler.</li>
+<li>Farklı projelerde farklı araç sürümlerine ihtiyaç duyan geliştiriciler.</li>
+<li>Bir güncelleme sorun çıkardığında tek adımda geri dönebilmek isteyenler.</li>
+</ul>
+<h3>Uygun olmayabileceği durumlar</h3>
+<ul>
+<li>Linux’a yeni başlıyorsanız: Nix dili ve yapılandırma mantığı öğrenme gerektirir. İlk dağıtım için <a href="linux-03-linux-mint.html">Linux Mint</a> daha kolaydır.</li>
+<li>İnternetten indirdiğiniz hazır Linux programlarını doğrudan çalıştırmayı bekliyorsanız: NixOS klasik dizin düzenini (<code>/usr/lib</code> gibi) kullanmadığı için bu programlar çoğu zaman ek ayar ister.</li>
+<li>Başka dağıtımlar için yazılmış kurulum talimatları NixOS’ta genellikle olduğu gibi uygulanamaz.</li>
+</ul>
 <h2 id="b2">Öne çıkan özellikler</h2>
 <ul>
-<li>Sistem yapılandırması bir dosyada tanımlanır.</li>
-<li>Nix paket yöneticisini kullanır.</li>
-<li>Güncellemeler geri alınabilir (nesiller).</li>
-<li>Birden çok masaüstü seçeneği vardır.</li>
+<li><b>Masaüstü ortamı</b>: Grafik kurulum imajıyla GNOME veya KDE Plasma seçilebilir; başka masaüstleri yapılandırma dosyasına birkaç satır eklenerek kurulur.</li>
+<li><b>Paket yönetimi ve yazılım kaynakları</b>: Paketler, çok geniş bir paket koleksiyonu olan <b>Nixpkgs</b>’ten gelir. Sistem genelindeki programlar <code>/etc/nixos/configuration.nix</code> içinde tanımlanır; bir programı yalnızca denemek için <code>nix-shell -p paket</code> ile geçici bir ortamda açabilirsiniz.</li>
+<li><b>Güncelleme modeli</b>: Yılda iki kez yeni kararlı sürüm yayımlanır; en güncel paketleri isteyenler için sürekli güncellenen <b>unstable</b> kanalı da vardır.</li>
+<li><b>Nesiller (generations)</b>: Her yeniden yapılandırma yeni bir “nesil” oluşturur. Açılış menüsünden önceki bir nesli seçerek eski sisteme dönebilirsiniz.</li>
+<li><b>Flakes</b>: Yapılandırmayı sürüm kilitleriyle yönetmeye yarayan bu özellik yaygın olarak kullanılsa da resmi olarak hâlâ deneysel kabul edilir ve isteğe bağlıdır.</li>
 </ul>
-<h2 id="b3">Resmi indirme bağlantısı</h2>
+<h2 id="b3">Sistem gereksinimleri (yaklaşık)</h2>
+<p>NixOS, x86_64 ve 64 bit ARM (aarch64) bilgisayarlarda çalışır. Eski nesiller diskte yer kapladığı için diğer dağıtımlara göre biraz daha fazla disk alanı ayırmanız iyi olur. Güncel gereksinimler için resmi kılavuza bakın.</p>
+<h2 id="b4">Resmi indirme bağlantısı</h2>
 <table>
 <thead><tr><th>Seçenek</th><th>Bağlantı</th></tr></thead>
 <tbody>
@@ -53,11 +67,21 @@
 </tbody>
 </table>
 <blockquote>Bağlantı, yazının hazırlandığı tarihte geçerliydi. Sayfa adresi veya sürüm numarası zamanla değişebilir; sürüm ve gereksinim bilgilerini her zaman resmi sayfadan kontrol edin. Üçüncü taraf "indirme" sitelerinden uzak durun.</blockquote>
-<h2 id="b4">İndirdikten sonra</h2>
+<h2 id="b5">İndirdikten sonra</h2>
 <ol>
-<li>İndirdiğiniz dosya bir <b>ISO</b> imajıdır; bunu doğrudan çalıştıramazsınız, USB belleğe yazman gerekir.</li>
+<li>İndirdiğiniz dosya bir <b>ISO</b> imajıdır; bunu doğrudan çalıştıramazsınız, USB belleğe yazmanız gerekir. Bunun için <a href="ucretsiz-05-rufus.html">Rufus</a> veya birden fazla ISO’yu tek bellekte tutmanızı sağlayan <a href="ucretsiz-60-ventoy.html">Ventoy</a> kullanabilirsiniz. İndirme sayfasında grafik kurulumlu imajın yanında yalnızca komut satırı içeren minimal imaj da bulunur.</li>
 <li>Resmi sayfadaki <b>sağlama (checksum)</b> değeriyle dosyanızı karşılaştırın. Nasıl yapılacağı <a href="linux-01-linux-dagitimi-secme-ve-kurulum-usb.html">giriş yazısında</a> anlatılıyor.</li>
 <li>USB’yi hazırlayıp bilgisayarı ondan başlatın; mümkünse önce <b>canlı modda</b> deneyin, beğenirseniz kurun.</li>
+</ol>
+<h2 id="b6">Kurulumdan sonra ilk adımlar</h2>
+<ol>
+<li>Sistemi güncellemek için kanaldaki yeni paketleri alıp sistemi yeniden oluşturun:
+<pre>sudo nixos-rebuild switch --upgrade</pre></li>
+<li>Program kurmak için <code>/etc/nixos/configuration.nix</code> dosyasındaki <code>environment.systemPackages</code> listesine paket adını ekleyin, ardından <code>sudo nixos-rebuild switch</code> komutunu çalıştırın. Dosyayı düzenlemek için terminal kullanımına yabancıysanız <a href="linux-rehber-02-terminal-ve-kabuk-temelleri.html">terminal ve kabuk temelleri</a> yazısı yardımcı olur.</li>
+<li>Bir değişiklik sorun çıkarırsa önceki nesle dönün:
+<pre>sudo nixos-rebuild switch --rollback</pre></li>
+<li>Disk dolmaya başlarsa eski nesilleri <code>sudo nix-collect-garbage -d</code> ile temizleyebilirsiniz. Bu komut eski nesilleri sildiği için geri dönme imkânını da kaldırır; sistem sorunsuz çalışırken kullanın.</li>
+<li><code>configuration.nix</code> dosyasının bir yedeğini (ör. bir Git deposunda) saklayın; sistemi yeniden kurmanın en hızlı yolu budur.</li>
 </ol>
 <p>Diğer dağıtımlara göz atmak için <a href="linux-01-linux-dagitimi-secme-ve-kurulum-usb.html">dağıtım seçme rehberine</a> bakabilirsiniz.</p>
 </div>

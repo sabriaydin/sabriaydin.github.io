@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>HWiNFO: Donanım Bilgisi ve İzleme Aracı</title>
-<meta name="description" content="HWiNFO nedir, ne sunar ve resmi indirme bağlantıları.">
+<meta name="description" content="HWiNFO ile işlemci, ekran kartı, bellek ve anakart bilgilerini görme; sıcaklık, voltaj ve fan sensörlerini izleme, CSV kaydı, lisans notu, winget kurulumu ve indirme bağlantısı.">
 <meta name="kategori" content="sistemaraclari">
 <meta name="tarih" content="2026-03-27 21:50">
 </head>
@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#5b3fa0;--b:#9b6bd9">
-<!--px--><div class="px-hero"><small>Sistem ve Bakım Araçları</small><p>HWiNFO nedir, ne sunar ve resmi indirme bağlantıları.</p><div class="prog-icon pi-pulse" style="--hue:242"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="1.4"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Sistem ve Bakım Araçları</small><p>HWiNFO ile işlemci, ekran kartı, bellek ve anakart bilgilerini görme; sıcaklık, voltaj ve fan sensörlerini izleme, CSV kaydı, lisans notu, winget kurulumu ve indirme bağlantısı.</p><div class="prog-icon pi-pulse" style="--hue:242"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="1.4"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
 <p><b>HWiNFO</b>, bilgisayardaki işlemci, ekran kartı, bellek, disk ve anakart hakkında ayrıntılı bilgi veren ve sıcaklık, hız gibi sensör verilerini canlı izleyen ücretsiz bir programdır.</p>
 <h2 id="b1">Ne işe yarar?</h2>
 <ul>
@@ -51,17 +51,27 @@
 <tr><td>Resmi indirme sayfası</td><td><a href="https://www.hwinfo.com/download/">hwinfo.com/download</a></td></tr>
 </tbody>
 </table>
+<p>winget ile kurmak için: <code>winget install --id REALiX.HWiNFO -e</code></p>
 <h2 id="b4">Kurulum</h2>
 <ol>
 <li>Yükleyiciyi veya taşınabilir sürümü resmi sayfadan indirin.</li>
 <li>Programı başlatın ve <b>Sensors-only</b> ya da özet görünümü seçin.</li>
 <li>Sıcaklık ve kullanım değerlerini izleyin; raporu gerektiğinde kaydedin.</li>
 </ol>
+<p>Sensör penceresini okurken:</p>
+<ul>
+<li>Sütunlar <b>Current</b> (anlık), <b>Minimum</b>, <b>Maximum</b> ve <b>Average</b> (ortalama) değerleri gösterir. Bir oyun veya yük testi sırasında ulaşılan en yüksek sıcaklığı görmek için <b>Maximum</b> sütununa bakın.</li>
+<li>Pencerenin altındaki saat simgeli düğme minimum, maksimum ve ortalama değerleri sıfırlar.</li>
+<li>Değerleri zaman içinde kaydetmek için alttaki kayıt (Logging) düğmesiyle bir CSV dosyası başlatılabilir; dosya Excel veya LibreOffice Calc ile açılır.</li>
+<li>Bir sensör satırına sağ tıklayarak o değeri sistem tepsisinde gösterebilir veya belirli bir eşik aşıldığında uyarı verecek şekilde ayarlayabilirsiniz.</li>
+</ul>
 <h2 id="b5">Güvenli indirme ve notlar</h2>
 <ul>
 <li>Sensör verileri donanıma göre değişir; her değer her bilgisayarda görünmeyebilir.</li>
 <li>Programı yalnızca resmi sayfadan indirin.</li>
 <li>Sorun gidermede rapor dosyasını kaydetmek faydalıdır.</li>
+<li>Ücretsiz sürüm kişisel ve ticari olmayan kullanım içindir; ticari kullanım için ücretli Pro sürüm gerekir. Ücretsiz sürümde, sensör verilerini Rainmeter gibi başka programlara aktaran paylaşılan bellek (Shared Memory) desteği süre sınırlıdır.</li>
+<li>Program sensörlere erişmek için yönetici izni ister; izin verilmezse bazı değerler görünmez.</li>
 </ul>
 <h2 id="b6">Güvenlik Geçmişi</h2>
 <p>Aşağıdaki olaylar kamuya açık haber ve güvenlik kaynaklarından derlenmiştir. Bu bilgiler yazının hazırlandığı tarihe göredir; güncel durum için ilgili kaynak ve resmi sayfa kontrol edilmelidir.</p>
@@ -72,7 +82,7 @@
 <tr><td colspan="3" style="font-size:.9em"><b>Kaynak:</b> <a href="https://www.bleepingcomputer.com/news/security/supply-chain-attack-at-cpuid-pushes-malware-with-cpu-z-hwmonitor/">BleepingComputer</a></td></tr>
 </tbody>
 </table>
-<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır.</blockquote>
+<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır. Disklerin sağlık durumunu ayrıntılı görmek için <a href="ucretsiz-04-crystaldiskinfo.html">CrystalDiskInfo</a> yazısına, sensör değerlerini masaüstünde göstermek için <a href="ucretsiz-50-rainmeter.html">Rainmeter</a> yazısına, donanım bilgilerini betikle rapor etmek için <a href="program-36-sistem-envanteri-raporu.html">Sistem Envanteri Raporu</a> yazısına bakabilirsiniz.</blockquote>
 </div>
 </article>
 </main>

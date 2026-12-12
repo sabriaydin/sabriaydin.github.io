@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Seelen UI: Windows Masaüstü Özelleştirme Aracı</title>
-<meta name="description" content="Seelen UI nedir, döşemeli pencere yönetimi ve masaüstü özelleştirmeyi nasıl sağlar ve resmi indirme bağlantısı.">
+<meta name="description" content="Seelen UI ile Windows 10 ve 11'de döşemeli pencere yönetimi, özelleştirilebilir üst çubuk ve dock, uygulama başlatıcı, kurulum, sorun giderme ve resmi indirme bağlantısı.">
 <meta name="kategori" content="sistemaraclari">
 <meta name="tarih" content="2026-09-24 11:08">
 </head>
@@ -33,11 +33,11 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#5b3fa0;--b:#9b6bd9">
-<!--px--><div class="px-hero"><small>Sistem ve Bakım Araçları</small><p>Seelen UI nedir, döşemeli pencere yönetimi ve masaüstü özelleştirmeyi nasıl sağlar ve resmi indirme bağlantısı.</p><div class="prog-icon pi-float" style="--hue:328"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Resmi indirme bağlantısı</a></li><li><a href="#b3">Güvenli indirme</a></li><li><a href="#b4">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Sistem ve Bakım Araçları</small><p>Seelen UI ile Windows 10 ve 11'de döşemeli pencere yönetimi, özelleştirilebilir üst çubuk ve dock, uygulama başlatıcı, kurulum, sorun giderme ve resmi indirme bağlantısı.</p><div class="prog-icon pi-float" style="--hue:328"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Resmi indirme bağlantısı</a></li><li><a href="#b3">Güvenli indirme</a></li><li><a href="#b4">Kurulum ve kullanım</a></li><li><a href="#b5">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
 <p><b>Seelen UI</b>, Windows 10 ve 11 için geliştirilen; döşemeli (tiling) pencere yönetimi, özelleştirilebilir görev çubuğu, uygulama başlatıcı ve widget modülleri sunan ücretsiz bir masaüstü özelleştirme aracıdır.</p>
 <h2 id="b1">Ne işe yarar?</h2>
 <ul>
-<li>Pencereleri otomatik yerleştiren döşemeli pencere yöneticisi içerir.</li><li>Görev çubuğu düzenini, simgeleri ve temaları özelleştirmeni sağlar.</li><li>Rofi'den ilham alan hızlı bir uygulama başlatıcı sunar.</li><li>Çoğu müzik çalarla çalışan bir medya widget'ı içerir.</li>
+<li>Pencereleri otomatik yerleştiren döşemeli pencere yöneticisi içerir.</li><li>Görev çubuğu düzenini, simgeleri ve temaları özelleştirmenizi sağlar.</li><li>Rofi'den ilham alan hızlı bir uygulama başlatıcı sunar.</li><li>Çoğu müzik çalarla çalışan bir medya widget'ı içerir.</li>
 </ul>
 <h2 id="b2">Resmi indirme bağlantısı</h2>
 <table>
@@ -46,13 +46,26 @@
 <tr><td>Windows 10/11</td><td><a href="https://seelen.io/tr/apps/seelen-ui">seelen.io/tr/apps/seelen-ui</a></td><td>Uygulama sayfası</td></tr>
 </tbody>
 </table>
+<p>winget ile kurmak için: <code>winget install --id Seelen.SeelenUI -e</code>. Kaynak kodu ve sürüm notları projenin GitHub deposunda (<a href="https://github.com/eythaann/Seelen-UI">github.com/eythaann/Seelen-UI</a>) yayımlanır.</p>
 <h2 id="b3">Güvenli indirme</h2>
 <ul>
-<li>Programı yalnızca <b>seelen.io</b> üzerinden veya Microsoft Store'daki resmi listelemeden kurun.</li><li>Pencere yöneticisi sistem genelinde çalıştığı için kurulumdan sonra kısayolların alışılmıştan farklı davranabileceğini unutmayın.</li>
+<li>Programı yalnızca <b>seelen.io</b> üzerinden veya Microsoft Store'daki resmi listelemeden kurun.</li><li>Pencere yöneticisi sistem genelinde çalıştığı için kurulumdan sonra kısayolların alışılmıştan farklı davranabileceğini unutmayın.</li><li>Microsoft Store sürümünde güncellemeler mağaza onayından geçtiği için yeni sürümler birkaç gün gecikmeyle gelebilir.</li>
 </ul>
-<h2 id="b4">Güvenlik Geçmişi</h2>
+<h2 id="b4">Kurulum ve kullanım</h2>
+<ol>
+<li>Programı resmi sayfadan, Microsoft Store'dan veya winget ile kurun. Program, Windows 11'de hazır bulunan WebView2 çalışma ortamını kullanır; Windows 10'da gerekirse kurulum dosyası bunu da kurar.</li>
+<li>İlk açılışta ekranın üstünde bir araç çubuğu ve altta bir dock belirir. Ayarlar penceresinden her modülü (araç çubuğu, dock, pencere yöneticisi, başlatıcı, duvar kağıdı) ayrı ayrı açıp kapatabilirsiniz.</li>
+<li>Pencerelerin otomatik olarak yan yana dizilmesini istemiyorsanız pencere yöneticisi modülünü kapatın; diğer modüller çalışmaya devam eder.</li>
+<li>Temaları ve görünümü ayarlar penceresinden değiştirin; ek temalar ve eklentiler resmi sitede listelenir.</li>
+</ol>
+<ul>
+<li>Program kapandığında veya çöktüğünde Windows görev çubuğu geri gelmezse Görev Yöneticisi'nde <b>Windows Gezgini</b>'ne sağ tıklayıp <b>Yeniden başlat</b>'ı seçin.</li>
+<li>Bazı oyunlarda veya tam ekran uygulamalarda sorun yaşarsanız programı geçici olarak kapatın.</li>
+<li>Kaldırmak için <b>Ayarlar &gt; Uygulamalar &gt; Yüklü uygulamalar</b> bölümünü veya <code>winget uninstall --id Seelen.SeelenUI</code> komutunu kullanın.</li>
+</ul>
+<h2 id="b5">Güvenlik Geçmişi</h2>
 <div class="sec-card sec-ok"><span class="sec-pill ok">Bilinen önemli bir güvenlik olayı yok</span><p>Açık kaynaklı ve Rust tabanlı bir araçtır; aktif geliştirilmektedir. Araştırmada programa özgü bilinen bir CVE veya güvenlik olayına rastlanmamıştır.</p><p class="sec-note"><b>Not:</b> Resmî seelen.io veya GitHub deposu dışındaki üçüncü parti indirici sitelere itibar edilmemesi önerilir.</p></div>
-<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır.</blockquote>
+<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır. Masaüstünün tamamını değiştirmeden pencere yerleşimi için <a href="ucretsiz-24-microsoft-powertoys.html">Microsoft PowerToys</a> (FancyZones), yalnızca masaüstü göstergeleri eklemek için <a href="ucretsiz-50-rainmeter.html">Rainmeter</a> yazısına, Windows pencere kısayolları için <a href="windows-19-en-cok-kullanilan-klavye-kisayollari.html">klavye kısayolları</a> rehberine bakabilirsiniz.</blockquote>
 </div>
 </article>
 </main>

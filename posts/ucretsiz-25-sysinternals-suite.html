@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Sysinternals Suite: Gelişmiş Windows Sistem Araçları</title>
-<meta name="description" content="Sysinternals Suite nedir, hangi araçları içerir ve Microsoft resmi indirme bağlantısı.">
+<meta name="description" content="Sysinternals Suite ile Windows sorun giderme: Process Explorer, Autoruns, Process Monitor, TCPView ve PsExec ne işe yarar, kullanım ipuçları, winget kurulumu ve indirme bağlantısı.">
 <meta name="kategori" content="sistemaraclari">
 <meta name="tarih" content="2026-04-23 11:56">
 </head>
@@ -33,17 +33,21 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#5b3fa0;--b:#9b6bd9">
-<!--px--><div class="px-hero"><small>Sistem ve Bakım Araçları</small><p>Sysinternals Suite nedir, hangi araçları içerir ve Microsoft resmi indirme bağlantısı.</p><div class="prog-icon pi-spin pi-l" style="--hue:259"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5 20 20"/><path d="M10 7.5v1M10 11.5v1M7.5 10h1M11.5 10h1"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Sistem ve Bakım Araçları</small><p>Sysinternals Suite ile Windows sorun giderme: Process Explorer, Autoruns, Process Monitor, TCPView ve PsExec ne işe yarar, kullanım ipuçları, winget kurulumu ve indirme bağlantısı.</p><div class="prog-icon pi-spin pi-l" style="--hue:259"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5 20 20"/><path d="M10 7.5v1M10 11.5v1M7.5 10h1M11.5 10h1"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
 <p><b>Sysinternals Suite</b>, Microsoft tarafından sunulan, Windows sistemini ayrıntılı inceleyip sorun gidermeye yarayan ücretsiz araçlar topluluğudur.</p>
 <h2 id="b1">Ne işe yarar?</h2>
 <ul>
 <li><b>Process Explorer</b>: Görev Yöneticisi’nden daha ayrıntılı süreç görünümü sunar.</li>
 <li><b>Autoruns</b>: başlangıçta çalışan tüm öğeleri listeler.</li>
 <li><b>TCPView</b>: ağ bağlantılarını gösterir.</li>
+<li><b>Process Monitor</b>: işlemlerin dosya, kayıt defteri ve ağ etkinliğini canlı olarak kaydeder; bir programın neden hata verdiğini bulmada kullanılır.</li>
+<li><b>PsExec</b>: komutları yerel veya uzak bilgisayarlarda farklı bir hesapla çalıştırır.</li>
+<li><b>Sigcheck</b>: dosyaların dijital imzasını ve sürüm bilgisini denetler.</li>
+<li><b>RAMMap</b>, <b>BgInfo</b> ve sunumlar için ekran yakınlaştırma aracı <b>ZoomIt</b> gibi başka yardımcılar da pakette yer alır.</li>
 <li>Araçlar kurulum gerektirmez, tek tek çalıştırılabilir.</li>
 </ul>
 <h2 id="b2">Desteklenen platformlar</h2>
-<p>Windows sürümleri için hazırlanmıştır; ayrıntılar araçların resmi sayfasında belirtilir.</p>
+<p>Windows sürümleri için hazırlanmıştır; ayrıntılar araçların resmi sayfasında belirtilir. ARM64 işlemcili bilgisayarlar için ayrı bir paket sunulur. Paket Microsoft Store'da da bulunur; bu sürüm araçları otomatik olarak günceller.</p>
 <h2 id="b3">Resmi indirme bağlantıları</h2>
 <table>
 <thead><tr><th>Seçenek</th><th>Bağlantı</th></tr></thead>
@@ -51,21 +55,26 @@
 <tr><td>Resmi indirme sayfası</td><td><a href="https://learn.microsoft.com/en-us/sysinternals/downloads/sysinternals-suite">learn.microsoft.com/en-us/sysinternals/downloads/sysinternals-suite</a></td></tr>
 </tbody>
 </table>
+<p>winget ile kurmak için: <code>winget install --id Microsoft.Sysinternals.Suite -e</code></p>
 <h2 id="b4">Kurulum</h2>
 <ol>
 <li>Suite paketini (ZIP) resmi sayfadan indirin.</li>
-<li>ZIP dosyasını bir klasöre çıkarın.</li>
+<li>ZIP dosyasını bir klasöre çıkarın (ör. <code>C:\Araclar\Sysinternals</code>). Bu klasörü PATH değişkenine eklerseniz komut satırı araçlarını her yerden çalıştırabilirsiniz.</li>
 <li>İhtiyacınız olan aracı çift tıklayarak çalıştırın; gerekirse yönetici olarak açın.</li>
 </ol>
+<p>Araçların her biri, indirmeden de Microsoft'un resmi <code>live.sysinternals.com</code> adresinden tek tek çalıştırılabilir.</p>
 <h2 id="b5">Güvenli indirme ve notlar</h2>
 <ul>
-<li>Araçlar sistem düzeyinde bilgi gösterir; ne yaptığını bilmediğin bir öğeyi silmeden önce araştır.</li>
+<li>Araçlar sistem düzeyinde bilgi gösterir; ne yaptığını bilmediğiniz bir öğeyi silmeden önce araştırın.</li>
 <li>Yalnızca Microsoft’un resmi sayfasındaki paketi kullanın.</li>
 <li>Araçlar ilk açılışta lisans kabul penceresi gösterebilir.</li>
+<li><b>Autoruns</b>'ta bir girdiyi silmek yerine önce yanındaki işareti kaldırarak devre dışı bırakın; sorun çıkarsa işareti geri koyarak eski hâline döndürebilirsiniz. <b>Options &gt; Hide Microsoft Entries</b> seçeneği Windows'un kendi girdilerini gizleyerek listeyi sadeleştirir.</li>
+<li><b>Process Explorer</b>'da <b>Options &gt; VirusTotal.com &gt; Check VirusTotal.com</b> seçeneğiyle çalışan işlemlerin VirusTotal tarama sonuçları görülebilir. Bu seçenek dosyaların özet (hash) değerlerini VirusTotal'a gönderir.</li>
+<li><b>Process Monitor</b> çok kısa sürede milyonlarca kayıt üretebilir; kaydı yalnızca sorunu yeniden oluştururken çalıştırın ve <b>Filter</b> (Ctrl+L) ile ilgili işlemle sınırlandırın.</li>
 </ul>
 <h2 id="b6">Güvenlik Geçmişi</h2>
 <div class="sec-card sec-ok"><span class="sec-pill ok">Bilinen önemli bir güvenlik olayı yok</span><p>Araçlarla ilgili bağımsız, kayda değer bir CVE kaydı tespit edilmemiştir; Microsoft tarafından resmî olarak barındırılmakta ve düzenli güncellenmektedir.</p><p class="sec-note"><b>Not:</b> İleri düzey sistem erişimi sağladığından sahte kopyaların dolaşma riskine karşı yalnızca learn.microsoft.com üzerinden indirilmesi önerilir.</p></div>
-<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır.</blockquote>
+<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır. Başlangıç programlarını Windows'un kendi araçlarıyla yönetmek için <a href="windows-06-baslangic-programlarini-kapatma.html">başlangıç programlarını kapatma</a> rehberine, işlem ve hizmetleri komut satırından yönetmek için <a href="egitim-17-surec-hizmet.html">süreç ve hizmet</a> dersine, başlangıç öğelerini rapor eden betik için <a href="program-10-baslangic-denetimi.html">Başlangıç Denetimi</a> yazısına bakabilirsiniz.</blockquote>
 </div>
 </article>
 </main>

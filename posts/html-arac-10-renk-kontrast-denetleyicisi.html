@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Renk Kontrast Denetleyicisi</title>
-<meta name="description" content="Yazı ve arka plan renginin kontrast oranını hesaplayın; WCAG AA ve AAA ölçütlerini kontrol edin.">
+<meta name="description" content="Yazı ve arka plan renginin kontrast oranını hesaplayın; normal ve büyük yazı için WCAG AA ve AAA ölçütlerini denetleyin, yetersiz renkleri nasıl düzelteceğinizi öğrenin.">
 <meta name="kategori" content="htmlaraclari">
 <meta name="tarih" content="2026-08-27 23:14">
 </head>
@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#c0392b;--b:#ff7e5f">
-<!--px--><div class="px-hero"><small>HTML Uygulamaları</small><p>Yazı ve arka plan renginin kontrast oranını hesaplayın; WCAG AA ve AAA ölçütlerini kontrol edin.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Aracı deneyin</a></li><li><a href="#b2">Sonuçlar nasıl okunur?</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>HTML Uygulamaları</small><p>Yazı ve arka plan renginin kontrast oranını hesaplayın; normal ve büyük yazı için WCAG AA ve AAA ölçütlerini denetleyin, yetersiz renkleri nasıl düzelteceğinizi öğrenin.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Aracı deneyin</a></li><li><a href="#b2">Sonuçlar nasıl okunur?</a></li><li><a href="#b3">Hangi öğeler denetlenmeli?</a></li><li><a href="#b4">Oran yetmiyorsa ne yapmalı?</a></li></ol></nav><!--/px-->
 <p>Açık gri bir yazıyı beyaza yakın bir zeminde okumak zordur. Görme güçlüğü olanlar ve güneş altında telefon kullananlar için yeterli kontrast çok önemlidir. Bu araç iki rengin kontrast oranını hesaplar ve uluslararası erişilebilirlik ölçütü WCAG'a göre sonucu gösterir.</p>
 <h2 id="b1">Aracı deneyin</h2>
 <div class="arac">
@@ -77,6 +77,23 @@ guncelle();
 <li><b>Büyük yazı</b>, yaklaşık 24 piksel ve üzeri (veya 18,66 piksel ve üzeri kalın) yazıdır.</li>
 </ul>
 <blockquote>Oran, 1 : 1 (aynı renk) ile 21 : 1 (siyah üzerinde beyaz) arasında değişir. Hesap, WCAG'ın tanımladığı göreli parlaklık formülüne göre yapılır.</blockquote>
+<h2 id="b3">Hangi öğeler denetlenmeli?</h2>
+<ul>
+<li><b>Metinler:</b> Paragraflar, başlıklar, bağlantılar, düğme yazıları ve form alanlarındaki <code>placeholder</code> yazıları. Soluk gri yer tutucu yazılar bu ölçütü en sık geçemeyen öğelerdir.</li>
+<li><b>Arayüz parçaları:</b> Form alanlarının kenarlığı, onay kutuları, simge düğmeler ve klavye odak çerçevesi gibi öğeler için WCAG 2.1, çevresindeki renge karşı en az <b>3 : 1</b> oran ister.</li>
+<li><b>Durum renkleri:</b> Üzerine gelince (<code>:hover</code>) veya odaklanınca değişen renklerin her biri ayrıca denetlenmelidir.</li>
+<li><b>Gradyan ve resim üzerindeki yazılar:</b> Yazının altındaki en açık ve en koyu noktayı ayrı ayrı ölçün; ikisi de geçmelidir.</li>
+<li><b>Muaf olanlar:</b> Logolar, devre dışı (pasif) öğeler ve yalnızca süs amaçlı metinler bu ölçüte tabi değildir.</li>
+</ul>
+<h2 id="b4">Oran yetmiyorsa ne yapmalı?</h2>
+<p>En kolay yol, renklerden birinin tonunu koruyup yalnızca parlaklığını değiştirmektir. Yazı rengini HSL biçimine çevirip parlaklık (L) değerini koyu zeminde artırın, açık zeminde azaltın; oran yeterli olana kadar deneyin. Yazıyı büyütmek veya kalınlaştırmak da gereken oranı 4.5'ten 3'e indirir.</p>
+<pre>/* yaklaşık 2.8 : 1, yetersiz */
+.not { color: #999999; background: #ffffff; }
+
+/* yaklaşık 5.3 : 1, AA geçer */
+.not { color: #6b6b6b; background: #ffffff; }</pre>
+<p>Bağlantıları yalnızca renkle ayırt etmeyin. Renk körlüğü olan kullanıcılar için bağlantılara alt çizgi gibi ikinci bir işaret de verin. Chrome ve Edge'de geliştirici araçlarıyla bir öğeyi incelerken renk seçicide kontrast oranı da gösterilir; Firefox'ta aynı bilgi geliştirici araçlarının <b>Erişilebilirlik</b> panelinde yer alır.</p>
+<blockquote>Renklerin HSL değerlerini bulmak için <a href="html-arac-01-renk-kodu-olusturucu.html">Renk Kodu Oluşturucu</a> aracını, erişilebilirliğin diğer kurallarını öğrenmek için <a href="html-20-erisilebilirlik.html">erişilebilirlik temelleri</a> rehberini kullanabilirsiniz. Koyu tema hazırlıyorsanız her iki temadaki renkleri ayrı ayrı ölçün; ayrıntılar <a href="html-26-css-degiskenleri-ve-koyu-tema.html">CSS değişkenleri ve koyu tema</a> rehberinde.</blockquote>
 <script src="../assets/js/arac.js"></script>
 </div>
 </article>

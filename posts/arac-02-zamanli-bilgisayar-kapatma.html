@@ -216,20 +216,23 @@ hesapla();
 <ul>
 <li><code>/s</code>: bilgisayarı kapatır. <code>/r</code>: yeniden başlatır. <code>/l</code>: oturumu kapatır. <code>/h</code>: hazırda bekletir.</li>
 <li><code>/t</code>: işlem başlamadan önceki bekleme süresi (saniye). En fazla 315360000 (10 yıl).</li>
-<li><code>/f</code>: açık programları uyarı vermeden kapatır. Kaydedilmemiş çalışmanın kaybolmasına neden olabilir.</li>
+<li><code>/f</code>: açık programları uyarı vermeden kapatır. Kaydedilmemiş çalışmanın kaybolmasına neden olabilir. Microsoft belgelerine göre <code>/t</code> değeri 0'dan büyük olduğunda <code>/f</code> yazılmasa bile zorla kapatma uygulanır.</li>
 <li><code>/c "mesaj"</code>: kullanıcıya gösterilen açıklama. En fazla 512 karakterdir.</li>
 <li><code>/d</code>: olay günlüğüne yazılacak neden kodu. Yalnızca <code>/s</code> ve <code>/r</code> ile kullanılır.</li>
 <li><code>/a</code>: bekleyen kapatma işlemini iptal eder; yalnızca geri sayım sırasında çalışır.</li>
 </ul>
 <h2 id="b5">Belirli saatte kapatma</h2>
-<p>Zamanlama türü <b>Belirli saatte</b> seçildiğinde araç, <code>schtasks</code> komutuyla bir zamanlanmış görev oluşturur. Görev seçilen saatte çalışır; kapatma işlemi için 30 saniyelik uyarı süresi tanınır. Görev "Bir kez" seçeneğiyle oluşturulduğunda saat bugün için geçmişse Windows hata verebilir; bu durumda "Her gün" seçeneği veya geri sayım kullanılabilir. Komut, yönetici olarak açılan Komut İstemi'nde çalıştırılmalıdır. Görevi silmek için iptal komutu kullanılır.</p>
+<p>Zamanlama türü <b>Belirli saatte</b> seçildiğinde araç, <code>schtasks</code> komutuyla bir zamanlanmış görev oluşturur. Görev seçilen saatte çalışır; kapatma işlemi için 30 saniyelik uyarı süresi tanınır. Görev "Bir kez" seçeneğiyle oluşturulduğunda saat bugün için geçmişse <code>schtasks</code> bir uyarı verir ve görev o gün çalışmaz; bu durumda "Her gün" seçeneği veya geri sayım kullanılabilir. Komut, yönetici olarak açılan Komut İstemi'nde çalıştırılmalıdır. Görevi silmek için iptal komutu kullanılır.</p>
 <h2 id="b6">Dikkat edilecekler</h2>
 <ul>
-<li>Zorla kapatma (<code>/f</code>) seçiliyken kaydedilmemiş belgeler kaybolabilir. Önemli çalışmalarda bu seçenek kapatılmalıdır.</li>
+<li>Zorla kapatma (<code>/f</code>) seçiliyken kaydedilmemiş belgeler kaybolabilir. Geri sayım 0 saniyeden uzunsa Windows açık programları yine zorla kapatır; bu nedenle süre dolmadan önce çalışmalarınızı kaydedin.</li>
+<li><code>timeout</code> komutu en fazla 99999 saniye (yaklaşık 27 saat) bekleyebilir. Oturumu kapatma, hazırda bekletme, uyku ve kilitleme için daha uzun bir süre gerekiyorsa <b>Belirli saatte</b> seçeneğini kullanın.</li>
+<li>Aynı işlemler PowerShell'de <code>Stop-Computer</code> (kapat) ve <code>Restart-Computer</code> (yeniden başlat) komutlarıyla da yapılabilir; ancak bu komutların geri sayım ve mesaj seçeneği yoktur.</li>
 <li>Hazırda bekletme, oturumu kapatma, uyku ve kilitleme işlemleri geri sayım için pencereye bağlıdır; Komut İstemi penceresi kapatılırsa işlem iptal olur.</li>
 <li>İndirilen <code>.bat</code> dosyası yalnızca ilgili komutu içerir; Windows SmartScreen uyarısı gösterirse içeriği not defteriyle inceleyip çalıştırmak yeterlidir.</li>
 <li>Araç komutu yalnızca üretir; hiçbir veri sunucuya gönderilmez.</li>
 </ul>
+<blockquote>Kapatmayı başka koşullara bağlamak (ör. her hafta belirli günlerde, oturum açıldığında) için <a href="arac-04-gorev-zamanlayici-komutu.html">zamanlanmış görev komutu oluşturucu</a> aracını kullanabilirsiniz. <code>shutdown</code> ve <code>schtasks</code> komutlarını kendi betiklerinizde kullanmak için <a href="egitim-19-zamanlama-otomasyon.html">Batch'te zamanlama ve otomasyon</a> rehberine bakın.</blockquote>
 <script src="../assets/js/arac.js"></script>
 </div>
 </article>

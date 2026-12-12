@@ -77,6 +77,7 @@ h1 {
 <pre>&lt;link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&amp;display=swap"&gt;
 
 body { font-family: "Inter", sans-serif; }</pre>
+<p>Yazı tipini Google sunucularından yüklemek, ziyaretçinin IP adresinin Google'a iletilmesi anlamına gelir. Gizlilik veya hız açısından bunu istemiyorsanız yazı tipi dosyalarını (<code>.woff2</code>) indirip kendi sitenizden <code>@font-face</code> kuralıyla da sunabilirsiniz.</p>
 <h2 id="b3">Metin biçimlendirme</h2>
 <table>
 <thead><tr><th>Özellik</th><th>Örnek</th><th>Etki</th></tr></thead>
@@ -97,8 +98,10 @@ body { font-family: "Inter", sans-serif; }</pre>
 <tr><td><code>em</code></td><td>Bulunduğu öğenin yazı boyutu</td><td>Düğme iç boşluğu gibi yazı boyutuyla birlikte ölçeklenmesi gereken değerler.</td></tr>
 <tr><td><code>%</code></td><td>Üst öğenin ilgili ölçüsü</td><td>Genişlik gibi esnek ölçüler.</td></tr>
 <tr><td><code>vw</code> / <code>vh</code></td><td>Tarayıcı penceresinin genişliği / yüksekliğinin %1'i</td><td>Tam ekran bölümler (<code>100vh</code>).</td></tr>
+<tr><td><code>dvh</code> / <code>svh</code></td><td>Mobil tarayıcıda adres çubuğunun açılıp kapanmasını hesaba katan görünür yükseklik</td><td>Telefonda <code>100vh</code> ekrandan taşıyorsa <code>100dvh</code> kullanılır.</td></tr>
 </tbody>
 </table>
+<p>Piksel değerlerini <code>rem</code> veya <code>em</code> karşılığına çevirmek için <a href="html-arac-14-css-birim-donusturucu.html">CSS Birim Dönüştürücü</a> aracından yararlanabilirsiniz.</p>
 <pre>.kart {
   width: 90%;
   max-width: 40rem;
@@ -112,6 +115,7 @@ body { font-family: "Inter", sans-serif; }</pre>
 <li>Yazı boyutu ve boşluklar için <code>rem</code>, kenarlıklar için <code>px</code> kullanılır.</li>
 <li>Renk seçerken karşıtlık oranı kontrol edilmelidir.</li>
 </ul>
+<p>Bu stillerin hangi öğelere uygulanacağını ve iki kural çakıştığında hangisinin kazanacağını bir sonraki ders olan <a href="html-13-css-secici-oncelik.html">CSS seçicileri ve öncelik</a> anlatıyor.</p>
 </div>
 </article>
 </main>

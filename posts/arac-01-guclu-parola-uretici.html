@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#6d4c41;--b:#bcaaa4">
-<!--px--><div class="px-hero"><small>Araçlar</small><p>Uzunluğu ve karakter türlerini seçerek rastgele, güçlü parolalar oluşturun; parola gücünü bit olarak görün ve kopyalayın.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Aracı deneyin</a></li><li><a href="#b2">Nasıl kullanılır?</a></li><li><a href="#b3">Parola gücü nasıl hesaplanır?</a></li><li><a href="#b4">Güvenlik notları</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Araçlar</small><p>Uzunluğu ve karakter türlerini seçerek rastgele, güçlü parolalar oluşturun; parola gücünü bit olarak görün ve kopyalayın.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Aracı deneyin</a></li><li><a href="#b2">Nasıl kullanılır?</a></li><li><a href="#b3">Parola gücü nasıl hesaplanır?</a></li><li><a href="#b4">Güvenlik notları</a></li><li><a href="#b5">Komut satırında parola üretme</a></li></ol></nav><!--/px-->
 <p>Kısa, tahmin edilebilir ve her sitede aynı olan parolalar hesapların ele geçirilmesinin en yaygın nedenidir. Bu araç, tarayıcının güvenli rastgele sayı üretecini kullanarak seçilen uzunluk ve karakter türlerine göre güçlü parolalar oluşturur.</p>
 <h2 id="b1">Aracı deneyin</h2>
 <div class="arac">
@@ -97,7 +97,7 @@ olustur();
 <li><b>Uzunluğu</b> ayarlayın. Önemli hesaplar için en az 16 karakter önerilir.</li>
 <li>Kullanılacak <b>karakter türlerini</b> seçin. Bazı siteler sembol kabul etmez; bu durumda sembol seçeneği kapatılabilir.</li>
 <li>Gerekirse <b>karıştırılabilen karakterleri çıkar</b> seçeneğini açın; parola elle yazılacaksa kolaylık sağlar.</li>
-<li><b>Kopyala</b> düğmesiyle parolayı panoya al ve hesabınızın parola alanına yapıştırın.</li>
+<li><b>Kopyala</b> düğmesiyle parolayı panoya alın ve hesabınızın parola alanına yapıştırın.</li>
 </ol>
 <h2 id="b3">Parola gücü nasıl hesaplanır?</h2>
 <p>Güç, parolanın tahmin edilmesi için gereken deneme sayısının bit cinsinden karşılığıdır. Her ek bit, tahmin süresini iki katına çıkarır. Değer, uzunluk ve karakter havuzunun büyüklüğüne göre hesaplanır.</p>
@@ -117,7 +117,18 @@ olustur();
 <li>Bu kadar uzun ve rastgele parolaları akılda tutmak zordur. Bir parola yöneticisi kullanılması önerilir: <a href="ucretsiz-15-keepassxc.html">KeePassXC</a> veya <a href="ucretsiz-16-bitwarden.html">Bitwarden</a>.</li>
 <li>Mümkün olan hesaplarda <b>iki adımlı doğrulama</b> etkinleştirilmelidir.</li>
 <li>Parolaları not defterinde, ekran görüntüsünde veya e-postada düz metin olarak saklamamak gerekir.</li>
+<li>Parolayı tarayıcıda kullanıyorsanız <a href="eklenti-05-bitwarden-tarayici-eklentisi.html">Bitwarden tarayıcı eklentisi</a> yeni parolayı üretip doğrudan kasaya kaydedebilir; böylece parola panoda beklemez.</li>
 </ul>
+<h2 id="b5">Komut satırında parola üretme</h2>
+<p>Bir betik içinde rastgele parola gerekiyorsa şifreleme tabanlı bir üretici kullanılmalıdır. Aşağıdaki komutlar 18 rastgele bayt üretip bunları 24 karakterlik Base64 metnine çevirir (yaklaşık 144 bit):</p>
+<pre># PowerShell (Windows PowerShell 5.1 ve PowerShell 7)
+$b = New-Object byte[] 18
+[Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b)
+[Convert]::ToBase64String($b)
+
+# Linux / macOS
+openssl rand -base64 18</pre>
+<p>Batch dilindeki <code>%random%</code> değişkeni yalnızca 0 ile 32767 arasında, tahmin edilebilir sayılar üretir; parola üretmek için uygun değildir (ayrıntı: <a href="egitim-14-aritmetik-rastgele.html">Batch'te aritmetik ve rastgele sayılar</a>).</p>
 <script src="../assets/js/arac.js"></script>
 </div>
 </article>

@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>CSS Gradyan (Renk Geçişi) Oluşturucu</title>
-<meta name="description" content="İki veya üç renkle doğrusal ya da dairesel renk geçişi tasarlayın, CSS kodunu kopyalayın.">
+<meta name="description" content="İki veya üç renkle doğrusal ya da dairesel renk geçişi tasarlayın, açıyı ayarlayıp sonucu canlı görün ve hazır CSS background kodunu tek tıkla kopyalayın.">
 <meta name="kategori" content="htmlaraclari">
 <meta name="tarih" content="2026-04-29 10:04">
 </head>
@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#c0392b;--b:#ff7e5f">
-<!--px--><div class="px-hero"><small>HTML Uygulamaları</small><p>İki veya üç renkle doğrusal ya da dairesel renk geçişi tasarlayın, CSS kodunu kopyalayın.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Aracı deneyin</a></li><li><a href="#b2">Nasıl kullanılır?</a></li><li><a href="#b3">Örnek kullanım</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>HTML Uygulamaları</small><p>İki veya üç renkle doğrusal ya da dairesel renk geçişi tasarlayın, açıyı ayarlayıp sonucu canlı görün ve hazır CSS background kodunu tek tıkla kopyalayın.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Aracı deneyin</a></li><li><a href="#b2">Nasıl kullanılır?</a></li><li><a href="#b3">Örnek kullanım</a></li><li><a href="#b4">Kodu elle geliştirme</a></li></ol></nav><!--/px-->
 <p>Gradyan, iki ya da daha fazla rengin yumuşak geçişle birleşmesidir. Butonlarda, kart arka planlarında ve başlık alanlarında şık görünür. Bu araçla renkleri seçip sonucu görürsünüz ve CSS kodunu hazır alırsınız.</p>
 <h2 id="b1">Aracı deneyin</h2>
 <div class="arac">
@@ -91,6 +91,16 @@ guncelle();
   text-align: center;
 }</pre>
 <p>Gradyanın üzerine yazı yazıyorsanız yazının her renkte okunur kaldığından emin olun. Renk seçerken <a href="html-arac-01-renk-kodu-olusturucu.html">Renk Kodu Oluşturucu</a> aracı işinizi kolaylaştırır.</p>
+<h2 id="b4">Kodu elle geliştirme</h2>
+<p>Araç en sık kullanılan biçimleri üretir. Kopyaladığınız kodu elle düzenleyerek şunları da yapabilirsiniz:</p>
+<ul>
+<li><b>Yön kelimeleri:</b> Açı yerine <code>to right</code>, <code>to bottom right</code> gibi yönler yazılabilir. <code>linear-gradient(to right, #b72a25, #1e1e21)</code>, <code>90deg</code> ile aynı sonucu verir.</li>
+<li><b>Renk durakları:</b> Rengin nerede başlayacağını yüzdeyle belirleyebilirsiniz. <code>linear-gradient(90deg, #b72a25 0%, #b72a25 30%, #1e1e21 100%)</code> ilk rengi alanın üçte birinde düz tutar, sonra geçişe başlar.</li>
+<li><b>Keskin şeritler:</b> İki durağa aynı yüzdeyi verirseniz geçiş olmaz, çizgi oluşur. <code>repeating-linear-gradient(45deg, #eee 0 10px, #ddd 10px 20px)</code> çapraz şerit deseni çizer.</li>
+<li><b>Konik geçiş:</b> <code>conic-gradient(red, yellow, green, red)</code> renkleri bir merkez etrafında döndürür; pasta grafiği veya renk çarkı görünümü için kullanılır. Güncel tarayıcıların tamamı destekler.</li>
+<li><b>Saydam geçiş:</b> Bir fotoğrafın üzerine karartma eklemek için iki katman birlikte yazılır: <code>background: linear-gradient(rgb(0 0 0 / 60%), transparent), url(foto.jpg) center / cover;</code></li>
+</ul>
+<blockquote>Gradyan bir arka plan resmi gibi davranır; bu yüzden <code>transition</code> ile renkten renge yumuşak geçiş yapmaz. Üzerine gelince değişen bir gradyan istiyorsanız <code>background-position</code> veya <code>opacity</code> canlandırılır; ayrıntılar <a href="html-18-gecisler-animasyonlar.html">CSS geçişler ve animasyonlar</a> rehberinde. Gradyan üzerindeki yazının okunabilirliğini en açık ve en koyu renk için ayrı ayrı <a href="html-arac-10-renk-kontrast-denetleyicisi.html">Renk Kontrast Denetleyicisi</a> ile ölçün.</blockquote>
 <script src="../assets/js/arac.js"></script>
 </div>
 </article>

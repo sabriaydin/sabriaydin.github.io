@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>CSS Kutu Gölgesi (box-shadow) Oluşturucu</title>
-<meta name="description" content="Kaydırma, bulanıklık, yayılma ve renk ayarlarıyla kutu gölgesi tasarlayın, CSS kodunu kopyalayın.">
+<meta name="description" content="Kaydırma, bulanıklık, yayılma, renk ve içeri gölge ayarlarıyla kartlar ve düğmeler için CSS box-shadow gölgesi tasarlayın, sonucu canlı görüp kodunu kopyalayın.">
 <meta name="kategori" content="htmlaraclari">
 <meta name="tarih" content="2026-06-27 10:11">
 </head>
@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#c0392b;--b:#ff7e5f">
-<!--px--><div class="px-hero"><small>HTML Uygulamaları</small><p>Kaydırma, bulanıklık, yayılma ve renk ayarlarıyla kutu gölgesi tasarlayın, CSS kodunu kopyalayın.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Aracı deneyin</a></li><li><a href="#b2">Ayarlar ne işe yarar?</a></li><li><a href="#b3">Örnek kullanım</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>HTML Uygulamaları</small><p>Kaydırma, bulanıklık, yayılma, renk ve içeri gölge ayarlarıyla kartlar ve düğmeler için CSS box-shadow gölgesi tasarlayın, sonucu canlı görüp kodunu kopyalayın.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Aracı deneyin</a></li><li><a href="#b2">Ayarlar ne işe yarar?</a></li><li><a href="#b3">Örnek kullanım</a></li><li><a href="#b4">Katmanlı gölge ve üzerine gelince yükselme</a></li><li><a href="#b5">Dikkat edilecekler</a></li></ol></nav><!--/px-->
 <p>Gölge, bir kutunun sayfadan yükseliyormuş gibi görünmesini sağlar. Kart, düğme ve açılır menülerde çok kullanılır. Bu araçta kaydırıcıları oynatırsınız, sonucu anında görürsünüz ve CSS kodunu hazır alırsınız.</p>
 <h2 id="b1">Aracı deneyin</h2>
 <div class="arac">
@@ -69,7 +69,7 @@ guncelle();
 <li><b>Yatay ve dikey kaydırma</b>: Gölgenin kutudan ne kadar uzağa düşeceğini belirler. Dikey değeri pozitif yapmak ışığın yukarıdan geldiği hissini verir.</li>
 <li><b>Bulanıklık</b>: Gölgenin kenarlarının ne kadar yumuşak olacağını belirler. 0 olursa keskin bir kenar görürsünüz.</li>
 <li><b>Yayılma</b>: Gölgeyi her yöne büyütür veya küçültür.</li>
-<li><b>Saydamlık</b>: Gölgenin ne kadar koyu görüneceğini belirler. Doğal görünüm için genelde düşük tutulur.</li>
+<li><b>Saydamlık</b>: Gölgenin ne kadar koyu görüneceğini belirler; değer büyüdükçe gölge koyulaşır (koddaki <code>rgba</code> renginin son sayısı). Doğal görünüm için genelde düşük tutulur.</li>
 <li><b>İçeri gölge</b>: Gölgeyi kutunun içine, basılmış bir yüzey gibi çizer.</li>
 </ul>
 <h2 id="b3">Örnek kullanım</h2>
@@ -79,6 +79,28 @@ guncelle();
   box-shadow: 0px 10px 30px 0px rgba(0, 0, 0, 0.35);
 }</pre>
 <blockquote>İpucu: Birden fazla gölgeyi virgülle ayırıp art arda yazabilirsiniz. Küçük ve büyük bir gölgeyi birleştirmek daha gerçekçi bir derinlik verir.</blockquote>
+<h2 id="b4">Katmanlı gölge ve üzerine gelince yükselme</h2>
+<p>Aşağıdaki örnekte ilk gölge kutunun hemen altındaki keskin temas gölgesini, ikincisi uzağa düşen yumuşak gölgeyi verir. Fare kutunun üzerine gelince kutu biraz yükselir ve gölge büyür:</p>
+<pre>.kart {
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12),
+              0 8px 24px rgba(0, 0, 0, 0.10);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.kart:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14),
+              0 16px 40px rgba(0, 0, 0, 0.16);
+}</pre>
+<h2 id="b5">Dikkat edilecekler</h2>
+<ul>
+<li><b>Gölge yer kaplamaz:</b> <code>box-shadow</code> kutunun boyutunu ve çevresindeki düzeni değiştirmez. Üst öğede <code>overflow: hidden</code> varsa gölge kesilir; bu durumda üst öğeye biraz iç boşluk (<code>padding</code>) verin.</li>
+<li><b>Köşeleri izler:</b> Gölge, kutunun <code>border-radius</code> değerini kendiliğinden takip eder; ayrıca ayar gerekmez.</li>
+<li><b>Saydam resimler için:</b> <code>box-shadow</code> her zaman dikdörtgen kutunun çevresine düşer. Arka planı saydam bir PNG veya SVG simgenin şeklini izleyen gölge için <code>filter: drop-shadow(0 4px 8px rgba(0,0,0,.3))</code> kullanın.</li>
+<li><b>Yazı gölgesi:</b> Metne gölge vermek için ayrı bir özellik vardır: <code>text-shadow: 0 1px 2px rgba(0,0,0,.4)</code>. Burada yayılma değeri ve <code>inset</code> kullanılmaz.</li>
+<li><b>Koyu arka planlar:</b> Koyu temalı sayfalarda siyah gölge pek görünmez; derinliği açık bir kenarlık veya biraz daha açık bir arka plan rengiyle vermek daha etkilidir.</li>
+</ul>
+<blockquote>Gölgenin kutu modelindeki yeri <a href="html-14-kutu-modeli-konumlandirma.html">kutu modeli ve konumlandırma</a> rehberinde, yukarıdaki yükselme efektinde kullanılan <code>transition</code> ise <a href="html-18-gecisler-animasyonlar.html">CSS geçişler ve animasyonlar</a> rehberinde anlatılıyor. Gölgeli bir düğme tasarlamak için <a href="html-arac-11-dugme-olusturucu.html">CSS Düğme Oluşturucu</a> aracından yararlanabilirsiniz.</blockquote>
 <script src="../assets/js/arac.js"></script>
 </div>
 </article>

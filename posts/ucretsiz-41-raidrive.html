@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>RaiDrive: Bulut Depolamayı Yerel Sürücü Gibi Bağlama</title>
-<meta name="description" content="RaiDrive nedir, Google Drive, OneDrive ve Dropbox gibi bulut hizmetlerini yerel sürücü olarak bağlamayı nasıl sağlar ve resmi indirme bağlantısı.">
+<meta name="description" content="RaiDrive ile Google Drive, OneDrive, Dropbox, SFTP ve WebDAV depolamayı Windows'ta sürücü harfi olarak bağlama, kullanım adımları, sık sorunlar ve resmi indirme bağlantıları.">
 <meta name="kategori" content="sistemaraclari">
 <meta name="tarih" content="2026-06-12 09:14">
 </head>
@@ -33,8 +33,8 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#5b3fa0;--b:#9b6bd9">
-<!--px--><div class="px-hero"><small>Sistem ve Bakım Araçları</small><p>RaiDrive nedir, Google Drive, OneDrive ve Dropbox gibi bulut hizmetlerini yerel sürücü olarak bağlamayı nasıl sağlar ve resmi indirme bağlantısı.</p><div class="prog-icon pi-float pi-l" style="--hue:32"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16a4 4 0 0 1 .3-8 5 5 0 0 1 9.4-1.5A4 4 0 1 1 17 16H7z"/><rect x="9" y="15" width="6" height="4" rx="1"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Resmi indirme bağlantıları</a></li><li><a href="#b3">Güvenli indirme</a></li><li><a href="#b4">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
-<p><b>RaiDrive</b>, bulut depolama hizmetlerini (Google Drive, OneDrive, Dropbox, FTP, WebDAV gibi) bilgisayarınıza bir USB sürücü gibi bağlayan ücretsiz bir programdır. Dosyaları önceden indirip eşitlemeden doğrudan kullanmanızı sağlar.</p>
+<!--px--><div class="px-hero"><small>Sistem ve Bakım Araçları</small><p>RaiDrive ile Google Drive, OneDrive, Dropbox, SFTP ve WebDAV depolamayı Windows'ta sürücü harfi olarak bağlama, kullanım adımları, sık sorunlar ve resmi indirme bağlantıları.</p><div class="prog-icon pi-float pi-l" style="--hue:32"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16a4 4 0 0 1 .3-8 5 5 0 0 1 9.4-1.5A4 4 0 1 1 17 16H7z"/><rect x="9" y="15" width="6" height="4" rx="1"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Resmi indirme bağlantıları</a></li><li><a href="#b3">Güvenli indirme</a></li><li><a href="#b4">Kullanım</a></li><li><a href="#b5">Sık karşılaşılan sorunlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
+<p><b>RaiDrive</b>, bulut depolama hizmetlerini (Google Drive, OneDrive, Dropbox, FTP, WebDAV gibi) bilgisayarınıza bir USB sürücü gibi bağlayan bir programdır. Ücretsiz kullanılabilen bir sürümünün yanında ek özellikler sunan ücretli sürümleri de vardır. Dosyaları önceden indirip eşitlemeden doğrudan kullanmanızı sağlar.</p>
 <h2 id="b1">Ne işe yarar?</h2>
 <ul>
 <li>Google Drive, OneDrive, Dropbox, FTP, SFTP, WebDAV, AWS S3 ve Azure gibi birçok servisi bağlar.</li><li>Dosyaları yerel diskteymiş gibi Windows Gezgini üzerinden açar, düzenler ve kaydeder.</li><li>Videoları tamamını indirmeden doğrudan oynatabilir.</li><li>Bir sürücüyü salt okunur bağlayarak yanlışlıkla değiştirme veya silmeyi önleyebilirsiniz.</li>
@@ -48,11 +48,26 @@
 </table>
 <h2 id="b3">Güvenli indirme</h2>
 <ul>
-<li>Programı yalnızca <b>raidrive.com</b> adresinden indirin.</li><li>Bulut hesap bilgilerin RaiDrive üzerinden değil, doğrudan ilgili servisin kendi oturum açma ekranından girilir; farklı bir ekranda şifre istenirse işlemi durdur.</li><li>Paylaşılan veya herkese açık bilgisayarlarda bağladığın sürücüleri kullanım sonunda çıkar (unmount) et.</li>
+<li>Programı yalnızca <b>raidrive.com</b> adresinden indirin.</li><li>Bulut hesap bilgileriniz RaiDrive üzerinden değil, doğrudan ilgili servisin kendi oturum açma ekranından girilir; farklı bir ekranda şifre istenirse işlemi durdurun.</li><li>Paylaşılan veya herkese açık bilgisayarlarda bağladığınız sürücülerin bağlantısını kullanım sonunda kesin (unmount).</li><li>Ücretsiz sürümün kapsamı (desteklenen hizmetler, sürücü sayısı, reklam gösterimi) zamanla değişebilir; güncel karşılaştırma resmi sitededir.</li>
 </ul>
-<h2 id="b4">Güvenlik Geçmişi</h2>
+<h2 id="b4">Kullanım</h2>
+<ol>
+<li>Programı kurup açın; simgesi bildirim alanına yerleşir.</li>
+<li><b>Ekle</b> (Add) düğmesine basın ve listeden bağlamak istediğiniz hizmeti (ör. Google Drive, OneDrive, SFTP) seçin.</li>
+<li>Sürücü harfini seçin. Yanlışlıkla değişiklik yapılmasını istemiyorsanız <b>Salt okunur</b> seçeneğini işaretleyin.</li>
+<li>Bulut hizmetlerinde tarayıcıda açılan resmi oturum açma sayfasından giriş yapıp erişim izni verin. SFTP, FTP ve WebDAV için sunucu adresi, port, kullanıcı adı ve parolayı girin.</li>
+<li>Bağlantı tamamlanınca sürücü <b>Bu bilgisayar</b> altında yeni bir sürücü harfiyle görünür; dosyaları normal bir disk gibi açıp kopyalayabilirsiniz.</li>
+</ol>
+<h2 id="b5">Sık karşılaşılan sorunlar</h2>
+<ul>
+<li><b>Dosyalar yavaş açılıyor:</b> Dosyalar bilgisayarda kalıcı olarak tutulmaz, açıldıkça internetten indirilir. Hız, bağlantınıza ve hizmetin sınırlarına bağlıdır; çevrimdışıyken dosyalara erişilemez.</li>
+<li><b>Kopyalama bitti görünüyor ama dosya bulutta yok:</b> Büyük dosyalar önce yerel önbelleğe yazılıp arka planda yüklenir. Yükleme tamamlanmadan bilgisayarı kapatmayın veya sürücünün bağlantısını kesmeyin.</li>
+<li><b>Sürücü bağlanmıyor:</b> Bulut hizmetlerinde oturumun süresi dolmuş olabilir; sürücüyü düzenleyip yeniden oturum açın. SFTP ve WebDAV'da adres, port ve güvenlik duvarı ayarlarını kontrol edin.</li>
+<li>Dosyaların hem bilgisayarda hem bulutta tam kopyasının bulunmasını istiyorsanız, hizmetin kendi eşitleme uygulaması (ör. OneDrive) daha uygundur.</li>
+</ul>
+<h2 id="b6">Güvenlik Geçmişi</h2>
 <div class="sec-card sec-warn"><span class="sec-pill warn">Geçmişte bilinen açık(lar) var — güncel sürüm güvenli</span><p>2022'de 2021.12.35 öncesi sürümlerde yetersiz yetkilendirme nedeniyle log dosyalarına erişimi etkileyen düşük önemde bir açık (CVE-2022-27049) tespit edilmiş ve sonraki sürümlerde giderilmiştir.</p></div>
-<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır.</blockquote>
+<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır. Sunucuya iki bölmeli bir arayüzle dosya aktarmak için <a href="ucretsiz-38-winscp.html">WinSCP</a>, buluttaki dosyalarınızı şifrelemek için <a href="ucretsiz-17-cryptomator.html">Cryptomator</a> yazısına bakabilirsiniz.</blockquote>
 </div>
 </article>
 </main>

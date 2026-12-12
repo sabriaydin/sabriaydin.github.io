@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Signal: Güvenli Mesajlaşma Uygulaması</title>
-<meta name="description" content="Signal nedir, mesajlar nasıl korunur ve resmi indirme bağlantıları.">
+<meta name="description" content="Signal ile uçtan uca şifreli mesaj ve arama, kullanıcı adıyla numarayı gizleme, masaüstü sürümünü telefona bağlama, PIN ve kayıt kilidi ayarları ve resmi indirme bağlantıları.">
 <meta name="kategori" content="guvenlik">
 <meta name="tarih" content="2026-06-05 10:46">
 </head>
@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#b71c1c;--b:#ef5350">
-<!--px--><div class="px-hero"><small>Güvenlik ve Gizlilik</small><p>Signal nedir, mesajlar nasıl korunur ve resmi indirme bağlantıları.</p><div class="prog-icon pi-pulse pi-l" style="--hue:252"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H9l-5 4z"/><rect x="9" y="7.5" width="6" height="4.5" rx="1"/><path d="M10.2 7.5v-1a1.8 1.8 0 1 1 3.6 0v1"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Güvenlik ve Gizlilik</small><p>Signal ile uçtan uca şifreli mesaj ve arama, kullanıcı adıyla numarayı gizleme, masaüstü sürümünü telefona bağlama, PIN ve kayıt kilidi ayarları ve resmi indirme bağlantıları.</p><div class="prog-icon pi-pulse pi-l" style="--hue:252"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H9l-5 4z"/><rect x="9" y="7.5" width="6" height="4.5" rx="1"/><path d="M10.2 7.5v-1a1.8 1.8 0 1 1 3.6 0v1"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
 <p><b>Signal</b>, mesaj ve aramaları uçtan uca şifreleyen, kâr amacı gütmeyen bir kuruluş tarafından geliştirilen mesajlaşma uygulamasıdır.</p>
 <h2 id="b1">Ne işe yarar?</h2>
 <ul>
@@ -41,9 +41,12 @@
 <li>Kaybolan mesaj özelliği sunar.</li>
 <li>Telefon numarasıyla kayıt gerekir.</li>
 <li>Masaüstü sürümü telefonla eşleştirilerek kullanılır.</li>
+<li>Telefon numaranızı paylaşmadan iletişim kurmak için bir <b>kullanıcı adı</b> belirleyebilir, numaranızı kimlerin görebileceğini ayarlardan kısıtlayabilirsiniz.</li>
+<li>Grup sohbetleri, sesli ve görüntülü grup aramaları da uçtan uca şifrelidir.</li>
+<li>Reklam içermez; bağışlarla finanse edilir.</li>
 </ul>
 <h2 id="b2">Desteklenen platformlar</h2>
-<p>Android, iOS, Windows, macOS ve Linux için sürümleri bulunur.</p>
+<p>Android, iOS, Windows, macOS ve Linux için sürümleri bulunur. Hesap telefonda oluşturulur; masaüstü sürümü tek başına kullanılamaz, telefondaki hesaba bağlanır. Linux için resmi paket Debian/Ubuntu tabanlı 64 bit dağıtımlara yöneliktir.</p>
 <h2 id="b3">Resmi indirme bağlantıları</h2>
 <table>
 <thead><tr><th>Seçenek</th><th>Bağlantı</th></tr></thead>
@@ -51,16 +54,21 @@
 <tr><td>Resmi indirme sayfası</td><td><a href="https://signal.org/download/">signal.org/download</a></td></tr>
 </tbody>
 </table>
+<p>Windows'ta winget ile kurmak için: <code>winget install --id OpenWhisperSystems.Signal -e</code></p>
 <h2 id="b4">Kurulum</h2>
 <ol>
-<li>Telefonuna uygulamayı resmi mağazadan veya resmi sayfadan kurun.</li>
-<li>Telefon numaranla kaydını tamamlayın.</li>
-<li>Masaüstü için sürümü indirin ve telefondaki QR kodla eşleştir.</li>
+<li>Telefonunuza uygulamayı resmi mağazadan (Google Play, App Store) veya resmi sayfadan kurun.</li>
+<li>Telefon numaranızla kaydınızı tamamlayın ve bir <b>Signal PIN</b> belirleyin.</li>
+<li>Masaüstü sürümünü bilgisayara kurup açın; ekranda bir QR kod görünür.</li>
+<li>Telefonda <b>Ayarlar &gt; Bağlı cihazlar</b> bölümünden yeni cihaz ekleyip bu QR kodu okutun. Masaüstüne yalnızca bağlantıdan sonraki mesajlar gelir; isteğe bağlı olarak son mesaj geçmişi de aktarılabilir.</li>
 </ol>
 <h2 id="b5">Güvenli indirme ve notlar</h2>
 <ul>
 <li>Kayıt için telefon numarası gerektiğini unutmayın.</li>
-<li>PIN kodunuzu güvenli bir yerde saklayın.</li>
+<li>PIN kodunuzu güvenli bir yerde saklayın. Ayarlardaki <b>Kayıt kilidi</b> seçeneği açıkken numaranız başka bir telefona kaydedilmek istendiğinde bu PIN sorulur; SIM kartın ele geçirilmesine karşı koruma sağlar.</li>
+<li>Önemli bir kişiyle yazışıyorsanız sohbet ayarlarından <b>güvenlik numarasını</b> yüz yüze veya başka bir kanaldan karşılaştırarak doğrulayabilirsiniz.</li>
+<li><b>Kaybolan mesajlar</b> yalnızca cihazlardan silinmeyi sağlar; karşı tarafın ekran görüntüsü almasını engellemez.</li>
+<li>Telefon değiştirirken mesaj geçmişini taşımak için uygulamanın kendi aktarma veya yedekleme seçeneğini kullanın; uygulamayı silerseniz yedeklenmemiş mesajlar geri gelmez.</li>
 <li>Yalnızca resmi mağaza veya resmi sayfadan indirin.</li>
 </ul>
 <h2 id="b6">Güvenlik Geçmişi</h2>
@@ -72,7 +80,7 @@
 <tr><td colspan="3" style="font-size:.9em"><b>Kaynak:</b> <a href="https://cloud.google.com/blog/topics/threat-intelligence/russia-targeting-signal-messenger">Google Cloud Blog</a></td></tr>
 </tbody>
 </table>
-<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır.</blockquote>
+<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır. Şifreli e-posta ve dosya imzalama için <a href="ucretsiz-37-gpg4win.html">Gpg4win</a>, büyük topluluklar için sunucu ve kanal yapısına sahip bir sohbet uygulaması arıyorsanız <a href="ucretsiz-57-stoat.html">Stoat</a> yazısına bakabilirsiniz.</blockquote>
 </div>
 </article>
 </main>

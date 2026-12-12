@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Proton VPN: Ücretsiz Plan ile VPN Kullanımı</title>
-<meta name="description" content="Proton VPN nedir, ücretsiz planın kapsamı ve resmi indirme bağlantıları.">
+<meta name="description" content="Proton VPN ücretsiz planı: veri sınırı olmadan kullanım, kısıtlı sunucu seçimi, kurulum ve bağlanma adımları, kill switch ayarı, VPN'in sınırları ve resmi indirme bağlantıları.">
 <meta name="kategori" content="guvenlik">
 <meta name="tarih" content="2026-03-01 10:35">
 </head>
@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#b71c1c;--b:#ef5350">
-<!--px--><div class="px-hero"><small>Güvenlik ve Gizlilik</small><p>Proton VPN nedir, ücretsiz planın kapsamı ve resmi indirme bağlantıları.</p><div class="prog-icon pi-pulse" style="--hue:18"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="12" r="8"/><path d="M3 12h16M11 4a11 11 0 0 1 0 16 11 11 0 0 1 0-16z"/><path d="M17 14l3 1.3v2c0 2-1.3 3.2-3 3.7-1.7-.5-3-1.7-3-3.7v-2z"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Güvenlik ve Gizlilik</small><p>Proton VPN ücretsiz planı: veri sınırı olmadan kullanım, kısıtlı sunucu seçimi, kurulum ve bağlanma adımları, kill switch ayarı, VPN'in sınırları ve resmi indirme bağlantıları.</p><div class="prog-icon pi-pulse" style="--hue:18"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="12" r="8"/><path d="M3 12h16M11 4a11 11 0 0 1 0 16 11 11 0 0 1 0-16z"/><path d="M17 14l3 1.3v2c0 2-1.3 3.2-3 3.7-1.7-.5-3-1.7-3-3.7v-2z"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
 <p><b>Proton VPN</b>, internet trafiğini şifreleyerek farklı bir sunucu üzerinden ileten bir VPN hizmetidir. Ücretsiz bir plan sunar; ücretli planlarla daha fazla özellik açılır.</p>
 <h2 id="b1">Ne işe yarar?</h2>
 <ul>
@@ -41,6 +41,9 @@
 <li>Ücretsiz planda sınırlı sayıda sunucu konumu bulunur.</li>
 <li>Uygulaması çoklu platform destekler.</li>
 <li>Hesap oluşturmak gerekir.</li>
+<li>Ücretsiz planda veri (kota) sınırı ve reklam yoktur; ancak ülke ve sunucu seçimi kısıtlıdır, aynı anda bağlanabilecek cihaz sayısı azdır ve yoğun saatlerde hız düşebilir.</li>
+<li>Akış (streaming) servislerinin kilidini açma, P2P/torrent sunucuları ve reklam engelleyici (NetShield) gibi özellikler ücretli planlara aittir.</li>
+<li>İsviçre merkezli Proton AG tarafından geliştirilir; Proton Mail ile aynı hesap kullanılabilir.</li>
 </ul>
 <h2 id="b2">Desteklenen platformlar</h2>
 <p>Windows, macOS, Linux, Android ve iOS için uygulamaları bulunur.</p>
@@ -51,21 +54,27 @@
 <tr><td>Resmi indirme sayfası</td><td><a href="https://protonvpn.com/download">protonvpn.com/download</a></td></tr>
 </tbody>
 </table>
+<p>Windows'ta winget ile kurmak için: <code>winget install --id Proton.ProtonVPN -e</code></p>
 <h2 id="b4">Kurulum</h2>
 <ol>
 <li>Resmi sayfadan cihazınıza uygun uygulamayı indirin.</li>
 <li>Ücretsiz bir hesap oluşturun ve oturum açın.</li>
-<li>Bir sunucu seçip bağlan.</li>
+<li><b>Bağlan</b> düğmesine basın; ücretsiz planda uygulama genellikle sizin için uygun bir sunucu seçer.</li>
+<li>Ayarlardan <b>Kill switch</b> seçeneğini açın. VPN bağlantısı beklenmedik şekilde koptuğunda internet trafiği VPN dışına çıkmaz.</li>
+<li>Bağlantıyı doğrulamak için bir IP sorgulama sitesinde görünen IP adresinin ve konumun değiştiğini kontrol edin.</li>
 </ol>
 <h2 id="b5">Güvenli indirme ve notlar</h2>
 <ul>
-<li>VPN, tüm tehditlere karşı koruma sağlamaz; güvenilir sitelerde dikkatli ol.</li>
+<li>VPN, tüm tehditlere karşı koruma sağlamaz; zararlı yazılım, oltalama (phishing) ve zayıf parolalara karşı ayrıca önlem almanız gerekir.</li>
+<li>VPN, trafiğinizi internet sağlayıcınızdan gizler ama VPN sağlayıcısına güvenmeniz gerekir. Oturum açtığınız sitelerin sizi tanımasını da engellemez.</li>
+<li>Bağlanamıyorsanız ayarlardan farklı bir protokol (ör. WireGuard, OpenVPN veya Stealth) deneyin; bazı ağlar ve güvenlik duvarları belirli protokolleri engelleyebilir.</li>
+<li>Bazı bankacılık ve kamu siteleri VPN üzerinden gelen bağlantıları engelleyebilir; bu durumda VPN'i geçici olarak kapatmanız gerekebilir.</li>
 <li>Ücretsiz planın kapsamı değişebilir; güncel bilgi resmi sayfadadır.</li>
 <li>Yalnızca resmi sayfa veya resmi mağazadan indirin.</li>
 </ul>
 <h2 id="b6">Güvenlik Geçmişi</h2>
 <div class="sec-card sec-ok"><span class="sec-pill ok">Bilinen önemli bir güvenlik olayı yok</span><p>İstemciler açık kaynaklıdır ve bağımsız denetimlerden geçmiştir; kayıtlı önemli bir kritik CVE veya tedarik zinciri saldırısı tespit edilmemiştir.</p></div>
-<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır.</blockquote>
+<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır. Yalnızca DNS sorgularınızı gizlemek istiyorsanız <a href="windows-28-dns-sunucusu-degistirme-ve-sifreli-dns.html">şifreli DNS</a> rehberine, daha güçlü anonimlik için <a href="ucretsiz-18-tor-browser.html">Tor Browser</a> yazısına bakabilirsiniz.</blockquote>
 </div>
 </article>
 </main>

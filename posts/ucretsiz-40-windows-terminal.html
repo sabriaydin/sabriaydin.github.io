@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Windows Terminal: Modern Komut Satırı</title>
-<meta name="description" content="Windows Terminal nedir, hangi kabukları destekler ve resmi indirme bağlantıları.">
+<meta name="description" content="Windows Terminal ile Komut İstemi, PowerShell ve WSL'yi sekmelerde kullanma, bölmeli çalışma, varsayılan terminal ve profil ayarları, kısayollar ve resmi indirme bağlantıları.">
 <meta name="kategori" content="gelistirici">
 <meta name="tarih" content="2026-09-24 19:23">
 </head>
@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#283593;--b:#7986cb">
-<!--px--><div class="px-hero"><small>Geliştirici Araçları</small><p>Windows Terminal nedir, hangi kabukları destekler ve resmi indirme bağlantıları.</p><div class="prog-icon pi-pulse pi-l" style="--hue:118"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 10l3 2-3 2"/><path d="M12 14h5"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Geliştirici Araçları</small><p>Windows Terminal ile Komut İstemi, PowerShell ve WSL'yi sekmelerde kullanma, bölmeli çalışma, varsayılan terminal ve profil ayarları, kısayollar ve resmi indirme bağlantıları.</p><div class="prog-icon pi-pulse pi-l" style="--hue:118"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 10l3 2-3 2"/><path d="M12 14h5"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
 <p><b>Windows Terminal</b>, Komut İstemi, PowerShell ve WSL gibi kabukları sekmeler halinde tek pencerede kullanmaya yarayan, Microsoft’un açık kaynaklı terminal uygulamasıdır.</p>
 <h2 id="b1">Ne işe yarar?</h2>
 <ul>
@@ -41,32 +41,51 @@
 <li>Komut İstemi, PowerShell ve WSL profillerini destekler.</li>
 <li>Tema, yazı tipi ve renk özelleştirmesi sunar.</li>
 <li>Ayarlar JSON dosyasıyla da düzenlenebilir.</li>
+<li>Yüklü WSL dağıtımları, PowerShell 7 ve Azure Cloud Shell için profilleri kendiliğinden ekler.</li>
+<li>Komut paleti (<b>Ctrl + Shift + P</b>) ile tüm komutlara klavyeden erişim sağlar.</li>
 </ul>
 <h2 id="b2">Desteklenen platformlar</h2>
-<p>Windows 10 ve Windows 11 için geliştirilir (Windows 11’de çoğu zaman hazır gelir).</p>
+<p>Windows 10 (sürüm 2004 / derleme 19041 veya üstü) ve Windows 11 için geliştirilir. Windows 11'de hazır gelir ve 22H2 sürümünden itibaren varsayılan terminal uygulamasıdır. Windows 10 desteğinin Ekim 2025'te sona erdiğini unutmayın.</p>
 <h2 id="b3">Resmi indirme bağlantıları</h2>
 <table>
 <thead><tr><th>Seçenek</th><th>Bağlantı</th></tr></thead>
 <tbody>
 <tr><td>Resmi GitHub sayfası</td><td><a href="https://github.com/microsoft/terminal">github.com/microsoft/terminal</a></td></tr>
 <tr><td>Resmi sürümler sayfası</td><td><a href="https://github.com/microsoft/terminal/releases">github.com/microsoft/terminal/releases</a></td></tr>
+<tr><td>Microsoft Store</td><td><a href="https://apps.microsoft.com/detail/9n0dx20hk701">Windows Terminal — Microsoft Store</a></td></tr>
 </tbody>
 </table>
+<p>winget ile kurmak için: <code>winget install --id Microsoft.WindowsTerminal -e</code>. Microsoft Store sürümü otomatik güncellendiği için çoğu kullanıcı için en kolay seçenektir.</p>
 <h2 id="b4">Kurulum</h2>
 <ol>
 <li>Önce Başlat menüsünde Terminal’in kurulu olup olmadığını kontrol edin.</li>
-<li>Kurulu değilse Microsoft’un resmi sayfalarından kurun.</li>
-<li>Açılışta hangi kabuğun gelmesini istediğini ayarlardan seçin.</li>
+<li>Kurulu değilse Microsoft Store'dan, winget ile veya GitHub sürümler sayfasından kurun.</li>
+<li>Açılışta hangi kabuğun gelmesini istediğinizi <b>Ayarlar &gt; Başlangıç &gt; Varsayılan profil</b> bölümünden seçin.</li>
+<li>Komut İstemi ve PowerShell pencerelerinin de Terminal içinde açılmasını istiyorsanız aynı sayfadaki <b>Varsayılan terminal uygulaması</b> seçeneğini <b>Windows Terminal</b> yapın.</li>
 </ol>
+<h3>Sık kullanılan kısayollar</h3>
+<table>
+<thead><tr><th>Kısayol</th><th>İşlev</th></tr></thead>
+<tbody>
+<tr><td><b>Ctrl + Shift + T</b></td><td>Varsayılan profille yeni sekme</td></tr>
+<tr><td><b>Ctrl + Shift + 1, 2, 3…</b></td><td>Listedeki sıraya göre belirli profille yeni sekme</td></tr>
+<tr><td><b>Alt + Shift + D</b></td><td>Geçerli bölmeyi ikiye bölme</td></tr>
+<tr><td><b>Ctrl + Shift + W</b></td><td>Geçerli bölmeyi veya sekmeyi kapatma</td></tr>
+<tr><td><b>Ctrl + ,</b></td><td>Ayarları açma</td></tr>
+<tr><td><b>Ctrl + Shift + F</b></td><td>Çıktıda arama</td></tr>
+</tbody>
+</table>
 <h2 id="b5">Güvenli indirme ve notlar</h2>
 <ul>
 <li>Windows 11’in yeni sürümlerinde uygulama hazır gelir.</li>
 <li>Yalnızca Microsoft’un resmi kaynaklarını kullanın.</li>
-<li>Özel ayarları JSON dosyasında yedeklemek kolaylık sağlar.</li>
+<li>Özel ayarları JSON dosyasında yedeklemek kolaylık sağlar. Ayarlar sayfasının sol altındaki <b>JSON dosyasını aç</b> bağlantısı dosyayı düzenleyicide açar.</li>
+<li>Yönetici yetkisi gereken komutlar için Terminal'i sağ tıklayıp <b>Yönetici olarak çalıştır</b> ile açın veya profil ayarlarında bu profilin her zaman yönetici olarak çalışmasını seçin.</li>
+<li>Terminal yalnızca bir pencere uygulamasıdır; komutları çalıştıran asıl kabuk (PowerShell, Komut İstemi, WSL) ayrıdır. Bir komut hata veriyorsa sorun genellikle Terminal'de değil, kullanılan kabuktadır.</li>
 </ul>
 <h2 id="b6">Güvenlik Geçmişi</h2>
 <div class="sec-card sec-warn"><span class="sec-pill warn">Geçmişte bilinen açık(lar) var — güncel sürüm güvenli</span><p>CVE-2022-44702, yerel saldırı vektörü ve kullanıcı etkileşimi gerektiren, yüksek önemde bir açıktır; giderilmiştir. CISA'nın aktif istismar listesinde yer almamaktadır.</p></div>
-<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır.</blockquote>
+<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır. Terminal içinde Linux kullanmak için <a href="windows-29-wsl-ile-windowsta-linux-kullanma.html">WSL rehberine</a>, temel komutlar için <a href="egitim-11-temel-komutlar.html">CMD temel komutları</a> ve <a href="egitim-21-powershell-araclar.html">PowerShell araçları</a> yazılarına, program kurmak için <a href="windows-21-winget-ile-program-kurma-ve-guncelleme.html">winget rehberine</a> bakabilirsiniz.</blockquote>
 </div>
 </article>
 </main>

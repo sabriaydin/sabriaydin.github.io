@@ -98,7 +98,15 @@ tb.innerHTML=sat.map(([n,x],i)=>`<tr${n===b?' style="font-weight:700"':''}><td>$
   /* en az 1.75rem (28px), en çok 3rem (48px), arada ekran genişliğiyle büyür */
   font-size: clamp(1.75rem, 1rem + 3vw, 3rem);
 }</pre>
-<p>Duyarlı tasarımın geneli için <a href="html-17-duyarli-tasarim.html">duyarlı tasarım</a> yazısına bakabilirsiniz.</p>
+<p>Yalnızca <code>vw</code> ile yazılmış bir yazı boyutu (ör. <code>font-size: 4vw</code>) kullanıcı tarayıcıda yakınlaştırma yaptığında büyümez; bu yüzden <code>clamp()</code> içinde her zaman bir <code>rem</code> parçası bulundurun.</p>
+<h2 id="b5">Sık yapılan hatalar</h2>
+<ul>
+<li><b>Kökü piksele sabitlemek:</b> <code>html { font-size: 16px; }</code> yazmak, tarayıcı ayarlarından yazı boyutunu büyüten kullanıcıların tercihini yok sayar. Kök boyutunu hiç yazmayın veya yüzdeyle verin (<code>100%</code>).</li>
+<li><b>62.5% kalıbı:</b> <code>html { font-size: 62.5%; }</code> yazıp 1rem'i 10px yapmak hesabı kolaylaştırır, ama gövde metnini ayrıca <code>1.6rem</code> olarak ayarlamayı unutursanız tüm sayfa küçük görünür. Bu kalıbı kullanıyorsanız yukarıdaki araçta kök boyutunu 10 yapın.</li>
+<li><b>Medya sorgularında birim:</b> <code>@media (min-width: 48em)</code> gibi <code>em</code> ile yazılan kırılma noktaları kullanıcının yazı boyutu ayarına uyum sağlar. Medya sorgusundaki <code>em</code>, sayfadaki CSS'ten değil tarayıcının varsayılan yazı boyutundan (genellikle 16px) hesaplanır.</li>
+<li><b>Satır yüksekliği:</b> <code>line-height</code> değerini birimsiz yazın (<code>line-height: 1.5</code>). Birimli değer üst öğede bir kez hesaplanıp alt öğelere aynen geçer, farklı boyuttaki yazılarda satırlar üst üste binebilir.</li>
+</ul>
+<p>Duyarlı tasarımın geneli için <a href="html-17-duyarli-tasarim.html">duyarlı tasarım</a> yazısına bakabilirsiniz. Birimlerin renk ve yazı tipi ayarlarıyla birlikte kullanımı <a href="html-12-css-renkler-yazi-tipleri.html">CSS ile renkler, yazı tipleri ve birimler</a> rehberinde, kullanıcıların yazı boyutu tercihlerine neden saygı gösterilmesi gerektiği <a href="html-20-erisilebilirlik.html">erişilebilirlik temelleri</a> rehberinde anlatılıyor.</p>
 <script src="../assets/js/arac.js"></script>
 </div>
 </article>

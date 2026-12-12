@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Visual Studio Code: Ücretsiz Kod Düzenleyici</title>
-<meta name="description" content="Visual Studio Code nedir, hangi platformlarda çalışır ve resmi indirme bağlantısı.">
+<meta name="description" content="Visual Studio Code ile kod yazma; Türkçe dil paketi, eklenti kurma, komut paleti, tümleşik terminal, Git ve ayar eşitleme, winget kurulumu ve resmi indirme bağlantısı.">
 <meta name="kategori" content="gelistirici">
 <meta name="tarih" content="2026-03-01 23:14">
 </head>
@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#283593;--b:#7986cb">
-<!--px--><div class="px-hero"><small>Geliştirici Araçları</small><p>Visual Studio Code nedir, hangi platformlarda çalışır ve resmi indirme bağlantısı.</p><div class="prog-icon pi-pulse" style="--hue:345"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 4 12l5 8"/><path d="M15 4l5 8-5 8"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Geliştirici Araçları</small><p>Visual Studio Code ile kod yazma; Türkçe dil paketi, eklenti kurma, komut paleti, tümleşik terminal, Git ve ayar eşitleme, winget kurulumu ve resmi indirme bağlantısı.</p><div class="prog-icon pi-pulse" style="--hue:345"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 4 12l5 8"/><path d="M15 4l5 8-5 8"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
 <p><b>Visual Studio Code</b>, Microsoft tarafından geliştirilen ücretsiz ve açık kaynak tabanlı bir kod düzenleyicidir. Birçok programlama dilini destekler ve eklentilerle genişletilebilir.</p>
 <h2 id="b1">Ne işe yarar?</h2>
 <ul>
@@ -41,6 +41,8 @@
 <li>Hata ayıklama, terminal ve Git entegrasyonu içerir.</li>
 <li>Binlerce eklenti ile genişletilebilir.</li>
 <li>Tarayıcı üzerinden çalışan sürümü vscode.dev adresindedir.</li>
+<li><b>Ctrl+Shift+P</b> ile açılan komut paleti, menülerde aramadan tüm komutlara erişim sağlar.</li>
+<li><b>Ayar Eşitleme</b> (Settings Sync) ile ayarlar, kısayollar ve eklentiler GitHub veya Microsoft hesabı üzerinden diğer bilgisayarlara taşınır.</li>
 </ul>
 <h2 id="b2">Desteklenen platformlar</h2>
 <p>Windows 10 ve 11 (64 bit; x64 ve Arm64), macOS 12 ve üzeri (Universal, Intel, Apple Silicon), Linux (.deb, .rpm, .tar.gz ve Snap).</p>
@@ -52,17 +54,23 @@
 <tr><td>Tarayıcıda çalışan sürüm</td><td><a href="https://vscode.dev/">vscode.dev</a></td></tr>
 </tbody>
 </table>
+<p>winget ile kurmak için: <code>winget install --id Microsoft.VisualStudioCode -e</code></p>
 <h2 id="b4">Kurulum</h2>
 <ol>
 <li>İşletim sisteminize uygun sürümü indirin.</li>
-<li>Yükleyiciyi çalıştırıp varsayılan seçeneklerle devam edin.</li>
-<li><b>Dosya &gt; Klasör Açın</b> menüsüyle çalışma klasörünü seçin.</li>
+<li>Yükleyiciyi çalıştırıp varsayılan seçeneklerle devam edin. <b>Open with Code</b> seçenekleri işaretlenirse dosya ve klasörlere sağ tıklayarak doğrudan VS Code ile açabilirsiniz. PATH seçeneği açık kalırsa terminalde <code>code .</code> komutu bulunduğunuz klasörü açar.</li>
+<li>Türkçe arayüz için <b>Uzantılar</b> görünümünü (Ctrl+Shift+X) açın, Microsoft'un yayımladığı Turkish Language Pack eklentisini kurun ve programı yeniden başlatın. Dil daha sonra komut paletindeki <b>Configure Display Language</b> komutuyla değiştirilebilir.</li>
+<li><b>Dosya &gt; Klasör Aç</b> menüsüyle çalışma klasörünü seçin.</li>
+<li>Tümleşik terminali <b>Görünüm &gt; Terminal</b> menüsünden açabilirsiniz.</li>
 </ol>
 <h2 id="b5">Güvenli indirme ve notlar</h2>
 <ul>
 <li>Windows için <b>User</b> (yönetici hakkı gerektirmez) ve <b>System</b> yükleyici seçenekleri ile zip arşivi sunulur.</li>
 <li>İndirme ve kullanım, sayfada belirtilen lisans koşullarının ve gizlilik bildiriminin kabulünü gerektirir.</li>
 <li>Eklentileri yalnızca resmi eklenti mağazasından ve güvenilir yayıncılardan kurmak gerekir.</li>
+<li>Kaynak denetimi (Git) özelliklerinin çalışması için Git'in bilgisayarda ayrıca kurulu olması gerekir.</li>
+<li>Microsoft'a gönderilen kullanım verileri, ayarlardaki <code>telemetry.telemetryLevel</code> seçeneğiyle azaltılabilir veya kapatılabilir.</li>
+<li>Program, varsayılan ayarlarla yeni sürümleri kendisi denetler ve güncellemeyi bildirir.</li>
 </ul>
 <h2 id="b6">Güvenlik Geçmişi</h2>
 <p>Aşağıdaki olaylar kamuya açık haber ve güvenlik kaynaklarından derlenmiştir. Bu bilgiler yazının hazırlandığı tarihe göredir; güncel durum için ilgili kaynak ve resmi sayfa kontrol edilmelidir.</p>
@@ -73,7 +81,7 @@
 <tr><td colspan="3" style="font-size:.9em"><b>Kaynak:</b> <a href="https://www.helpnetsecurity.com/2025/05/21/data-stealing-vs-code-extensions-removed-from-official-marketplace/">Help Net Security</a></td></tr>
 </tbody>
 </table>
-<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır.</blockquote>
+<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır. Sürüm kontrolü için <a href="ucretsiz-21-git.html">Git</a> yazısına ve <a href="html-25-git-github.html">Git ve GitHub</a> dersine, daha hafif bir düzenleyici arıyorsanız <a href="ucretsiz-20-notepad-plus-plus.html">Notepad++</a> yazısına bakabilirsiniz.</blockquote>
 </div>
 </article>
 </main>

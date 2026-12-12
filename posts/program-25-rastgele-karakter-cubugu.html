@@ -35,7 +35,7 @@
 <div class="body" style="--a:#0e6655;--b:#1abc9c">
 <!--px--><div class="px-hero"><small>Batch Uygulamaları</small><p>Klasik yüzde çubuğu yerine rastgele sembollerden oluşan, dolan bir çubukla yükleniyor görünümü veren batch programı.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Nasıl kullanılır?</a></li><li><a href="#b2">Kod nasıl çalışıyor?</a></li><li><a href="#b3">Özelleştirme</a></li></ol></nav><!--/px-->
 <p>Bu program, soldan sağa doğru dolan ve rastgele sembollerden oluşan bir yükleme çubuğu çizer.</p>
-<div class="uyari"><p><b>Önemli:</b> Bu program tamamen görsel bir gösteridir; hiçbir dosyayı silmez, hiçbir ayarı değiştirmez ve internete bağlanmaz. Yalnızca ekran yazısını, rengini ve bir pencere başlığını değiştirir; pencereyi kapattığınızda bilgisayarınızda hiçbir iz kalmaz. Şaka amaçlı kullanırken karşındaki kişiyi gerçekten korkutmamaya dikkat et.</p></div>
+<div class="uyari"><p><b>Önemli:</b> Bu program tamamen görsel bir gösteridir; hiçbir dosyayı silmez, hiçbir ayarı değiştirmez ve internete bağlanmaz. Yalnızca ekran yazısını, rengini ve bir pencere başlığını değiştirir; pencereyi kapattığınızda bilgisayarınızda hiçbir iz kalmaz. Şaka amaçlı kullanırken karşınızdaki kişiyi gerçekten korkutmamaya dikkat edin.</p></div>
 <h2 id="b1">Nasıl kullanılır?</h2>
 <ol>
 <li>Aşağıdaki kodu Not Defteri'ne yapıştırın ve <code>program-25-rastgele-karakter-cubugu.bat</code> adıyla kaydedin (Kayıt türü: <b>Tüm dosyalar</b>).</li>
@@ -51,7 +51,7 @@ echo.
 set "SEMBOL=#*+-=~@$"
 set "cubuk="
 for /l %%i in (1,1,40) do (
-  set /a "idx=%random% %% 8"
+  set /a "idx=!random! %% 8"
   for %%c in (!idx!) do set "cubuk=!cubuk!!SEMBOL:~%%c,1!"
   cls
   echo YUKLENIYOR
@@ -63,9 +63,15 @@ echo.
 echo TAMAMLANDI.
 pause >nul</pre>
 <h2 id="b2">Kod nasıl çalışıyor?</h2>
-<p>Dosyanın başındaki <code>setlocal enabledelayedexpansion</code> satırı, <code>!cubuk!</code> değişkeninin döngü içinde her adımda güncellenmesini sağlar. Her adımda <code>SEMBOL</code> değişkeninde tutulan karakterlerden <code>%random%</code> ile rastgele biri seçilip çubuğa eklenir ve ekran yeniden çizilerek dolma efekti elde edilir.</p>
+<p>Dosyanın başındaki <code>setlocal enabledelayedexpansion</code> satırı, <code>!cubuk!</code> değişkeninin döngü içinde her adımda güncellenmesini sağlar. Her adımda <code>SEMBOL</code> değişkeninde tutulan karakterlerden <code>%random%</code> ile rastgele biri seçilip çubuğa eklenir ve ekran yeniden çizilerek dolma efekti elde edilir. <code>!SEMBOL:~%%c,1!</code> ifadesi, <code>SEMBOL</code> metninin <code>%%c</code> numaralı konumundaki tek karakteri alır.</p>
+<p>Döngü içinde her turda yeni bir rastgele sayı almak için <code>!random!</code> kullanılır. Parantez içindeki <code>for</code> bloğu çalışmadan önce tek seferde okunduğundan, <code>%random%</code> yazılsaydı bloğun bütün turlarında aynı değer çıkardı. <code>!...!</code> biçimi, dosyanın başındaki <code>setlocal enabledelayedexpansion</code> satırı sayesinde değeri her turda yeniden okur.</p>
 <h2 id="b3">Özelleştirme</h2>
-<p>Kodun başındaki <b>AYARLAR</b> bölümündeki (varsa) değerleri değiştirerek metni, rengi veya hızı kendinize göre ayarlayabilirsiniz. <code>color 0a</code> komutundaki ilk rakam zemin, ikinci rakam yazı rengidir (0: siyah, a: açık yeşil, b: açık camgöbeği, c: açık kırmızı, e: sarı, f: beyaz).</p>
+<ul>
+<li><b>Çubuk uzunluğu</b>: <code>for /l %%i in (1,1,40)</code> satırındaki <code>40</code>, çubuğun karakter sayısıdır; pencere genişliğini aşmayacak bir değer seçin.</li>
+<li><b>Semboller</b>: <code>SEMBOL</code> değişkenine karakter ekler veya çıkarırsanız <code>%% 8</code> değerini yeni karakter sayısına eşitleyin. <code>&amp;</code>, <code>|</code>, <code>&lt;</code>, <code>&gt;</code> ve <code>!</code> gibi özel anlamı olan karakterleri kullanmayın.</li>
+<li><b>Renk</b>: <code>color 0a</code> komutundaki ilk rakam zemin, ikinci rakam yazı rengidir (0: siyah, a: açık yeşil, b: açık camgöbeği, c: açık kırmızı, e: sarı, f: beyaz).</li>
+</ul>
+<blockquote>Metinden karakter alma (<code>:~başlangıç,uzunluk</code>) <a href="egitim-13-metin-islemleri.html">metin (string) işlemleri</a> rehberinde, döngüde <code>!değişken!</code> kullanımı <a href="egitim-10-ileri-seviye.html">gecikmeli değişken ve kaçış karakterleri</a> rehberinde anlatılır. Yüzde göstergeli bir sürüm için <a href="program-15-sahte-sizma-yuklemesi.html">sahte sızma yükleme ekranı</a> örneğine bakabilirsiniz.</blockquote>
 </div>
 </article>
 </main>

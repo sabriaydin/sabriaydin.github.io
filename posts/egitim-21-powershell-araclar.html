@@ -75,6 +75,19 @@ pause</pre>
 <tr><td>Rastgele parola</td><td><code>-join ((48..57)+(65..90)+(97..122) | Get-Random -Count 16 | % {[char]$_})</code></td></tr>
 </tbody>
 </table>
+<h3>wmic yerine Get-CimInstance</h3>
+<p>Eski betiklerde sistem bilgisi almak için sıkça <code>wmic</code> komutu kullanılır. WMIC, Microsoft tarafından kullanımdan kaldırılmıştır ve Windows 11 24H2 ile sonraki sürümlerde varsayılan olarak kurulu değildir; bu nedenle <code>wmic</code> içeren betikler yeni bilgisayarlarda "tanınmayan komut" hatası verir. Aynı WMI sınıflarına PowerShell'deki <code>Get-CimInstance</code> ile ulaşılır:</p>
+<table>
+<thead><tr><th>Eski wmic komutu</th><th>PowerShell karşılığı</th></tr></thead>
+<tbody>
+<tr><td><code>wmic os get caption</code></td><td><code>(Get-CimInstance Win32_OperatingSystem).Caption</code></td></tr>
+<tr><td><code>wmic cpu get name</code></td><td><code>(Get-CimInstance Win32_Processor).Name</code></td></tr>
+<tr><td><code>wmic bios get serialnumber</code></td><td><code>(Get-CimInstance Win32_BIOS).SerialNumber</code></td></tr>
+<tr><td><code>wmic logicaldisk get name,freespace,size</code></td><td><code>Get-CimInstance Win32_LogicalDisk | Select-Object DeviceID,FreeSpace,Size</code></td></tr>
+<tr><td><code>wmic process where name="notepad.exe" call terminate</code></td><td><code>Stop-Process -Name notepad</code></td></tr>
+</tbody>
+</table>
+<p>Batch içinden kullanırken yukarıdaki <code>for /f</code> kalıbı aynen geçerlidir. Bu sınıflarla işlemci, bellek, disk ve BIOS bilgilerini toplayan eksiksiz bir örnek için <a href="program-36-sistem-envanteri-raporu.html">Sistem Envanteri Raporu</a> programına bakabilirsiniz.</p>
 <h2 id="b3">İnternetten dosya indirme: curl</h2>
 <p>Windows 10 (1803) ve sonrasında <code>curl.exe</code> yerleşik gelir:</p>
 <pre>curl -L -o dosya.zip https://example.com/dosya.zip
@@ -108,7 +121,7 @@ tar -x -f arsiv.zip -C C:\Cikti</pre>
 <tr><td><code>cipher /w:C:\</code></td><td>Boş disk alanını siler (silinen dosyaların kurtarılmasını zorlaştırır)</td></tr>
 <tr><td><code>schtasks</code></td><td>Zamanlanmış görevler (bkz. <a href="egitim-19-zamanlama-otomasyon.html">Zamanlama ve Otomasyon</a>)</td></tr>
 <tr><td><code>msg</code></td><td>Başka oturuma ileti gönderir (Pro ve üzeri)</td></tr>
-<tr><td><code>mshta</code>, <code>cscript</code></td><td>VBScript/JScript çalıştırır; ileri düzey ve güvenlik açısından hassas kullanım</td></tr>
+<tr><td><code>mshta</code>, <code>cscript</code></td><td>VBScript/JScript çalıştırır; ileri düzey ve güvenlik açısından hassas kullanım. Microsoft VBScript'i kullanımdan kaldırma sürecine almıştır; Windows 11 24H2'de isteğe bağlı özellik olarak gelir ve gelecekteki sürümlerde kaldırılacaktır. Yeni betiklerde bunun yerine PowerShell tercih edilmelidir.</td></tr>
 </tbody>
 </table>
 <pre>@echo off

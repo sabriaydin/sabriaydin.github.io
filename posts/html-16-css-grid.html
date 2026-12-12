@@ -34,7 +34,7 @@
 <article class="post">
 <div class="body" style="--a:#e44d26;--b:#f0a04b">
 <!--px--><div class="px-hero"><small>HTML Rehberi</small><p>display: grid ile satır ve sütunlu düzenler, fr birimi, repeat(), auto-fit ve minmax() ile esnek ızgara, grid-template-areas ile sayfa şablonu.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Temel kullanım</a></li><li><a href="#b2">fr birimi ve repeat()</a></li><li><a href="#b3">Satır yükseklikleri</a></li><li><a href="#b4">Duyarlı kart ızgarası: auto-fit ve minmax()</a></li><li><a href="#b5">Öğeleri birden fazla hücreye yayma</a></li><li><a href="#b6">grid-template-areas ile sayfa şablonu</a></li><li><a href="#b7">Hizalama</a></li><li><a href="#b8">Flexbox mu, Grid mi?</a></li><li><a href="#b9">Özet</a></li></ol></nav><!--/px-->
-<p>CSS Grid, öğeleri hem satır hem sütun yönünde düzenleyen iki boyutlu yerleşim sistemidir. Kart galerileri, sayfa şablonları ve panel düzenleri için uygundur.</p>
+<p>CSS Grid, öğeleri hem satır hem sütun yönünde düzenleyen iki boyutlu yerleşim sistemidir. Kart galerileri, sayfa şablonları ve panel düzenleri için uygundur. Sütun ve satır değerlerini değiştirip sonucu canlı görmek için <a href="html-arac-12-css-grid-oyun-alani.html">CSS Grid Oyun Alanı</a> aracını kullanabilirsiniz.</p>
 <h2 id="b1">Temel kullanım</h2>
 <pre>&lt;div class="izgara"&gt;
   &lt;div&gt;1&lt;/div&gt;&lt;div&gt;2&lt;/div&gt;&lt;div&gt;3&lt;/div&gt;
@@ -102,13 +102,13 @@ footer { grid-area: alt; }</pre>
 <table>
 <thead><tr><th>Durum</th><th>Uygun yöntem</th></tr></thead>
 <tbody>
-<tr><td>Tek sıra: menü, düğme grubu, ortalama</td><td>Flexbox</td></tr>
+<tr><td>Tek sıra: menü, düğme grubu, ortalama</td><td><a href="html-15-flexbox.html">Flexbox</a></td></tr>
 <tr><td>Satır ve sütunları birlikte yönetme: galeri, sayfa şablonu, panel</td><td>Grid</td></tr>
 <tr><td>İçeriğin boyutuna göre düzen kurma</td><td>Flexbox</td></tr>
 <tr><td>Önce düzeni tasarlayıp içeriği sonra yerleştirme</td><td>Grid</td></tr>
 </tbody>
 </table>
-<p>İkisi birlikte de kullanılabilir: sayfa iskeleti Grid ile kurulur, her bölümün içindeki öğeler Flexbox ile dizilir.</p>
+<p>İkisi birlikte de kullanılabilir: sayfa iskeleti Grid ile kurulur, her bölümün içindeki öğeler Flexbox ile dizilir. İç içe ızgaralarda alt öğenin üst ızgaranın sütun çizgilerine hizalanması gerekiyorsa <code>grid-template-columns: subgrid</code> kullanılabilir; bu değer güncel tarayıcıların tamamında desteklenir.</p>
 <h2 id="b9">Özet</h2>
 <ul>
 <li><code>display: grid</code> ve <code>grid-template-columns</code> ile ızgara kurulur.</li>

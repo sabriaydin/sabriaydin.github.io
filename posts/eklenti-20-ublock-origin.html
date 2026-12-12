@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>uBlock Origin</title>
-<meta name="description" content="Reklam ve izleyici engelleyici uBlock Origin için resmi indirme bağlantıları ve Lite sürümünden farkı.">
+<meta name="description" content="Reklam ve izleyici engelleyici uBlock Origin'in Firefox'ta kurulumu ve kullanımı, Chrome'daki Manifest V3 değişikliğinden sonraki durumu ve Lite sürümüyle farkları.">
 <meta name="kategori" content="eklentiler">
 <meta name="tarih" content="2026-10-09 18:42">
 </head>
@@ -33,28 +33,36 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#00838f;--b:#4dd0e1">
-<!--px--><div class="px-hero"><small>Tarayıcı Eklentileri</small><p>Reklam ve izleyici engelleyici uBlock Origin için resmi indirme bağlantıları ve Lite sürümünden farkı.</p><div class="prog-icon pi-spin" style="--hue:219"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-4 8-8 10-4-2-8-5-8-10V6z"/><path d="M9 9l6 6M15 9l-6 6"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">İndirme bağlantıları</a></li><li><a href="#b2">Lite sürümünden farkı</a></li><li><a href="#b3">Kurulum</a></li><li><a href="#b4">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
-<p><b>uBlock Origin</b>, Raymond Hill'in geliştirdiği, açık kaynaklı, reklam ve izleyicileri engelleyen klasik (tam) sürüm eklentidir. Firefox'ta tüm özellikleriyle çalışır; Chrome'da Manifest V3 kısıtlamaları nedeniyle mağazadan kaldırılmıştır ve geliştirici modu ile elle kurulması gerekir.</p>
+<!--px--><div class="px-hero"><small>Tarayıcı Eklentileri</small><p>Reklam ve izleyici engelleyici uBlock Origin'in Firefox'ta kurulumu ve kullanımı, Chrome'daki Manifest V3 değişikliğinden sonraki durumu ve Lite sürümüyle farkları.</p><div class="prog-icon pi-spin" style="--hue:219"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-4 8-8 10-4-2-8-5-8-10V6z"/><path d="M9 9l6 6M15 9l-6 6"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">İndirme bağlantıları</a></li><li><a href="#b2">Lite sürümünden farkı</a></li><li><a href="#b3">Kurulum</a></li><li><a href="#b4">Temel kullanım</a></li><li><a href="#b5">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
+<p><b>uBlock Origin</b>, Raymond Hill'in geliştirdiği, açık kaynaklı, reklam ve izleyicileri engelleyen klasik (tam) sürüm eklentidir. Firefox'ta tüm özellikleriyle çalışmaya devam eder. Google, Chrome'da eski eklenti altyapısı Manifest V2'yi 2025 yılında kademeli olarak kapattı; uBlock Origin bu altyapıya dayandığı için güncel Chrome sürümlerinde artık çalışmaz ve Chrome Web Mağazası'ndan kurulamaz. Microsoft da Edge'de Manifest V2 desteğini bireysel kullanıcılar için 2026 sonbaharında sonlandırdı. Chrome ve Edge kullanıcıları için geliştiricinin önerdiği seçenek uBlock Origin Lite'tır.</p>
 <h2 id="b1">İndirme bağlantıları</h2>
 <table>
 <thead><tr><th>Tarayıcı</th><th>Bağlantı</th></tr></thead>
 <tbody>
 <tr><td>Mozilla Firefox</td><td><a href="https://addons.mozilla.org/en-US/firefox/addon/ublock-origin/">Firefox Add-ons</a></td></tr>
-<tr><td>Google Chrome / Edge (mağazadan)</td><td>Mevcut değil — bu sayı<!-- -->rım yerine aşağıdaki Lite sürümü önerilir</td></tr>
-<tr><td>Chromium tabanlı tarayıcılar (elle kurulum)</td><td><a href="https://github.com/gorhill/uBlock/releases">GitHub (gorhill/uBlock) sürüm sayfası</a></td></tr>
+<tr><td>Google Chrome / Microsoft Edge</td><td>Güncel sürümlerde çalışmaz — bunun yerine uBlock Origin Lite önerilir</td></tr>
+<tr><td>Diğer Chromium tabanlı tarayıcılar (elle kurulum)</td><td><a href="https://github.com/gorhill/uBlock/releases">GitHub (gorhill/uBlock) sürüm sayfası</a></td></tr>
 </tbody>
 </table>
 <p>Resmi site ve belgeler: <a href="https://ublockorigin.com/">ublockorigin.com</a>.</p>
 <h2 id="b2">Lite sürümünden farkı</h2>
-<p>Chrome ve Edge kullanıcıları için sitede ayrıca <a href="eklenti-02-ublock-origin-lite.html">uBlock Origin Lite</a> yazısı bulunur. Tam sürüm daha fazla filtre türünü destekler ve daha esnektir, ancak Chrome'da mağaza üzerinden resmi dağıtımı yoktur; Lite sürüm mağazadan doğrudan kurulabilir ve Manifest V3 ile uyumludur.</p>
+<p>Chrome ve Edge kullanıcıları için sitede ayrıca <a href="eklenti-02-ublock-origin-lite.html">uBlock Origin Lite</a> yazısı bulunur. Tam sürüm daha fazla filtre türünü destekler, kendi filtre kurallarınızı yazmanıza ve öğe seçiciyle sayfadan istediğiniz öğeyi kaldırmanıza izin verir. Lite sürüm ise Chrome ve Edge mağazalarından doğrudan kurulabilir ve Manifest V3 ile uyumludur; buna karşılık bazı gelişmiş filtreler Lite'ta çalışmaz.</p>
 <h2 id="b3">Kurulum</h2>
 <ol>
-<li>Firefox kullanıyorsanız yukarıdaki Firefox Add-ons bağlantısından doğrudan kurun.</li>
-<li>Chrome/Edge'de GitHub'dan indirilen sürümü kurmak için tarayıcıda geliştirici modunu açman ve klasörü "paketlenmemiş olarak yükle" ile eklemen gerekir; bu, mağaza incelemesinden geçmeyen bir kurulum şeklidir.</li>
-<li>Geliştirici modu kurulumunu bilmiyorsanız, Chrome/Edge'de bunun yerine uBlock Origin Lite'ı kullanmak daha pratiktir.</li>
+<li>Firefox kullanıyorsanız yukarıdaki Firefox Add-ons bağlantısından <b>Firefox'a ekle</b> düğmesiyle doğrudan kurun. Varsayılan filtre listeleri çoğu kullanıcı için yeterlidir.</li>
+<li>Güncel Chrome sürümleri Manifest V2 eklentilerini, GitHub'dan indirilip geliştirici modunda elle yüklenenler dahil, artık çalıştırmaz. Bu nedenle Chrome'da tam sürümü kurmaya çalışmak yerine uBlock Origin Lite'ı kullanın.</li>
+<li>Bazı Chromium tabanlı tarayıcılar Manifest V2 desteğini bir süre daha sürdürebilir; durum tarayıcıdan tarayıcıya ve sürümden sürüme değişir. GitHub'daki sürümü elle kurmak mağaza incelemesinden geçmeyen bir yöntemdir ve eklenti kendiliğinden güncellenmez; yalnızca ne yaptığınızı biliyorsanız tercih edin.</li>
 </ol>
-<h2 id="b4">Güvenlik Geçmişi</h2>
-<div class="sec-card sec-ok"><span class="sec-pill ok">Bilinen önemli bir güvenlik olayı yok</span><p>Uzantının kendisine yönelik bir kötü amaçlı yazılım veya veri skandalı bulunmamaktadır; açık kaynaklıdır ve güvenlik topluluğunda güvenilir kabul edilir. Google'ın Manifest V2 desteğini sonlandırması nedeniyle Chrome Web Store'daki klasik sürüm kaldırılmış, Chrome'daki reklam engelleme kapasitesi azalmıştır (bu bir güvenlik olayı değil, platform kısıtlamasıdır).</p><p class="sec-note"><b>Not:</b> Chrome kullanıcılarının "uBlock Origin Lite" sürümüne geçmesi veya klasik sürümü destekleyen Firefox gibi bir tarayıcı kullanması önerilir.</p></div>
+<h2 id="b4">Temel kullanım</h2>
+<ul>
+<li><b>Siteye özel kapatma:</b> Eklenti simgesine tıkladığınızda açılan penceredeki büyük güç düğmesi, filtrelemeyi yalnızca o site için kapatır. Bir sitede giriş veya ödeme sorunu yaşarsanız önce bunu deneyin.</li>
+<li><b>Öğe seçici:</b> Aynı penceredeki damlalık simgesiyle sayfada istemediğiniz bir kutuyu (ör. sabit bir bildirim çubuğu) seçip kalıcı olarak gizleyebilirsiniz.</li>
+<li><b>Filtre listeleri:</b> Kontrol paneli (dişli simgesi) altındaki <b>Filtre listeleri</b> sekmesinden bölgesel listeleri ve çerez bildirimi gibi ek listeleri etkinleştirebilirsiniz. Çok fazla liste eklemek bazı sitelerin bozulmasına yol açabilir.</li>
+<li><b>Yedekleme:</b> Ayarlar sekmesindeki yedekleme seçeneğiyle ayarlarınızı bir dosyaya kaydedip başka bir bilgisayardaki Firefox'a aktarabilirsiniz.</li>
+</ul>
+<p>Reklam engellemeye ek olarak izleyicileri davranışına göre öğrenen bir araç isterseniz <a href="eklenti-04-privacy-badger.html">Privacy Badger</a>, hazır bir arayüzle reklam ve izleyici engelleme isterseniz <a href="eklenti-10-ghostery-adblocker.html">Ghostery</a> yazılarına bakabilirsiniz. Aynı anda birden fazla reklam engelleyici kullanmak genellikle gereksizdir.</p>
+<h2 id="b5">Güvenlik Geçmişi</h2>
+<div class="sec-card sec-ok"><span class="sec-pill ok">Bilinen önemli bir güvenlik olayı yok</span><p>Uzantının kendisine yönelik bir kötü amaçlı yazılım veya veri skandalı bulunmamaktadır; açık kaynaklıdır ve güvenlik topluluğunda güvenilir kabul edilir. Google'ın Manifest V2 desteğini sonlandırması nedeniyle klasik sürüm Chrome'da çalışmaz hale gelmiş ve Chrome Web Store'dan kaldırılmıştır (bu bir güvenlik olayı değil, platform kısıtlamasıdır).</p><p class="sec-note"><b>Not:</b> Chrome kullanıcılarının "uBlock Origin Lite" sürümüne geçmesi veya klasik sürümü destekleyen Firefox gibi bir tarayıcı kullanması önerilir.</p></div>
 <blockquote>Yalnızca resmi GitHub deposundan (gorhill/uBlock) veya Firefox Add-ons'tan kurun. Aynı ada benzeyen başka eklentiler zararlı olabilir. Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır.</blockquote>
 </div>
 </article>

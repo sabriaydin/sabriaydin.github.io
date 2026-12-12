@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#6d4c41;--b:#bcaaa4">
-<!--px--><div class="px-hero"><small>Araçlar</small><p>ping, tracert, nslookup, ipconfig, netstat ve Wi-Fi komutlarını seçeneklerle oluşturun; ağ sorun giderme paketi hazırlayın.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Aracı deneyin</a></li><li><a href="#b2">Komut İstemi nasıl açılır?</a></li><li><a href="#b3">Komutlar ve kullanım amaçları</a></li><li><a href="#b4">Dikkat edilecekler</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Araçlar</small><p>ping, tracert, nslookup, ipconfig, netstat ve Wi-Fi komutlarını seçeneklerle oluşturun; ağ sorun giderme paketi hazırlayın.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Aracı deneyin</a></li><li><a href="#b2">Komut İstemi nasıl açılır?</a></li><li><a href="#b3">Komutlar ve kullanım amaçları</a></li><li><a href="#b4">Dikkat edilecekler</a></li><li><a href="#b5">PowerShell karşılıkları</a></li></ol></nav><!--/px-->
 <p>İnternet bağlantısı sorunlarının çoğu Windows'un yerleşik ağ komutlarıyla teşhis edilebilir. Parametreler akılda tutulmadığı için komutlar çoğu zaman yanlış veya eksik yazılır. Bu araç, seçilen komut için parametreleri hazırlar, ne işe yaradığını açıklar ve yönetici yetkisi gerekip gerekmediğini belirtir.</p>
 <h2 id="b1">Aracı deneyin</h2>
 <style>.gg{display:grid;gap:14px}.gg[hidden],.arac .satir[hidden]{display:none}</style>
@@ -155,9 +155,25 @@ kur();
 <ul>
 <li><code>netsh winsock reset</code> ve <code>netsh int ip reset</code> komutlarından sonra bilgisayarınızın yeniden başlatılması gerekir.</li>
 <li><code>ipconfig /release</code> komutu bağlantıyı geçici olarak keser. Uzak bağlantı üzerinden çalışılıyorsa kullanılmamalıdır.</li>
-<li>Wi-Fi parolalarını gösteren komut yalnızca kendi bilgisayarınızdaki kayıtlı ağlar için kullanılmalıdır.</li>
+<li>Wi-Fi parolalarını gösteren komut yalnızca kendi bilgisayarınızdaki kayıtlı ağlar için kullanılmalıdır. Adım adım anlatım için <a href="windows-27-kayitli-wifi-sifresini-gorme.html">kayıtlı Wi-Fi şifresini görme</a> rehberine bakın.</li>
+<li><code>netstat -ano | findstr :80</code> komutu metin araması yaptığı için <code>:8080</code> gibi aynı rakamlarla başlayan portları da listeler. Sonuçta yerel adres sütunundaki port numarasını kontrol edin.</li>
+<li>Bazı sunucular ve güvenlik duvarları ICMP paketlerini engeller. <code>ping</code> yanıt vermiyorsa site yine de çalışıyor olabilir; bunu <b>Port erişim testi</b> veya <code>curl</code> ile doğrulayın.</li>
 <li>Araç komutu yalnızca üretir; hedef adresler sunucuya gönderilmez ve komutlar çalıştırılmaz.</li>
 </ul>
+<h2 id="b5">PowerShell karşılıkları</h2>
+<table>
+<thead><tr><th>CMD komutu</th><th>PowerShell karşılığı</th></tr></thead>
+<tbody>
+<tr><td><code>ping google.com</code></td><td><code>Test-Connection google.com</code></td></tr>
+<tr><td><code>nslookup -type=MX example.com</code></td><td><code>Resolve-DnsName example.com -Type MX</code></td></tr>
+<tr><td><code>ipconfig /all</code></td><td><code>Get-NetIPConfiguration -Detailed</code></td></tr>
+<tr><td><code>ipconfig /flushdns</code></td><td><code>Clear-DnsClientCache</code></td></tr>
+<tr><td><code>netstat -ano</code></td><td><code>Get-NetTCPConnection</code></td></tr>
+<tr><td><code>getmac /v</code></td><td><code>Get-NetAdapter</code></td></tr>
+</tbody>
+</table>
+<p>PowerShell komutları sonuçları nesne olarak döndürdüğü için süzmek daha kolaydır. Örneğin 443 numaralı portu dinleyen programı bulmak için: <code>Get-NetTCPConnection -LocalPort 443 -State Listen | Select-Object LocalAddress, OwningProcess</code></p>
+<blockquote>Bu komutların Batch betiklerinde kullanımı <a href="egitim-23-ag-komutlari.html">ağ ve internet komutları</a> rehberinde anlatılır. Bağlantı sorununu adım adım çözmek için <a href="windows-09-wifi-internet-baglanti-sorunlari.html">Wi-Fi ve internet bağlantı sorunları</a> yazısına, tüm testleri tek seferde çalıştırıp rapor alan hazır betik için <a href="program-04-ag-tanilama-raporu.html">ağ tanılama ve rapor aracı</a> örneğine bakabilirsiniz.</blockquote>
 <script src="../assets/js/arac.js"></script>
 </div>
 </article>

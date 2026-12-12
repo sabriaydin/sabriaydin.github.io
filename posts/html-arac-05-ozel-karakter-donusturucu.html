@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>HTML Özel Karakter Dönüştürücü</title>
-<meta name="description" content="&lt;, &gt;, &amp; ve tırnak gibi karakterleri HTML kodlarına çevirin ya da kodlardan geri dönüştürün.">
+<meta name="description" content="Kod örneklerini sayfada göstermek için &lt;, &gt;, &amp; ve tırnak karakterlerini HTML varlık kodlarına çevirin ya da kodlanmış metni okunur hale geri dönüştürün.">
 <meta name="kategori" content="htmlaraclari">
 <meta name="tarih" content="2026-05-21 09:35">
 </head>
@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#c0392b;--b:#ff7e5f">
-<!--px--><div class="px-hero"><small>HTML Uygulamaları</small><p>&lt;, &gt;, &amp; ve tırnak gibi karakterleri HTML kodlarına çevirin ya da kodlardan geri dönüştürün.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Aracı deneyin</a></li><li><a href="#b2">Nasıl kullanılır?</a></li><li><a href="#b3">Hangi karakterler çevrilir?</a></li><li><a href="#b4">Ne zaman gerekir?</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>HTML Uygulamaları</small><p>Kod örneklerini sayfada göstermek için &lt;, &gt;, &amp; ve tırnak karakterlerini HTML varlık kodlarına çevirin ya da kodlanmış metni okunur hale geri dönüştürün.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Aracı deneyin</a></li><li><a href="#b2">Nasıl kullanılır?</a></li><li><a href="#b3">Hangi karakterler çevrilir?</a></li><li><a href="#b4">Ne zaman gerekir?</a></li><li><a href="#b5">Dikkat edilecekler</a></li></ol></nav><!--/px-->
 <p>HTML'de <code>&lt;</code> ve <code>&gt;</code> karakterleri etiket başlatır. Bir yazıda kod örneği göstermek istiyorsanız bu karakterleri <code>&amp;lt;</code> ve <code>&amp;gt;</code> gibi özel kodlara çevirmeniz gerekir. Bu araç dönüşümü sizin yerine yapar; ters yönde de çalışır.</p>
 <h2 id="b1">Aracı deneyin</h2>
 <div class="arac">
@@ -86,14 +86,24 @@ islem();
 <tr><td><code>'</code></td><td><code>&amp;#39;</code></td></tr>
 </tbody>
 </table>
-<p>Türkçe harfleri sayısal koda çevirme seçeneği (<code>ğ</code> → <code>&amp;#287;</code>) dosyanızı UTF-8 olarak kaydedemediğin nadir durumlarda işe yarar. Normalde <code>&lt;meta charset="utf-8"&gt;</code> yazıp dosyayı UTF-8 kaydetmek yeterlidir.</p>
+<p>Türkçe harfleri sayısal koda çevirme seçeneği (<code>ğ</code> → <code>&amp;#287;</code>) dosyanızı UTF-8 olarak kaydedemediğiniz nadir durumlarda işe yarar. Normalde <code>&lt;meta charset="utf-8"&gt;</code> yazıp dosyayı UTF-8 kaydetmek yeterlidir.</p>
 <h2 id="b4">Ne zaman gerekir?</h2>
 <ul>
-<li>Blog yazına ya da sayfanıza HTML kod örneği koyarken (<code>&lt;pre&gt;</code> içinde).</li>
+<li>Blog yazınıza ya da sayfanıza HTML kod örneği koyarken (<code>&lt;pre&gt;</code> içinde).</li>
 <li>Kullanıcıdan gelen metni sayfada güvenle göstermek için.</li>
 <li>Başka birinin verdiği, kodlanmış metni okunur hale getirmek için.</li>
 </ul>
 <p>Karakter varlıklarının tam listesi için <a href="html-02-basliklar-paragraflar.html">HTML Rehberi: Başlıklar, Paragraflar ve Metin Biçimlendirme</a> dersine bakın.</p>
+<h2 id="b5">Dikkat edilecekler</h2>
+<ul>
+<li><b>İki kez çevirmeyin:</b> Zaten çevrilmiş bir metni yeniden kodlarsanız <code>&amp;lt;</code>, <code>&amp;amp;lt;</code> olur ve sayfada <code>&amp;lt;</code> yazısı görünür. Sayfanızda bu tür garip kodlar görüyorsanız metni bir kez geri çevirin.</li>
+<li><b>Sık kullanılan diğer varlıklar:</b> Araç yalnızca zorunlu beş karakteri çevirir. Bölünmesini istemediğiniz boşluk için <code>&amp;nbsp;</code> (ör. <code>10&amp;nbsp;km</code>), telif işareti için <code>&amp;copy;</code>, uzun tire için <code>&amp;mdash;</code> elle yazılabilir. UTF-8 kullanan bir sayfada bu işaretleri doğrudan yazmak da doğrudur.</li>
+<li><b>JavaScript ile metin eklerken:</b> Kullanıcıdan gelen metni sayfaya <code>innerHTML</code> ile eklerseniz içindeki etiketler çalışır ve güvenlik açığı oluşabilir. Düz metin için <code>textContent</code> kullanın; tarayıcı çevirmeyi kendisi yapar.</li>
+</ul>
+<pre>const kutu = document.getElementById('mesaj');
+kutu.textContent = kullaniciMetni;   // güvenli: etiketler yazı olarak görünür
+// kutu.innerHTML = kullaniciMetni;  // güvensiz: etiketler çalıştırılır</pre>
+<blockquote>Bu dönüşüm URL'lerdeki <code>%20</code> gibi kodlamadan farklıdır; adres kodlaması için <a href="arac-28-url-kodlayici-ve-ayristirici.html">URL Kodlayıcı ve Ayrıştırıcı</a> aracını kullanın. JavaScript'te sayfaya içerik ekleme <a href="html-19-javascript-giris.html">JavaScript'e giriş</a> rehberinde anlatılıyor.</blockquote>
 <script src="../assets/js/arac.js"></script>
 </div>
 </article>

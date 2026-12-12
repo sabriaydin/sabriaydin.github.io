@@ -46,7 +46,7 @@
 <thead><tr><th>Yol</th><th>Sonuç</th></tr></thead>
 <tbody>
 <tr><td>Çift tıklama</td><td>Betik çalışır, bitince pencere kapanır (<code>pause</code> yoksa).</td></tr>
-<tr><td>Sağ tık &gt; Yönetici olarak çalıştırın</td><td>Yükseltilmiş yetkiyle çalışır.</td></tr>
+<tr><td>Sağ tık &gt; <b>Yönetici olarak çalıştır</b></td><td>Yükseltilmiş yetkiyle çalışır.</td></tr>
 <tr><td><code>cmd</code> penceresinde adı yazma</td><td>Pencere açık kalır, çıktı okunabilir.</td></tr>
 <tr><td><code>cmd /k betik.bat</code></td><td>Betik bitince pencere açık kalır.</td></tr>
 <tr><td><code>cmd /c betik.bat</code></td><td>Betik bitince pencere kapanır.</td></tr>
@@ -65,7 +65,7 @@ if %errorlevel% NEQ 0 (
     exit /b 1
 )
 echo Yonetici yetkisi var.</pre>
-<p><code>net session</code> yalnızca yönetici yetkisiyle başarılı olur; bu nedenle yaygın bir denetim yöntemidir.</p>
+<p><code>net session</code> yalnızca yönetici yetkisiyle başarılı olur; bu nedenle yaygın bir denetim yöntemidir. Sunucu hizmeti kapalı olan bilgisayarlarda bu denetim yönetici olsanız da başarısız olabilir; bu durumda <a href="egitim-10-ileri-seviye.html">İleri Seviye</a> dersindeki <code>fltmc</code> yöntemi kullanılabilir.</p>
 <h3>Kendini yönetici olarak yeniden başlatma</h3>
 <pre>@echo off
 net session &gt; nul 2&gt;&amp;1
@@ -85,11 +85,11 @@ pause</pre>
 </ul>
 <blockquote>Betikler gereğinden fazla yetki istememelidir. Yalnızca gerçekten gereken işlemlerde yönetici yetkisi kullanılmalıdır. Bu, hatalı komutun verebileceği zararı da sınırlar.</blockquote>
 <h2 id="b4">SmartScreen ve güvenlik uyarıları</h2>
-<p>İnternetten indirilen betiklere Windows, "Web'in işareti" (Mark of the Web) ekler. İlk çalıştırmada *Windows bilgisayarınızı korudu* (SmartScreen) uyarısı görünebilir.</p>
+<p>İnternetten indirilen betiklere Windows, "Web'in işareti" (Mark of the Web) ekler. İlk çalıştırmada <b>Windows bilgisayarınızı korudu</b> (SmartScreen) uyarısı görünebilir.</p>
 <ul>
 <li>Uyarı, betiğin zararlı olduğu anlamına gelmez; kaynağı doğrulanamayan dosya anlamına gelir.</li>
-<li>Kendi yazılan veya güvenilen kaynaktan alınan betik için <b>Daha fazla bilgi &gt; Yine de çalıştırın</b> seçilebilir.</li>
-<li>İşareti kaldırmak için dosya <b>Özellikler &gt; Engellemeyi kaldırın</b> ile veya şu komutla serbest bırakılır: <code>powershell -Command "Unblock-File -Path betik.bat"</code>.</li>
+<li>Kendi yazılan veya güvenilen kaynaktan alınan betik için <b>Ek bilgi &gt; Yine de çalıştır</b> seçilebilir.</li>
+<li>İşareti kaldırmak için dosya <b>Özellikler &gt; Genel &gt; Engellemeyi kaldır</b> kutusu işaretlenerek veya şu komutla serbest bırakılır: <code>powershell -Command "Unblock-File -Path betik.bat"</code>.</li>
 <li>Güvenilmeyen bir betik asla çalıştırılmamalıdır. Çalıştırmadan önce Not Defteri'nde açılıp içeriği okunmalıdır.</li>
 <li>Antivirüs yazılımları, bazı batch betiklerini (özellikle <code>powershell -ExecutionPolicy Bypass</code>, dosya indirme ve <code>Start-Process -Verb RunAs</code> içerenleri) şüpheli bulabilir. Bu yöntemler kötü amaçlı yazılımlarda da kullanıldığı için yanlış alarm olasılığı vardır.</li>
 </ul>
@@ -100,13 +100,13 @@ powershell -NoProfile -Command "$s=(New-Object -ComObject WScript.Shell).CreateS
 <ul>
 <li><code>WindowStyle</code>: 1 normal, 3 büyütülmüş, 7 simge durumunda başlatır.</li>
 <li><code>IconLocation</code> ile <code>shell32.dll</code> veya <code>imageres.dll</code> içindeki simgeler seçilebilir.</li>
-<li>Kısayolun *Gelişmiş* özelliklerinden <b>Yönetici olarak çalıştır</b> işaretlenebilir.</li>
+<li>Kısayolun <b>Özellikler &gt; Kısayol &gt; Gelişmiş</b> penceresinden <b>Yönetici olarak çalıştır</b> işaretlenebilir.</li>
 </ul>
 <h2 id="b6">Başka bilgisayarlara dağıtım</h2>
 <table>
 <thead><tr><th>Konu</th><th>Öneri</th></tr></thead>
 <tbody>
-<tr><td>Sabit yollar</td><td><code>C:\Users\Ali</code> yerine <code>%USERPROFILE%</code>, betik klasörü için <code>%~dp0</code> kullanılır</td></tr>
+<tr><td>Sabit yollar</td><td><code>C:\Users\Ali</code> yerine <code>%USERPROFILE%</code>, betik klasörü için <code>%~dp0</code> kullanılır (bkz. <a href="egitim-16-ortam-degiskenleri-path.html">Ortam Değişkenleri ve PATH</a>)</td></tr>
 <tr><td>Bağımlılıklar</td><td>Betik <code>curl</code>, <code>tar</code> veya PowerShell gerektiriyorsa Windows sürümü belirtilir (Windows 10 1803+)</td></tr>
 <tr><td>Kodlama</td><td>ASCII veya BOM'suz UTF-8 + <code>chcp 65001</code> (bkz. <a href="egitim-20-karakter-kodlamasi.html">Türkçe Karakterler ve Kodlama</a>)</td></tr>
 <tr><td>Açıklama</td><td>Betiğin başına amacı ve gereksinimleri yazan <code>rem</code> satırları eklenir</td></tr>
@@ -122,7 +122,7 @@ powershell -NoProfile -Command "$s=(New-Object -ComObject WScript.Shell).CreateS
 <li>Boşluklu yollar (<code>C:\Program Files\...</code>) ve Türkçe kullanıcı adları ile denendi mi?</li>
 <li>Yönetici gerekiyorsa denetim ve açıklama var mı?</li>
 <li>Silme/değiştirme öncesi onay sorusu ve yedek var mı?</li>
-<li>Hata durumunda anlaşılır mesaj veriliyor mu?</li>
+<li>Hata durumunda anlaşılır mesaj veriliyor mu? (Sık yapılan hatalar ve betik şablonu için bkz. <a href="egitim-22-hata-ayiklama.html">Hata Ayıklama ve İyi Uygulamalar</a>.)</li>
 <li>Başına amaç, gereksinim ve sürüm yorumları eklendi mi?</li>
 <li>İçinde parola, kişisel yol, kullanıcı adı gibi bilgi kalmadı mı?</li>
 </ol>

@@ -104,7 +104,7 @@ exit /b 0</pre>
 <h2 id="b3">Kod nasıl çalışıyor?</h2>
 <ul>
 <li><b>Saat doğrulaması:</b> <code>echo %SAAT%| findstr /r "^[0-9][0-9]*$"</code> girilen değerin yalnızca rakam olduğunu denetler; değilse <code>||</code> ile varsayılan değer 24 atanır.</li>
-<li><b><code>Get-WinEvent -FilterHashtable</code>:</b> Olay günlüğünü kimlik numarası ve başlangıç zamanına göre filtreler; büyük günlüklerde yalnızca ilgili kayıtları okuduğu için hızlıdır.</li>
+<li><b><code>Get-WinEvent -FilterHashtable</code>:</b> Olay günlüğünü kimlik numarası ve başlangıç zamanına göre filtreler; büyük günlüklerde yalnızca ilgili kayıtları okuduğu için hızlıdır. Batch içinden PowerShell komutu çağırma kuralları <a href="egitim-21-powershell-araclar.html">PowerShell ve yardımcı araçlar</a> rehberinde anlatılıyor.</li>
 <li><b>Hata yakalama:</b> Belirtilen sürede hiç olay yoksa <code>Get-WinEvent</code> hata verir. <code>try ... catch</code> bu durumu boş liste olarak ele alır.</li>
 <li><b>XML ayrıştırma:</b> Hesap adı ve IP adresi gibi ayrıntılar olayın XML verisinde saklanır. <code>ToXml()</code> ile okunan veriden <code>TargetUserName</code>, <code>IpAddress</code> ve <code>LogonType</code> alanları alınır.</li>
 <li><b>Gruplama:</b> <code>Group-Object</code> aynı hesap veya adresin kaç kez göründüğünü sayar; <code>Sort-Object Count -Descending</code> en çok görünenleri başa alır.</li>
@@ -116,6 +116,8 @@ exit /b 0</pre>
 <li>Kullanıcının kendisinin yapmadığı hesap oluşturma veya yetki değişikliği ciddi bir uyarıdır; hesaplar ve <b>Yöneticiler</b> grubu incelenmelidir.</li>
 <li>Kaynak adres <code>-</code> olarak görünüyorsa deneme yerel olarak yapılmıştır. Parolasını yanlış yazan bir kullanıcı da bu kaydı oluşturabilir.</li>
 <li>Güvenlik günlüğünün boyutu sınırlıdır; dolduğunda eski kayıtlar silinir. Uzun süre geriye gitmek için yeterli veri bulunmayabilir.</li>
+<li>Bir olayın tüm ayrıntısını görmek için <b>Olay Görüntüleyicisi</b>'ni (<code>eventvwr.msc</code>) açın, <b>Windows Günlükleri &gt; Güvenlik</b> bölümünde sağdaki <b>Geçerli Günlüğü Filtrele</b> seçeneğine olay numarasını (ör. 4625) yazın.</li>
+<li>Uzak Masaüstü girişleri görüyorsanız RDP'nin açık olup olmadığını <a href="program-06-guvenlik-denetimi.html">sistem güvenlik denetimi</a> betiğiyle, 3389 portunun ağa açık olup olmadığını <a href="program-08-port-denetcisi.html">port denetçisi</a> betiğiyle kontrol edebilirsiniz.</li>
 </ul>
 <blockquote>Betik yalnızca okuma ve raporlama yapar; sistem ayarlarını değiştirmez. Olay günlüğünü silmez veya değiştirmez.</blockquote>
 </div>

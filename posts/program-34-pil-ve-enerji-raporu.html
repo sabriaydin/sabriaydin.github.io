@@ -126,10 +126,10 @@ echo [i] "Yok" yazmayan bolumlerdeki programlar uykuya gecisi engelliyor.
 pause &amp; goto :menu</pre>
 <h2 id="b3">Kod nasıl çalışıyor?</h2>
 <ul>
-<li><b><code>net session</code>:</b> Yalnızca yönetici yetkisiyle başarılı olan bir komuttur; betiğin yönetici olarak çalışıp çalışmadığını anlamak için kullanılır.</li>
+<li><b><code>net session</code>:</b> Yalnızca yönetici yetkisiyle başarılı olan bir komuttur; betiğin yönetici olarak çalışıp çalışmadığını anlamak için kullanılır. Yönetici yetkisi isteyen betikleri hazırlamanın diğer yolları <a href="egitim-24-dagitim-yonetici.html">dağıtım ve yönetici yetkisi</a> rehberinde.</li>
 <li><b><code>powercfg /batteryreport</code>:</b> Windows'un pil geçmişinden HTML rapor üretir. <code>/xml</code> seçeneği aynı bilgiyi betiğin okuyabileceği XML biçiminde verir.</li>
 <li><b>Kapasite okuma:</b> XML dosyası PowerShell'in <code>[xml]</code> türüyle okunur ve ilk pilin <code>DesignCapacity</code> ile <code>FullChargeCapacity</code> değerleri tek satırda yazdırılır; <code>for /f "tokens=1,2"</code> bu iki değeri değişkenlere alır.</li>
-<li><b>Yüzde hesabı:</b> <code>set /a</code> yalnızca tam sayılarla çalıştığı için önce 100 ile çarpılır, sonra bölünür. Ekrana <code>%</code> yazmak için <code>%%</code> kullanılır.</li>
+<li><b>Yüzde hesabı:</b> <code>set /a</code> yalnızca tam sayılarla çalıştığı için önce 100 ile çarpılır, sonra bölünür. Ekrana <code>%</code> yazmak için <code>%%</code> kullanılır. <code>set /a</code> ile hesaplamanın kuralları <a href="egitim-14-aritmetik-rastgele.html">aritmetik işlemler</a> rehberinde anlatılıyor.</li>
 <li><b><code>powercfg /energy</code>:</b> Belirtilen süre boyunca sistemi izler ve hataları, uyarıları ve bilgileri renkli bir raporda toplar.</li>
 </ul>
 <h2 id="b4">Sonuçların yorumlanması</h2>
@@ -146,7 +146,7 @@ pause &amp; goto :menu</pre>
 <li>Değerler pilin kendi denetleyicisinden gelir ve tahmini olabilir. Pil kalibre edilmemişse birkaç tam şarj-deşarj döngüsünden sonra değer değişebilir.</li>
 <li>Pilin şiştiği (kasada kabarma, touchpad'in yükselmesi) fark edilirse cihaz şarja takılmamalı ve yetkili servise başvurulmalıdır.</li>
 </ul>
-<blockquote>Betik yalnızca rapor oluşturur; güç planını veya herhangi bir sistem ayarını değiştirmez. Raporlar bilgisayar adı ve cihaz bilgisi içerdiğinden başkalarıyla paylaşmadan önce gözden geçirin.</blockquote>
+<blockquote>Betik yalnızca rapor oluşturur; güç planını veya herhangi bir sistem ayarını değiştirmez. Raporlar bilgisayar adı ve cihaz bilgisi içerdiğinden başkalarıyla paylaşmadan önce gözden geçirin. Masaüstü bilgisayarlarda ve pili olmayan cihazlarda pil raporu oluşturulamaz. İşlemci, bellek ve disk bilgilerini toplamak için <a href="program-36-sistem-envanteri-raporu.html">sistem envanteri raporu</a> betiğini kullanabilirsiniz.</blockquote>
 </div>
 </article>
 </main>

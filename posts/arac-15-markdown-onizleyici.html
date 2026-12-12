@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#6d4c41;--b:#bcaaa4">
-<!--px--><div class="px-hero"><small>Araçlar</small><p>Markdown metnini yazın, biçimlendirilmiş sonucu anında görün; başlık, kalın/italik, liste, bağlantı, alıntı ve satır içi (backtick) kod biçimlendirmesi desteklenir.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Aracı deneyin</a></li><li><a href="#b2">Desteklenen işaretler</a></li><li><a href="#b3">Nerede kullanılır?</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Araçlar</small><p>Markdown metnini yazın, biçimlendirilmiş sonucu anında görün; başlık, kalın/italik, liste, bağlantı, alıntı ve satır içi (backtick) kod biçimlendirmesi desteklenir.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Aracı deneyin</a></li><li><a href="#b2">Desteklenen işaretler</a></li><li><a href="#b3">Nerede kullanılır?</a></li><li><a href="#b4">Bu aracın desteklemedikleri</a></li></ol></nav><!--/px-->
 <p>Markdown; GitHub, çoğu forum ve not alma uygulamasında metni basit işaretlerle biçimlendirmek için kullanılan sade bir yazım biçimidir. Bu araç yazdığınız Markdown metnini anında biçimlendirilmiş olarak gösterir.</p>
 <h2 id="b1">Aracı deneyin</h2>
 <div class="arac">
@@ -101,7 +101,27 @@ guncelle();
 </tbody>
 </table>
 <h2 id="b3">Nerede kullanılır?</h2>
-<p>GitHub README dosyaları, Discord ve Slack mesajları, Obsidian ve Joplin gibi not alma uygulamaları Markdown kullanır. Bu araçla bir metni yazıp sonucu görsel olarak kontrol ettikten sonra ilgili platforma yapıştırabilirsiniz.</p>
+<p>GitHub README dosyaları, Discord mesajları, <a href="ucretsiz-32-obsidian.html">Obsidian</a> ve <a href="ucretsiz-14-joplin.html">Joplin</a> gibi not alma uygulamaları Markdown kullanır. Bu araçla bir metni yazıp sonucu görsel olarak kontrol ettikten sonra ilgili platforma yapıştırabilirsiniz. Slack gibi bazı uygulamalar Markdown'a benzeyen ama farklı kurallar kullanır (Slack'te kalın yazı için tek yıldız yeterlidir); bu nedenle sonucu hedef platformda da kontrol edin.</p>
+<h2 id="b4">Bu aracın desteklemedikleri</h2>
+<p>Araç hızlı kontrol için temel işaretleri destekler. Aşağıdaki öğeler GitHub gibi platformlarda çalışır, ancak bu önizlemede düz metin olarak görünür:</p>
+<table>
+<thead><tr><th>Öğe</th><th>Yazımı</th></tr></thead>
+<tbody>
+<tr><td>Numaralı liste</td><td><code>1. Birinci adım</code></td></tr>
+<tr><td>Kod bloğu</td><td>Satırları üç ters tırnak (<code>```</code>) arasına almak veya her satırı dört boşlukla başlatmak</td></tr>
+<tr><td>Görsel</td><td><code>![açıklama](resim.png)</code></td></tr>
+<tr><td>Yatay çizgi</td><td>Tek başına bir satırda <code>---</code></td></tr>
+<tr><td>Tablo (GitHub)</td><td><code>| Başlık | Başlık |</code> satırının altına <code>|---|---|</code></td></tr>
+<tr><td>Üstü çizili (GitHub)</td><td><code>~~metin~~</code></td></tr>
+</tbody>
+</table>
+<p>Dikkat edilecekler:</p>
+<ul>
+<li>Bu araçta her dolu satır ayrı bir paragraf olur. Standart Markdown'da ise art arda yazılan satırlar tek paragrafta birleşir; yeni paragraf için araya boş bir satır bırakın.</li>
+<li>Markdown'ın tek bir standardı yoktur. Temel işaretler her yerde aynıdır, ancak tablo, görev listesi (<code>- [ ]</code>) ve üstü çizili gibi eklentiler platforma göre değişir.</li>
+<li>Metin içinde yıldız veya alt çizgiyi biçimlendirme olarak değil, karakter olarak göstermek için başına ters bölü koyun: <code>\*</code>.</li>
+</ul>
+<blockquote>Markdown, sonunda HTML'e dönüştürülür; örneğin <code>**kalın**</code> HTML'de <code>&lt;strong&gt;</code> etiketine karşılık gelir. HTML karşılıklarını <a href="html-02-basliklar-paragraflar.html">başlıklar, paragraflar ve metin biçimlendirme</a> rehberinde, README dosyasının bulunduğu GitHub depolarını <a href="html-25-git-github.html">Git ve GitHub</a> yazısında bulabilirsiniz.</blockquote>
 <script src="../assets/js/arac.js"></script>
 </div>
 </article>

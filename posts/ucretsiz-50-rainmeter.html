@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Rainmeter: Masaüstü Özelleştirme Aracı</title>
-<meta name="description" content="Rainmeter nedir, masaüstüne widget ve gösterge paneli (skin) nasıl eklenir ve resmi indirme bağlantısı.">
+<meta name="description" content="Rainmeter ile masaüstüne saat, sistem kaynağı ve hava durumu göstergeleri ekleme, .rmskin paketlerini kurma, skin yönetimi, performans ve güvenlik notları ve resmi indirme bağlantısı.">
 <meta name="kategori" content="sistemaraclari">
 <meta name="tarih" content="2026-09-10 16:22">
 </head>
@@ -33,11 +33,11 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#5b3fa0;--b:#9b6bd9">
-<!--px--><div class="px-hero"><small>Sistem ve Bakım Araçları</small><p>Rainmeter nedir, masaüstüne widget ve gösterge paneli (skin) nasıl eklenir ve resmi indirme bağlantısı.</p><div class="prog-icon pi-spin" style="--hue:284"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 12l5-3"/><circle cx="12" cy="12" r="1.2"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Resmi indirme bağlantısı</a></li><li><a href="#b3">Güvenli indirme</a></li><li><a href="#b4">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
-<p><b>Rainmeter</b>, masaüstüne sistem bilgisi, saat, hava durumu gibi özelleştirilebilir "skin"ler (widget'lar) eklemeni sağlayan, 2001'den beri geliştirilen ücretsiz ve açık kaynaklı bir programdır.</p>
+<!--px--><div class="px-hero"><small>Sistem ve Bakım Araçları</small><p>Rainmeter ile masaüstüne saat, sistem kaynağı ve hava durumu göstergeleri ekleme, .rmskin paketlerini kurma, skin yönetimi, performans ve güvenlik notları ve resmi indirme bağlantısı.</p><div class="prog-icon pi-spin" style="--hue:284"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 12l5-3"/><circle cx="12" cy="12" r="1.2"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Resmi indirme bağlantısı</a></li><li><a href="#b3">Güvenli indirme</a></li><li><a href="#b4">Kullanım</a></li><li><a href="#b5">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
+<p><b>Rainmeter</b>, masaüstüne sistem bilgisi, saat, hava durumu gibi özelleştirilebilir "skin"ler (widget'lar) eklemenizi sağlayan, 2001'den beri geliştirilen ücretsiz ve açık kaynaklı bir programdır.</p>
 <h2 id="b1">Ne işe yarar?</h2>
 <ul>
-<li>Topluluk tarafından hazırlanmış binlerce ücretsiz skin ile kullanılabilir.</li><li>CPU, RAM, disk kullanımı gibi sistem ölçütlerini masaüstünde gösterir.</li><li>Saat, hava durumu, müzik görselleştirici gibi widget'lar oluşturmaya imkân tanır.</li><li>Kendi skin'lerini basit bir betik diliyle yazabilirsiniz.</li>
+<li>Topluluk tarafından hazırlanmış binlerce ücretsiz skin ile kullanılabilir.</li><li>CPU, RAM, disk kullanımı gibi sistem ölçütlerini masaüstünde gösterir.</li><li>Saat, hava durumu, müzik görselleştirici gibi widget'lar oluşturmaya imkân tanır.</li><li>Kendi skin'lerinizi basit bir betik diliyle yazabilirsiniz.</li>
 </ul>
 <h2 id="b2">Resmi indirme bağlantısı</h2>
 <table>
@@ -46,13 +46,22 @@
 <tr><td>Windows 7 ve üzeri</td><td><a href="https://www.rainmeter.net/">rainmeter.net</a></td><td>Güncel kurulum dosyası GitHub üzerinden indirilir</td></tr>
 </tbody>
 </table>
+<p>winget ile kurmak için: <code>winget install --id Rainmeter.Rainmeter -e</code>. Rainmeter yalnızca Windows için geliştirilir.</p>
 <h2 id="b3">Güvenli indirme</h2>
 <ul>
-<li>Programı yalnızca <b>rainmeter.net</b> üzerinden indirin.</li><li>Üçüncü taraf sitelerden indirdiğiniz skin'leri kurmadan önce kaynağına güven; skin'ler Lua betikleri çalıştırabilir.</li>
+<li>Programı yalnızca <b>rainmeter.net</b> üzerinden indirin.</li><li>Üçüncü taraf sitelerden indirdiğiniz skin'leri kurmadan önce kaynağından emin olun; skin'ler Lua betikleri ve komutlar çalıştırabilir, ek eklenti (DLL) dosyaları içerebilir.</li><li>Kurulum penceresi bir skin paketinin eklenti içerdiğini gösterir; tanımadığınız bir yayıncıdan gelen eklentili paketleri kurmayın.</li>
 </ul>
-<h2 id="b4">Güvenlik Geçmişi</h2>
+<h2 id="b4">Kullanım</h2>
+<ol>
+<li>Kurulumda standart veya taşınabilir kurulumu seçin. İlk açılışta örnek skin'ler (illustro) masaüstünde görünür.</li>
+<li>Skin paketleri genellikle <code>.rmskin</code> uzantılıdır. Dosyaya çift tıkladığınızda Rainmeter'ın skin yükleyicisi açılır; <b>Install</b> ile kurulum tamamlanır.</li>
+<li>Bildirim alanındaki Rainmeter simgesine sağ tıklayıp <b>Manage</b> (Yönet) penceresini açın. Buradan skin'leri yükleyebilir, kaldırabilir, konumlarını ve saydamlıklarını ayarlayabilirsiniz.</li>
+<li>Bir skin'i taşımak için sürükleyin; ayarları için skin'in üzerine sağ tıklayın. Skin'in içeriğini (ör. hava durumu konumu) değiştirmek çoğu zaman <b>Edit skin</b> ile açılan ayar dosyasını düzenlemeyi gerektirir.</li>
+</ol>
+<p>Çok sayıda skin, özellikle sık güncellenen ses görselleştiricileri işlemci kullanımını artırabilir. Bilgisayar yavaşladıysa kullanmadığınız skin'leri kaldırın. Rainmeter'ın Windows ile birlikte açılmasını istemiyorsanız başlangıç uygulamalarından kapatabilirsiniz.</p>
+<h2 id="b5">Güvenlik Geçmişi</h2>
 <div class="sec-card sec-ok"><span class="sec-pill ok">Bilinen önemli bir güvenlik olayı yok</span><p>Kamuya açık kaynaklarda bilinen bir CVE veya önemli güvenlik olayı tespit edilmemiştir; proje açık kaynaklıdır ve 2001'den beri aktif olarak geliştirilmektedir.</p></div>
-<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır.</blockquote>
+<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır. Görev çubuğu ve pencere düzeniyle birlikte masaüstünü baştan özelleştirmek için <a href="ucretsiz-51-seelen-ui.html">Seelen UI</a>, ayrıntılı sıcaklık ve donanım bilgisi için <a href="ucretsiz-26-hwinfo.html">HWiNFO</a> yazısına, açılışta çalışan programları yönetmek için <a href="windows-06-baslangic-programlarini-kapatma.html">başlangıç programlarını kapatma</a> rehberine bakabilirsiniz.</blockquote>
 </div>
 </article>
 </main>

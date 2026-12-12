@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#6d4c41;--b:#bcaaa4">
-<!--px--><div class="px-hero"><small>Araçlar</small><p>Bir programı belirli saatte, günde, haftada veya açılışta otomatik çalıştırmak için schtasks komutunu seçeneklerle oluşturun.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Aracı deneyin</a></li><li><a href="#b2">Nasıl kullanılır?</a></li><li><a href="#b3">Sıklık seçenekleri</a></li><li><a href="#b4">Dikkat edilecekler</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Araçlar</small><p>Bir programı belirli saatte, günde, haftada veya açılışta otomatik çalıştırmak için schtasks komutunu seçeneklerle oluşturun.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Aracı deneyin</a></li><li><a href="#b2">Nasıl kullanılır?</a></li><li><a href="#b3">Sıklık seçenekleri</a></li><li><a href="#b4">Dikkat edilecekler</a></li><li><a href="#b5">PowerShell karşılığı</a></li></ol></nav><!--/px-->
 <p>Windows Görev Zamanlayıcı, programların ve betiklerin belirli zamanlarda otomatik çalışmasını sağlar. Arayüz yerine <code>schtasks</code> komutu kullanıldığında görev tek satırla oluşturulabilir, <code>.bat</code> dosyasına eklenebilir ve başka bilgisayarlara aynı şekilde uygulanabilir. Bu araç, seçeneklere göre komutu oluşturur; çalıştırma, sorgulama ve silme komutlarını da birlikte verir.</p>
 <h2 id="b1">Aracı deneyin</h2>
 <style>.gg{display:grid;gap:14px}.gg[hidden],.arac .satir[hidden]{display:none}</style>
@@ -174,7 +174,7 @@ hesapla();
 </script>
 <h2 id="b2">Nasıl kullanılır?</h2>
 <ol>
-<li>Görev adını ve çalıştırılacak program veya komutu yazın. Boşluk içeren yollarda tırnak gerekmez; araç komutu gerektiği gibi sarmalar.</li>
+<li>Görev adını ve çalıştırılacak program veya komutu yazın. Yol boşluk içeriyorsa tırnak içinde yazın (ör. <code>"C:\Program Files\Uygulama\uygulama.exe" -sessiz</code>); araç bu tırnakları <code>schtasks</code> için gereken <code>\"</code> biçimine kendisi çevirir. Tırnaksız yazılan boşluklu bir yolda Windows yalnızca ilk boşluğa kadar olan kısmı program olarak alır.</li>
 <li>Sıklığı seçin ve saat, gün gibi ayrıntıları doldurun.</li>
 <li>Komutu <b>yönetici olarak açılan</b> Komut İstemi'ne yapıştırın. Aynı adlı görev varsa <code>/f</code> seçeneği onun üzerine yazar.</li>
 <li>Görev oluştuktan sonra durumunu göstermek, hemen çalıştırmak veya silmek için aşağıdaki komutlar kullanılır.</li>
@@ -183,7 +183,7 @@ hesapla();
 <table>
 <thead><tr><th>Seçenek</th><th>Parametre</th><th>Açıklama</th></tr></thead>
 <tbody>
-<tr><td>Bir kez</td><td><code>/sc ONCE</code></td><td>Belirtilen saatte yalnızca bir kez çalışır. Saat geçmişse görev oluşmaz.</td></tr>
+<tr><td>Bir kez</td><td><code>/sc ONCE</code></td><td>Belirtilen saatte yalnızca bir kez çalışır. Saat geçmişse <code>schtasks</code> uyarı verir; görev oluşur ama çalışmaz.</td></tr>
 <tr><td>Dakikada bir</td><td><code>/sc MINUTE /mo 15</code></td><td>1 ile 1439 dakika arası aralık.</td></tr>
 <tr><td>Saatte bir</td><td><code>/sc HOURLY /mo 2</code></td><td>1 ile 23 saat arası aralık.</td></tr>
 <tr><td>Günlük</td><td><code>/sc DAILY</code></td><td><code>/mo</code> ile birkaç günde bir olacak şekilde ayarlanabilir.</td></tr>
@@ -198,9 +198,20 @@ hesapla();
 <li>Tarih biçimi, Windows'un bölge ayarındaki kısa tarih biçimiyle uyumlu olmalıdır. Türkiye ayarlarında <code>gg.aa.yyyy</code> kullanılır; hata alınırsa araçtan başka biçim seçilebilir.</li>
 <li><code>/ru SYSTEM</code> ve <code>/rl HIGHEST</code> seçenekleri yönetici yetkisi gerektirir. Bu seçenekler yalnızca gerçekten ihtiyaç olduğunda kullanılmalıdır.</li>
 <li>Komut satırı en fazla 261 karakter olabilir. Uzun komutlar için bir <code>.bat</code> dosyası oluşturup görevden o dosya çalıştırılmalıdır.</li>
-<li>Görev, bilgisayar kapalıyken çalışmaz. Kapalı olduğu için kaçırılan görevleri sonradan çalıştırmak Görev Zamanlayıcı arayüzündeki ayarlarla yapılır.</li>
+<li>Görev, bilgisayar kapalıyken çalışmaz. Kapalı olduğu için kaçırılan görevleri sonradan çalıştırmak için Görev Zamanlayıcı'da (<code>taskschd.msc</code>) görevin özelliklerini açın ve <b>Ayarlar</b> sekmesinde, kaçırılan zamanlanmış başlatmadan sonra görevin en kısa sürede çalıştırılmasını sağlayan seçeneği işaretleyin.</li>
+<li><b>Geçerli kullanıcı</b> seçeneğiyle oluşturulan görev yalnızca o kullanıcı oturum açmışken çalışır. Oturum açılmadan çalışması gereken işler (ör. gece yedeği) için <b>SYSTEM hesabı olarak</b> seçeneği kullanılabilir; ancak SYSTEM hesabı ağ sürücülerine ve kullanıcının eşlenmiş sürücü harflerine erişemeyebilir.</li>
+<li>Görevin son çalışma sonucunu görmek için <b>Görev durumunu göster</b> komutunun çıktısında son çalışma sonucunu gösteren satıra (İngilizce sistemlerde <b>Last Result</b>) bakın; <code>0</code> başarılı çalıştığını gösterir.</li>
 <li>Araç komutu yalnızca üretir; hiçbir veri sunucuya gönderilmez.</li>
 </ul>
+<h2 id="b5">PowerShell karşılığı</h2>
+<p>Aynı görev PowerShell'deki ScheduledTasks modülüyle de oluşturulabilir. Aşağıdaki örnek, her gün 09.00'da bir <code>.bat</code> dosyasını çalıştırır:</p>
+<pre>$eylem = New-ScheduledTaskAction -Execute 'C:\Yedek\yedekle.bat'
+$tetik = New-ScheduledTaskTrigger -Daily -At 09:00
+Register-ScheduledTask -TaskName 'GunlukYedekleme' -Action $eylem -Trigger $tetik
+
+# Silmek için
+Unregister-ScheduledTask -TaskName 'GunlukYedekleme' -Confirm:$false</pre>
+<blockquote>Görevle çalıştırılacak hazır bir betik arıyorsanız <a href="program-01-yedekleme-araci.html">otomatik yedekleme aracı</a> örneğine bakın. Batch betiklerinde zamanlamanın ayrıntıları <a href="egitim-19-zamanlama-otomasyon.html">zamanlama ve otomasyon</a> rehberinde anlatılır. Linux'taki karşılığı için <a href="arac-21-cron-ifadesi-olusturucu.html">cron ifadesi oluşturucu</a> aracını kullanabilirsiniz.</blockquote>
 <script src="../assets/js/arac.js"></script>
 </div>
 </article>

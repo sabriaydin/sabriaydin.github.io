@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Linux nedir? Çekirdek, dağıtım ve açık kaynak</title>
-<meta name="description" content="Linux&#x27;un ne olduğu, çekirdek ile dağıtım arasındaki fark, açık kaynak mantığı ve yaygın dağıtım aileleri.">
+<meta name="description" content="Linux&#x27;un ne olduğu, çekirdek ile dağıtım arasındaki fark, GPL ve açık kaynak mantığı, Debian, Red Hat, Arch ve SUSE aileleri ve Linux&#x27;u risksiz deneme yolları.">
 <meta name="kategori" content="linux">
 <meta name="tarih" content="2026-03-23 09:42">
 <link rel="stylesheet" href="../assets/css/linux.css">
@@ -47,11 +47,11 @@
 <h2 id="b5">Linux nerelerde kullanılır?</h2>
 <ul><li><b>Sunucular:</b> Web siteleri, veri tabanları ve bulut hizmetlerinin büyük bölümü Linux üzerinde çalışır.</li><li><b>Android:</b> Android, Linux çekirdeği üzerine kuruludur.</li><li><b>Gömülü cihazlar:</b> Yönlendiriciler, televizyonlar, otomobil ekranları, Raspberry Pi.</li><li><b>Geliştirme:</b> Yazılım geliştiricilerin sık tercih ettiği ortamdır; WSL ile Windows içinde de kullanılabilir.</li><li><b>Masaüstü:</b> Günlük kullanıma uygun, bakım gerektirmeyen ve lisans ücreti olmayan bir seçenektir.</li></ul>
 <h2 id="b6">Linux’a nasıl başlanır?</h2>
-<p>Kurmadan denemenin birkaç güvenli yolu vardır:</p><ul><li><b>Canlı USB:</b> Dağıtımın ISO dosyası bir USB belleğe yazılır, bilgisayar bellekten başlatılır; diske hiçbir şey kurulmaz.</li><li><b>Sanal makine:</b> VirtualBox veya VMware ile Windows içinde pencere olarak çalıştırılır.</li><li><b>WSL:</b> Windows 10/11 içinde komut satırı odaklı Linux ortamı sunar.</li><li><b>İkili kurulum:</b> Windows’un yanına ayrı bölüme kurulur; açılışta seçim yapılır.</li></ul><pre># Windows PowerShell (yönetici) - WSL kurulumu
+<p>Kurmadan denemenin birkaç güvenli yolu vardır:</p><ul><li><b>Canlı USB:</b> Dağıtımın ISO dosyası bir USB belleğe yazılır, bilgisayar bellekten başlatılır; diske hiçbir şey kurulmaz. Adımlar için <a href="linux-01-linux-dagitimi-secme-ve-kurulum-usb.html">Linux dağıtımı seçme ve kurulum USB'si hazırlama</a> yazısına bakabilirsiniz.</li><li><b>Sanal makine:</b> VirtualBox veya VMware ile Windows içinde pencere olarak çalıştırılır.</li><li><b>WSL:</b> Windows 10/11 içinde komut satırı odaklı Linux ortamı sunar (ayrıntılar: <a href="windows-29-wsl-ile-windowsta-linux-kullanma.html">WSL ile Windows'ta Linux kullanma</a>).</li><li><b>İkili kurulum:</b> Windows’un yanına ayrı bölüme kurulur; açılışta seçim yapılır.</li></ul><pre># Windows PowerShell (yönetici) - WSL kurulumu
 wsl --install
 wsl --list --online</pre>
 <h2 id="b7">Özet</h2>
-<ul><li>Linux bir çekirdektir; dağıtımlar çekirdeğe araçlar, paket yöneticisi ve masaüstü ekleyerek tam sistem sunar.</li><li>Çekirdek GPL ile özgürdür; kaynak kodu herkese açıktır.</li><li>Debian, Red Hat, Arch ve SUSE ana dağıtım aileleridir.</li><li>Canlı USB, sanal makine veya WSL ile risksiz denenebilir.</li><li>Sonraki yazı: terminal ve kabuk temelleri.</li></ul>
+<ul><li>Linux bir çekirdektir; dağıtımlar çekirdeğe araçlar, paket yöneticisi ve masaüstü ekleyerek tam sistem sunar.</li><li>Çekirdek GPL ile özgürdür; kaynak kodu herkese açıktır.</li><li>Debian, Red Hat, Arch ve SUSE ana dağıtım aileleridir.</li><li>Canlı USB, sanal makine veya WSL ile risksiz denenebilir.</li><li>Sonraki yazı: <a href="linux-rehber-02-terminal-ve-kabuk-temelleri.html">terminal ve kabuk temelleri</a>.</li></ul>
 </div>
 </article>
 </main>

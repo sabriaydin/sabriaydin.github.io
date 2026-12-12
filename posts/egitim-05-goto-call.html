@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Batch Rehberi: Etiketler, goto ve call ile Alt Programlar</title>
-<meta name="description" content="Etiket tanımlama, goto ile atlama, call ile alt program çağırma, parametre geçme ve exit /b kullanımı.">
+<meta name="description" content="Etiket tanımlama, goto ile atlama ve döngü kurma, call ile alt program çağırma, alt programa parametre geçme ve exit /b ile değer döndürme.">
 <meta name="kategori" content="batch">
 <meta name="tarih" content="2026-04-08 20:48">
 </head>
@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#1e8449;--b:#58d68d">
-<!--px--><div class="px-hero"><small>Batch Rehberi</small><p>Etiket tanımlama, goto ile atlama, call ile alt program çağırma, parametre geçme ve exit /b kullanımı.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Etiket ve goto</a></li><li><a href="#b2">goto ile tekrar (döngü)</a></li><li><a href="#b3">call ile alt program</a></li><li><a href="#b4">Alt programa parametre göndermek</a></li><li><a href="#b5">Alt programdan değer döndürmek</a></li><li><a href="#b6">Başka bir batch dosyasını çağırmak</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Batch Rehberi</small><p>Etiket tanımlama, goto ile atlama ve döngü kurma, call ile alt program çağırma, alt programa parametre geçme ve exit /b ile değer döndürme.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Etiket ve goto</a></li><li><a href="#b2">goto ile tekrar (döngü)</a></li><li><a href="#b3">call ile alt program</a></li><li><a href="#b4">Alt programa parametre göndermek</a></li><li><a href="#b5">Alt programdan değer döndürmek</a></li><li><a href="#b6">Başka bir batch dosyasını çağırmak</a></li></ol></nav><!--/px-->
 <p>Script büyüdükçe tek bir uzun liste okunmaz hale gelir. Etiketler kodu bölümlere ayırır; <code>goto</code> bir etikete atlar, <code>call</code> ise bir bölümü alt program gibi çağırıp işi bitince geri döner.</p>
 <h2 id="b1">Etiket ve goto</h2>
 <p>Etiket, satır başında iki nokta (<code>:</code>) ile başlayan bir isimdir. <code>goto</code> komutu akışı o etikete taşır.</p>
@@ -91,12 +91,13 @@ exit /b
 :topla
 set /a sonuc=%1+%2
 exit /b</pre>
-<p><code>exit /b 1</code> gibi bir sayı yazarsanız o sayı hata kodu olarak döner (8. derste).</p>
+<p><code>exit /b 1</code> gibi bir sayı yazarsanız o sayı hata kodu olarak döner (ayrıntısı <a href="egitim-08-hata-yonetimi.html">Hata Yönetimi</a> dersinde).</p>
 <h2 id="b6">Başka bir batch dosyasını çağırmak</h2>
 <p>Başka bir <code>.bat</code> dosyasını <code>call</code> ile çağırırsanız iş bitince sizin script'inize geri döner. <code>call</code> kullanmadan çağırırsanız geri dönüş olmaz; çağrılan dosya bitince sizin script'iniz de sonlanır.</p>
 <pre>call yedekle.bat
 echo Yedekleme bitti, devam ediliyor</pre>
-<p>Sonraki derste script'e dışarıdan değer göndermeyi ve dosya yolu parçalarını okumayı öğreneceksiniz.</p>
+<p>Sonraki derste script'e <a href="egitim-06-parametreler.html">dışarıdan değer göndermeyi</a> ve dosya yolu parçalarını okumayı öğreneceksiniz.</p>
+<blockquote><code>goto</code> ile geri dönen döngünün en yaygın kullanımı seçenekli menülerdir; bunu <a href="egitim-09-menu-yapimi.html">Menü Yapımı</a> dersinde göreceksiniz. Alt programların ortak bir log yazma işinde nasıl kullanıldığı ise <a href="egitim-26-gunluk-log-dosyasi-tutma.html">Günlük (Log) Dosyası Tutma</a> dersinde anlatılıyor.</blockquote>
 </div>
 </article>
 </main>

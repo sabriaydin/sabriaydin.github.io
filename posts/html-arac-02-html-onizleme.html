@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>HTML Önizleme</title>
-<meta name="description" content="HTML ve CSS kodunu yazın, sonucu anında görün; kodu kopyalayın veya .html dosyası olarak indirin.">
+<meta name="description" content="HTML, CSS ve JavaScript kodunu yazın, sonucu güvenli bir önizleme kutusunda anında görün; kodu kopyalayın veya .html dosyası olarak bilgisayarınıza indirin.">
 <meta name="kategori" content="htmlaraclari">
 <meta name="tarih" content="2026-03-22 16:40">
 </head>
@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#c0392b;--b:#ff7e5f">
-<!--px--><div class="px-hero"><small>HTML Uygulamaları</small><p>HTML ve CSS kodunu yazın, sonucu anında görün; kodu kopyalayın veya .html dosyası olarak indirin.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Aracı deneyin</a></li><li><a href="#b2">Nasıl kullanılır?</a></li><li><a href="#b3">İpuçları</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>HTML Uygulamaları</small><p>HTML, CSS ve JavaScript kodunu yazın, sonucu güvenli bir önizleme kutusunda anında görün; kodu kopyalayın veya .html dosyası olarak bilgisayarınıza indirin.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Aracı deneyin</a></li><li><a href="#b2">Nasıl kullanılır?</a></li><li><a href="#b3">İpuçları</a></li><li><a href="#b4">Kod beklendiği gibi çalışmıyorsa</a></li></ol></nav><!--/px-->
 <p>Derslerdeki kodları denemek için dosya oluşturmanıza gerek yok. Kodu aşağıdaki kutuya yazın veya yapıştırın; sonuç hemen altında görünür. Beğendiğiniz kodu kopyalayabilir ya da <code>.html</code> dosyası olarak indirebilirsiniz.</p>
 <h2 id="b1">Aracı deneyin</h2>
 <div class="arac">
@@ -92,7 +92,16 @@ kod.value=ORNEK;guncelle();
 <li>Başka bir sitedeki resmi denemek için <code>&lt;img src="https://..."&gt;</code> ile tam adresini kullanın; bilgisayarınızdaki dosya yollarına bu araçtan erişilemez.</li>
 <li>Önizlemedeki bağlantılar aynı kutunun içinde açılır; bazı siteler kutu içinde görüntülenmeye izin vermez.</li>
 <li>Yeni başlıyorsanız <a href="html-arac-06-sayfa-iskeleti-olusturucu.html">Sayfa İskeleti Oluşturucu</a> ile temel kodu alıp buraya yapıştırın.</li>
+<li>Önizleme sayfanın genişliğinde değil, kutunun genişliğinde çizilir. <code>@media</code> kurallarınız dar ekran düzenine geçiyorsa bunun nedeni kutunun dar olmasıdır.</li>
 </ul>
+<h2 id="b4">Kod beklendiği gibi çalışmıyorsa</h2>
+<ul>
+<li><b>Hiçbir şey görünmüyor:</b> Açılan bir etiketin kapanmadığını (<code>&lt;div&gt;</code> ile <code>&lt;/div&gt;</code> sayısı) ve <code>&lt;style&gt;</code> ya da <code>&lt;script&gt;</code> etiketinin kapatıldığını kontrol edin. Kapanmayan bir <code>&lt;script&gt;</code>, sonrasındaki her şeyi kod sanar.</li>
+<li><b>Stil uygulanmıyor:</b> Seçicideki sınıf adının HTML'deki ile birebir aynı olduğuna bakın. CSS'te <code>.kart</code> yazıp HTML'de <code>class="Kart"</code> kullanırsanız eşleşmez; sınıf adları büyük-küçük harfe duyarlıdır.</li>
+<li><b>JavaScript hatası:</b> Hata iletileri önizleme kutusunda görünmez. Tarayıcıda <b>F12</b> ile geliştirici araçlarını açıp <b>Console</b> sekmesine bakın; hata satırı orada yazar.</li>
+<li><b>localStorage ve çerezler:</b> Önizleme güvenlik nedeniyle ayrı bir kum havuzunda çalıştığı için <code>localStorage</code> ve çerez kullanan kodlar burada hata verebilir. Bu tür kodları indirip dosya olarak açarak deneyin.</li>
+</ul>
+<blockquote>Renkli kod, otomatik tamamlama ve konsol gibi özellikler isterseniz <a href="arac-09-online-html-editoru.html">Online HTML Editörü</a> aracını kullanabilirsiniz. Hataları bulmak için <a href="html-22-gelistirici-araclari.html">tarayıcı geliştirici araçları</a> rehberine, sayfa yapısının temeli için <a href="html-01-html-nedir.html">HTML nedir</a> yazısına bakın.</blockquote>
 <script src="../assets/js/arac.js"></script>
 </div>
 </article>

@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>GIMP: Ücretsiz Görsel Düzenleme Programı</title>
-<meta name="description" content="GIMP nedir, fotoğraf düzenleme için nasıl kullanılır ve resmi indirme bağlantısı.">
+<meta name="description" content="GIMP ile katmanlı fotoğraf düzenleme, kırpma, boyutlandırma ve renk düzeltme; XCF kaydetme ile JPG/PNG dışa aktarma farkı, winget kurulumu ve resmi indirme bağlantısı.">
 <meta name="kategori" content="medya">
 <meta name="tarih" content="2026-08-21 10:55">
 </head>
@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#c2185b;--b:#ff6f91">
-<!--px--><div class="px-hero"><small>Medya Programları</small><p>GIMP nedir, fotoğraf düzenleme için nasıl kullanılır ve resmi indirme bağlantısı.</p><div class="prog-icon pi-float" style="--hue:332"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c1-4 3-7 7-11l3 3c-4 4-7 6-11 7z"/><circle cx="18" cy="6" r="2"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Medya Programları</small><p>GIMP ile katmanlı fotoğraf düzenleme, kırpma, boyutlandırma ve renk düzeltme; XCF kaydetme ile JPG/PNG dışa aktarma farkı, winget kurulumu ve resmi indirme bağlantısı.</p><div class="prog-icon pi-float" style="--hue:332"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c1-4 3-7 7-11l3 3c-4 4-7 6-11 7z"/><circle cx="18" cy="6" r="2"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
 <p><b>GIMP</b>, fotoğraf düzenleme, çizim ve görsel tasarım için kullanılan ücretsiz, açık kaynaklı bir programdır. Katmanlar, fırçalar, filtreler ve seçim araçlarıyla ücretli programlara alternatif olarak kullanılır.</p>
 <h2 id="b1">Ne işe yarar?</h2>
 <ul>
@@ -43,7 +43,7 @@
 <li>Eklenti ve betik desteği vardır.</li>
 </ul>
 <h2 id="b2">Desteklenen platformlar</h2>
-<p>Windows 10 ve üzeri, macOS 10.13 ve üzeri (Intel ve Apple Silicon), Linux (Flatpak) ve BSD sistemleri.</p>
+<p>Windows 10 ve üzeri, macOS (Intel ve Apple Silicon; gereken en düşük macOS sürümü indirme sayfasında belirtilir), Linux (Flatpak) ve BSD sistemleri.</p>
 <h2 id="b3">Resmi indirme bağlantıları</h2>
 <table>
 <thead><tr><th>Seçenek</th><th>Bağlantı</th></tr></thead>
@@ -51,12 +51,20 @@
 <tr><td>Resmi indirme sayfası</td><td><a href="https://www.gimp.org/downloads/">gimp.org/downloads</a></td></tr>
 </tbody>
 </table>
+<p>winget ile kurmak için: <code>winget install --id GIMP.GIMP.3 -e</code></p>
 <h2 id="b4">Kurulum</h2>
 <ol>
 <li>İşletim sisteminize uygun kurulum dosyasını indirin.</li>
 <li>Kurulum sihirbazını tamamlayın.</li>
-<li><b>Dosya &gt; Açın</b> menüsüyle bir görsel açın ve <b>Katmanlar</b> panelini inceleyin.</li>
+<li><b>Dosya &gt; Aç</b> menüsüyle bir görsel açın ve <b>Katmanlar</b> panelini inceleyin.</li>
 </ol>
+<p>Temel kullanım ipuçları:</p>
+<ul>
+<li><b>Kaydetme ve dışa aktarma farkı:</b> <b>Kaydet</b> komutu çalışmayı katmanlarıyla birlikte GIMP'in kendi biçimi olan <b>.xcf</b> ile saklar. JPG, PNG veya WebP dosyası elde etmek için <b>Dosya &gt; Farklı Dışa Aktar</b> (Shift+Ctrl+E) kullanılır.</li>
+<li><b>Kırpma ve boyutlandırma:</b> Kırpma aracıyla (Shift+C) alan seçilip Enter'a basılır. Görüntünün piksel boyutunu değiştirmek için <b>Görüntü</b> menüsündeki ölçekleme komutu kullanılır; zincir simgesi en-boy oranını korur.</li>
+<li><b>Geri alma:</b> Ctrl+Z ile geri alınır; <b>Geçmiş</b> (Undo History) paneli önceki adımlara tek tıkla dönmeyi sağlar.</li>
+<li>Arayüz dili sistem diline göre seçilir; farklı bir dil için <b>Düzen &gt; Tercihler &gt; Arayüz</b> bölümü kullanılabilir.</li>
+</ul>
 <h2 id="b5">Güvenli indirme ve notlar</h2>
 <ul>
 <li>Windows sürümü için sayfada <b>SHA256</b> değeri verilir; indirilen dosya bu değerle karşılaştırılabilir.</li>
@@ -72,7 +80,7 @@
 <tr><td colspan="3" style="font-size:.9em"><b>Kaynak:</b> <a href="https://petapixel.com/2015/05/29/sourceforge-accused-of-bundling-gimp-with-adware/">PetaPixel</a></td></tr>
 </tbody>
 </table>
-<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır.</blockquote>
+<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır. Dijital çizim için <a href="ucretsiz-29-krita.html">Krita</a>, logo ve vektörel çizim için <a href="ucretsiz-28-inkscape.html">Inkscape</a> yazısına; tek bir görseli hızlıca küçültmek için tarayıcıda çalışan <a href="arac-13-resim-boyutlandirici.html">Resim Boyutlandırıcı</a> aracına bakabilirsiniz.</blockquote>
 </div>
 </article>
 </main>

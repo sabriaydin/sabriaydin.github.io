@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Bilgisayar yavaş çalışıyor: hızlandırma yöntemleri</title>
-<meta name="description" content="Yavaşlayan Windows bilgisayarı hızlandırmak için sırayla uygulanabilecek etkili adımlar.">
+<meta name="description" content="Yavaşlayan Windows 11 ve 10 bilgisayarı hızlandırma: başlangıç programları, disk alanı, güç modu, görsel efektler, sistem dosyası onarımı ve disk ile RAM kontrolü.">
 <meta name="kategori" content="windows">
 <meta name="tarih" content="2026-03-24 15:16">
 </head>
@@ -33,26 +33,59 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#0067c0;--b:#00a4ef">
-<!--px--><div class="px-hero"><small>Windows Rehber</small><p>Yavaşlayan Windows bilgisayarı hızlandırmak için sırayla uygulanabilecek etkili adımlar.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">1. Yeniden başlatma ve güncelleme</a></li><li><a href="#b2">2. Başlangıç programlarını kapatma</a></li><li><a href="#b3">3. Disk alanını boşaltma</a></li><li><a href="#b4">4. Arka plan uygulamalarını denetleme</a></li><li><a href="#b5">5. Güç planı</a></li><li><a href="#b6">6. Virüs taraması</a></li><li><a href="#b7">7. Donanım</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Windows Rehber</small><p>Yavaşlayan Windows 11 ve 10 bilgisayarı hızlandırma: başlangıç programları, disk alanı, güç modu, görsel efektler, sistem dosyası onarımı ve disk ile RAM kontrolü.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">1. Yeniden başlatma ve güncelleme</a></li><li><a href="#b2">2. Başlangıç programlarını kapatma</a></li><li><a href="#b3">3. Disk alanını boşaltma</a></li><li><a href="#b4">4. Arka plan uygulamalarını denetleme</a></li><li><a href="#b5">5. Güç planı</a></li><li><a href="#b6">6. Virüs taraması</a></li><li><a href="#b7">7. Görsel efektleri azaltma</a></li><li><a href="#b8">8. Sistem dosyalarını onarma</a></li><li><a href="#b9">9. Donanım</a></li><li><a href="#b10">10. Hâlâ yavaşsa</a></li></ol></nav><!--/px-->
 <p>Yavaşlık genellikle dolu disk, fazla başlangıç programı, eski sürücü veya yetersiz bellekten kaynaklanır. Aşağıdaki adımlar etkisi en yüksek olandan başlar.</p>
 <h2 id="b1">1. Yeniden başlatma ve güncelleme</h2>
-<p>Haftalarca kapatılmayan bilgisayar yavaşlar. <b>Yeniden Başlat</b> seçeneğini kullanın (Kapat + aç farklıdır; hızlı başlatma çekirdeği korur). <b>Windows Update</b>'ten bekleyen güncellemeleri yükleyin.</p>
+<p>Haftalarca kapatılmayan bilgisayar yavaşlar. <b>Yeniden Başlat</b> seçeneğini kullanın (Kapat + aç farklıdır; hızlı başlatma çekirdeği korur). Bilgisayarın ne zamandır açık olduğunu <b>Görev Yöneticisi &gt; Performans &gt; CPU</b> sayfasındaki <b>Çalışma süresi</b> satırında görebilirsiniz.</p>
+<p><b>Windows Update</b>'ten bekleyen güncellemeleri yükleyin: Windows 11'de <b>Ayarlar &gt; Windows Update</b>, Windows 10'da <b>Ayarlar &gt; Güncelleştirme ve Güvenlik &gt; Windows Update</b>. Güncelleme arka planda inerken bilgisayar geçici olarak yavaşlayabilir; bitmesini bekleyin.</p>
 <h2 id="b2">2. Başlangıç programlarını kapatma</h2>
-<p><b>Ctrl + Shift + Esc</b> ile Görev Yöneticisi'ni açın, <b>Başlangıç uygulamaları</b> sekmesinde etkisi "Yüksek" olan gereksiz programları <b>Devre dışı bırak</b>. Ayrıntılar için <a href="windows-06-baslangic-programlarini-kapatma.html">ilgili yazıya</a> bakın.</p>
+<p><b>Ctrl + Shift + Esc</b> ile Görev Yöneticisi'ni açın, <b>Başlangıç uygulamaları</b> sekmesinde (Windows 10'da <b>Başlangıç</b>) etkisi "Yüksek" olan gereksiz programları <b>Devre dışı bırak</b>. Ayrıntılar için <a href="windows-06-baslangic-programlarini-kapatma.html">ilgili yazıya</a> bakın.</p>
 <h2 id="b3">3. Disk alanını boşaltma</h2>
-<p>C: sürücüsünde en az %15 boş alan bırakın (<a href="windows-04-disk-temizleme-ve-depolama-duyarliligi.html">disk temizleme</a>).</p>
+<p>C: sürücüsünde en az %15 boş alan bırakın (<a href="windows-04-disk-temizleme-ve-depolama-duyarliligi.html">disk temizleme</a>). Doluluk oranını komutla görmek için PowerShell'de:</p>
+<pre>Get-PSDrive -PSProvider FileSystem</pre>
 <h2 id="b4">4. Arka plan uygulamalarını denetleme</h2>
-<p>Görev Yöneticisi'nde <b>İşlemler</b> sekmesinde CPU, Bellek ve Disk sütunlarına tıklayıp sıralama yapın; sürekli yüksek kullanan programı kapatın veya kaldırın.</p>
+<p>Görev Yöneticisi'nde <b>İşlemler</b> sekmesinde CPU, Bellek ve Disk sütunlarına tıklayıp sıralama yapın; sürekli yüksek kullanan programı kapatın veya kaldırın. Hangi programın diske veya ağa yüklendiğini daha ayrıntılı görmek için <b>Win + R</b> &gt; <code>resmon</code> ile Kaynak İzleyicisi'ni açın.</p>
+<ul>
+<li><b>Disk %100</b> görünüyorsa ve bilgisayarda HDD varsa, sorun çoğunlukla diskin yavaşlığıdır; aşağıdaki Donanım bölümüne bakın.</li>
+<li><b>Bellek</b> sürekli %90'ın üzerindeyse açık tarayıcı sekmelerini azaltın; Windows bu durumda diske takas yaptığı için her şey yavaşlar.</li>
+<li>Tarayıcı yavaşsa tarayıcının kendi görev yöneticisini (<b>Shift + Esc</b>, Chrome ve Edge'de) açıp yük yapan sekme veya eklentiyi bulun.</li>
+</ul>
 <h2 id="b5">5. Güç planı</h2>
 <p><b>Denetim Masası &gt; Güç Seçenekleri</b> bölümünde <b>Dengeli</b> veya <b>Yüksek performans</b> planını seçin. Dizüstüde pil tasarrufu modu yavaşlık yaratabilir.</p>
+<ul>
+<li><b>Windows 11</b>: <b>Ayarlar &gt; Sistem &gt; Güç ve pil &gt; Güç modu</b> listesinden <b>En iyi performans</b>'ı seçin. Yeni dizüstülerde Denetim Masası'nda yalnızca Dengeli planı görünür; bu normaldir, güç modu ayarı yeterlidir.</li>
+<li><b>Windows 10</b>: Görev çubuğundaki pil simgesine tıklayıp kaydırıcıyı en sağa çekin.</li>
+</ul>
+<p>Mevcut planları komutla görmek için:</p>
+<pre>powercfg /list</pre>
 <h2 id="b6">6. Virüs taraması</h2>
 <p>Windows Güvenliği ile <b>Tam tarama</b> çalıştırın (<a href="windows-12-windows-defender-ile-virus-taramasi.html">tarama yazısı</a>).</p>
-<h2 id="b7">7. Donanım</h2>
+<h2 id="b7">7. Görsel efektleri azaltma</h2>
+<p>Eski veya düşük donanımlı bilgisayarlarda animasyonlar ve saydamlık hissedilir bir yük oluşturur.</p>
+<ul>
+<li><b>Windows 11</b>: <b>Ayarlar &gt; Erişilebilirlik &gt; Görsel efektler</b> sayfasında <b>Saydamlık efektleri</b> ve <b>Animasyon efektleri</b>'ni kapatın.</li>
+<li><b>Windows 10 ve 11</b>: <b>Win + R</b> &gt; aşağıdaki komutla Performans Seçenekleri'ni açın, <b>En iyi performans için ayarla</b>'yı seçin. Yazı tiplerinin bozuk görünmemesi için <b>Ekran yazı tiplerinin kenarlarını yumuşat</b> kutusunu yeniden işaretleyin.</li>
+</ul>
+<pre>SystemPropertiesPerformance</pre>
+<p>Geri almak için aynı pencerede <b>Bilgisayarım için en iyi olanı Windows seçsin</b>'i işaretlemeniz yeterlidir.</p>
+<h2 id="b8">8. Sistem dosyalarını onarma</h2>
+<p>Yavaşlıkla birlikte donma, açılmayan Ayarlar veya hata mesajları varsa sistem dosyaları bozulmuş olabilir. Yönetici terminalinde sırayla çalıştırın (ayrıntılar <a href="windows-22-sfc-ve-dism-ile-sistem-dosyalarini-onarma.html">SFC ve DISM yazısında</a>):</p>
+<pre>DISM /Online /Cleanup-Image /RestoreHealth
+sfc /scannow</pre>
+<h2 id="b9">9. Donanım</h2>
 <ul>
 <li>Sabit disk (HDD) yerine <b>SSD</b> kullanmak en büyük hız artışını sağlar.</li>
 <li>4 GB RAM Windows 11 için sınırdadır; 8 GB veya 16 GB'a yükseltmek faydalıdır.</li>
 </ul>
-<blockquote>"Hızlandırıcı" veya "RAM temizleyici" adlı üçüncü taraf programlardan kaçının; çoğu etkisizdir, bazıları zararlıdır.</blockquote>
+<p>Diskinizin türünü ve sağlık durumunu PowerShell ile öğrenebilirsiniz. <b>MediaType</b> sütununda HDD görünüyorsa SSD'ye geçmek en etkili iyileştirmedir:</p>
+<pre>Get-PhysicalDisk | Format-Table FriendlyName, MediaType, HealthStatus, Size</pre>
+<p>Kurulu bellek miktarını ve boş yuva olup olmadığını <b>Görev Yöneticisi &gt; Performans &gt; Bellek</b> sayfasındaki <b>Kullanılan yuvalar</b> satırı gösterir. Dizüstü bilgisayarlarda fanın tozlanması da ısınmaya ve işlemcinin kendini yavaşlatmasına yol açar.</p>
+<h2 id="b10">10. Hâlâ yavaşsa</h2>
+<ul>
+<li>Yavaşlık belirli bir güncelleme veya program kurulumundan sonra başladıysa sistem geri yükleme ile o tarihten önceye dönün.</li>
+<li>Hiçbir adım işe yaramazsa dosyalarınızı yedekleyip Windows'u sıfırlamak veya temiz kurulum yapmak çoğu zaman en kesin çözümdür.</li>
+</ul>
+<blockquote>"Hızlandırıcı" veya "RAM temizleyici" adlı üçüncü taraf programlardan kaçının; çoğu etkisizdir, bazıları zararlıdır. Kayıt defteri temizleyicileri de belirgin hız kazandırmaz, sistemi bozma riski taşır. Geçici dosyaları menüden temizlemek isterseniz sitedeki <a href="program-03-sistem-bakim-menusu.html">Sistem Bakım Menüsü</a> batch aracını inceleyebilirsiniz.</blockquote>
 </div>
 </article>
 </main>

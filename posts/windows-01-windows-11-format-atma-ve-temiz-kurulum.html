@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Windows 11 format atma ve temiz kurulum rehberi</title>
-<meta name="description" content="Windows 11 için yedek alma, kurulum USB'si hazırlama ve temiz kurulumun adımları.">
+<meta name="description" content="Windows 11 temiz kurulum: yedek alma, kurulum USB'si hazırlama, eski bölümleri silme, MBR/GPT ve disk görünmeme hataları, kurulum sonrası adımlar ve sıfırlama seçeneği.">
 <meta name="kategori" content="windows">
 <meta name="tarih" content="2026-03-01 15:52">
 </head>
@@ -33,24 +33,31 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#0067c0;--b:#00a4ef">
-<!--px--><div class="px-hero"><small>Windows Rehber</small><p>Windows 11 için yedek alma, kurulum USB&#x27;si hazırlama ve temiz kurulumun adımları.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Başlamadan önce</a></li><li><a href="#b2">Adımlar</a></li><li><a href="#b3">Kurulumdan sonra</a></li></ol></nav><!--/px-->
-<p>Temiz kurulum, diski sıfırlayıp Windows'u baştan yüklemektir. Yavaşlayan, virüs bulaşmış veya bozulmuş sistemlerde en kesin çözümdür.</p>
+<!--px--><div class="px-hero"><small>Windows Rehber</small><p>Windows 11 temiz kurulum: yedek alma, kurulum USB&#x27;si hazırlama, eski bölümleri silme, MBR/GPT ve disk görünmeme hataları, kurulum sonrası adımlar ve sıfırlama seçeneği.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Başlamadan önce</a></li><li><a href="#b2">Adımlar</a></li><li><a href="#b3">Kurulumdan sonra</a></li><li><a href="#b4">Sık karşılaşılan kurulum hataları</a></li><li><a href="#b5">Format atmadan sıfırlama</a></li></ol></nav><!--/px-->
+<p>Temiz kurulum, diski sıfırlayıp Windows'u baştan yüklemektir. Yavaşlayan, virüs bulaşmış veya bozulmuş sistemlerde en kesin çözümdür. Seçilen diskteki her şey silinir ve <b>geri alınamaz</b>; bu yüzden işlemin en önemli adımı yedektir.</p>
+<p>Windows 10 desteği 14 Ekim 2025'te sona erdi; bireysel kullanıcılara sunulan bir yıllık Genişletilmiş Güvenlik Güncellemeleri (ESU) dönemi de Ekim 2026'da bitti. Donanımınız uygunsa yeni kurulumda Windows 11 tercih edin.</p>
 <h2 id="b1">Başlamadan önce</h2>
 <ul>
 <li>Masaüstü, Belgeler, Resimler ve İndirilenler klasörlerini harici diske veya bulut hesabına <b>yedekleyin</b>.</li>
 <li>Tarayıcı parolalarını ve lisans anahtarı gerektiren programların bilgilerini not edin.</li>
 <li>Dizüstü bilgisayarı şarja takın.</li>
+<li>Bilgisayarın Windows 11 gereksinimlerini (TPM 2.0, UEFI ve Güvenli Önyükleme, desteklenen işlemci, en az 4 GB RAM ve 64 GB depolama) karşıladığından emin olun; ayrıntılar <a href="windows-20-windows-11-sistem-gereksinimleri-tpm-ve-guvenli-onyukleme.html">sistem gereksinimleri yazısında</a>.</li>
+<li><b>Ayarlar &gt; Sistem &gt; Etkinleştirme</b> sayfasında Windows'un dijital lisansla etkinleştirildiğini görün. Microsoft hesabınızla oturum açtıysanız lisans hesabınıza da bağlıdır.</li>
+<li>BitLocker veya cihaz şifrelemesi açık başka diskleriniz varsa kurtarma anahtarlarını not edin.</li>
+<li>İsterseniz kurulu sürücüleri harici diske yedekleyin; kurulumdan sonra ağ sürücüsü bulunamazsa işinize yarar. Yönetici terminalinde (hedef klasör önceden oluşturulmuş olmalı):</li>
 </ul>
+<pre>dism /online /export-driver /destination:D:\SurucuYedek</pre>
 <h2 id="b2">Adımlar</h2>
 <ol>
-<li>Microsoft'un <a href="https://www.microsoft.com/tr-tr/software-download/windows11">Windows 11 indirme sayfasından</a> <b>Medya Oluşturma Aracı</b>nı indirin ve en az 8 GB'lık boş bir USB bellekle kurulum medyası hazırlayın (<a href="windows-02-usb-bellekten-windows-kurulumu-ve-boot-menusu.html">USB ile kurulum yazısı</a>).</li>
-<li>Bilgisayarı yeniden başlatıp USB'den açın.</li>
-<li>Dil ve saat ayarlarını seçip <b>Şimdi yükle</b>'ye tıklayın.</li>
+<li>Microsoft'un <a href="https://www.microsoft.com/tr-tr/software-download/windows11">Windows 11 indirme sayfasından</a> <b>Medya Oluşturma Aracı</b>nı indirin ve en az 8 GB'lık boş bir USB bellekle kurulum medyası hazırlayın (<a href="windows-02-usb-bellekten-windows-kurulumu-ve-boot-menusu.html">USB ile kurulum yazısı</a>). Aynı sayfadan ISO dosyasını indirip <a href="ucretsiz-05-rufus.html">Rufus</a> ile de belleğe yazabilirsiniz.</li>
+<li>Bilgisayarı yeniden başlatıp boot menüsünden USB belleği (genellikle "UEFI:" ile başlayan kayıt) seçin.</li>
+<li>Dil, saat ve klavye ayarlarını seçin. Güncel kurulum ekranında <b>Windows 11'i yükle</b> seçeneğini işaretleyip dosyaların silineceğini onaylayın; eski görünümlü kurulum ekranında <b>Şimdi yükle</b>'ye tıklayın.</li>
 <li>Ürün anahtarı sorulursa <b>Ürün anahtarım yok</b>'u seçin; daha önce etkinleştirilmiş bir bilgisayar kurulumdan sonra kendiliğinden etkinleşir.</li>
-<li>Sürüm olarak (Home veya Pro) bilgisayarınızın eski sürümünü seçin.</li>
-<li><b>Özel: Yalnızca Windows'u yükleyin</b> seçeneğini kullanın.</li>
-<li>Disk listesinde eski Windows bölümlerini (Sistem, MSR, Birincil, Kurtarma) tek tek seçip <b>Sil</b>; ardından oluşan <b>Ayrılmamış alan</b>ı seçip <b>İleri</b> de.</li>
-<li>Kurulum bitene kadar bekleyin; bilgisayar birkaç kez yeniden başlar.</li>
+<li>Sürüm olarak (Home veya Pro) bilgisayarınızın eski sürümünü seçin. Yanlış sürüm seçilirse etkinleştirme başarısız olur.</li>
+<li>Eski görünümlü kurulumda kurulum türü sorulursa <b>Özel: Yalnızca Windows'u yükleyin</b> seçeneğini kullanın. Yeni kurulum ekranı bu soruyu sormadan disk seçimine geçer.</li>
+<li>Disk listesinde eski Windows bölümlerini (Sistem, MSR, Birincil, Kurtarma) tek tek seçip <b>Sil</b>; ardından oluşan <b>Ayrılmamış alan</b>ı seçip <b>İleri</b> de. Bölüm oluşturmanıza gerek yoktur; kurulum gerekli bölümleri kendisi açar.</li>
+<li>Kurulum bitene kadar bekleyin; bilgisayar birkaç kez yeniden başlar. Kurulum ekranı baştan açılırsa USB belleği çıkarın.</li>
+<li>İlk açılış ekranlarında bölge, klavye, ağ ve hesap ayarlarını yapın. Windows 11 Home ve Pro kurulumu bu aşamada internet bağlantısı ve Microsoft hesabı ister.</li>
 </ol>
 <blockquote>Birden fazla fiziksel disk varsa yalnızca Windows'un kurulu olduğu diski silin. Veri diskindeki bölümlere dokunmayın.</blockquote>
 <h2 id="b3">Kurulumdan sonra</h2>
@@ -58,7 +65,37 @@
 <li><b>Ayarlar &gt; Windows Update</b> bölümünden tüm güncellemeleri yükleyin.</li>
 <li>Ekran kartı ve yonga seti sürücülerini üreticinin sitesinden kurun (<a href="windows-07-surucu-driver-guncelleme-ve-sorun-giderme.html">sürücü yazısı</a>).</li>
 <li>Yedeklediğiniz dosyaları geri taşıyın.</li>
+<li><b>Ayarlar &gt; Sistem &gt; Etkinleştirme</b> sayfasından etkinleştirme durumunu denetleyin. Komutla da bakabilirsiniz:</li>
 </ol>
+<pre>slmgr /xpr</pre>
+<p>Ağ bağdaştırıcısı tanınmadıysa önceden aldığınız sürücü yedeğini yönetici terminalinde şu komutla yükleyin:</p>
+<pre>pnputil /add-driver D:\SurucuYedek\*.inf /subdirs /install</pre>
+<p>Her şey düzgün çalışınca bir sistem geri yükleme noktası oluşturmanız, ileride çıkacak sorunlarda temiz duruma dönmeyi kolaylaştırır.</p>
+<h2 id="b4">Sık karşılaşılan kurulum hataları</h2>
+<table>
+<thead><tr><th>Hata</th><th>Çözüm</th></tr></thead>
+<tbody>
+<tr><td>Bu bilgisayar Windows 11'i çalıştıramaz</td><td>UEFI ayarlarında TPM (Intel PTT / AMD fTPM) ve Güvenli Önyükleme kapalıdır ya da işlemci desteklenmiyordur.</td></tr>
+<tr><td>Seçili disk MBR bölüm tablosuna sahip, Windows yalnızca GPT disklere yüklenebilir</td><td>USB, UEFI modunda açılmıştır ama disk eski MBR biçimindedir. O diskteki tüm bölümleri silip ayrılmamış alana kurun; kurulum diski GPT olarak hazırlar.</td></tr>
+<tr><td>Disk listesi boş veya "sürücü bulunamadı"</td><td>Yeni Intel işlemcili bilgisayarlarda sık görülür. Üreticinin destek sayfasından Intel RST (VMD) sürücüsünü indirip USB'ye kopyalayın ve kurulumda <b>Sürücü yükle</b> ile gösterin.</td></tr>
+<tr><td>Kurulum belirli bir yüzdede takılıyor</td><td>Gereksiz USB aygıtlarını çıkarın, belleği başka bir porta (tercihen arka panel) takın, gerekirse medyayı yeniden hazırlayın.</td></tr>
+</tbody>
+</table>
+<p>Bölümler kurulum ekranında silinemiyorsa <b>Shift + F10</b> ile komut istemini açıp diski tamamen temizleyebilirsiniz:</p>
+<pre>diskpart
+list disk
+select disk 0
+clean
+convert gpt
+exit</pre>
+<blockquote><code>clean</code> seçilen diskteki tüm bölümleri ve verileri siler. <code>list disk</code> çıktısında boyutlara bakarak doğru diski seçtiğinizden emin olun; disk numarası her bilgisayarda 0 olmayabilir.</blockquote>
+<h2 id="b5">Format atmadan sıfırlama</h2>
+<p>USB hazırlamak istemiyorsanız Windows'u kendi içinden yeniden yükleyebilirsiniz:</p>
+<ul>
+<li><b>Windows 11</b>: <b>Ayarlar &gt; Sistem &gt; Kurtarma &gt; Bu bilgisayarı sıfırla &gt; Bilgisayarı sıfırla</b></li>
+<li><b>Windows 10</b>: <b>Ayarlar &gt; Güncelleştirme ve Güvenlik &gt; Kurtarma &gt; Bu bilgisayarı sıfırla &gt; Başlayın</b></li>
+</ul>
+<p><b>Dosyalarımı koru</b> uygulamaları kaldırır ama kişisel dosyalara dokunmaz; <b>Her şeyi kaldır</b> temiz kuruluma yakın sonuç verir. <b>Bulut indirme</b> güncel Windows dosyalarını internetten indirir, <b>Yerel yeniden yükleme</b> bilgisayardaki dosyaları kullanır. Sistem dosyaları çok bozuksa bulut indirmeyi seçin. Üretici kurtarma bölümü kullanılıyorsa fabrika yazılımları da geri gelebilir.</p>
 </div>
 </article>
 </main>

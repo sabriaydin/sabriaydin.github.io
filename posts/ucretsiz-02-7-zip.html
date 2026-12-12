@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>7-Zip: Ücretsiz Dosya Arşivleyici</title>
-<meta name="description" content="7-Zip nedir, hangi biçimleri destekler ve Windows, Linux, macOS için resmi indirme bağlantısı.">
+<meta name="description" content="7-Zip ile ZIP, 7z ve RAR arşivlerini açma, AES-256 parolalı arşiv oluşturma, arşivi parçalara bölme, sağ tık menüsü kullanımı, winget kurulumu ve resmi indirme bağlantısı.">
 <meta name="kategori" content="sistemaraclari">
 <meta name="tarih" content="2026-04-08 18:27">
 </head>
@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#5b3fa0;--b:#9b6bd9">
-<!--px--><div class="px-hero"><small>Sistem ve Bakım Araçları</small><p>7-Zip nedir, hangi biçimleri destekler ve Windows, Linux, macOS için resmi indirme bağlantısı.</p><div class="prog-icon pi-pulse" style="--hue:40"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="6" rx="1.5"/><path d="M6 10v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-8"/><path d="M10 14h4"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Sistem ve Bakım Araçları</small><p>7-Zip ile ZIP, 7z ve RAR arşivlerini açma, AES-256 parolalı arşiv oluşturma, arşivi parçalara bölme, sağ tık menüsü kullanımı, winget kurulumu ve resmi indirme bağlantısı.</p><div class="prog-icon pi-pulse" style="--hue:40"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="6" rx="1.5"/><path d="M6 10v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-8"/><path d="M10 14h4"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
 <p><b>7-Zip</b>, dosyaları sıkıştırmak ve sıkıştırılmış arşivleri açmak için kullanılan ücretsiz, açık kaynaklı bir programdır. Kendi <b>7z</b> biçimi yüksek sıkıştırma oranı sunar ve program ZIP, RAR (açma), TAR, GZ gibi birçok biçimi tanır.</p>
 <h2 id="b1">Ne işe yarar?</h2>
 <ul>
@@ -41,6 +41,8 @@
 <li>RAR dahil birçok biçimdeki arşivi açar.</li>
 <li>Arşivleri parola ile (AES-256) şifreleyebilir.</li>
 <li>Sağ tık menüsüne eklenerek hızlı kullanım sağlar.</li>
+<li>Büyük arşivleri belirli boyutlarda parçalara bölebilir (<code>.7z.001</code>, <code>.7z.002</code> gibi).</li>
+<li>Sağ tık menüsündeki <b>CRC SHA</b> alt menüsüyle dosyaların SHA-256 gibi sağlama değerlerini hesaplar.</li>
 </ul>
 <h2 id="b2">Desteklenen platformlar</h2>
 <p>Windows (x64, x86, arm64) sürümü grafik arayüzlüdür. Linux ve macOS için komut satırı sürümleri sunulur.</p>
@@ -51,17 +53,23 @@
 <tr><td>Resmi indirme sayfası</td><td><a href="https://www.7-zip.org/download.html">7-zip.org/download.html</a></td></tr>
 </tbody>
 </table>
+<p>winget ile kurmak için: <code>winget install --id 7zip.7zip -e</code></p>
 <h2 id="b4">Kurulum</h2>
 <ol>
 <li>İndirilen .exe dosyasını çalıştırın.</li>
 <li>Kurulum klasörünü seçip <b>Install</b> düğmesine basın.</li>
 <li>Arşiv dosyasına sağ tıklayıp <b>7-Zip</b> menüsünden açma veya sıkıştırma işlemini seçin.</li>
+<li>Windows 11'de 7-Zip seçenekleri ilk açılan kısa sağ tık menüsünde görünmeyebilir; <b>Daha fazla seçenek göster</b> (veya Shift+F10) ile klasik menüyü açın.</li>
+<li>Parolalı arşiv için dosyaları seçip <b>7-Zip &gt; Arşive ekle</b> penceresini açın, biçim olarak <b>7z</b> seçin, parolayı girin ve <b>Dosya adlarını şifrele</b> seçeneğini işaretleyin. Böylece arşivdeki dosyaların adları da parola olmadan görünmez.</li>
 </ol>
 <h2 id="b5">Güvenli indirme ve notlar</h2>
 <ul>
 <li>Windows için sayfada önerilen <b>.exe</b> yükleyici kullanılmalıdır; .msi sürümü kurumsal dağıtım içindir.</li>
 <li>Programı yalnızca 7-zip.org adresinden indirmek gerekir. Reklamlı üçüncü taraf sitelerdeki kurulum paketleri istenmeyen yazılım içerebilir.</li>
 <li>Linux için bağımsız bir geliştiricinin p7zip adlı ayrı sürümü ve dağıtımların kendi paketleri de bulunur; bunlar resmi 7-Zip sürümü değildir.</li>
+<li>7-Zip RAR arşivlerini açabilir ancak RAR biçiminde arşiv oluşturamaz.</li>
+<li>Windows 11 Dosya Gezgini de birçok arşiv biçimini açabilir; parola, sıkıştırma düzeyi ve parçalara bölme gibi seçenekler için 7-Zip daha esnektir.</li>
+<li>İnternetten gelen arşivlerdeki <code>.exe</code>, <code>.scr</code>, <code>.js</code> gibi dosyaları açmadan önce gerçek uzantılarını kontrol edin; <code>fatura.pdf.exe</code> gibi çift uzantılı adlar sık kullanılan bir zararlı yazılım hilesidir.</li>
 </ul>
 <h2 id="b6">Güvenlik Geçmişi</h2>
 <p>Aşağıdaki olaylar kamuya açık haber ve güvenlik kaynaklarından derlenmiştir. Bu bilgiler yazının hazırlandığı tarihe göredir; güncel durum için ilgili kaynak ve resmi sayfa kontrol edilmelidir.</p>
@@ -72,7 +80,7 @@
 <tr><td colspan="3" style="font-size:.9em"><b>Kaynak:</b> <a href="https://thehackernews.com/2025/11/hackers-actively-exploiting-7-zip.html">The Hacker News</a></td></tr>
 </tbody>
 </table>
-<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır.</blockquote>
+<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır. Dosya uzantılarını görünür yapmak için <a href="windows-25-dosya-uzantilarini-ve-gizli-dosyalari-gosterme.html">dosya uzantılarını gösterme</a> rehberine, Linux'ta tar ve gzip kullanımı için <a href="linux-rehber-12-arsivleme-ve-sikistirma-tar.html">arşivleme ve sıkıştırma</a> rehberine, indirdiğiniz dosyanın sağlama değerini tarayıcıda hesaplamak için <a href="arac-11-dosya-hash-hesaplayici.html">Dosya Hash Hesaplayıcı</a> aracına bakabilirsiniz.</blockquote>
 </div>
 </article>
 </main>

@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>ComfyUI: Düğüm Tabanlı Yapay Zeka Görsel Üretim Aracı</title>
-<meta name="description" content="ComfyUI nedir, yapay zeka modellerini kendi bilgisayarınızda nasıl çalıştırır ve Windows, macOS, Linux için resmi indirme bağlantıları.">
+<meta name="description" content="ComfyUI ile Flux ve Wan gibi açık yapay zeka modellerini kendi bilgisayarınızda çalıştırma, masaüstü uygulaması kurulumu, ekran kartı gereksinimi, güvenli eklenti kullanımı.">
 <meta name="kategori" content="gelistirici">
 <meta name="tarih" content="2026-10-23 12:18">
 </head>
@@ -33,8 +33,8 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#283593;--b:#7986cb">
-<!--px--><div class="px-hero"><small>Geliştirici Araçları</small><p>ComfyUI nedir, yapay zeka modellerini kendi bilgisayarınızda nasıl çalıştırır ve Windows, macOS, Linux için resmi indirme bağlantıları.</p><div class="prog-icon pi-draw pi-l" style="--hue:178"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="1.8"/><circle cx="19" cy="6" r="1.8"/><circle cx="12" cy="13" r="2.2"/><circle cx="6" cy="19" r="1.8"/><circle cx="18" cy="19" r="1.8"/><path d="M6.6 7.4L10.3 11.6M17.4 7.4L13.7 11.6M10.3 14.6L7.4 17.5M13.7 14.6L16.6 17.5"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Resmi indirme bağlantıları</a></li><li><a href="#b3">Güvenli indirme</a></li><li><a href="#b4">Donanım notu</a></li><li><a href="#b5">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
-<p><b>ComfyUI</b>, açık kaynaklı yapay zeka modellerini (Flux, Wan gibi) kendi donanımında çalıştırmanı sağlayan, düğüm (node) tabanlı, ücretsiz bir görsel üretim ve iş akışı aracıdır.</p>
+<!--px--><div class="px-hero"><small>Geliştirici Araçları</small><p>ComfyUI ile Flux ve Wan gibi açık yapay zeka modellerini kendi bilgisayarınızda çalıştırma, masaüstü uygulaması kurulumu, ekran kartı gereksinimi, güvenli eklenti kullanımı.</p><div class="prog-icon pi-draw pi-l" style="--hue:178"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="1.8"/><circle cx="19" cy="6" r="1.8"/><circle cx="12" cy="13" r="2.2"/><circle cx="6" cy="19" r="1.8"/><circle cx="18" cy="19" r="1.8"/><path d="M6.6 7.4L10.3 11.6M17.4 7.4L13.7 11.6M10.3 14.6L7.4 17.5M13.7 14.6L16.6 17.5"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Resmi indirme bağlantıları</a></li><li><a href="#b3">Güvenli indirme</a></li><li><a href="#b4">Donanım notu</a></li><li><a href="#b5">Kullanım</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
+<p><b>ComfyUI</b>, açık kaynaklı yapay zeka modellerini (Flux, Wan gibi) kendi donanımınızda çalıştırmanızı sağlayan, düğüm (node) tabanlı, ücretsiz bir görsel üretim ve iş akışı aracıdır.</p>
 <h2 id="b1">Ne işe yarar?</h2>
 <ul>
 <li>Açık kaynaklı çeşitli yapay zeka modellerini yerel olarak çalıştırır.</li><li>Binlerce topluluk eklentisi ve node ile genişletilebilir.</li><li>Kurulumdan sonra internet bağlantısı olmadan çevrimdışı çalışabilir.</li><li>Masaüstü, taşınabilir (portable) ve komut satırından kurulum seçenekleri sunar.</li>
@@ -44,17 +44,39 @@
 <thead><tr><th>Platform</th><th>Bağlantı</th><th>Not</th></tr></thead>
 <tbody>
 <tr><td>Windows, macOS, Linux</td><td><a href="https://comfy.org/download/">comfy.org/download</a></td><td>Masaüstü uygulaması kurulum sayfası</td></tr><tr><td>Kaynak kod</td><td><a href="https://github.com/Comfy-Org/ComfyUI">GitHub deposu</a></td><td>CLI kurulumu için</td></tr>
+<tr><td>Resmi belgeler</td><td><a href="https://docs.comfy.org/">docs.comfy.org</a></td><td>Kurulum seçenekleri ve sistem gereksinimleri</td></tr>
 </tbody>
 </table>
+<p>Windows'ta masaüstü uygulamasını winget ile kurmak için: <code>winget install --id Comfy.ComfyUI-Desktop -e</code></p>
 <h2 id="b3">Güvenli indirme</h2>
 <ul>
 <li>Programı yalnızca <b>comfy.org</b> veya resmi GitHub deposu üzerinden indirin.</li><li>Modeller büyük yer kapladığından yeterli disk alanı ayırın; akıcı çalışma için ayrık bir GPU önerilir.</li>
 </ul>
 <h2 id="b4">Donanım notu</h2>
 <p>ComfyUI, GPU'suz bilgisayarlarda da çalışabilir ancak işlem süreleri belirgin şekilde uzar; bu durumda geliştiricinin sunduğu ücretli Comfy Cloud hizmeti bir alternatif olabilir.</p>
-<h2 id="b5">Güvenlik Geçmişi</h2>
+<ul>
+<li><b>Windows:</b> Masaüstü uygulaması Windows 10 ve üzerinde çalışır; NVIDIA veya AMD ekran kartı önerilir. Taşınabilir (portable) sürüm de Windows içindir.</li>
+<li><b>macOS:</b> Masaüstü uygulaması Apple Silicon (M serisi) işlemcili Mac'leri destekler.</li>
+<li><b>Linux:</b> Masaüstü uygulaması ve elle (Python ile) kurulum seçenekleri vardır.</li>
+<li><b>Ekran kartı belleği (VRAM):</b> Kullanılabilecek modelin boyutunu büyük ölçüde VRAM belirler. Büyük görsel ve özellikle video modelleri yüksek VRAM ister; düşük bellekte daha küçük veya sıkıştırılmış (ör. FP8, GGUF) model sürümleri tercih edilir.</li>
+<li><b>Disk alanı:</b> Tek bir model dosyası birkaç GB ile onlarca GB arasında olabilir. Kurulum klasörünü yeterince boş alanı olan, mümkünse SSD bir sürücüde seçin.</li>
+</ul>
+<p>Desteklenen sistemler ve gereksinimler sık değiştiği için güncel listeyi resmi belgelerden kontrol edin.</p>
+<h2 id="b5">Kullanım</h2>
+<ol>
+<li>Masaüstü uygulamasını kurup açın. İlk açılışta ekran kartı türünü ve modellerin saklanacağı kurulum klasörünü seçin; uygulama gerekli Python ortamını kendisi hazırlar.</li>
+<li>Menüdeki hazır iş akışı şablonlarından (templates) birini açın. Şablon için gereken model dosyaları eksikse uygulama bunları listeler ve indirmeyi önerir.</li>
+<li>Metin kutusundaki komutu (prompt) değiştirip <b>Run</b> (Çalıştır) düğmesine basın. Oluşan görseller pencerede gösterilir ve çıktı klasörüne kaydedilir.</li>
+<li>İş akışını düğümleri birbirine bağlayarak değiştirebilir, kaydedip daha sonra yeniden açabilirsiniz. Üretilen PNG dosyaları iş akışı bilgisini de içerir; dosyayı pencereye sürüklemek aynı akışı geri yükler.</li>
+</ol>
+<ul>
+<li><b>Bellek yetersiz (out of memory) hatası:</b> Görsel çözünürlüğünü veya toplu üretim sayısını düşürün ya da daha küçük bir model sürümü kullanın.</li>
+<li><b>Eksik düğüm uyarısı:</b> Başkasından aldığınız bir iş akışı, sizde kurulu olmayan eklentiler gerektiriyor olabilir. Eksik eklentileri kurmadan önce aşağıdaki güvenlik notunu dikkate alın.</li>
+<li>Modelleri yalnızca tanınmış kaynaklardan indirin ve mümkünse <code>.safetensors</code> biçimini tercih edin; eski <code>.ckpt</code> / <code>.pt</code> biçimleri açılırken kod çalıştırabilir.</li>
+</ul>
+<h2 id="b6">Güvenlik Geçmişi</h2>
 <div class="sec-card sec-warn"><span class="sec-pill warn">Geçmişte bilinen açık/olay var — dikkat edilmeli</span><p>Çekirdek yazılım açık kaynaklıdır ve aktif geliştirilmektedir. Eklenti (custom node) ekosisteminde Ekim 2025'te sahte yükseltme eklentilerinin Comfy Registry'ye yüklenip 790 kez indirildikten sonra kötü amaçlı kod içerdiğinin tespit edilip yasaklandığı belgelenmiştir; ayrıca 2026 başında ComfyUI'yi hedefleyen bir kripto madenciliği botnet kampanyası da raporlanmıştır.</p><p class="sec-note"><b>Not:</b> Eklentiler yalnızca resmî ComfyUI Manager/Registry üzerinden, yüksek indirme sayısına ve tanınmış geliştiricilere sahip node'lardan kurulmalı; isim benzerliğiyle (typosquatting) öne çıkan bilinmeyen paketlerden kaçınılmalıdır.</p></div>
-<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır.</blockquote>
+<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır. Yalnızca var olan görselleri büyütmek istiyorsanız çok daha basit bir araç olan <a href="ucretsiz-47-upscayl.html">Upscayl</a> yazısına, elle kurulum için gereken <a href="ucretsiz-22-python.html">Python</a> ve <a href="ucretsiz-21-git.html">Git</a> yazılarına bakabilirsiniz.</blockquote>
 </div>
 </article>
 </main>

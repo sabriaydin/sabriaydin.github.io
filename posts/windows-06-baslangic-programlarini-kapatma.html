@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Başlangıç programlarını kapatarak açılışı hızlandırma</title>
-<meta name="description" content="Windows açılışında otomatik başlayan programları Görev Yöneticisi ve Ayarlar'dan devre dışı bırakma.">
+<meta name="description" content="Windows 11 ve 10'da açılışta otomatik başlayan programları Görev Yöneticisi, Ayarlar, Başlangıç klasörü, Görev Zamanlayıcı ve temiz önyükleme ile bulup kapatma.">
 <meta name="kategori" content="windows">
 <meta name="tarih" content="2026-04-29 13:39">
 </head>
@@ -33,8 +33,8 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#0067c0;--b:#00a4ef">
-<!--px--><div class="px-hero"><small>Windows Rehber</small><p>Windows açılışında otomatik başlayan programları Görev Yöneticisi ve Ayarlar&#x27;dan devre dışı bırakma.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Görev Yöneticisi ile</a></li><li><a href="#b2">Ayarlar ile</a></li><li><a href="#b3">Hangileri kapatılabilir?</a></li><li><a href="#b4">Dokunulmaması gerekenler</a></li></ol></nav><!--/px-->
-<p>Bilgisayar açılırken çalışan programlar açılışı uzatır ve belleği tüketir. Gereksizleri kapatmak açılış süresini belirgin biçimde kısaltır.</p>
+<!--px--><div class="px-hero"><small>Windows Rehber</small><p>Windows 11 ve 10&#x27;da açılışta otomatik başlayan programları Görev Yöneticisi, Ayarlar, Başlangıç klasörü, Görev Zamanlayıcı ve temiz önyükleme ile bulup kapatma.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Görev Yöneticisi ile</a></li><li><a href="#b2">Ayarlar ile</a></li><li><a href="#b3">Hangileri kapatılabilir?</a></li><li><a href="#b4">Dokunulmaması gerekenler</a></li><li><a href="#b5">Listede olmayan başlangıç kayıtları</a></li><li><a href="#b6">Temiz önyükleme ile suçluyu bulma</a></li><li><a href="#b7">Daha ayrıntılı denetim</a></li></ol></nav><!--/px-->
+<p>Bilgisayar açılırken çalışan programlar açılışı uzatır ve belleği tüketir. Gereksizleri kapatmak açılış süresini belirgin biçimde kısaltır. Genel hızlandırma adımları için <a href="windows-03-bilgisayar-yavas-calisiyor-hizlandirma.html">bilgisayar yavaş çalışıyor yazısına</a> da bakabilirsiniz.</p>
 <h2 id="b1">Görev Yöneticisi ile</h2>
 <ol>
 <li><b>Ctrl + Shift + Esc</b> tuşlarına basın.</li>
@@ -42,8 +42,10 @@
 <li><b>Başlangıç etkisi</b> sütununa tıklayıp sıralayın.</li>
 <li>Gereksiz programa sağ tıklayın ve <b>Devre dışı bırak</b> de.</li>
 </ol>
+<p>Bir kaydın ne olduğunu anlamak için sağ tıklayıp <b>Dosya konumunu aç</b> veya <b>Çevrimiçi ara</b> seçeneklerini kullanabilirsiniz. Sekmenin sağ üstündeki <b>Son BIOS süresi</b> değeri, Windows yüklenmeden önce donanımın açılışta harcadığı süreyi gösterir; bu süre başlangıç programlarından etkilenmez.</p>
 <h2 id="b2">Ayarlar ile</h2>
-<p><b>Ayarlar &gt; Uygulamalar &gt; Başlangıç</b> sayfasında her programın yanındaki düğmeyi <b>Kapalı</b> yapın.</p>
+<p><b>Ayarlar &gt; Uygulamalar &gt; Başlangıç</b> sayfasında her programın yanındaki düğmeyi <b>Kapalı</b> yapın. Bu sayfa Windows 10'da da aynı yoldadır.</p>
+<p>Discord, Steam, Spotify ve Teams gibi programlar kapatılsa bile kendi ayarlarında yeniden açılabilir. Kalıcı çözüm için programın kendi <b>Ayarlar</b> menüsündeki "Windows açılışında başlat" benzeri seçeneği de kapatın.</p>
 <h2 id="b3">Hangileri kapatılabilir?</h2>
 <ul>
 <li>Spotify, Discord, Steam, Teams, OneDrive gibi sohbet, oyun ve bulut programları.</li>
@@ -57,6 +59,34 @@
 </ul>
 <p>Yayıncısı bilinmeyen bir kayıt görürseniz kapatmadan önce adını internette araştırın.</p>
 <blockquote>Devre dışı bırakmak programı silmez; istediğiniz zaman yeniden etkinleştirebilirsiniz.</blockquote>
+<h2 id="b5">Listede olmayan başlangıç kayıtları</h2>
+<p>Görev Yöneticisi her şeyi göstermez. Programlar şu yerlerden de açılışta çalışabilir:</p>
+<ul>
+<li><b>Başlangıç klasörü</b>: <b>Win + R</b> ile aşağıdaki adreslerden birini yazın. İlki yalnızca sizin hesabınız, ikincisi tüm kullanıcılar içindir. Buradaki kısayolu silmek veya başka bir klasöre taşımak programın açılışta başlamasını engeller.</li>
+</ul>
+<pre>shell:startup
+shell:common startup</pre>
+<ul>
+<li><b>Kayıt defteri Run anahtarları</b>: Aşağıdaki komutlar yalnızca listeler, hiçbir şeyi değiştirmez:</li>
+</ul>
+<pre>reg query HKCU\Software\Microsoft\Windows\CurrentVersion\Run
+reg query HKLM\Software\Microsoft\Windows\CurrentVersion\Run</pre>
+<p>PowerShell ile tüm bu kayıtları tek listede görmek için:</p>
+<pre>Get-CimInstance Win32_StartupCommand | Select-Object Name, Command, Location, User | Format-List</pre>
+<ul>
+<li><b>Görev Zamanlayıcı</b>: <b>Win + R</b> &gt; <code>taskschd.msc</code>. <b>Görev Zamanlayıcı Kitaplığı</b>'nda tetikleyicisi "Oturum açıldığında" veya "Başlangıçta" olan görevler açılışta çalışır. Güncelleme yardımcıları (Google, Adobe vb.) çoğunlukla buradadır. Görevi silmek yerine sağ tıklayıp <b>Devre Dışı Bırak</b>'ı seçin.</li>
+</ul>
+<h2 id="b6">Temiz önyükleme ile suçluyu bulma</h2>
+<p>Açılış çok yavaşsa veya bir program açılışta hata veriyorsa, Microsoft dışı her şeyi kapatıp sorunun kaynağını bulabilirsiniz:</p>
+<ol>
+<li><b>Win + R</b> &gt; <code>msconfig</code> ile Sistem Yapılandırması'nı açın.</li>
+<li><b>Hizmetler</b> sekmesinde <b>Tüm Microsoft hizmetlerini gizle</b>'yi işaretleyin, ardından <b>Tümünü devre dışı bırak</b>'a basın.</li>
+<li><b>Başlangıç</b> sekmesindeki bağlantıyla Görev Yöneticisi'ni açıp tüm başlangıç uygulamalarını devre dışı bırakın.</li>
+<li>Bilgisayarı yeniden başlatın. Sorun kaybolduysa hizmetleri ve programları yarı yarıya yeniden açarak suçluyu daraltın.</li>
+</ol>
+<p><b>Geri almak için</b>: <code>msconfig</code> &gt; <b>Genel</b> sekmesinde <b>Normal başlangıç</b>'ı seçin ve başlangıç uygulamalarını yeniden etkinleştirin. Microsoft hizmetlerini gizlemeden toplu devre dışı bırakmayın; Windows düzgün açılmayabilir.</p>
+<h2 id="b7">Daha ayrıntılı denetim</h2>
+<p>Microsoft'un <a href="ucretsiz-25-sysinternals-suite.html">Sysinternals Suite</a> paketindeki <b>Autoruns</b>, sürücüler ve tarayıcı eklentileri dahil açılışta çalışan her şeyi tek ekranda gösterir. Kayıtları kalıcı silmek yerine yanlarındaki işareti kaldırmak, sorun çıkarsa geri dönmeyi kolaylaştırır. Tüm bu konumları tek komutla rapora dökmek isterseniz sitedeki <a href="program-10-baslangic-denetimi.html">Başlangıç ve Zamanlanmış Görev Denetimi</a> batch aracını kullanabilirsiniz.</p>
 </div>
 </article>
 </main>

@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>SumatraPDF: Hafif PDF Okuyucu</title>
-<meta name="description" content="SumatraPDF nedir, hangi biçimleri açar ve resmi indirme bağlantısı.">
+<meta name="description" content="SumatraPDF ile PDF, EPUB, MOBI, CBZ ve DjVu dosyalarını hızlıca açma; taşınabilir sürüm, vurgulama ve not ekleme, kısayollar, winget kurulumu ve resmi indirme bağlantısı.">
 <meta name="kategori" content="ofis">
 <meta name="tarih" content="2026-06-28 14:17">
 </head>
@@ -33,11 +33,12 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#1565c0;--b:#42a5f5">
-<!--px--><div class="px-hero"><small>Ofis ve Üretkenlik</small><p>SumatraPDF nedir, hangi biçimleri açar ve resmi indirme bağlantısı.</p><div class="prog-icon pi-float" style="--hue:104"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v4h4"/><path d="M9 14h6M9 17h4"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Ofis ve Üretkenlik</small><p>SumatraPDF ile PDF, EPUB, MOBI, CBZ ve DjVu dosyalarını hızlıca açma; taşınabilir sürüm, vurgulama ve not ekleme, kısayollar, winget kurulumu ve resmi indirme bağlantısı.</p><div class="prog-icon pi-float" style="--hue:104"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v4h4"/><path d="M9 14h6M9 17h4"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
 <p><b>SumatraPDF</b>, Windows için geliştirilmiş hafif ve hızlı bir belge okuyucudur. Hızlı açılır, az kaynak kullanır ve sade bir arayüzü vardır; PDF ve diğer belge ve e-kitap biçimlerini görüntüler.</p>
 <h2 id="b1">Ne işe yarar?</h2>
 <ul>
 <li>PDF dosyalarını hızlı açar.</li>
+<li>PDF'in yanı sıra EPUB, MOBI, FB2, CHM, XPS, DjVu ve CBZ/CBR (çizgi roman) dosyalarını görüntüler.</li>
 <li>Kurulum gerektirmeyen taşınabilir sürümü vardır.</li>
 <li>Sade arayüz ve klavye kısayolları sunar.</li>
 <li>Çoğu bilgisayarda düşük kaynak tüketir.</li>
@@ -51,6 +52,7 @@
 <tr><td>Resmi indirme sayfası</td><td><a href="https://www.sumatrapdfreader.org/download-free-pdf-viewer">sumatrapdfreader.org/download-free-pdf-viewer</a></td></tr>
 </tbody>
 </table>
+<p>winget ile kurmak için: <code>winget install --id SumatraPDF.SumatraPDF -e</code></p>
 <h2 id="b4">Kurulum</h2>
 <ol>
 <li>Mimariye uygun yükleyiciyi veya taşınabilir sürümü indirin.</li>
@@ -61,11 +63,14 @@
 <ul>
 <li>Her sürüm <b>yükleyici</b> veya taşınabilir <b>ZIP</b> olarak sunulur.</li>
 <li>Taşınabilir sürüm tek bir .exe dosyasıdır ve kayıt defterine yazmaz; USB bellekte kullanılabilir.</li>
-<li>Program yalnızca görüntüleme amaçlıdır; PDF düzenleme özelliği sunmaz.</li>
+<li>PDF'lere vurgulama, altını çizme ve not gibi basit açıklamalar eklenebilir; ancak metin ve sayfa düzenleme özelliği yoktur. Sayfa birleştirme, bölme veya döndürme için ayrı bir araç gerekir.</li>
+<li><b>Ctrl+K</b> ile açılan komut paleti, menülerde aramadan tüm komutlara ve son açılan dosyalara erişim sağlar.</li>
+<li>Diğer kullanışlı kısayollar: <b>F11</b> tam ekran, <b>Ctrl+F</b> arama, <b>Ctrl+G</b> sayfaya git.</li>
+<li>Varsayılan PDF okuyucu yapmak için Windows'ta <b>Ayarlar &gt; Uygulamalar &gt; Varsayılan uygulamalar</b> bölümünde .pdf uzantısına SumatraPDF'yi atayın.</li>
 </ul>
 <h2 id="b6">Güvenlik Geçmişi</h2>
 <div class="sec-card sec-warn"><span class="sec-pill warn">Geçmişte bilinen açık(lar) var — güncel sürüm güvenli</span><p>Bilinen güvenlik olayları büyük ölçüde 2012 yılına ait eski açıklardır (CVE-2012-4895, CVE-2012-4896, CVE-2012-5340); sonraki yıllarda ciddi bir güvenlik olayı tespit edilmemiştir.</p></div>
-<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır.</blockquote>
+<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır. PDF sayfalarını birleştirmek ve bölmek için <a href="ucretsiz-30-pdfsam-basic.html">PDFsam Basic</a>, e-kitap arşivini düzenlemek için <a href="ucretsiz-33-calibre.html">Calibre</a> yazısına, taşınabilir programları USB bellekte toplamak için <a href="ucretsiz-42-portableapps.html">PortableApps</a> yazısına bakabilirsiniz.</blockquote>
 </div>
 </article>
 </main>

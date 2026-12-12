@@ -123,7 +123,7 @@ echo %ADRES%| findstr /i "example" &gt; nul &amp;&amp; echo example geciyor
 rem Basinda mi?
 if /i "%ADRES:~0,5%"=="https" echo Adres https ile basliyor
 pause</pre>
-<p>İlk yöntemde, aranan ifade silinmiş metnin orijinalden farklı olması metnin içinde bulunduğunu gösterir.</p>
+<p>İlk yöntemde, aranan ifade silinmiş metnin orijinalden farklı olması metnin içinde bulunduğunu gösterir. <code>findstr</code> seçenekleri ve düzenli ifade desteği <a href="egitim-12-yonlendirme-filtreleme.html">Yönlendirme, Borular ve Filtreleme</a> dersinde anlatılıyor.</p>
 <h2 id="b7">Metni parçalama: for /f</h2>
 <pre>@echo off
 set "KAYIT=Ali,35,Ankara"
@@ -139,7 +139,7 @@ pause</pre>
 <ul>
 <li><code>tokens=1,2,3</code> ilk üç parçayı <code>%%a</code>, <code>%%b</code>, <code>%%c</code> değişkenlerine verir (değişken adları alfabetik sırayla devam eder).</li>
 <li><code>tokens=1,*</code> ilk parçayı ve <b>geri kalan metnin tamamını</b> ayrı değişkenlere verir.</li>
-<li><code>delims=</code> ayırıcı karakterleri belirler. Boşluk ayırıcı olarak yazılacaksa <code>delims=</code> sonrasına bir boşluk konur.</li>
+<li><code>delims=</code> ayırıcı karakterleri belirler. Boşluk ayırıcı olarak yazılacaksa <code>delims=</code> sonrasına bir boşluk konur. <code>skip</code>, <code>usebackq</code> ve dosya okuma gibi diğer seçenekler <a href="egitim-04-for-donguleri.html">for Döngüleri</a> dersinde.</li>
 </ul>
 <h2 id="b8">Rastgele metin ve birleştirme</h2>
 <pre>set "AD=dosya"

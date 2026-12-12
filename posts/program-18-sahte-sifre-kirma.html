@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Sahte Şifre Kırma Animasyonu</title>
-<meta name="description" content="Rastgele karakter dizileriyle bir şifreyi karakter karakter çözüyormuş görünümü veren, filmlerdeki şifre kırma sahnelerini taklit eden batch programı.">
+<meta name="description" content="Ekrana rastgele harf ve rakam dizileri döküp sonunda hedef metni çözülmüş şifre olarak gösteren, filmlerdeki şifre kırma sahnelerini taklit eden batch programı.">
 <meta name="kategori" content="batchornek">
 <meta name="tarih" content="2026-07-01 15:12">
 </head>
@@ -33,9 +33,9 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#0e6655;--b:#1abc9c">
-<!--px--><div class="px-hero"><small>Batch Uygulamaları</small><p>Rastgele karakter dizileriyle bir şifreyi karakter karakter çözüyormuş görünümü veren, filmlerdeki şifre kırma sahnelerini taklit eden batch programı.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Nasıl kullanılır?</a></li><li><a href="#b2">Kod nasıl çalışıyor?</a></li><li><a href="#b3">Özelleştirme</a></li></ol></nav><!--/px-->
-<p>Bu program, önceden belirlenen bir hedef metni rastgele karakterlerden başlayarak adım adım "çözüyormuş" gibi gösterir; filmlerdeki şifre kırma sahnelerine benzer bir görünüm oluşturur.</p>
-<div class="uyari"><p><b>Önemli:</b> Bu program tamamen görsel bir gösteridir; hiçbir dosyayı silmez, hiçbir ayarı değiştirmez ve internete bağlanmaz. Yalnızca ekran yazısını, rengini ve bir pencere başlığını değiştirir; pencereyi kapattığınızda bilgisayarınızda hiçbir iz kalmaz. Şaka amaçlı kullanırken karşındaki kişiyi gerçekten korkutmamaya dikkat et.</p></div>
+<!--px--><div class="px-hero"><small>Batch Uygulamaları</small><p>Ekrana rastgele harf ve rakam dizileri döküp sonunda hedef metni çözülmüş şifre olarak gösteren, filmlerdeki şifre kırma sahnelerini taklit eden batch programı.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Nasıl kullanılır?</a></li><li><a href="#b2">Kod nasıl çalışıyor?</a></li><li><a href="#b3">Özelleştirme</a></li></ol></nav><!--/px-->
+<p>Bu program, ekrana art arda rastgele karakter dizileri döktükten sonra önceden belirlenen hedef metni "çözülen şifre" olarak gösterir; filmlerdeki şifre kırma sahnelerine benzer bir görünüm oluşturur. Gerçekte hiçbir şifre denenmez veya çözülmez.</p>
+<div class="uyari"><p><b>Önemli:</b> Bu program tamamen görsel bir gösteridir; hiçbir dosyayı silmez, hiçbir ayarı değiştirmez ve internete bağlanmaz. Yalnızca ekran yazısını, rengini ve bir pencere başlığını değiştirir; pencereyi kapattığınızda bilgisayarınızda hiçbir iz kalmaz. Şaka amaçlı kullanırken karşınızdaki kişiyi gerçekten korkutmamaya dikkat edin.</p></div>
 <h2 id="b1">Nasıl kullanılır?</h2>
 <ol>
 <li>Aşağıdaki kodu Not Defteri'ne yapıştırın ve <code>program-18-sahte-sifre-kirma.bat</code> adıyla kaydedin (Kayıt türü: <b>Tüm dosyalar</b>).</li>
@@ -53,7 +53,7 @@ echo.
 for /l %%t in (1,1,20) do (
   set "satir="
   for /l %%k in (1,1,11) do (
-    set /a "idx=%random% %% 36"
+    set /a "idx=!random! %% 36"
     for %%c in (!idx!) do set "satir=!satir!!KARAKTER:~%%c,1!"
   )
   echo !satir!
@@ -63,9 +63,15 @@ echo.
 echo COZULDU: %HEDEF%
 pause >nul</pre>
 <h2 id="b2">Kod nasıl çalışıyor?</h2>
-<p>Program 20 satır boyunca rastgele harflerden oluşan diziler üretir, sonunda gerçek "hedef" metni gösterir. Dosyanın başındaki <code>setlocal enabledelayedexpansion</code> satırı, döngü içindeki değişkenlerin her adımda anlık olarak güncellenmesini sağlar; bu satır olmadan <code>!değişken!</code> biçimi çalışmaz.</p>
+<p>Program 20 satır boyunca rastgele harflerden oluşan diziler üretir, sonunda gerçek "hedef" metni gösterir. Dosyanın başındaki <code>setlocal enabledelayedexpansion</code> satırı, döngü içindeki değişkenlerin her adımda anlık olarak güncellenmesini sağlar; bu satır olmadan <code>!değişken!</code> biçimi çalışmaz. <code>!KARAKTER:~%%c,1!</code> ifadesi, <code>KARAKTER</code> metninin <code>%%c</code> numaralı konumundan başlayan 1 karakteri alır; içteki döngü bunu 11 kez tekrarlayarak bir satır oluşturur.</p>
+<p>Döngü içinde her turda yeni bir rastgele sayı almak için <code>!random!</code> kullanılır. Parantez içindeki <code>for</code> bloğu çalışmadan önce tek seferde okunduğundan, <code>%random%</code> yazılsaydı bloğun bütün turlarında aynı değer çıkardı. <code>!...!</code> biçimi, dosyanın başındaki <code>setlocal enabledelayedexpansion</code> satırı sayesinde değeri her turda yeniden okur.</p>
 <h2 id="b3">Özelleştirme</h2>
-<p>Kodun başındaki <b>AYARLAR</b> bölümündeki (varsa) değerleri değiştirerek metni, rengi veya hızı kendinize göre ayarlayabilirsiniz. <code>color 0a</code> komutundaki ilk rakam zemin, ikinci rakam yazı rengidir (0: siyah, a: açık yeşil, b: açık camgöbeği, c: açık kırmızı, e: sarı, f: beyaz).</p>
+<ul>
+<li><b>Çözülen şifre</b>: <code>set "HEDEF=ERISIM-2026"</code> satırındaki metni değiştirin. Rastgele satırların uzunluğunun hedefle aynı olması için içteki döngünün <code>(1,1,11)</code> değerindeki <code>11</code>'i yeni metnin karakter sayısına eşitleyin.</li>
+<li><b>Karakter havuzu</b>: <code>KARAKTER</code> değişkenine sembol eklerseniz <code>%% 36</code> değerini de yeni karakter sayısına göre güncelleyin.</li>
+<li><b>Süre ve renk</b>: Dış döngüdeki <code>20</code> satır sayısıdır. <code>color 0a</code> komutundaki ilk rakam zemin, ikinci rakam yazı rengidir (0: siyah, a: açık yeşil, c: açık kırmızı, f: beyaz).</li>
+</ul>
+<blockquote><code>%değişken:~başlangıç,uzunluk%</code> ile metinden parça alma <a href="egitim-13-metin-islemleri.html">metin (string) işlemleri</a> rehberinde, döngü içinde <code>!değişken!</code> kullanımı ise <a href="egitim-10-ileri-seviye.html">gecikmeli değişken ve kaçış karakterleri</a> rehberinde anlatılır. Onaltılık bloklarla benzer bir sahne için <a href="program-28-sahte-kripto-cozme.html">sahte kripto çözme ekranı</a> örneğine bakabilirsiniz.</blockquote>
 </div>
 </article>
 </main>

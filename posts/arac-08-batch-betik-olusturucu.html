@@ -190,10 +190,13 @@ form();ciz();
 <ul>
 <li>Etiket ve değişken adları yalnızca harf, rakam ve alt çizgi içerebilir; harfle başlamalıdır.</li>
 <li>Döngü komutlarında dosya adı <code>%%f</code>, sayaç <code>%%i</code> olarak yazılır. Betik dosyası yerine doğrudan Komut İstemi'nde denenecekse tek <code>%</code> kullanılmalıdır.</li>
-<li>Gecikmeli değişken genişletme, döngü içinde değeri değişen değişkenler için gerekir. Bu durumda değişkenler <code>!ad!</code> biçiminde yazılır.</li>
+<li>Gecikmeli değişken genişletme, döngü içinde değeri değişen değişkenler için gerekir. Bu durumda değişkenler <code>!ad!</code> biçiminde yazılır. Etkinken mesajlardaki <code>!</code> işaretleri ekranda görünmez.</li>
+<li>Menü bloğundaki <code>if errorlevel N</code> koşulu, hata kodunun <b>N veya daha büyük</b> olduğunu sınar. Bu yüzden araç koşulları büyükten küçüğe sıralar; elle düzenlerken bu sırayı bozmayın. Ayrıntı için <a href="egitim-09-menu-yapimi.html">menü yapımı</a> rehberine bakın.</li>
+<li>Türkçe karakter desteği <code>chcp 65001</code> satırıyla sağlanır; ancak dosyanın da UTF-8 olarak kaydedilmesi gerekir. İndirilen dosya UTF-8'dir; Not Defteri'nde düzenleyip kaydederken kodlamanın <b>UTF-8</b> kaldığını kontrol edin. Sorunlar ve çözümleri <a href="egitim-20-karakter-kodlamasi.html">Türkçe karakterler ve kodlama</a> rehberinde anlatılır.</li>
 <li>Oluşan betik çalıştırılmadan önce, özellikle dosya silen veya taşıyan komutlar içeriyorsa, deneme klasöründe test edilmelidir.</li>
 <li>Araç yalnızca metin üretir; hiçbir veri sunucuya gönderilmez ve komutlar çalıştırılmaz.</li>
 </ul>
+<blockquote>Etiket, <code>goto</code> ve <code>call</code> yapısının ayrıntıları <a href="egitim-05-goto-call.html">etiketler, goto ve call</a> rehberindedir. Menülü bir betiğin bitmiş hâlini görmek için <a href="program-03-sistem-bakim-menusu.html">sistem bakım menüsü</a> örneğini inceleyebilirsiniz.</blockquote>
 <script src="../assets/js/arac.js"></script>
 </div>
 </article>

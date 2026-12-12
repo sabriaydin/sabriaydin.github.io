@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Yazıcı tanınmıyor: ekleme ve paylaşma çözümleri</title>
-<meta name="description" content="Windows'ta yazıcı ekleme, çevrimdışı görünme sorunu ve ağ üzerinden yazıcı paylaşma.">
+<meta name="description" content="Windows 11 ve 10'da yazıcı ekleme, çevrimdışı görünen yazıcıyı düzeltme, takılan yazdırma kuyruğunu temizleme ve yazıcıyı ağda paylaşma adımları.">
 <meta name="kategori" content="windows">
 <meta name="tarih" content="2026-06-27 13:07">
 </head>
@@ -33,32 +33,63 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#0067c0;--b:#00a4ef">
-<!--px--><div class="px-hero"><small>Windows Rehber</small><p>Windows&#x27;ta yazıcı ekleme, çevrimdışı görünme sorunu ve ağ üzerinden yazıcı paylaşma.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Yazıcı ekleme</a></li><li><a href="#b2">Üretici sürücüsü</a></li><li><a href="#b3">&quot;Çevrimdışı&quot; görünüyorsa</a></li><li><a href="#b4">Yazdırma kuyruğu hizmetini yenileme</a></li><li><a href="#b5">Yazıcı paylaşma</a></li></ol></nav><!--/px-->
-<p>Yazıcı sorunları çoğunlukla sürücü, kuyruk veya bağlantı kaynaklıdır.</p>
+<!--px--><div class="px-hero"><small>Windows Rehber</small><p>Windows 11 ve 10&#x27;da yazıcı ekleme, çevrimdışı görünen yazıcıyı düzeltme, takılan yazdırma kuyruğunu temizleme ve yazıcıyı ağda paylaşma adımları.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Yazıcı ekleme</a></li><li><a href="#b2">Üretici sürücüsü</a></li><li><a href="#b3">&quot;Çevrimdışı&quot; görünüyorsa</a></li><li><a href="#b4">Yazdırma kuyruğu hizmetini yenileme</a></li><li><a href="#b5">Yazıcı paylaşma</a></li><li><a href="#b6">Sık karşılaşılan hatalar</a></li></ol></nav><!--/px-->
+<p>Yazıcı sorunları çoğunlukla sürücü, kuyruk veya bağlantı kaynaklıdır. Aşağıdaki adımlar Windows 11 ve Windows 10 için geçerlidir; menü adlarının farklı olduğu yerlerde ikisi de belirtilmiştir.</p>
 <h2 id="b1">Yazıcı ekleme</h2>
 <ol>
-<li>Yazıcıyı USB ile bağlayın veya Wi-Fi'a ekleyin, açın.</li>
-<li><b>Ayarlar &gt; Bluetooth ve cihazlar &gt; Yazıcılar ve tarayıcılar &gt; Cihaz ekleyin</b></li>
-<li>Yazıcı listede görünmezse <b>Yazıcı burada yok</b>'u seçip IP adresiyle ekleyin.</li>
+<li>Yazıcıyı USB ile bağlayın veya kendi ekranından ya da üreticinin uygulamasından Wi-Fi ağınıza ekleyin, sonra açın.</li>
+<li>Windows 11: <b>Ayarlar &gt; Bluetooth ve cihazlar &gt; Yazıcılar ve tarayıcılar &gt; Cihaz ekle</b>. Windows 10: <b>Ayarlar &gt; Cihazlar &gt; Yazıcılar ve tarayıcılar &gt; Yazıcı veya tarayıcı ekle</b>.</li>
+<li>Yazıcı listede görünmezse <b>İstediğim yazıcı listede yok</b> bağlantısını (Windows 11'de yanındaki <b>El ile ekle</b> düğmesini) seçip yazıcıyı IP adresiyle ekleme seçeneğini kullanın.</li>
 </ol>
+<p>Yazıcının IP adresini kendi menüsündeki ağ ayarlarından veya yazdırabileceğiniz ağ yapılandırma sayfasından öğrenebilirsiniz. Adres değiştikçe yazıcının "kaybolmaması" için modem arayüzünden yazıcıya sabit IP (DHCP rezervasyonu) verin.</p>
+<p>Kurulu yazıcıları ve durumlarını PowerShell ile görmek ve ağ yazıcısına ulaşılıp ulaşılmadığını sınamak için:</p>
+<pre>Get-Printer | Format-Table Name, DriverName, PortName, PrinterStatus
+Test-NetConnection 192.168.1.50 -Port 9100</pre>
+<p>Adresi kendi yazıcınızınkiyle değiştirin; 9100 çoğu ağ yazıcısının ham yazdırma bağlantı noktasıdır (IPP kullanan yazıcılarda 631). Sonuçta <code>TcpTestSucceeded : True</code> görmüyorsanız sorun Windows'ta değil ağdadır; <a href="windows-09-wifi-internet-baglanti-sorunlari.html">Wi-Fi ve internet bağlantı sorunları</a> rehberine bakın.</p>
 <h2 id="b2">Üretici sürücüsü</h2>
-<p>Yazıcı marka ve model adıyla üreticinin destek sayfasından en son sürücü paketini indirin. Windows'un genel sürücüsü bazı özellikleri sunmaz.</p>
+<p>Yazıcı marka ve model adıyla üreticinin destek sayfasından en son sürücü paketini indirin. Windows'un genel sürücüsü bazı özellikleri (çift taraflı baskı, tarama, mürekkep düzeyi) sunmayabilir.</p>
+<ul>
+<li>Güncel yazıcıların çoğu, Windows'un yerleşik IPP (Mopria) sınıf sürücüsüyle ek sürücü kurmadan yazdırabilir. Microsoft yeni yazıcılar için bu yöntemi öne çıkarıyor ve üçüncü taraf yazıcı sürücülerinin Windows Update üzerinden dağıtımını aşamalı olarak azaltıyor. Tarama gibi ek özellikler için üreticinin uygulaması yine gerekebilir.</li>
+<li>Bozuk bir sürücüyü tamamen kaldırmak için önce yazıcıyı listeden kaldırın, ardından <b>Yazdırma sunucusu özellikleri &gt; Sürücüler</b> sekmesinde sürücüyü seçip <b>Kaldır &gt; Sürücüyü ve sürücü paketini kaldır</b> deyin. Bu pencere şu komutla da açılır:</li>
+</ul>
+<pre>printui /s /t2</pre>
+<p>Sürücü sorunlarının genel çözümü için <a href="windows-07-surucu-driver-guncelleme-ve-sorun-giderme.html">sürücü güncelleme ve sorun giderme</a> rehberine bakabilirsiniz.</p>
 <h2 id="b3">"Çevrimdışı" görünüyorsa</h2>
 <ul>
-<li>Yazıcının açık ve aynı ağda olduğunu doğrulayın.</li>
-<li>Yazıcı özelliklerinde <b>Yazıcıyı çevrimdışı kullan</b> seçeneğinin işaretsiz olduğuna bakın.</li>
+<li>Yazıcının açık olduğunu, kağıt veya mürekkep uyarısı vermediğini ve bilgisayarla aynı ağda olduğunu doğrulayın. Misafir ağına bağlanan cihazlar birbirini göremez.</li>
+<li>Yazdırma kuyruğunu açıp <b>Yazıcı</b> menüsünde <b>Yazıcıyı çevrimdışı kullan</b> seçeneğinin işaretsiz olduğuna bakın.</li>
 <li>Kuyrukta takılı iş varsa <b>Yazdırma kuyruğunu aç</b> &gt; <b>Yazıcı &gt; Tüm belgeleri iptal et</b>.</li>
+<li>Yazıcının IP adresi değiştiyse <b>Yazıcı özellikleri &gt; Bağlantı Noktaları</b> sekmesinde doğru adresli bağlantı noktasını seçin veya yazıcıyı kaldırıp yeniden ekleyin. Aynı sekmedeki <b>Bağlantı Noktasını Yapılandır</b> penceresinde <b>SNMP Durumu Etkin</b> kutusunu kaldırmak, bazı yazıcılarda yersiz "çevrimdışı" uyarısını giderir.</li>
+<li>Belgeler yanlış yazıcıya gidiyorsa <b>Yazıcılar ve tarayıcılar</b> sayfasındaki <b>Windows'un varsayılan yazıcımı yönetmesine izin ver</b> seçeneğini kapatıp varsayılan yazıcıyı kendiniz belirleyin.</li>
+<li>Yazıcı sorun gidericisini çalıştırın: Windows 11'de <b>Ayarlar &gt; Sistem &gt; Sorun giderme &gt; Diğer sorun gidericiler</b>, Windows 10'da <b>Ayarlar &gt; Güncelleştirme ve Güvenlik &gt; Sorun Gider &gt; Ek sorun gidericiler</b>. Yeni sürümlerde bu araç <b>Yardım Al</b> uygulamasında açılabilir.</li>
 </ul>
 <h2 id="b4">Yazdırma kuyruğu hizmetini yenileme</h2>
 <pre>net stop spooler
 del /Q /F /S "%systemroot%\System32\spool\PRINTERS\*.*"
 net start spooler</pre>
-<p>Komutları yönetici terminalinde çalıştırın.</p>
+<p>Komutları yönetici terminalinde çalıştırın. Bu işlem yalnızca bekleyen yazdırma işlerini siler; yazıcılar ve sürücüler yerinde kalır. PowerShell'de aynı işi belirli bir yazıcı için şöyle yapabilirsiniz:</p>
+<pre>Get-PrintJob -PrinterName "Yazıcı Adı" | Remove-PrintJob
+Restart-Service -Name Spooler -Force</pre>
+<blockquote>İnternette eski bir güvenlik önerisi olarak "Yazdırma Biriktiricisi hizmetini devre dışı bırakın" tavsiyesine rastlayabilirsiniz. Bu, bilgisayarda yazdırmayı tamamen kapatır. Hizmetin başlangıç türü <b>Otomatik</b> olmalıdır; güvenlik için Windows'u güncel tutmak yeterlidir.</blockquote>
 <h2 id="b5">Yazıcı paylaşma</h2>
+<p>Yazıcı ağa doğrudan (Wi-Fi veya kabloyla) bağlanabiliyorsa her bilgisayara IP adresiyle eklemek en sorunsuz yoldur. Yalnızca USB yazıcılarda bilgisayar üzerinden paylaşım yapın:</p>
 <ol>
-<li>Yazıcı bağlı bilgisayarda <b>Yazıcı özellikleri &gt; Paylaşım</b> sekmesinde <b>Bu yazıcıyı paylaş</b>'ı işaretleyin.</li>
-<li>Diğer bilgisayarda <b>Cihaz ekle &gt; Yazıcı burada yok &gt; Paylaşılan yazıcı seçin</b> ile <code>\\BilgisayarAdı\YazıcıAdı</code> yazarak ekleyin.</li>
+<li>Her iki bilgisayarda ağ profilini <b>Özel</b> yapın. Windows 11: <b>Ayarlar &gt; Ağ ve internet &gt; Wi-Fi</b> (veya <b>Ethernet</b>) &gt; bağlantı özellikleri &gt; <b>Ağ profili türü</b>. Windows 10: <b>Ayarlar &gt; Ağ ve İnternet &gt; Durum &gt; Özellikler</b>.</li>
+<li><b>Ağ bulma</b> ile <b>Dosya ve yazıcı paylaşımı</b>nı açın. Windows 11: <b>Ayarlar &gt; Ağ ve internet &gt; Gelişmiş ağ ayarları &gt; Gelişmiş paylaşım ayarları</b>. Windows 10: <b>Denetim Masası &gt; Ağ ve Paylaşım Merkezi &gt; Gelişmiş paylaşım ayarlarını değiştir</b>.</li>
+<li>Yazıcı bağlı bilgisayarda <b>Yazıcı özellikleri &gt; Paylaşım</b> sekmesinde <b>Bu yazıcıyı paylaş</b>'ı işaretleyin ve kısa, boşluksuz bir paylaşım adı verin.</li>
+<li>Diğer bilgisayarda <b>Cihaz ekle &gt; İstediğim yazıcı listede yok</b> yolundan paylaşılan yazıcıyı adıyla seçme seçeneğini işaretleyip <code>\\BilgisayarAdı\YazıcıAdı</code> yazarak ekleyin.</li>
 </ol>
+<p>Aynı işlemler PowerShell ile de yapılabilir (ilki yazıcının bağlı olduğu bilgisayarda, ikincisi diğer bilgisayarda):</p>
+<pre>Set-Printer -Name "Yazıcı Adı" -Shared $true -ShareName "Ofis"
+Add-Printer -ConnectionName "\\BilgisayarAdı\Ofis"</pre>
+<p>Paylaşılan yazıcı, bağlı olduğu bilgisayar açık ve uyanıkken çalışır. Paylaşımı geri almak için <b>Bu yazıcıyı paylaş</b> kutusunu kaldırmanız yeterlidir.</p>
+<h2 id="b6">Sık karşılaşılan hatalar</h2>
+<ul>
+<li><b>0x0000011b ile bağlanamama</b>: Yazdırma bağlantılarındaki güvenlik sıkılaştırmasından kaynaklanır. Her iki bilgisayara da tüm güncelleştirmeleri yükleyin. Bu korumayı kayıt defterinden kapatmayı öneren tavsiyeler güvenlik açığını yeniden açar; mümkünse yazıcıyı IP adresiyle doğrudan ekleyin.</li>
+<li><b>Paylaşılan yazıcı eklenirken yönetici izni isteniyor</b>: Güncel Windows sürümlerinde standart kullanıcılar ağ üzerinden yazıcı sürücüsü yükleyemez. Yazıcıyı yönetici hesabıyla ekleyin veya istemci bilgisayara üreticinin sürücüsünü önceden kurun.</li>
+<li><b>Bilgisayar adı bulunamıyor</b>: <code>\\BilgisayarAdı</code> yerine <code>\\192.168.1.20\YazıcıAdı</code> gibi IP adresini deneyin. Güvenlik duvarında <b>Dosya ve Yazıcı Paylaşımı</b> kurallarının özel ağ için açık olduğundan emin olun; <a href="windows-26-guvenlik-duvari-ile-programin-internetini-engelleme.html">güvenlik duvarı rehberi</a> kuralların nerede yönetildiğini gösterir.</li>
+<li><b>Yazdırma Biriktiricisi kendiliğinden duruyor</b>: Genellikle bozuk bir sürücüden kaynaklanır. Kullanmadığınız yazıcıları ve sürücülerini <code>printui /s /t2</code> penceresinden kaldırın.</li>
+</ul>
 </div>
 </article>
 </main>

@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>HTML Rehberi: HTML Nedir ve İlk Sayfanızı Oluşturma</title>
-<meta name="description" content="HTML nedir, etiket ve nitelik ne demek? Not Defteri ile ilk web sayfanızı yazın ve tarayıcıda açın.">
+<meta name="description" content="HTML nedir, etiket, öğe ve nitelik ne demek? Not Defteri ile ilk web sayfanızı yazın, UTF-8 olarak kaydedin, tarayıcıda açın ve sık yapılan hataları öğrenin.">
 <meta name="kategori" content="html">
 <meta name="tarih" content="2026-03-01 21:10">
 </head>
@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#e44d26;--b:#f0a04b">
-<!--px--><div class="px-hero"><small>HTML Rehberi</small><p>HTML nedir, etiket ve nitelik ne demek? Not Defteri ile ilk web sayfanızı yazın ve tarayıcıda açın.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Etiket, öğe ve nitelik</a></li><li><a href="#b2">İlk sayfanızı oluşturma</a></li><li><a href="#b3">Satır satır açıklama</a></li><li><a href="#b4">Değişiklik yapınca ne olur?</a></li><li><a href="#b5">Yorum satırı</a></li><li><a href="#b6">Sık yapılan hatalar</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>HTML Rehberi</small><p>HTML nedir, etiket, öğe ve nitelik ne demek? Not Defteri ile ilk web sayfanızı yazın, UTF-8 olarak kaydedin, tarayıcıda açın ve sık yapılan hataları öğrenin.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Etiket, öğe ve nitelik</a></li><li><a href="#b2">İlk sayfanızı oluşturma</a></li><li><a href="#b3">Satır satır açıklama</a></li><li><a href="#b4">Değişiklik yapınca ne olur?</a></li><li><a href="#b5">Yorum satırı</a></li><li><a href="#b6">Sık yapılan hatalar</a></li></ol></nav><!--/px-->
 <p>HTML (HyperText Markup Language), web sayfalarının iskeletini oluşturan işaretleme dilidir. Bir programlama dili değildir; hesap yapmaz, karar vermez. Metne "bu bir başlık", "bu bir resim", "bu bir bağlantı" diye anlam kazandırır. Tarayıcı (Chrome, Edge, Firefox) bu işaretleri okuyarak sayfayı ekrana çizer. İnternette gördüğünüz her sayfanın temelinde HTML vardır.</p>
 <h2 id="b1">Etiket, öğe ve nitelik</h2>
 <p>HTML, <b>etiketlerle</b> yazılır. Etiketler küçüktür (<code>&lt;</code>) ve büyüktür (<code>&gt;</code>) işaretleri arasına yazılır. Çoğu etiketin bir açılış, bir de kapanış hali vardır; kapanışta etiket adının önüne <code>/</code> konur.</p>
@@ -48,10 +48,10 @@
 <pre>&lt;a href="https://ornek.com"&gt;Örnek siteye git&lt;/a&gt;</pre>
 <p>Burada <code>href</code>, bağlantının nereye gideceğini söyleyen niteliktir. Bazı etiketlerin kapanışı yoktur (örneğin <code>&lt;br&gt;</code>, <code>&lt;img&gt;</code>, <code>&lt;hr&gt;</code>); bunlara boş öğe denir.</p>
 <h2 id="b2">İlk sayfanızı oluşturma</h2>
-<p>HTML yazmak için özel bir programa gerek yok. Windows'ta Not Defteri yeterlidir.</p>
+<p>HTML yazmak için özel bir programa gerek yok. Windows'ta Not Defteri yeterlidir. İlerleyen derslerde renklendirme ve otomatik tamamlama sunan <a href="ucretsiz-19-visual-studio-code.html">Visual Studio Code</a> gibi bir kod düzenleyiciye geçmek işinizi kolaylaştırır.</p>
 <ol>
 <li>Masaüstünde <b>Sağ tık &gt; Yeni &gt; Metin Belgesi</b> seçin.</li>
-<li>Dosya adını <code>index.html</code> yapın. Uzantı <code>.txt</code> olarak kalırsa çalışmaz. Uzantıları göremiyorsanız Dosya Gezgini'nde <b>Görünüm &gt; Dosya adı uzantıları</b> seçeneğini açın.</li>
+<li>Dosya adını <code>index.html</code> yapın. Uzantı <code>.txt</code> olarak kalırsa çalışmaz. Uzantıları göremiyorsanız Dosya Gezgini'nde <b>Görünüm &gt; Göster &gt; Dosya adı uzantıları</b> seçeneğini açın (Windows 10'da <b>Görünüm</b> sekmesindedir; ayrıntılar <a href="windows-25-dosya-uzantilarini-ve-gizli-dosyalari-gosterme.html">dosya uzantılarını gösterme</a> rehberinde).</li>
 <li>Dosyayı Not Defteri ile açın ve aşağıdaki kodu yapıştırın.</li>
 <li><b>Dosya &gt; Kaydedin</b> yapın. Türkçe karakterler için kodlamanın <b>UTF-8</b> olduğundan emin olun (Farklı Kaydet penceresinin altında yazar).</li>
 <li>Dosyaya çift tıklayın; tarayıcınızda açılır.</li>
@@ -93,7 +93,7 @@
 <li>Nitelik değerlerini tırnak içine almamak</li>
 </ul>
 <blockquote>Denemek için kodu <a href="html-arac-02-html-onizleme.html">HTML Önizleme aracına</a> yapıştırabilirsiniz; dosya oluşturmanıza gerek kalmadan sonucu anında görürsünüz.</blockquote>
-<p>Sonraki derste sayfanın metin yapısını kuran başlıkları, paragrafları ve biçimlendirme etiketlerini öğreneceksiniz.</p>
+<p>Sonraki derste sayfanın metin yapısını kuran <a href="html-02-basliklar-paragraflar.html">başlıkları, paragrafları ve biçimlendirme etiketlerini</a> öğreneceksiniz.</p>
 </div>
 </article>
 </main>

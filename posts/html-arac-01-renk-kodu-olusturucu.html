@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Renk Kodu Oluşturucu</title>
-<meta name="description" content="Renk seçin, HEX, RGB ve HSL kodlarını tek tıkla kopyalayın; uyumlu renk önerileri al.">
+<meta name="description" content="Renk seçin; HEX, RGB ve HSL kodlarını birbirine dönüştürüp tek tıkla kopyalayın, tamamlayıcı, benzer ve üçlü uyumlu renk önerileriyle palet oluşturun.">
 <meta name="kategori" content="htmlaraclari">
 <meta name="tarih" content="2026-03-01 16:52">
 </head>
@@ -33,8 +33,8 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#c0392b;--b:#ff7e5f">
-<!--px--><div class="px-hero"><small>HTML Uygulamaları</small><p>Renk seçin, HEX, RGB ve HSL kodlarını tek tıkla kopyalayın; uyumlu renk önerileri al.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Aracı deneyin</a></li><li><a href="#b2">Nasıl kullanılır?</a></li><li><a href="#b3">Kodlar ne demek?</a></li><li><a href="#b4">CSS&#x27;te kullanımı</a></li></ol></nav><!--/px-->
-<p>Web sayfalarında renkler kodla yazılır. Bu araçla bir renk seçip CSS'te kullanabileceğin HEX, RGB ve HSL kodlarını anında alabilirsiniz. Uyumlu renk önerileri de gösterir.</p>
+<!--px--><div class="px-hero"><small>HTML Uygulamaları</small><p>Renk seçin; HEX, RGB ve HSL kodlarını birbirine dönüştürüp tek tıkla kopyalayın, tamamlayıcı, benzer ve üçlü uyumlu renk önerileriyle palet oluşturun.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Aracı deneyin</a></li><li><a href="#b2">Nasıl kullanılır?</a></li><li><a href="#b3">Kodlar ne demek?</a></li><li><a href="#b4">CSS&#x27;te kullanımı</a></li></ol></nav><!--/px-->
+<p>Web sayfalarında renkler kodla yazılır. Bu araçla bir renk seçip CSS'te kullanabileceğiniz HEX, RGB ve HSL kodlarını anında alabilirsiniz. Uyumlu renk önerileri de gösterir.</p>
 <h2 id="b1">Aracı deneyin</h2>
 <div class="arac">
   <div class="renk" id="sw"><span id="swt"></span></div>
@@ -118,7 +118,15 @@ yaz();
   background-color: hsl(3, 66%, 93%);
   border-bottom: 3px solid rgb(183, 42, 37);
 }</pre>
-<p>Üç yazım da aynı sonucu verir; birini seçin ve tutarlı kullanın. Rengi öğrendiklerini uygulamak için <a href="html-arac-02-html-onizleme.html">HTML Önizleme</a> aracında deneyebilirsiniz.</p>
+<p>Üç yazım da aynı sonucu verir; birini seçin ve tutarlı kullanın. Rengi öğrendiklerinizi uygulamak için <a href="html-arac-02-html-onizleme.html">HTML Önizleme</a> aracında deneyebilirsiniz.</p>
+<p>Saydamlık gerekiyorsa koda dördüncü bir değer (alfa) eklenir. Aşağıdaki üç satır da aynı rengi yüzde 50 saydam verir; 8 haneli HEX yazımında son iki hane saydamlığı belirtir (<code>80</code> yaklaşık yüzde 50'dir):</p>
+<pre>.kutu {
+  background: rgb(183 42 37 / 50%);
+  background: hsl(3 66% 43% / 0.5);
+  background: #B72A2580;
+}</pre>
+<p>Sitede aynı rengi birçok yerde kullanacaksanız kodu bir kez CSS değişkenine atayın (<code>:root { --ana-renk: #B72A25; }</code>) ve her yerde <code>var(--ana-renk)</code> yazın. Böylece rengi değiştirmek için tek satırı düzenlemeniz yeter.</p>
+<blockquote>Seçtiğiniz renkleri metin ve arka plan olarak birlikte kullanacaksanız okunabilirliği <a href="html-arac-10-renk-kontrast-denetleyicisi.html">Renk Kontrast Denetleyicisi</a> ile ölçün. Renk birimleri ve yazı tipleri <a href="html-12-css-renkler-yazi-tipleri.html">CSS ile renkler ve yazı tipleri</a> rehberinde, değişkenlerle koyu tema yapımı <a href="html-26-css-degiskenleri-ve-koyu-tema.html">CSS değişkenleri ve koyu tema</a> rehberinde anlatılıyor.</blockquote>
 <script src="../assets/js/arac.js"></script>
 </div>
 </article>

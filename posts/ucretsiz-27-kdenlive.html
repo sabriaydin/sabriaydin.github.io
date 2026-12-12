@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Kdenlive: Ücretsiz Video Düzenleme Programı</title>
-<meta name="description" content="Kdenlive nedir, hangi özellikleri sunar ve resmi indirme bağlantıları.">
+<meta name="description" content="Kdenlive ile ücretsiz ve filigransız video düzenleme; çok kanallı zaman çizelgesi, geçiş ve efektler, proxy klipler, otomatik altyazı, render ayarları, winget kurulumu ve indirme bağlantısı.">
 <meta name="kategori" content="medya">
 <meta name="tarih" content="2026-07-22 23:48">
 </head>
@@ -33,17 +33,19 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#c2185b;--b:#ff6f91">
-<!--px--><div class="px-hero"><small>Medya Programları</small><p>Kdenlive nedir, hangi özellikleri sunar ve resmi indirme bağlantıları.</p><div class="prog-icon pi-float pi-l" style="--hue:18"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M3 15h18M8 5v4M8 15v4M16 5v4M16 15v4"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
-<p><b>Kdenlive</b>, KDE topluluğu tarafından geliştirilen açık kaynaklı, çok kanallı bir video düzenleme programıdır.</p>
+<!--px--><div class="px-hero"><small>Medya Programları</small><p>Kdenlive ile ücretsiz ve filigransız video düzenleme; çok kanallı zaman çizelgesi, geçiş ve efektler, proxy klipler, otomatik altyazı, render ayarları, winget kurulumu ve indirme bağlantısı.</p><div class="prog-icon pi-float pi-l" style="--hue:18"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M3 15h18M8 5v4M8 15v4M16 5v4M16 15v4"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
+<p><b>Kdenlive</b>, KDE topluluğu tarafından geliştirilen ücretsiz ve açık kaynaklı, çok kanallı bir video düzenleme programıdır. Hesap gerektirmez ve dışa aktarılan videolara filigran eklemez.</p>
 <h2 id="b1">Ne işe yarar?</h2>
 <ul>
 <li>Çok kanallı zaman çizelgesi ile video ve ses düzenleme.</li>
 <li>Geçişler, efektler ve başlık oluşturma araçları.</li>
 <li>Proxy klipler ile ağır videolarda akıcı çalışma.</li>
+<li>Anahtar kareler (keyframe) ile efektlerin ve konumun zamanla değişmesini sağlama.</li>
+<li>Konuşmayı yazıya çevirerek otomatik altyazı oluşturma (ilk kullanımda ek konuşma tanıma bileşeninin indirilmesi gerekir).</li>
 <li>Ücretsiz ve filigransızdır.</li>
 </ul>
 <h2 id="b2">Desteklenen platformlar</h2>
-<p>Windows, Linux ve macOS için sürümleri bulunur.</p>
+<p>Windows (yükleyici ve taşınabilir sürüm), Linux (AppImage, Flatpak ve dağıtım paketleri) ve macOS için sürümleri bulunur.</p>
 <h2 id="b3">Resmi indirme bağlantıları</h2>
 <table>
 <thead><tr><th>Seçenek</th><th>Bağlantı</th></tr></thead>
@@ -51,21 +53,26 @@
 <tr><td>Resmi indirme sayfası</td><td><a href="https://kdenlive.org/en/download/">kdenlive.org/en/download</a></td></tr>
 </tbody>
 </table>
+<p>winget ile kurmak için: <code>winget install --id KDE.Kdenlive -e</code></p>
 <h2 id="b4">Kurulum</h2>
 <ol>
 <li>İşletim sisteminize uygun sürümü resmi sayfadan indirin.</li>
 <li>Yükleyiciyi çalıştırın ve kurulumu tamamlayın.</li>
 <li>Yeni bir proje oluşturun, videoları ekleyin ve zaman çizelgesinde düzenleyin.</li>
+<li>Düzenleme bitince <b>Proje</b> menüsündeki <b>Render</b> komutuyla (Ctrl+Enter) dışa aktarma penceresini açın, bir hazır ayar seçin (genel kullanım için MP4 tabanlı bir ayar) ve dosyayı oluşturun.</li>
 </ol>
 <h2 id="b5">Güvenli indirme ve notlar</h2>
 <ul>
 <li>Büyük projelerde proxy kullanımı akıcılığı artırır.</li>
 <li>Dışa aktarırken hedef platforma uygun hazır ayarı seçin.</li>
 <li>Yalnızca resmi sayfadan indirin.</li>
+<li>Proje dosyası (.kdenlive) videoların kendisini değil, yalnızca bilgisayardaki konumlarını içerir. Kaynak dosyaları taşırsanız proje açılırken eksik dosya uyarısı alırsınız; projeyi başka bir bilgisayara taşımak için Kdenlive'ın proje arşivleme özelliğini kullanın.</li>
+<li>Telefonla çekilen değişken kare hızlı videolarda ses ve görüntü kayması görülebilir; bu tür dosyaları önce sabit kare hızlı bir biçime dönüştürmek sorunu azaltır.</li>
+<li>Program beklenmedik biçimde kapanırsa bir sonraki açılışta otomatik kaydedilen kopyayı geri yüklemeyi önerir; yine de çalışırken düzenli olarak kaydedin.</li>
 </ul>
 <h2 id="b6">Güvenlik Geçmişi</h2>
 <div class="sec-card sec-warn"><span class="sec-pill warn">Geçmişte bilinen açık(lar) var — güncel sürüm güvenli</span><p>CVE-2026-45184, saldırganın kontrolündeki bir proje dosyasının güvensiz işlenmesine yol açan küçük önemde bir açıktır; v26.04.1 ile giderilmiştir. Proje KDE topluluğu tarafından aktif geliştirilmektedir.</p><p class="sec-note"><b>Not:</b> Üçüncü taraflardan alınan proje dosyaları güvenilmeyen kaynaklardan açılırken dikkatli olunması önerilir.</p></div>
-<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır.</blockquote>
+<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır. Düzenlenecek görüntüleri kaydetmek için <a href="ucretsiz-07-obs-studio.html">OBS Studio</a>, sesi ayrıca temizlemek için <a href="ucretsiz-08-audacity.html">Audacity</a>, videoları düzenlemeye uygun biçime dönüştürmek için <a href="ucretsiz-09-handbrake.html">HandBrake</a> yazısına bakabilirsiniz.</blockquote>
 </div>
 </article>
 </main>

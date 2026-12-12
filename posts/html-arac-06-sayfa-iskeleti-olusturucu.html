@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>HTML Sayfa İskeleti Oluşturucu</title>
-<meta name="description" content="Başlık ve dil seçerek doğru yazılmış boş bir HTML sayfa şablonu alın; kopyalayın veya indirin.">
+<meta name="description" content="Başlık, dil ve açıklama girerek doctype, charset, viewport ve anlamsal bölümleri içeren doğru yazılmış bir HTML sayfa şablonu oluşturun; kopyalayın veya indirin.">
 <meta name="kategori" content="htmlaraclari">
 <meta name="tarih" content="2026-06-08 20:32">
 </head>
@@ -33,8 +33,8 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#c0392b;--b:#ff7e5f">
-<!--px--><div class="px-hero"><small>HTML Uygulamaları</small><p>Başlık ve dil seçerek doğru yazılmış boş bir HTML sayfa şablonu alın; kopyalayın veya indirin.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Aracı deneyin</a></li><li><a href="#b2">Nasıl kullanılır?</a></li><li><a href="#b3">Üretilen kodda neler var?</a></li></ol></nav><!--/px-->
-<p>Her yeni sayfada <code>&lt;!DOCTYPE html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;meta&gt;</code> gibi aynı satırları baştan yazmak sıkıcıdır ve hata yapmak kolaydır. Bu araç bilgilerini doldurduğun anda doğru yazılmış bir başlangıç şablonu üretir.</p>
+<!--px--><div class="px-hero"><small>HTML Uygulamaları</small><p>Başlık, dil ve açıklama girerek doctype, charset, viewport ve anlamsal bölümleri içeren doğru yazılmış bir HTML sayfa şablonu oluşturun; kopyalayın veya indirin.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Aracı deneyin</a></li><li><a href="#b2">Nasıl kullanılır?</a></li><li><a href="#b3">Üretilen kodda neler var?</a></li><li><a href="#b4">Dosyayı kaydederken dikkat edilecekler</a></li></ol></nav><!--/px-->
+<p>Her yeni sayfada <code>&lt;!DOCTYPE html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;meta&gt;</code> gibi aynı satırları baştan yazmak sıkıcıdır ve hata yapmak kolaydır. Bu araç bilgileri doldurduğunuz anda doğru yazılmış bir başlangıç şablonu üretir.</p>
 <h2 id="b1">Aracı deneyin</h2>
 <div class="arac">
   <div class="satir">
@@ -82,7 +82,7 @@ uret();
 <ol>
 <li>Sayfa başlığını, dilini ve isteğe bağlı açıklamasını yazın.</li>
 <li>İstediğiniz eklemeleri işaretleyin. CSS veya JS dosyasını bağlarsanız aynı klasörde <code>style.css</code> ve <code>script.js</code> adlı dosyaları oluşturmayı unutmayın.</li>
-<li>Kodu kopyala veya <b>index.html olarak indirin</b>. Dosyaya çift tıklayınca tarayıcıda açılır.</li>
+<li>Kodu kopyalayın veya <b>index.html olarak indirin</b> düğmesini kullanın. Dosyaya çift tıklayınca tarayıcıda açılır.</li>
 </ol>
 <h2 id="b3">Üretilen kodda neler var?</h2>
 <ul>
@@ -90,9 +90,24 @@ uret();
 <li><code>&lt;meta charset="utf-8"&gt;</code>: Türkçe karakterlerin düzgün görünmesini sağlar.</li>
 <li><code>viewport</code>: Sayfanın telefonlarda doğru ölçekte görünmesini sağlar.</li>
 <li><code>&lt;title&gt;</code> ve açıklama: Sekme başlığı ve arama motorlarındaki özet metni.</li>
-<li><code>&lt;header&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;footer&gt;</code>: 8. derste anlatılan anlamsal bölümler.</li>
+<li><code>&lt;header&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;footer&gt;</code>: <a href="html-08-anlamsal-yapi.html">anlamsal etiketler</a> dersinde anlatılan bölümler.</li>
+<li><code>&lt;script src="script.js"&gt;</code>: <code>&lt;/body&gt;</code> kapanışından hemen önce yer alır; böylece betik çalıştığında sayfadaki öğeler hazır olur.</li>
 </ul>
-<p>Çıkan kodu denemek için <a href="html-arac-02-html-onizleme.html">HTML Önizleme</a> aracına yapıştırabilir, bu etiketlerin ne işe yaradığını <a href="html-01-html-nedir.html">HTML Rehberi</a> dersinden okuyabilirsiniz.</p>
+<h2 id="b4">Dosyayı kaydederken dikkat edilecekler</h2>
+<ul>
+<li><b>Kodlama:</b> Not Defteri'nde <b>Farklı Kaydet</b> penceresinde kodlamayı <b>UTF-8</b> seçin. Dosya başka bir kodlamayla kaydedilirse <code>charset="utf-8"</code> satırı olsa bile Türkçe harfler bozuk görünür.</li>
+<li><b>Uzantı:</b> Kayıt türünü <b>Tüm dosyalar</b> yapın; aksi halde dosya <code>index.html.txt</code> olarak kaydedilebilir. Uzantıları görmek için Dosya Gezgini'nde <b>Görünüm &gt; Göster &gt; Dosya adı uzantıları</b> seçeneğini açın (Windows 10'da <b>Görünüm</b> sekmesindeki <b>Dosya adı uzantıları</b> kutusu).</li>
+<li><b>Dosya adları:</b> Sayfa, CSS ve resim dosyalarına küçük harfli, boşluksuz ve Türkçe karaktersiz adlar verin (<code>hakkimda.html</code>, <code>kapak-resmi.jpg</code>). Sunucuların çoğu büyük-küçük harfe duyarlıdır; <code>Style.css</code> ile <code>style.css</code> farklı dosya sayılır.</li>
+<li><b>Ana sayfa adı:</b> Sitenin ilk sayfası <code>index.html</code> adını taşımalıdır; sunucular klasör adresi istendiğinde bu dosyayı açar.</li>
+</ul>
+<pre>sitem/
+├── index.html
+├── hakkimda.html
+├── style.css
+├── script.js
+└── resimler/
+    └── kapak-resmi.jpg</pre>
+<p>Çıkan kodu denemek için <a href="html-arac-02-html-onizleme.html">HTML Önizleme</a> aracına yapıştırabilir, bu etiketlerin ne işe yaradığını <a href="html-01-html-nedir.html">HTML Rehberi</a> dersinden okuyabilirsiniz. Açıklama, Open Graph ve sosyal medya etiketlerini eklemek için <a href="html-arac-13-meta-etiketi-olusturucu.html">Meta Etiketi Oluşturucu</a> aracını kullanın.</p>
 <script src="../assets/js/arac.js"></script>
 </div>
 </article>

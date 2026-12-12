@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>HTML Rehberi: Görseller</title>
-<meta name="description" content="img etiketi, alt metni, boyutlar, figure ve figcaption, resim formatları ve yol hatalarını çözme.">
+<meta name="description" content="img etiketi, alt metni yazımı, width ve height, figure ve figcaption, JPG, PNG, WebP, AVIF ve SVG formatları, geç yükleme ve resim yolu hatalarını çözme.">
 <meta name="kategori" content="html">
 <meta name="tarih" content="2026-03-29 22:56">
 </head>
@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#e44d26;--b:#f0a04b">
-<!--px--><div class="px-hero"><small>HTML Rehberi</small><p>img etiketi, alt metni, boyutlar, figure ve figcaption, resim formatları ve yol hatalarını çözme.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Resmi nereye koymalı?</a></li><li><a href="#b2">alt metni nasıl yazılır?</a></li><li><a href="#b3">Resim formatları</a></li><li><a href="#b4">figure ve figcaption</a></li><li><a href="#b5">Geç yükleme</a></li><li><a href="#b6">Resmi sayfaya sığdırmak</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>HTML Rehberi</small><p>img etiketi, alt metni yazımı, width ve height, figure ve figcaption, JPG, PNG, WebP, AVIF ve SVG formatları, geç yükleme ve resim yolu hatalarını çözme.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Resmi nereye koymalı?</a></li><li><a href="#b2">alt metni nasıl yazılır?</a></li><li><a href="#b3">Resim formatları</a></li><li><a href="#b4">figure ve figcaption</a></li><li><a href="#b5">Geç yükleme</a></li><li><a href="#b6">Resmi sayfaya sığdırmak</a></li></ol></nav><!--/px-->
 <p>Sayfaya resim eklemek için <code>&lt;img&gt;</code> etiketi kullanılır. Bu etiket <b>boş öğedir</b>; kapanış etiketi yoktur ve bilgiler niteliklerle verilir.</p>
 <pre>&lt;img src="resimler/kedi.jpg" alt="Pencere önünde uyuyan sarı bir kedi" width="600" height="400"&gt;</pre>
 <ul>
@@ -61,11 +61,12 @@
 <tr><td>JPG</td><td>Fotoğraflar; küçük dosya boyutu</td></tr>
 <tr><td>PNG</td><td>Ekran görüntüleri, şeffaf arka plan gereken görseller</td></tr>
 <tr><td>WebP</td><td>Modern format; JPG ve PNG'den daha küçük dosya</td></tr>
+<tr><td>AVIF</td><td>Daha yeni bir format; çoğu durumda WebP'den de küçük dosya, güncel tarayıcıların hepsinde destekli</td></tr>
 <tr><td>SVG</td><td>Logo ve simgeler; büyütünce bozulmayan vektör çizim</td></tr>
 <tr><td>GIF</td><td>Kısa hareketli görseller</td></tr>
 </tbody>
 </table>
-<p>Büyük fotoğrafları siteye yüklemeden önce küçültün. Telefonda çekilen 5 MB'lık bir fotoğraf sayfanızı yavaşlatır; genişliği 1200 piksel civarına indirip kaydetmek yeterlidir.</p>
+<p>Büyük fotoğrafları siteye yüklemeden önce küçültün. Telefonda çekilen 5 MB'lık bir fotoğraf sayfanızı yavaşlatır; genişliği 1200 piksel civarına indirip kaydetmek yeterlidir. Bunun için <a href="arac-13-resim-boyutlandirici.html">Resim Boyutlandırıcı</a> aracını kullanabilirsiniz.</p>
 <h2 id="b4">figure ve figcaption</h2>
 <p>Resmin altına açıklama yazısı eklemek isterseniz <code>&lt;figure&gt;</code> ve <code>&lt;figcaption&gt;</code> kullanın:</p>
 <pre>&lt;figure&gt;
@@ -76,12 +77,12 @@
 <pre>&lt;img src="resimler/buyuk.jpg" alt="Manzara" width="800" height="500" loading="lazy"&gt;</pre>
 <p><code>loading="lazy"</code> resmin ancak ekrana yaklaşınca yüklenmesini sağlar. Sayfanın en üstündeki resimlerde kullanmayın; aşağıdakilerde işe yarar.</p>
 <h2 id="b6">Resmi sayfaya sığdırmak</h2>
-<p>Büyük resimler küçük ekranda taşabilir. Bunu CSS ile çözersiniz (10. derste göreceksiniz):</p>
+<p>Büyük resimler küçük ekranda taşabilir. Bunu CSS ile çözersiniz (<a href="html-10-css-giris.html">CSS'e giriş</a> dersinde göreceksiniz):</p>
 <pre>&lt;style&gt;
   img { max-width: 100%; height: auto; }
 &lt;/style&gt;</pre>
 <blockquote>Resim eklediğiniz sayfayı denemek için <a href="html-arac-02-html-onizleme.html">HTML Önizleme</a> aracını kullanabilirsiniz. İnternetteki bir resmin adresini <code>src</code> içine yapıştırmanız yeterlidir.</blockquote>
-<p>Sonraki derste bilgileri madde madde sıralamak için listeleri öğreneceksiniz.</p>
+<p>Sonraki derste bilgileri madde madde sıralamak için <a href="html-05-listeler.html">listeleri</a> öğreneceksiniz.</p>
 </div>
 </article>
 </main>

@@ -142,8 +142,11 @@ ciz();
 <li><b>% işareti:</b> Crontab satırında <code>%</code> yeni satır anlamına gelir; <code>date +%F</code> gibi kullanımlarda <code>\%</code> yazılmalıdır.</li>
 <li><b>Gün alanları:</b> Hem ayın günü hem haftanın günü doluysa cron ikisinden <b>biri</b> tutunca çalışır (ve değil, veya).</li>
 <li><b>Saat dilimi:</b> Cron sunucunun saat dilimini kullanır; <code>timedatectl</code> ile kontrol edin.</li>
+<li><b>Kapalı bilgisayar:</b> Cron, bilgisayar kapalıyken kaçırılan görevleri sonradan çalıştırmaz. Masaüstü veya dizüstü bilgisayarlarda bu önemliyse <code>anacron</code> ya da <code>Persistent=true</code> ayarlı bir systemd zamanlayıcısı kullanın.</li>
+<li><b>Çalışma izni:</b> Betik doğrudan yazılmışsa çalıştırma izni olmalıdır (<code>chmod +x yedekle.sh</code>); aksi hâlde komutun başına <code>/bin/bash</code> ekleyin.</li>
 </ul>
-<p>Cron ve systemd zamanlayıcılarının ayrıntılı anlatımı için <a href="linux-rehber-13-cron-ve-systemd-timer.html">Zamanlanmış görevler: cron ve systemd timer</a> yazısına bakabilirsiniz. Windows'ta aynı iş için <a href="arac-04-gorev-zamanlayici-komutu.html">schtasks komutu oluşturucu</a> kullanılabilir.</p>
+<p>Cron ayrıca <code>@reboot</code> (açılışta bir kez), <code>@hourly</code>, <code>@daily</code>, <code>@weekly</code> ve <code>@monthly</code> gibi kısaltmaları da tanır; örneğin <code>@daily</code>, <code>0 0 * * *</code> ile aynıdır. Bu araç kısaltmaları çözümlemez, beş alanlı ifadeyi kullanın.</p>
+<p>Cron ve systemd zamanlayıcılarının ayrıntılı anlatımı için <a href="linux-rehber-13-cron-ve-systemd-timer.html">Zamanlanmış görevler: cron ve systemd timer</a> yazısına bakabilirsiniz. Windows'ta aynı iş için <a href="arac-04-gorev-zamanlayici-komutu.html">schtasks komutu oluşturucu</a> kullanılabilir; Batch betiklerini zamanlamanın ayrıntıları <a href="egitim-19-zamanlama-otomasyon.html">zamanlama ve otomasyon</a> rehberinde, izinlerin hesaplanması <a href="arac-19-chmod-izin-hesaplayici.html">chmod izin hesaplayıcı</a> aracındadır.</p>
 <script src="../assets/js/arac.js"></script>
 </div>
 </article>

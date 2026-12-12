@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>VeraCrypt: Disk ve Dosya Şifreleme Programı</title>
-<meta name="description" content="VeraCrypt nedir, ne işe yarar ve resmi indirme bağlantıları.">
+<meta name="description" content="VeraCrypt ile şifreli dosya kapsayıcısı oluşturma, USB bellek ve disk bölümü şifreleme, birimi bağlama ve ayırma, parola uyarıları ve resmi indirme bağlantıları.">
 <meta name="kategori" content="guvenlik">
 <meta name="tarih" content="2026-03-26 20:47">
 </head>
@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#b71c1c;--b:#ef5350">
-<!--px--><div class="px-hero"><small>Güvenlik ve Gizlilik</small><p>VeraCrypt nedir, ne işe yarar ve resmi indirme bağlantıları.</p><div class="prog-icon pi-pulse" style="--hue:217"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="12" r="3.1"/><path d="M12 9.5v1M12 13.5v1"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Güvenlik ve Gizlilik</small><p>VeraCrypt ile şifreli dosya kapsayıcısı oluşturma, USB bellek ve disk bölümü şifreleme, birimi bağlama ve ayırma, parola uyarıları ve resmi indirme bağlantıları.</p><div class="prog-icon pi-pulse" style="--hue:217"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="12" r="3.1"/><path d="M12 9.5v1M12 13.5v1"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
 <p><b>VeraCrypt</b>, dosyaları şifreli bir birim (konteyner) içinde saklayan veya tüm bir diski ya da bölümü şifreleyen ücretsiz ve açık kaynaklı bir programdır.</p>
 <h2 id="b1">Ne işe yarar?</h2>
 <ul>
@@ -41,6 +41,8 @@
 <li>Bölüm veya tüm disk şifreleme seçenekleri sunar.</li>
 <li>Parola ve isteğe bağlı anahtar dosyası kullanır.</li>
 <li>Taşınabilir sürümü bulunur.</li>
+<li>Şifreli birim içinde ikinci, gizli bir birim oluşturma seçeneği (gizli birim) sunar.</li>
+<li>Birim bağlıyken dosyalar okunurken ve yazılırken anında şifrelenir ve çözülür; ayrı bir şifreleme adımı gerekmez.</li>
 </ul>
 <h2 id="b2">Desteklenen platformlar</h2>
 <p>Windows, macOS ve Linux için sürümleri bulunur.</p>
@@ -51,16 +53,29 @@
 <tr><td>Resmi indirme sayfası</td><td><a href="https://www.veracrypt.fr/en/Downloads.html">veracrypt.fr/en/Downloads.html</a></td></tr>
 </tbody>
 </table>
+<p>winget ile kurmak için: <code>winget install --id IDRIX.VeraCrypt -e</code></p>
 <h2 id="b4">Kurulum</h2>
 <ol>
 <li>İşletim sisteminize uygun sürümü resmi sayfadan indirin.</li>
 <li>Kurulumdan sonra <b>Create Volume</b> ile yeni bir şifreli birim oluşturun.</li>
 <li>Birimi bir sürücü harfine bağlayıp dosyalarınızı içine kopyalayın.</li>
 </ol>
+<h3>Şifreli dosya kapsayıcısı oluşturma ve kullanma</h3>
+<ol>
+<li><b>Create Volume</b> sihirbazında <b>Create an encrypted file container</b> seçeneğini, ardından <b>Standard VeraCrypt volume</b> seçeneğini işaretleyin.</li>
+<li><b>Select File</b> ile kapsayıcı dosyasının konumunu ve adını belirleyin (ör. <code>D:\Kasa.hc</code>). Var olan bir dosyayı seçmeyin; üzerine yazılır.</li>
+<li>Şifreleme algoritmasını varsayılan (AES) bırakabilirsiniz. Ardından boyutu ve parolayı belirleyin.</li>
+<li>4 GB'tan büyük dosyalar saklayacaksanız dosya sistemi olarak <b>NTFS</b> veya <b>exFAT</b> seçin; FAT bu dosyaları kabul etmez.</li>
+<li>Rastgelelik için fareyi pencere içinde gezdirin ve <b>Format</b>'a basın.</li>
+<li>Ana pencerede boş bir sürücü harfi seçin, <b>Select File</b> ile kapsayıcıyı gösterin ve <b>Mount</b>'a basıp parolayı girin. Birim, Dosya Gezgini'nde normal bir sürücü gibi görünür.</li>
+<li>İşiniz bitince <b>Dismount</b> ile birimi ayırın. USB bellekteki bir birimi ayırmadan belleği çıkarmayın; veriler bozulabilir.</li>
+</ol>
 <h2 id="b5">Güvenli indirme ve notlar</h2>
 <ul>
 <li><b>Parolayı unutursanız verilere erişim mümkün olmaz</b>; parolayı güvenli yerde saklayın.</li>
-<li>Sistem diskinin şifrelenmesinden önce mutlaka yedek alın.</li>
+<li>Sistem diskinin şifrelenmesinden önce mutlaka yedek alın. Sistem şifrelemesi sırasında oluşturulan <b>kurtarma diskini (Rescue Disk)</b> saklayın; önyükleyici bozulursa sistemi yalnızca bununla açabilirsiniz.</li>
+<li>Kapsayıcı dosyası tek bir büyük dosyadır; bu dosya bozulursa içindeki her şey kaybolabilir. Önemli kapsayıcıların yedeğini ayrı bir diskte tutun.</li>
+<li>Başka bir bilgisayarda birimi açmak için orada da VeraCrypt gerekir; taşınabilir sürümü çalıştırmak çoğu zaman yönetici yetkisi ister.</li>
 <li>Yalnızca resmi sayfadan indirin.</li>
 </ul>
 <h2 id="b6">Güvenlik Geçmişi</h2>
@@ -72,7 +87,7 @@
 <tr><td colspan="3" style="font-size:.9em"><b>Kaynak:</b> <a href="https://techcrunch.com/2026/04/08/veracrypt-encryption-software-windows-microsoft-lock-boot-issues/">TechCrunch</a></td></tr>
 </tbody>
 </table>
-<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır.</blockquote>
+<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır. Windows'un yerleşik disk şifrelemesi için <a href="windows-23-bitlocker-ile-disk-sifreleme.html">BitLocker</a> rehberine, bulut klasörlerini şifrelemek için <a href="ucretsiz-17-cryptomator.html">Cryptomator</a> yazısına bakabilir; güçlü bir parola oluşturmak için <a href="arac-01-guclu-parola-uretici.html">parola üreticiyi</a> kullanabilirsiniz.</blockquote>
 </div>
 </article>
 </main>

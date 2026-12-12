@@ -79,13 +79,13 @@ robocopy "C:\Fotograflar" "D:\Yedek\Fotograflar" /e</pre>
 <tr><td><code>/mir</code></td><td>Hedefi kaynağın aynısı yapın. <b>Dikkat:</b> kaynakta olmayan dosyaları hedeften siler</td></tr>
 </tbody>
 </table>
-<p><code>robocopy</code> çıkış kodları farklıdır: 0 ile 7 arası başarı (dosya kopyalandı, bazıları atlandı gibi durumlar), 8 ve üzeri hatadır. Bu yüzden kontrolü <code>if %errorlevel% geq 8</code> ile yaparsınız (8. ders).</p>
+<p><code>robocopy</code> çıkış kodları farklıdır: 0 ile 7 arası başarı (dosya kopyalandı, bazıları atlandı gibi durumlar), 8 ve üzeri hatadır. Bu yüzden kontrolü <code>if %errorlevel% geq 8</code> ile yaparsınız (<a href="egitim-08-hata-yonetimi.html">Hata Yönetimi</a> dersi). <code>robocopy</code> ile tam bir yedekleme betiği için <a href="program-01-yedekleme-araci.html">Yedekleme Aracı</a> programına bakabilirsiniz.</p>
 <h2 id="b4">Taşıma ve yeniden adlandırma: move, ren</h2>
 <pre>move rapor.docx D:\Arsiv\
 move "C:\Gecici\klasor" "D:\Arsiv\klasor"
 ren eski.txt yeni.txt
 ren *.jpeg *.jpg</pre>
-<p><code>ren</code> yalnızca adı değiştirir, dosyayı başka klasöre taşımaz; hedef adda yol yazmazsınız. <code>ren *.jpeg *.jpg</code> gibi jokerle toplu uzantı değiştirebilirsiniz.</p>
+<p><code>ren</code> yalnızca adı değiştirir, dosyayı başka klasöre taşımaz; hedef adda yol yazmazsınız. <code>ren *.jpeg *.jpg</code> gibi jokerle toplu uzantı değiştirebilirsiniz. Ada önek ya da sıra numarası eklemek gibi daha karmaşık işler için <code>for</code> döngüsü gerekir; hazır komut üretmek isterseniz <a href="arac-03-toplu-dosya-yeniden-adlandirma.html">Toplu Dosya Yeniden Adlandırma</a> aracını kullanabilirsiniz.</p>
 <h2 id="b5">Silme: del</h2>
 <pre>del dosya.txt
 del /q /f *.tmp
@@ -111,7 +111,7 @@ attrib -h gizli.txt</pre>
 <p>Aşağıdaki iki satırdan birincisi hata verir, çünkü <code>Program</code> ve <code>Files</code> ayrı parametre sayılır:</p>
 <pre>copy C:\Program Files\uygulama.ini D:\Yedek\
 copy "C:\Program Files\uygulama.ini" "D:\Yedek\"</pre>
-<p>Sonraki derste komutlar başarısız olduğunda ne yapacağını, hataları nasıl yakalayacağını ve log tutmayı öğreneceksiniz.</p>
+<p>Sonraki derste komutlar başarısız olduğunda ne yapacağınızı, hataları nasıl yakalayacağınızı ve log tutmayı öğreneceksiniz.</p>
 </div>
 </article>
 </main>

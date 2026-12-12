@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Resim Boyutlandırıcı ve Sıkıştırıcı</title>
-<meta name="description" content="Bir resmi istediğiniz genişliğe küçült ve kalite ayarıyla dosya boyutunu azaltın; işlem tamamen tarayıcınızda yapılır, resim hiçbir yere yüklenmez.">
+<meta name="description" content="Bir resmi istediğiniz genişliğe küçültün ve kalite ayarıyla dosya boyutunu azaltın; işlem tamamen tarayıcınızda yapılır, resim hiçbir yere yüklenmez.">
 <meta name="kategori" content="araclar">
 <meta name="tarih" content="2026-05-16 22:14">
 </head>
@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#6d4c41;--b:#bcaaa4">
-<!--px--><div class="px-hero"><small>Araçlar</small><p>Bir resmi istediğiniz genişliğe küçült ve kalite ayarıyla dosya boyutunu azaltın; işlem tamamen tarayıcınızda yapılır, resim hiçbir yere yüklenmez.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Aracı deneyin</a></li><li><a href="#b2">Nasıl kullanılır?</a></li><li><a href="#b3">Ne zaman kullanılır?</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Araçlar</small><p>Bir resmi istediğiniz genişliğe küçültün ve kalite ayarıyla dosya boyutunu azaltın; işlem tamamen tarayıcınızda yapılır, resim hiçbir yere yüklenmez.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Aracı deneyin</a></li><li><a href="#b2">Nasıl kullanılır?</a></li><li><a href="#b3">Ne zaman kullanılır?</a></li><li><a href="#b4">Dikkat edilecekler</a></li></ol></nav><!--/px-->
 <p>Büyük boyutlu fotoğraflar e-postaya eklenirken reddedilebilir veya bir web sitesinde sayfanın yavaş açılmasına yol açar. Bu araç, resmi seçtiğiniz genişliğe göre küçültür ve JPEG kalitesini ayarlayarak dosya boyutunu azaltır.</p>
 <h2 id="b1">Aracı deneyin</h2>
 <div class="arac">
@@ -87,6 +87,16 @@ $('rb-dosya').addEventListener('change',e=>{
 <li>Bir web sitesine veya foruma yüklenecek görselin yüklenme süresini azaltmak için.</li>
 <li>Telefon kamerasından alınan, gerçekte ihtiyaçtan çok daha yüksek çözünürlüklü fotoğrafları paylaşım için küçültmek için.</li>
 </ul>
+<p>Örnek: 4000 × 3000 piksel, yaklaşık 4-5 MB'lık bir telefon fotoğrafını 1600 piksel genişliğe ve %80 kaliteye indirdiğinizde dosya çoğu zaman birkaç yüz KB'a düşer; ekranda bakıldığında fark neredeyse görülmez. Bir web sayfasında içerik genişliği 800 piksel civarındaysa görseli bundan çok daha büyük yüklemenin bir faydası yoktur.</p>
+<h2 id="b4">Dikkat edilecekler</h2>
+<ul>
+<li><b>Çıktı her zaman JPEG'dir.</b> PNG, WebP veya GIF yükleseniz de sonuç <code>.jpg</code> olarak kaydedilir. JPEG saydamlığı desteklemediği için saydam PNG'lerin (ör. logolar) arka planı genellikle siyah görünür; bu tür görseller için bu aracı kullanmayın.</li>
+<li><b>Büyütmek kaliteyi artırmaz.</b> Hedef genişliği orijinalden büyük seçerseniz resim yalnızca gerilir, ayrıntı eklenmez ve dosya büyür.</li>
+<li><b>Meta veriler aktarılmaz.</b> Çekim tarihi, kamera modeli ve GPS konumu gibi EXIF bilgileri yeni dosyada yer almaz. Konum bilgisini paylaşmak istemediğiniz fotoğraflar için bu bir avantajdır; ancak arşivleyeceğiniz orijinalleri saklayın.</li>
+<li><b>Tekrar tekrar sıkıştırmayın.</b> JPEG her kaydedişte biraz daha kalite kaybeder. Düzenlemeyi her zaman orijinal dosya üzerinden yapın.</li>
+<li>Çok büyük görsellerde (ör. 50 megapiksel ve üstü) tarayıcı yavaşlayabilir veya özellikle telefonlarda işlem başarısız olabilir.</li>
+</ul>
+<blockquote>Görselleri bir web sayfasına doğru boyut ve <code>alt</code> metniyle eklemeyi <a href="html-04-gorseller.html">HTML görseller rehberinde</a>, görsel boyutunun sayfa hızına etkisini <a href="html-24-performans.html">web sayfası performansı</a> yazısında bulabilirsiniz. Kırpma, katman ve toplu işlem gibi daha kapsamlı düzenlemeler için <a href="ucretsiz-10-gimp.html">GIMP</a> kullanabilirsiniz.</blockquote>
 <script src="../assets/js/arac.js"></script>
 </div>
 </article>

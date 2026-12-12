@@ -110,7 +110,7 @@ exit /b 1</pre>
 <li><b><code>Win32_LogicalDisk</code>:</b> Sürücü bilgilerini verir. <code>DriveType=3</code> yerel diskleri, <code>DriveType=2</code> USB bellek gibi çıkarılabilir sürücüleri seçer. Takılı ama boş kart okuyucular gibi boyutu olmayan sürücüler atlanır.</li>
 <li><b>Çubuk grafik:</b> Doluluk yüzdesi 5'e bölünerek 20 karakterlik bir çubuğa çevrilir; dolu kısım <code>#</code>, boş kısım <code>.</code> ile çizilir.</li>
 <li><b><code>%%</code>:</b> Batch dosyasında tek bir <code>%</code> işareti yazdırmak için iki kez yazılır.</li>
-<li><b><code>DISK_KLASOR</code> ortam değişkeni:</b> Klasör yolu PowerShell'e komut metni içinde değil ortam değişkeniyle (<code>$env:DISK_KLASOR</code>) aktarılır. Böylece yolda boşluk, tırnak veya <code>&amp;</code> gibi karakterler olsa bile komut bozulmaz.</li>
+<li><b><code>DISK_KLASOR</code> ortam değişkeni:</b> Klasör yolu PowerShell'e komut metni içinde değil ortam değişkeniyle (<code>$env:DISK_KLASOR</code>) aktarılır. Böylece yolda boşluk, tırnak veya <code>&amp;</code> gibi karakterler olsa bile komut bozulmaz. Batch'te tanımlanan değişkenlerin alt süreçlere nasıl aktarıldığı <a href="egitim-16-ortam-degiskenleri-path.html">ortam değişkenleri ve PATH</a> rehberinde anlatılıyor.</li>
 <li><b><code>-ErrorAction SilentlyContinue</code>:</b> Erişim izni olmayan sistem klasörlerinde hata mesajlarının ekranı doldurmasını önler. Bu klasörler hesaba katılmaz.</li>
 <li><b>Parantez bloğu ve <code>&gt;&gt;</code>:</b> Bloktaki tüm komutların çıktısı tek seferde rapor dosyasının sonuna eklenir. Klasör adı parantez içerebileceği için (ör. <code>Program Files (x86)</code>) başlık satırları bloğun dışında yazılır; aksi halde <code>)</code> karakteri bloğu erken kapatır.</li>
 </ul>

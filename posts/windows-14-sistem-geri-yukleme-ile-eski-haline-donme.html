@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Sistem geri yükleme ile Windows'u eski haline döndürme</title>
-<meta name="description" content="Geri yükleme noktası oluşturma ve sorun çıktığında sistemi önceki duruma döndürme.">
+<meta name="description" content="Sistem Geri Yükleme ile geri yükleme noktası oluşturma, Windows açılmasa bile önceki duruma dönme, PowerShell komutları, işlemi geri alma ve sık görülen hatalar.">
 <meta name="kategori" content="windows">
 <meta name="tarih" content="2026-08-03 11:08">
 </head>
@@ -33,27 +33,60 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#0067c0;--b:#00a4ef">
-<!--px--><div class="px-hero"><small>Windows Rehber</small><p>Geri yükleme noktası oluşturma ve sorun çıktığında sistemi önceki duruma döndürme.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Özelliği açma</a></li><li><a href="#b2">Elle nokta oluşturma</a></li><li><a href="#b3">Geri yükleme</a></li><li><a href="#b4">Windows açılmıyorsa</a></li><li><a href="#b5">Nokta yoksa</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Windows Rehber</small><p>Sistem Geri Yükleme ile geri yükleme noktası oluşturma, Windows açılmasa bile önceki duruma dönme, PowerShell komutları, işlemi geri alma ve sık görülen hatalar.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Özelliği açma</a></li><li><a href="#b2">Elle nokta oluşturma</a></li><li><a href="#b3">Geri yükleme</a></li><li><a href="#b4">Windows açılmıyorsa</a></li><li><a href="#b5">Nokta yoksa</a></li><li><a href="#b6">Geri yüklemeyi geri alma</a></li><li><a href="#b7">Sık karşılaşılan sorunlar</a></li></ol></nav><!--/px-->
 <p>Sistem Geri Yükleme, sürücü, program veya güncelleme kaynaklı sorunlarda Windows'u daha önceki sağlıklı bir ana döndürür. Kişisel dosyalara (belgeler, resimler) dokunmaz; ancak o tarihten sonra kurulan programlar kaldırılır.</p>
+<p>Geri yükleme bir yedekleme yöntemi değildir: silinen kişisel dosyaları geri getirmez, disk arızasında da işe yaramaz. Yalnızca sistem dosyalarını, kayıt defterini, sürücüleri ve programları eski haline getirir.</p>
 <h2 id="b1">Özelliği açma</h2>
 <ol>
 <li>Başlat'ta <b>Geri yükleme noktası oluştur</b> yazın ve açın.</li>
 <li>C: sürücüsünü seçin > <b>Yapılandır</b>.</li>
 <li><b>Sistem korumasını aç</b>'ı seçin, ayrılacak alanı belirleyin (yaklaşık %5-10 yeterlidir).</li>
 </ol>
+<p>Aynı pencereye Windows 11'de ve Windows 10'da <b>Ayarlar &gt; Sistem &gt; Hakkında &gt; Sistem koruması</b> bağlantısıyla veya <code>Win + R</code> ile <code>SystemPropertiesProtection</code> yazarak da ulaşılır. Sistem koruması bazı bilgisayarlarda kapalı gelir; açıkken Windows, güncelleştirme ve sürücü kurulumlarından önce kendiliğinden nokta oluşturur.</p>
+<p>Yönetici PowerShell'de korumayı açmak ve ayrılan alanı sınırlamak için:</p>
+<pre>Enable-ComputerRestore -Drive "C:\"
+vssadmin resize shadowstorage /for=C: /on=C: /maxsize=10%</pre>
 <h2 id="b2">Elle nokta oluşturma</h2>
 <p>Aynı pencerede <b>Oluştur</b> düğmesine basıp bir ad verin. Büyük bir program veya sürücü kurmadan önce bunu yapmak iyi bir alışkanlıktır.</p>
+<p>Komutla nokta oluşturmak ve var olan noktaları listelemek için (Windows PowerShell 5.1, yönetici olarak):</p>
+<pre>Checkpoint-Computer -Description "Sürücü kurulumu öncesi" -RestorePointType MODIFY_SETTINGS
+Get-ComputerRestorePoint</pre>
+<p>Windows, komutla oluşturulan noktalara varsayılan olarak 24 saatte bir izin verir; aynı gün ikinci komut uyarı vererek nokta oluşturmadan biter. Gerekirse Sistem Özellikleri penceresindeki <b>Oluştur</b> düğmesini kullanın. Bu komutlar PowerShell 7'de bulunmaz. Mevcut noktaları Komut İstemi'nde <code>vssadmin list shadows</code> ile de görebilirsiniz.</p>
 <h2 id="b3">Geri yükleme</h2>
 <ol>
-<li>Aynı pencerede <b>Sistem Geri Yükleme</b> düğmesine basın.</li>
+<li>Aynı pencerede <b>Sistem Geri Yükleme</b> düğmesine basın (veya <code>Win + R</code> ile <code>rstrui</code> yazın).</li>
 <li>Önerilen veya başka bir nokta seçin.</li>
 <li><b>Etkilenen programları tara</b> ile neyin kaldırılacağını görün.</li>
 <li><b>Son</b> deyin; bilgisayar yeniden başlayıp işlemi tamamlar.</li>
 </ol>
+<blockquote>İşlem 15 dakika ile bir saat arasında sürebilir. Bu sırada bilgisayarı kapatmayın; dizüstü bilgisayarı şarja takın. Yarıda kesilen geri yükleme sistemi açılmaz hale getirebilir.</blockquote>
 <h2 id="b4">Windows açılmıyorsa</h2>
 <p>Üç kez art arda açılış sırasında güç düğmesiyle kapatınca <b>Windows Kurtarma Ortamı</b> açılır. <b>Sorun Gider &gt; Gelişmiş seçenekler &gt; Sistem Geri Yükleme</b> yolunu izleyin.</p>
+<p>Kurtarma Ortamı'na ulaşmanın diğer yolları:</p>
+<ul>
+<li>Windows açılıyorsa: Windows 11'de <b>Ayarlar &gt; Sistem &gt; Kurtarma &gt; Gelişmiş başlangıç &gt; Şimdi yeniden başlat</b>, Windows 10'da <b>Ayarlar &gt; Güncelleştirme ve Güvenlik &gt; Kurtarma &gt; Gelişmiş başlangıç</b>.</li>
+<li>Başlat menüsünde veya oturum açma ekranındaki güç simgesinde <b>Shift</b> basılıyken <b>Yeniden başlat</b>'a tıklayın.</li>
+<li>Yönetici terminalinde: <code>shutdown /r /o /t 0</code></li>
+<li>Hiçbiri olmuyorsa Windows kurulum USB'siyle açıp dil ekranından sonra <b>Bilgisayarınızı onarın</b>'ı seçin.</li>
+</ul>
+<p>Disk BitLocker veya cihaz şifrelemesiyle korunuyorsa Kurtarma Ortamı'nda kurtarma anahtarı istenebilir. Anahtar çoğunlukla Microsoft hesabınızda saklıdır.</p>
 <h2 id="b5">Nokta yoksa</h2>
 <p>Sistem koruması kapalıysa nokta da yoktur. Bu durumda <a href="windows-15-guvenli-mod-ile-windows-i-acma.html">güvenli mod</a> veya <b>Bu bilgisayarı sıfırla</b> seçeneği kullanılabilir.</p>
+<p>Sıfırlamaya geçmeden önce şunları deneyin:</p>
+<ul>
+<li><b>Son güncelleştirmeyi kaldırın</b>: Windows 11'de <b>Ayarlar &gt; Windows Update &gt; Güncelleştirme geçmişi &gt; Güncelleştirmeleri kaldır</b>, Windows 10'da <b>Ayarlar &gt; Güncelleştirme ve Güvenlik &gt; Windows Update &gt; Güncelleştirme geçmişini görüntüle &gt; Güncelleştirmeleri kaldır</b>.</li>
+<li><b>Sürücüyü geri alın</b>: Aygıt Yöneticisi'nde aygıta sağ tıklayıp <b>Özellikler &gt; Sürücü &gt; Sürücüyü Geri Al</b>. Ayrıntılar <a href="windows-07-surucu-driver-guncelleme-ve-sorun-giderme.html">sürücü sorunları rehberinde</a>.</li>
+<li><b>Sistem dosyalarını onarın</b>: <a href="windows-22-sfc-ve-dism-ile-sistem-dosyalarini-onarma.html">SFC ve DISM</a> ile bozuk dosyaları düzeltin.</li>
+</ul>
+<h2 id="b6">Geri yüklemeyi geri alma</h2>
+<p>Windows, geri yüklemeye başlamadan önce kendiliğinden bir nokta daha oluşturur. Sonuçtan memnun kalmazsanız <code>rstrui</code> ile aracı yeniden açıp <b>Sistem Geri Yüklemesini geri al</b> seçeneğini kullanabilirsiniz. Güvenli modda veya Kurtarma Ortamı'ndan yapılan geri yüklemeler geri alınamaz; bu durumda yalnızca başka bir noktaya dönebilirsiniz.</p>
+<h2 id="b7">Sık karşılaşılan sorunlar</h2>
+<ul>
+<li><b>"Sistem Geri Yükleme başarıyla tamamlanmadı"</b>: Çoğunlukla açık bir program veya antivirüs dosyaları kilitler. Aynı noktayı güvenli modda ya da Kurtarma Ortamı'ndan deneyin; yine olmazsa daha eski bir nokta seçin.</li>
+<li><b>Noktalar kayboldu</b>: Ayrılan alan dolunca en eski noktalar silinir. Büyük Windows sürüm yükseltmeleri ve Disk Temizleme'deki sistem geri yükleme temizliği de noktaları siler; <a href="windows-04-disk-temizleme-ve-depolama-duyarliligi.html">disk temizliği</a> yaparken bu seçeneğe dikkat edin.</li>
+<li><b>Nokta oluşturulamıyor</b>: <code>services.msc</code> içinde <b>Birim Gölge Kopyası</b> hizmetinin devre dışı bırakılmadığından emin olun (başlangıç türü <b>El ile</b> olmalıdır). Bazı "hızlandırma" programları bu hizmeti kapatır.</li>
+<li><b>Virüs bulaştıysa</b>: Geri yükleme zararlı yazılımı her zaman temizlemez; önce tam tarama yapın.</li>
+</ul>
 </div>
 </article>
 </main>

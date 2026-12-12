@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>DBeaver Community: Veritabanı Yönetim Aracı</title>
-<meta name="description" content="DBeaver Community nedir, hangi veritabanlarını destekler ve resmi indirme bağlantıları.">
+<meta name="description" content="DBeaver Community ile MySQL, PostgreSQL, SQLite ve diğer veritabanlarına bağlanma, SQL sorgusu çalıştırma, ER diyagramı, veri dışa aktarma ve resmi indirme bağlantıları.">
 <meta name="kategori" content="gelistirici">
 <meta name="tarih" content="2026-08-25 17:01">
 </head>
@@ -33,17 +33,19 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#283593;--b:#7986cb">
-<!--px--><div class="px-hero"><small>Geliştirici Araçları</small><p>DBeaver Community nedir, hangi veritabanlarını destekler ve resmi indirme bağlantıları.</p><div class="prog-icon pi-spin" style="--hue:113"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Geliştirici Araçları</small><p>DBeaver Community ile MySQL, PostgreSQL, SQLite ve diğer veritabanlarına bağlanma, SQL sorgusu çalıştırma, ER diyagramı, veri dışa aktarma ve resmi indirme bağlantıları.</p><div class="prog-icon pi-spin" style="--hue:113"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
 <p><b>DBeaver Community</b>, birçok veritabanı türüne tek arayüzden bağlanıp sorgu çalıştırmaya ve veri incelemeye yarayan ücretsiz ve açık kaynaklı bir araçtır.</p>
 <h2 id="b1">Ne işe yarar?</h2>
 <ul>
 <li>MySQL, PostgreSQL, SQLite gibi pek çok veritabanını destekler.</li>
 <li>SQL düzenleyici ve sonuç görüntüleyici sunar.</li>
 <li>Tablo yapılarını ve ilişkileri görselleştirir.</li>
-<li>Verileri farklı biçimlerde dışa aktarır.</li>
+<li>Verileri farklı biçimlerde (CSV, JSON, SQL, Excel vb.) dışa aktarır ve dosyadan içe aktarır.</li>
+<li>JDBC sürücüsü olan hemen her veritabanına bağlanabilir; gerekli sürücüleri ilk bağlantıda kendisi indirir.</li>
+<li>Tablo verilerini hücre hücre düzenleme ve SSH tüneli üzerinden uzak sunucuya bağlanma imkânı sunar.</li>
 </ul>
 <h2 id="b2">Desteklenen platformlar</h2>
-<p>Windows, macOS ve Linux için sürümleri bulunur.</p>
+<p>Windows, macOS ve Linux için sürümleri bulunur. Java tabanlıdır; resmi kurulum paketleri gerekli Java ortamını içinde getirir. Community sürümü açık kaynaklı ve ücretsizdir; Lite, Enterprise, Ultimate ve Team adlı sürümler ise ek özellikler sunan ücretli ürünlerdir.</p>
 <h2 id="b3">Resmi indirme bağlantıları</h2>
 <table>
 <thead><tr><th>Seçenek</th><th>Bağlantı</th></tr></thead>
@@ -51,21 +53,30 @@
 <tr><td>Resmi indirme sayfası</td><td><a href="https://dbeaver.io/download/">dbeaver.io/download</a></td></tr>
 </tbody>
 </table>
+<p>winget ile kurmak için: <code>winget install --id DBeaver.DBeaver.Community -e</code></p>
 <h2 id="b4">Kurulum</h2>
 <ol>
 <li>İşletim sisteminize uygun Community sürümünü resmi sayfadan indirin.</li>
 <li>Kurulumdan sonra yeni bir bağlantı oluşturun ve veritabanı türünü seçin.</li>
-<li>Gerekli sürücüleri indirmesine izin ver, bağlan ve sorgularını çalıştırın.</li>
+<li>Gerekli sürücüleri indirmesine izin verin, bağlanın ve sorgularınızı çalıştırın.</li>
 </ol>
+<h3>Temel kullanım</h3>
+<ul>
+<li><b>Yeni bağlantı:</b> Üst menüdeki <b>Database &gt; New Database Connection</b> ile sihirbazı açın. SQLite için yalnızca veritabanı dosyasını seçmeniz, MySQL ve PostgreSQL için sunucu adresi, port, kullanıcı adı ve parola girmeniz gerekir. <b>Test Connection</b> ile ayarları kaydetmeden deneyin.</li>
+<li><b>Sorgu çalıştırma:</b> Bağlantıya sağ tıklayıp SQL düzenleyicisini açın. İmlecin bulunduğu sorguyu <b>Ctrl + Enter</b>, düzenleyicideki tüm betiği <b>Alt + X</b> ile çalıştırabilirsiniz.</li>
+<li><b>ER diyagramı:</b> Bir şemaya veya tabloya çift tıklayıp açılan pencerede diyagram sekmesine geçerek tablolar arasındaki ilişkileri görebilirsiniz.</li>
+<li><b>Sürücü indirilemiyorsa:</b> Kurum ağlarında proxy veya güvenlik duvarı sürücü indirmeyi engelleyebilir. Ağ ayarlarını kontrol edin veya sürücü dosyasını (JAR) elle ekleyin.</li>
+</ul>
 <h2 id="b5">Güvenli indirme ve notlar</h2>
 <ul>
 <li>Canlı veritabanlarında silme/güncelleme sorgularından önce yedek alın.</li>
-<li>Bağlantı bilgilerini güvenli saklayın.</li>
+<li>Önemli veritabanlarında bağlantı ayarlarından otomatik onaylamayı (auto-commit) kapatarak değişiklikleri elle onaylamayı tercih edebilirsiniz. Bağlantı türünü <b>Production</b> olarak işaretlemek de tehlikeli sorgular öncesinde ek onay istenmesini sağlar.</li>
+<li>Bağlantı bilgilerini güvenli saklayın. Mümkünse uygulamaya yalnızca gereken yetkilere sahip bir veritabanı kullanıcısıyla bağlanın.</li>
 <li>Yalnızca resmi sayfadan indirin.</li>
 </ul>
 <h2 id="b6">Güvenlik Geçmişi</h2>
 <div class="sec-card sec-ok"><span class="sec-pill ok">Bilinen önemli bir güvenlik olayı yok</span><p>2021'deki Log4Shell (CVE-2021-44228) krizinde DBeaver, masaüstü uygulaması olduğu için bu açıktan etkilenmediğini resmî olarak açıklamıştır. Bunun dışında bilinen önemli bir CVE veya güvenlik olayı tespit edilmemiştir.</p></div>
-<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır.</blockquote>
+<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır. Dışa aktardığınız JSON verisini incelemek için <a href="arac-10-json-bicimlendirici-dogrulayici.html">JSON biçimlendirici</a> aracını, SQL dosyalarını düzenlemek için <a href="ucretsiz-19-visual-studio-code.html">Visual Studio Code</a> yazısını, veritabanıyla çalışan betikler yazmak için <a href="ucretsiz-22-python.html">Python</a> yazısını inceleyebilirsiniz.</blockquote>
 </div>
 </article>
 </main>

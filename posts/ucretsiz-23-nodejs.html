@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Node.js: JavaScript Çalışma Ortamı</title>
-<meta name="description" content="Node.js nedir, LTS ve Current sürümlerinin farkı ve resmi indirme bağlantısı.">
+<meta name="description" content="Node.js ve npm kurulumu; LTS ile Current farkı, sürümü doğrulama, npm ile paket kurma, sürüm yöneticileri ve paket güvenliği önerileri, winget kurulumu ve indirme bağlantısı.">
 <meta name="kategori" content="gelistirici">
 <meta name="tarih" content="2026-07-28 23:23">
 </head>
@@ -33,13 +33,14 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#283593;--b:#7986cb">
-<!--px--><div class="px-hero"><small>Geliştirici Araçları</small><p>Node.js nedir, LTS ve Current sürümlerinin farkı ve resmi indirme bağlantısı.</p><div class="prog-icon pi-spin pi-l" style="--hue:31"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 4v10l-7 4-7-4V7z"/><circle cx="12" cy="12" r="2.1"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Geliştirici Araçları</small><p>Node.js ve npm kurulumu; LTS ile Current farkı, sürümü doğrulama, npm ile paket kurma, sürüm yöneticileri ve paket güvenliği önerileri, winget kurulumu ve indirme bağlantısı.</p><div class="prog-icon pi-spin pi-l" style="--hue:31"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 4v10l-7 4-7-4V7z"/><circle cx="12" cy="12" r="2.1"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
 <p><b>Node.js</b>, JavaScript kodunu tarayıcı dışında çalıştıran açık kaynaklı bir çalışma ortamıdır. Web sunucuları, komut satırı araçları ve modern ön yüz geliştirme araçları için yaygın olarak kullanılır. Kurulumla birlikte <b>npm</b> paket yöneticisi de gelir.</p>
 <h2 id="b1">Ne işe yarar?</h2>
 <ul>
 <li>JavaScript'i bilgisayarda ve sunucuda çalıştırır.</li>
 <li>npm ile binlerce hazır paket kurulabilir.</li>
 <li>Web sunucusu ve komut satırı araçları geliştirmek için kullanılır.</li>
+<li><code>npx</code> ile bir paketi kalıcı olarak kurmadan tek seferlik çalıştırmak mümkündür.</li>
 </ul>
 <h2 id="b2">Desteklenen platformlar</h2>
 <p>Windows, macOS ve Linux.</p>
@@ -50,21 +51,31 @@
 <tr><td>Resmi indirme sayfası</td><td><a href="https://nodejs.org/en/download">nodejs.org/en/download</a></td></tr>
 </tbody>
 </table>
+<p>winget ile kurmak için: <code>winget install --id OpenJS.NodeJS.LTS -e</code></p>
 <h2 id="b4">Kurulum</h2>
 <ol>
 <li>İndirme sayfasında LTS sürümünü ve işletim sistemini seçin.</li>
-<li>Kurulumu tamamlayın.</li>
+<li>Kurulumu tamamlayın. Windows yükleyicisindeki yerel modüller için gerekli araçları otomatik kurma seçeneği ek olarak derleme araçları ve Chocolatey kurar; yalnızca ihtiyacınız varsa işaretleyin.</li>
+<li>Açık olan komut istemi pencerelerini kapatıp yeni bir pencere açın; PATH değişikliği ancak yeni pencerelerde geçerli olur.</li>
 <li>Komut satırında <code>node -v</code> ve <code>npm -v</code> yazarak kurulumu doğrulayın.</li>
 </ol>
+<p>Temel npm kullanımı (proje klasöründe):</p>
+<pre>npm init -y
+npm install paket-adi
+npm audit</pre>
+<p>İlk komut <code>package.json</code> dosyasını oluşturur, ikincisi paketi projeye ekler, üçüncüsü kurulu paketlerde bilinen güvenlik açıklarını listeler.</p>
 <h2 id="b5">Güvenli indirme ve notlar</h2>
 <ul>
 <li><b>LTS</b> (uzun süreli destek) sürümü kararlılık için çoğu kullanıcıya önerilen sürümdür. <b>Current</b> sürümü yeni özellikleri daha erken sunar ancak destek süresi kısadır.</li>
 <li>Sayfada imzalı SHASUMS dosyaları yayımlanır ve doğrulama yönergelerine bağlantı verilir.</li>
 <li>Üçüncü taraf kurulum betikleri ve paket yöneticileri Node.js projesi tarafından yönetilmez.</li>
+<li>Farklı projeler farklı Node.js sürümleri gerektiriyorsa sürümler arasında geçiş için fnm veya nvm gibi bir sürüm yöneticisi kullanılabilir; resmi indirme sayfası bu seçenekleri de gösterir.</li>
+<li>PowerShell'de <code>npm</code> komutu betik çalıştırma hatası veriyorsa komut istemini (cmd) kullanabilir veya PowerShell yürütme ilkesini yalnızca geçerli kullanıcı için değiştirebilirsiniz.</li>
+<li>Paket adını yazarken dikkat edin; popüler paketlere benzeyen adlarla yayımlanan zararlı paketler vardır. Az indirilen veya yeni yayımlanmış paketleri kurmadan önce kaynak deposunu inceleyin.</li>
 </ul>
 <h2 id="b6">Güvenlik Geçmişi</h2>
 <div class="sec-card sec-ok"><span class="sec-pill ok">Bilinen önemli bir güvenlik olayı yok</span><p>Çalışma zamanının kendisi için zaman zaman güvenlik bültenleri yayınlanmış ve düzenli güncellemelerle giderilmiştir. Buna karşın npm paket ekosisteminde (Node.js'in kendisinden ayrı) 2025'te milyonlarca haftalık indirmeye sahip paketlerin ele geçirilip kötü amaçlı kod enjekte edildiği büyük çaplı tedarik zinciri saldırıları yaşanmıştır.</p><p class="sec-note"><b>Not:</b> Node.js kurulumunda risk düşüktür; ancak npm ile kurulan üçüncü parti paketlerde tedarik zinciri saldırısı riski bulunduğundan bağımlılıklar seçilirken dikkatli olunmalıdır.</p></div>
-<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır.</blockquote>
+<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır. JavaScript'e yeni başlıyorsanız <a href="html-19-javascript-giris.html">JavaScript'e giriş</a> dersine, PATH ile ilgili sorunlar için <a href="egitim-16-ortam-degiskenleri-path.html">ortam değişkenleri ve PATH</a> dersine, kod yazmak için <a href="ucretsiz-19-visual-studio-code.html">Visual Studio Code</a> yazısına bakabilirsiniz.</blockquote>
 </div>
 </article>
 </main>

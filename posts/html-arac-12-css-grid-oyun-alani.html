@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#c0392b;--b:#ff7e5f">
-<!--px--><div class="px-hero"><small>HTML Uygulamaları</small><p>Grid sütun, satır, boşluk ve hizalama özelliklerini değiştirip kutuların nasıl dizildiğini canlı görün, CSS kodunu kopyalayın.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Aracı deneyin</a></li><li><a href="#b2">Özellikler ne yapar?</a></li><li><a href="#b3">Grid mi, Flexbox mu?</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>HTML Uygulamaları</small><p>Grid sütun, satır, boşluk ve hizalama özelliklerini değiştirip kutuların nasıl dizildiğini canlı görün, CSS kodunu kopyalayın.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Aracı deneyin</a></li><li><a href="#b2">Özellikler ne yapar?</a></li><li><a href="#b3">Grid mi, Flexbox mu?</a></li><li><a href="#b4">Öğeleri birden fazla hücreye yayma</a></li><li><a href="#b5">Dikkat edilecekler</a></li></ol></nav><!--/px-->
 <p>CSS Grid, bir alanı satır ve sütunlara bölerek öğeleri bu ızgaraya yerleştirmenin en pratik yoludur. Sayfa düzenleri, galeri görünümleri ve pano (dashboard) tasarımlarında sık kullanılır. Özellikleri ezberlemek yerine bu oyun alanında deneyin.</p>
 <h2 id="b1">Aracı deneyin</h2>
 <div class="arac">
@@ -87,6 +87,40 @@ guncelle();
 <h2 id="b3">Grid mi, Flexbox mu?</h2>
 <p>Flexbox tek boyutlu (yalnızca satır veya yalnızca sütun) düzenler için uygundur. Grid ise satır ve sütunu aynı anda kontrol etmek gerektiğinde, örneğin bir galeri veya pano düzeninde daha uygundur. İkisi birlikte de kullanılabilir: dış düzen Grid, bir kutunun içindeki öğe dizilimi Flexbox ile yapılabilir.</p>
 <blockquote>Bir galeri görünümü için en kısa yol: kapsayıcıya <code>display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px;</code> yazmaktır; bu, pencere genişliğine göre sütun sayısını otomatik ayarlar.</blockquote>
+<h2 id="b4">Öğeleri birden fazla hücreye yayma</h2>
+<p>Oyun alanındaki kutular sırayla birer hücreye yerleşir. Bir öğenin birden fazla sütun veya satır kaplaması için öğenin kendisine kural verilir:</p>
+<pre>.genis   { grid-column: span 2; }   /* 2 sütun kaplar */
+.uzun    { grid-row: span 2; }      /* 2 satır kaplar */
+.tam-sat { grid-column: 1 / -1; }   /* ilk çizgiden son çizgiye: tüm satır */</pre>
+<p>Sayfa düzeni kurarken bölgelere ad vermek kodu okunur kılar. Aşağıdaki örnek üstte başlık, solda yan menü, sağda içerik ve altta alt bilgi bulunan klasik bir düzen kurar:</p>
+<pre>.sayfa {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  grid-template-areas:
+    "ust  ust"
+    "yan  icerik"
+    "alt  alt";
+  gap: 16px;
+}
+header { grid-area: ust; }
+aside  { grid-area: yan; }
+main   { grid-area: icerik; }
+footer { grid-area: alt; }
+
+@media (max-width: 700px) {
+  .sayfa {
+    grid-template-columns: 1fr;
+    grid-template-areas: "ust" "icerik" "yan" "alt";
+  }
+}</pre>
+<h2 id="b5">Dikkat edilecekler</h2>
+<ul>
+<li><b>fr birimi:</b> <code>1fr</code>, boşluklar düşüldükten sonra kalan alanın bir payıdır. <code>2fr 1fr</code> yazarsanız ilk sütun ikincinin iki katı genişlikte olur.</li>
+<li><b>Taşan sütunlar:</b> İçinde uzun bir kelime, geniş bir tablo veya <code>&lt;pre&gt;</code> bloğu olan sütun, <code>1fr</code> olsa bile genişleyip düzeni bozabilir. Sütunları <code>minmax(0, 1fr)</code> ile tanımlamak bu sorunu önler.</li>
+<li><b>Görsel sıra:</b> <code>grid-area</code> ile öğelerin yerini değiştirmek HTML'deki sırayı değiştirmez. Klavyeyle gezinme ve ekran okuyucular HTML sırasını izlediği için önemli içeriği HTML'de de mantıklı sırada yazın.</li>
+<li><b>Hata ayıklama:</b> Chrome, Edge ve Firefox geliştirici araçlarında ızgara kapsayıcısının yanında görünen <b>grid</b> rozetine tıklayınca satır ve sütun çizgileri sayfanın üzerinde gösterilir.</li>
+</ul>
+<blockquote>Grid'in tüm özellikleri <a href="html-16-css-grid.html">CSS Grid ile ızgara yerleşimi</a> rehberinde anlatılıyor. Tek yönlü dizilimleri denemek için <a href="html-arac-08-flexbox-oyun-alani.html">CSS Flexbox Oyun Alanı</a> aracını, düzeni ekran genişliğine göre değiştirmek için <a href="html-17-duyarli-tasarim.html">duyarlı tasarım ve @media</a> rehberini inceleyebilirsiniz.</blockquote>
 <script src="../assets/js/arac.js"></script>
 </div>
 </article>

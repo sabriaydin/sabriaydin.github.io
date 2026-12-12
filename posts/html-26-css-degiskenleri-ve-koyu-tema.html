@@ -54,7 +54,7 @@ body {
   padding: var(--kenar-bosluk);
   border-radius: var(--kose);
 }</pre>
-<p>Artık ana rengi değiştirmek için yalnızca <code>--ana-renk</code> satırını düzenlemek yeterlidir.</p>
+<p>Artık ana rengi değiştirmek için yalnızca <code>--ana-renk</code> satırını düzenlemek yeterlidir. Değişkenlere kısa bir giriş ve seçicilerin nasıl çalıştığı <a href="html-13-css-secici-oncelik.html">CSS seçicileri ve öncelik</a> dersinde de anlatılıyor.</p>
 <h2 id="b2">Yedek değer ve kapsam</h2>
 <ul>
 <li><b>Yedek değer:</b> <code>var(--vurgu, orange)</code> yazılırsa değişken tanımlı değilse <code>orange</code> kullanılır.</li>
@@ -82,6 +82,7 @@ body {
     --kart: #2a2a2e;
   }
 }</pre>
+<p>Güncel tarayıcılarda aynı işi daha kısa yapan <code>light-dark()</code> işlevi de vardır: <code>color-scheme: light dark</code> tanımlıyken <code>--zemin: light-dark(#ffffff, #1e1e21);</code> yazılırsa açık temada ilk, koyu temada ikinci değer kullanılır. Eski tarayıcıları da desteklemek istiyorsanız yukarıdaki <code>@media</code> yöntemi daha güvenlidir.</p>
 <p>Koyu temada saf siyah (<code>#000</code>) ve saf beyaz (<code>#fff</code>) yerine biraz yumuşatılmış tonlar göz yorgunluğunu azaltır. Metin ile zemin arasındaki kontrastı <a href="html-arac-10-renk-kontrast-denetleyicisi.html">Renk Kontrast Denetleyicisi</a> ile kontrol edebilirsiniz.</p>
 <h2 id="b4">Elle tema seçme düğmesi</h2>
 <p>Kullanıcıya sistem ayarından bağımsız seçim hakkı vermek için <code>html</code> öğesine bir <code>data-tema</code> özelliği eklenir:</p>

@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Yerel Ağ Cihaz Tarayıcısı (Network Radar)</title>
-<meta name="description" content="Kendi ağındaki canlı cihazları ping taramasıyla bulan ve ARP tablosuyla IP-MAC eşleşmelerini listeleyen batch uygulaması.">
+<meta name="description" content="Kendi ağınızdaki canlı cihazları ping taramasıyla bulan, ARP tablosundan IP ve MAC adresi eşleşmelerini listeleyen ve sonucu dosyaya kaydeden batch uygulaması.">
 <meta name="kategori" content="batchornek">
 <meta name="tarih" content="2026-04-14 22:43">
 </head>
@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#0e6655;--b:#1abc9c">
-<!--px--><div class="px-hero"><small>Batch Uygulamaları</small><p>Kendi ağındaki canlı cihazları ping taramasıyla bulan ve ARP tablosuyla IP-MAC eşleşmelerini listeleyen batch uygulaması.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne yapar?</a></li><li><a href="#b2">Nasıl kullanılır?</a></li><li><a href="#b3">Kod nasıl çalışıyor?</a></li><li><a href="#b4">Sonuçların yorumlanması</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Batch Uygulamaları</small><p>Kendi ağınızdaki canlı cihazları ping taramasıyla bulan, ARP tablosundan IP ve MAC adresi eşleşmelerini listeleyen ve sonucu dosyaya kaydeden batch uygulaması.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne yapar?</a></li><li><a href="#b2">Nasıl kullanılır?</a></li><li><a href="#b3">Kod nasıl çalışıyor?</a></li><li><a href="#b4">Sonuçların yorumlanması</a></li></ol></nav><!--/px-->
 <p>Ev veya ofis ağında kimlerin bağlı olduğunu bilmek, ağ güvenliğinin ilk adımıdır. Tanınmayan bir cihaz, komşunun kullandığı bir Wi-Fi bağlantısına veya ele geçirilmiş bir cihaza işaret edebilir. Bu uygulama, bilgisayarınızın bağlı olduğu yerel ağın (örneğin 192.168.1.1 - 192.168.1.254) tamamını tarar ve yanıt veren cihazları listeler.</p>
 <h2 id="b1">Ne yapar?</h2>
 <ul>
@@ -112,16 +112,18 @@ pause
 exit /b 1</pre>
 <h2 id="b3">Kod nasıl çalışıyor?</h2>
 <ul>
-<li><b>Ağ bulma:</b> PowerShell ile varsayılan ağ geçidi olan bağlantının IPv4 adresi alınır. <code>192.168.1.23</code> adresinden ilk üç parça (<code>192.168.1</code>) ayrılarak tarama öneki oluşturulur.</li>
+<li><b>Ağ bulma:</b> PowerShell ile varsayılan ağ geçidi olan bağlantının IPv4 adresi alınır. <code>192.168.1.23</code> adresinden ilk üç parça (<code>192.168.1</code>) ayrılarak tarama öneki oluşturulur. Bu yöntem ağın <code>/24</code> (255.255.255.0 maskeli) olduğunu varsayar; ev ağlarının çoğu böyledir. Ağınızın maskesini ve gerçek adres aralığını <a href="arac-20-ip-alt-ag-hesaplayici.html">IP alt ağ hesaplayıcı</a> ile görebilirsiniz.</li>
 <li><b>Tarama döngüsü:</b> <code>for /l %%i in (1,1,254)</code> 1'den 254'e kadar sayar. Her adrese <code>ping -n 1 -w 300</code> ile tek paket ve en fazla 300 ms bekleme uygulanır.</li>
 <li><b>Canlı cihaz tespiti:</b> <code>find "TTL="</code> komutu yalnızca gerçek ping yanıtlarında bulunan <code>TTL=</code> ifadesini arar; "ulaşılamıyor" yanıtları sayılmaz.</li>
-<li><b>ARP tablosu:</b> Ping atılan cihazlar ARP tablosuna işlenir. <code>arp -a</code> çıktısı <code>findstr</code> ile yalnızca bu ağın adresleriyle sınırlanır.</li>
+<li><b>ARP tablosu:</b> Ping atılan cihazlar ARP tablosuna işlenir. <code>arp -a</code> çıktısı <code>findstr</code> ile yalnızca bu ağın adresleriyle sınırlanır. <code>ping</code> ve <code>arp</code> komutlarının diğer kullanımları <a href="egitim-23-ag-komutlari.html">Batch ağ komutları</a> rehberinde.</li>
 <li><b>Pencere başlığı:</b> <code>title</code> komutu her adreste güncellenir; böylece ekran yüzlerce satırla dolmaz.</li>
 </ul>
 <h2 id="b4">Sonuçların yorumlanması</h2>
 <ul>
 <li>Her cihazın MAC adresinin ilk altı hanesi üreticiyi gösterir; adres <a href="https://maclookup.app/">maclookup.app</a> gibi hizmetlerde aranarak cihaz türü tahmin edilebilir.</li>
-<li>Bazı cihazlar (güvenlik duvarı olan bilgisayarlar, uyku modundaki telefonlar) ping yanıtlamayabilir; bu nedenle liste kesin değil, bir tahmindir.</li>
+<li>Bazı cihazlar (güvenlik duvarı olan bilgisayarlar, uyku modundaki telefonlar) ping yanıtlamayabilir; bu nedenle liste kesin değil, bir tahmindir. Ping'e yanıt vermeyen ama ARP tablosunda görünen adresler de bu ağda bulunan cihazlar olabilir.</li>
+<li>Güncel telefonlar ve bilgisayarlar Wi-Fi ağlarında varsayılan olarak rastgele (özel) MAC adresi kullanabilir; bu durumda üretici araması sonuç vermez.</li>
+<li>Cihaz adlarını ve üreticileri de gösteren grafik arayüzlü bir tarayıcı isterseniz <a href="ucretsiz-58-advanced-ip-scanner.html">Advanced IP Scanner</a> yazısına bakabilirsiniz.</li>
 <li>Tanınmayan bir cihaz bulunduğunda yönlendirici panelindeki bağlı cihaz listesi kontrol edilmeli, Wi-Fi parolası değiştirilmelidir.</li>
 </ul>
 <blockquote>Bu araç yalnızca <b>sahibi olunan veya yazılı izin alınmış</b> ağlarda kullanılmalıdır. İzinsiz ağ taraması birçok ülkede suçtur. Betik ağdaki hiçbir cihaza erişmez, yalnızca ping gönderir.</blockquote>

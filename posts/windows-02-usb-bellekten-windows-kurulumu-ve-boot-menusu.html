@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>USB bellekten Windows kurulumu ve boot menüsü</title>
-<meta name="description" content="Kurulum USB'si hazırlama ve bilgisayarı USB'den başlatma (boot menüsü tuşları).">
+<meta name="description" content="Medya Oluşturma Aracı veya Rufus ile Windows kurulum USB'si hazırlama, markalara göre boot menüsü ve BIOS tuşları, UEFI/GPT ayarı ve USB'den açılmama sorunları.">
 <meta name="kategori" content="windows">
 <meta name="tarih" content="2026-03-14 15:54">
 </head>
@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#0067c0;--b:#00a4ef">
-<!--px--><div class="px-hero"><small>Windows Rehber</small><p>Kurulum USB&#x27;si hazırlama ve bilgisayarı USB&#x27;den başlatma (boot menüsü tuşları).</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Kurulum USB&#x27;si hazırlama</a></li><li><a href="#b2">Boot menüsü tuşları</a></li><li><a href="#b3">Menü açılmıyorsa</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Windows Rehber</small><p>Medya Oluşturma Aracı veya Rufus ile Windows kurulum USB&#x27;si hazırlama, markalara göre boot menüsü ve BIOS tuşları, UEFI/GPT ayarı ve USB&#x27;den açılmama sorunları.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Kurulum USB&#x27;si hazırlama</a></li><li><a href="#b2">Boot menüsü tuşları</a></li><li><a href="#b3">Menü açılmıyorsa</a></li><li><a href="#b4">UEFI mi, eski BIOS mu?</a></li><li><a href="#b5">USB bellek bozuk veya küçük görünüyorsa</a></li></ol></nav><!--/px-->
 <p>Windows'u yeniden kurmak için bilgisayarınızın USB bellekten başlatılması gerekir. Bunun için önce kurulum USB'si hazırlanır, sonra boot menüsüne girilir.</p>
 <h2 id="b1">Kurulum USB'si hazırlama</h2>
 <ol>
@@ -42,25 +42,55 @@
 <li>Dil ve sürümü seçip <b>USB flash sürücü</b> seçeneğini işaretleyin.</li>
 <li>Listeden USB belleği seçin; araç dosyaları indirip belleğe yazar.</li>
 </ol>
-<p>İsteğe bağlı olarak <b>ISO</b> dosyasını indirip <a href="https://rufus.ie/tr/">Rufus</a> ile de belleğe yazabilirsiniz.</p>
+<p>Windows 10 desteği 14 Ekim 2025'te sona erdiği için yeni kurulumlarda, donanım uygunsa Windows 11 medyası hazırlayın. Windows 11 için Medya Oluşturma Aracı yalnızca kurulum medyası (USB veya ISO) oluşturur; Windows içinden yükseltme yapmak için aynı sayfadaki Yükleme Yardımcısı kullanılır.</p>
+<p>İsteğe bağlı olarak <b>ISO</b> dosyasını indirip <a href="https://rufus.ie/tr/">Rufus</a> ile de belleğe yazabilirsiniz. Rufus'ta Windows 11 için <b>Bölüm düzeni: GPT</b> ve <b>Hedef sistem: UEFI (CSM olmayan)</b> seçili olmalıdır. Rufus, ISO yazılırken bazı Windows 11 gereksinimlerini ve çevrimiçi hesap zorunluluğunu kaldırma seçenekleri de sunar; desteklenmeyen donanımda bu yolla kurulan sistem Microsoft tarafından desteklenmez. Ayrıntılı kullanım için <a href="ucretsiz-05-rufus.html">Rufus rehberine</a>, tek bellekte birden çok ISO taşımak için <a href="ucretsiz-60-ventoy.html">Ventoy yazısına</a> bakın.</p>
 <h2 id="b2">Boot menüsü tuşları</h2>
-<p>Bilgisayar açılırken logo ekranında aşağıdaki tuşa tekrar tekrar basın. Tuş üreticiye göre değişir:</p>
-<ul>
-<li><b>ASUS</b>: Esc veya F8</li>
-<li><b>Acer, Gigabyte</b>: F12</li>
-<li><b>HP</b>: Esc, ardından F9</li>
-<li><b>Dell, Lenovo</b>: F12</li>
-<li><b>MSI</b>: F11</li>
-<li><b>Casper, Monster, Exper</b>: genellikle F7 veya F12</li>
-</ul>
+<p>Bilgisayar açılırken logo ekranında aşağıdaki tuşa tekrar tekrar basın. Tuş üreticiye ve modele göre değişir:</p>
+<table>
+<thead><tr><th>Marka</th><th>Boot menüsü</th><th>BIOS/UEFI ayarları</th></tr></thead>
+<tbody>
+<tr><td><b>ASUS</b></td><td>Esc (dizüstü) veya F8 (masaüstü anakart)</td><td>F2 veya Del</td></tr>
+<tr><td><b>Acer</b></td><td>F12 (bazı modellerde BIOS'tan F12 Boot Menu açılmalıdır)</td><td>F2</td></tr>
+<tr><td><b>Gigabyte</b></td><td>F12</td><td>Del</td></tr>
+<tr><td><b>HP</b></td><td>Esc, ardından F9</td><td>Esc, ardından F10</td></tr>
+<tr><td><b>Dell</b></td><td>F12</td><td>F2</td></tr>
+<tr><td><b>Lenovo</b></td><td>F12 veya Fn + F12</td><td>F2 veya F1 (ThinkPad)</td></tr>
+<tr><td><b>MSI</b></td><td>F11</td><td>Del</td></tr>
+<tr><td><b>ASRock</b></td><td>F11</td><td>F2 veya Del</td></tr>
+<tr><td><b>Casper, Monster, Exper</b></td><td>genellikle F7 veya F12</td><td>genellikle F2 veya Del</td></tr>
+</tbody>
+</table>
 <p>Açılan listeden USB belleği (çoğunlukla "UEFI: marka adı" biçiminde) seçin.</p>
 <h2 id="b3">Menü açılmıyorsa</h2>
 <ul>
-<li>Windows 11/10'da <b>Ayarlar &gt; Sistem &gt; Kurtarma &gt; Gelişmiş başlangıç &gt; Şimdi yeniden başlatın</b> yolunu izleyip <b>Bir aygıt kullan</b>'ı seçin.</li>
+<li>Windows 11'de <b>Ayarlar &gt; Sistem &gt; Kurtarma &gt; Gelişmiş başlangıç &gt; Şimdi yeniden başlatın</b>, Windows 10'da <b>Ayarlar &gt; Güncelleştirme ve Güvenlik &gt; Kurtarma &gt; Gelişmiş başlangıç &gt; Şimdi yeniden başlat</b> yolunu izleyip <b>Bir aygıt kullan</b>'ı seçin. Aynı ekrana Başlat menüsünde <b>Shift</b> basılıyken <b>Yeniden başlat</b>'a tıklayarak da ulaşabilirsiniz.</li>
 <li>UEFI/BIOS ekranına girip (genellikle Del veya F2) <b>Boot</b> sırasında USB'yi en üste alın.</li>
 <li><b>Hızlı Önyükleme (Fast Boot)</b> açıksa kapatın.</li>
+<li>Belleği başka bir USB portuna takın; masaüstünde arka paneldeki portları kullanın.</li>
 </ul>
+<p>Tuşa yetişemiyorsanız aşağıdaki komutlar yönetici terminalinde çalıştırılabilir. İlki Gelişmiş başlangıç menüsünü, ikincisi doğrudan UEFI ayar ekranını açar (yalnızca UEFI sistemlerde):</p>
+<pre>shutdown /r /o /t 0
+shutdown /r /fw /t 0</pre>
 <p>Kurulum adımları için <a href="windows-01-windows-11-format-atma-ve-temiz-kurulum.html">temiz kurulum yazısına</a> bakın.</p>
+<h2 id="b4">UEFI mi, eski BIOS mu?</h2>
+<p>Windows 11, <b>UEFI</b> önyükleme ve <b>GPT</b> disk ister. Mevcut durumu Windows içinden şöyle öğrenebilirsiniz:</p>
+<ul>
+<li><b>Win + R</b> &gt; <code>msinfo32</code>: <b>BIOS Modu</b> satırı <b>UEFI</b> veya <b>Eski</b> yazar.</li>
+<li>PowerShell'de diskin bölüm tablosu:</li>
+</ul>
+<pre>Get-Disk | Format-Table Number, FriendlyName, PartitionStyle, Size</pre>
+<p>Boot menüsünde aynı belleğin hem "UEFI:" önekli hem öneksiz iki kaydı görünebilir. Windows 11 için "UEFI:" kaydını seçin. Bellek hiç görünmüyorsa ve UEFI ayarlarında <b>CSM</b> açıksa, belleğin hedef sistemle uyumlu hazırlandığını kontrol edin. Gereksinimlerin ayrıntısı için <a href="windows-20-windows-11-sistem-gereksinimleri-tpm-ve-guvenli-onyukleme.html">TPM ve Güvenli Önyükleme yazısına</a> bakın.</p>
+<h2 id="b5">USB bellek bozuk veya küçük görünüyorsa</h2>
+<p>Daha önce Linux ISO'su yazılmış bellekler Windows'ta birkaç MB gibi görünebilir veya biçimlendirilemeyebilir. Yönetici terminalinde diskpart ile tamamen temizleyip yeniden hazırlayın:</p>
+<pre>diskpart
+list disk
+select disk 2
+clean
+create partition primary
+format fs=fat32 quick
+assign
+exit</pre>
+<blockquote><code>select disk</code> numarasını <code>list disk</code> çıktısındaki boyuta bakarak seçin; yanlış disk seçilirse <code>clean</code> o diskteki tüm verileri geri dönülmez biçimde siler. 32 GB'tan büyük belleklerde FAT32 biçimlendirme başarısız olursa <code>fs=ntfs</code> kullanın; ardından belleği Medya Oluşturma Aracı veya Rufus ile yeniden hazırlayın.</blockquote>
 </div>
 </article>
 </main>

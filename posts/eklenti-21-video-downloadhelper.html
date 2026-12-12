@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Video DownloadHelper</title>
-<meta name="description" content="Video DownloadHelper nedir, web sitelerindeki videoları indirmeyi nasıl sağlar ve resmi indirme bağlantıları.">
+<meta name="description" content="Video DownloadHelper ile web sayfalarındaki videoları indirme: Chrome ve Firefox kurulumu, kalite seçimi, yardımcı uygulamanın gerektiği durumlar ve sorun giderme.">
 <meta name="kategori" content="eklentiler">
 <meta name="tarih" content="2026-10-22 23:05">
 </head>
@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#00838f;--b:#4dd0e1">
-<!--px--><div class="px-hero"><small>Tarayıcı Eklentileri</small><p>Video DownloadHelper nedir, web sitelerindeki videoları indirmeyi nasıl sağlar ve resmi indirme bağlantıları.</p><div class="prog-icon pi-float" style="--hue:29"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="14" height="10" rx="1.6"/><path d="M8 8l4 2.5-4 2.5z"/><path d="M19 7v8"/><path d="M16.5 12.5 19 15l2.5-2.5"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">İndirme bağlantıları</a></li><li><a href="#b3">Kurulum</a></li><li><a href="#b4">Notlar</a></li><li><a href="#b5">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Tarayıcı Eklentileri</small><p>Video DownloadHelper ile web sayfalarındaki videoları indirme: Chrome ve Firefox kurulumu, kalite seçimi, yardımcı uygulamanın gerektiği durumlar ve sorun giderme.</p><div class="prog-icon pi-float" style="--hue:29"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="14" height="10" rx="1.6"/><path d="M8 8l4 2.5-4 2.5z"/><path d="M19 7v8"/><path d="M16.5 12.5 19 15l2.5-2.5"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">İndirme bağlantıları</a></li><li><a href="#b3">Kurulum</a></li><li><a href="#b4">Notlar</a></li><li><a href="#b5">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
 <p><b>Video DownloadHelper</b>, West-European s.a.r.l. tarafından geliştirilen, uzun süredir var olan ve web sayfalarında oynatılan videoları/görselleri tespit ederek indirmeyi sağlayan bir eklentidir.</p>
 <h2 id="b1">Ne işe yarar?</h2>
 <ul>
@@ -54,10 +54,21 @@
 <ol>
 <li>Tarayıcınıza uygun bağlantıdan eklentiyi ekleyin.</li>
 <li>Video içeren bir sayfa açıldığında araç çubuğundaki simgeye tıklayıp indirme seçeneklerini görün.</li>
+<li>Videoyu önce oynatmaya başlatın. Eklenti birçok sitede videoyu ancak oynatma başladığında tespit eder.</li>
+<li>Listede aynı video için birden çok satır görünürse çözünürlüğü (ör. 720p, 1080p) ve dosya boyutunu karşılaştırarak istediğinizi seçin.</li>
+<li>Eklenti yardımcı uygulamanın kurulmasını isterse, bağlantıyı yalnızca eklentinin kendi penceresinden veya resmi siteden açın; yardımcı uygulama dönüştürme ve bazı akış biçimlerini birleştirme işlerini üstlenir.</li>
 </ol>
+<p><b>Video tespit edilmiyorsa:</b></p>
+<ul>
+<li>Sayfayı yenileyip videoyu yeniden oynatın.</li>
+<li>Bazı siteler videoları kopya korumalı (DRM) olarak sunar; Netflix gibi akış hizmetlerindeki bu tür videolar eklentiyle indirilemez.</li>
+<li>Chrome Web Mağazası kuralları nedeniyle Chrome sürümü YouTube videolarını indirmeye izin vermez; bu kısıt Firefox sürümünde yoktur.</li>
+</ul>
+<p>İndirilen videoları oynatmak için <a href="ucretsiz-06-vlc-media-player.html">VLC Media Player</a>, başka bir biçime dönüştürmek veya boyutunu küçültmek için <a href="ucretsiz-09-handbrake.html">HandBrake</a> kullanabilirsiniz.</p>
 <h2 id="b4">Notlar</h2>
 <ul>
-<li>Bazı siteler telif hakkı nedeniyle video indirmeye izin vermeyebilir; yalnızca indirme hakkına sahip olduğun içerikler için kullanın.</li>
+<li>Bazı siteler telif hakkı nedeniyle video indirmeye izin vermeyebilir; yalnızca indirme hakkına sahip olduğunuz içerikler için kullanın.</li>
+<li>Büyük dosyaları sık indiriyorsanız ve indirmeyi duraklatıp sürdürmek istiyorsanız <a href="eklenti-12-idm-entegrasyon-modulu.html">IDM tarayıcı entegrasyonu</a> yazısına da bakabilirsiniz.</li>
 <li>"Companion" uygulaması isteğe bağlıdır; kurmazsanız eklenti temel özellikleriyle çalışmaya devam eder.</li>
 </ul>
 <h2 id="b5">Güvenlik Geçmişi</h2>

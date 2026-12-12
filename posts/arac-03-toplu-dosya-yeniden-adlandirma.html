@@ -215,8 +215,11 @@ hesapla();
 <li>Yeniden adlandırma geri alınamaz. Önemli dosyalarda önce deneme modu ve yedek kullanılmalıdır.</li>
 <li>Sıra numaralandırmada dosyalar ada göre sıralanır. Numara basamak sayısını aşarsa (örn. 3 basamakla 1000) numaralar bozulur; basamak sayısı yeterli seçilmelidir.</li>
 <li>Metin bulma işlemi büyük/küçük harf ayrımı yapmaz.</li>
+<li><b>Uzantıyı değiştirmek dosyanın biçimini dönüştürmez.</b> <code>resim.jpg</code> dosyasının adını <code>resim.png</code> yapmak onu PNG'ye çevirmez; yalnızca hangi programla açılacağını değiştirir. Uzantıların Dosya Gezgini'nde görünmesi için <a href="windows-25-dosya-uzantilarini-ve-gizli-dosyalari-gosterme.html">dosya uzantılarını gösterme</a> ayarını açın.</li>
+<li><code>.bat</code> çıktısı gecikmeli değişken genişletmeyi (<code>enabledelayedexpansion</code>) kullandığı için adında <code>!</code> bulunan dosyalar yanlış adlandırılabilir. Böyle dosyalar varsa PowerShell biçimini seçin.</li>
 <li>Araç yalnızca komut üretir; dosya adları sunucuya gönderilmez.</li>
 </ul>
+<blockquote>Üretilen <code>.bat</code> kodundaki <code>%%~nf</code> (ad) ve <code>%%~xf</code> (uzantı) ifadeleri <a href="egitim-06-parametreler.html">parametreler ve %~ değiştiricileri</a> rehberinde, <code>for /f</code> ile dosya listesi okuma ise <a href="egitim-04-for-donguleri.html">for döngüleri</a> rehberinde anlatılır. Menülü ve kayıt tutan hazır bir betik için <a href="program-05-toplu-yeniden-adlandirici.html">toplu dosya yeniden adlandırıcı</a> örneğine bakabilirsiniz.</blockquote>
 <script src="../assets/js/arac.js"></script>
 </div>
 </article>

@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Chrome Remote Desktop</title>
-<meta name="description" content="Chrome Remote Desktop nedir, nasıl çalışır ve Google'ın resmi eklenti bağlantısı.">
+<meta name="description" content="Chrome Remote Desktop ile kendi bilgisayarınıza uzaktan bağlanma veya tek seferlik kodla destek verme: kurulum, PIN belirleme, bağlantı adımları ve güvenlik önerileri.">
 <meta name="kategori" content="eklentiler">
 <meta name="tarih" content="2026-05-22 10:21">
 </head>
@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#00838f;--b:#4dd0e1">
-<!--px--><div class="px-hero"><small>Tarayıcı Eklentileri</small><p>Chrome Remote Desktop nedir, nasıl çalışır ve Google'ın resmi eklenti bağlantısı.</p><div class="prog-icon pi-pulse" style="--hue:100"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="12" height="9" rx="1.4"/><path d="M7 20h4"/><path d="M9 13v7"/><circle cx="19" cy="17" r="3"/><path d="M15 9l2 2"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantısı</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Tarayıcı Eklentileri</small><p>Chrome Remote Desktop ile kendi bilgisayarınıza uzaktan bağlanma veya tek seferlik kodla destek verme: kurulum, PIN belirleme, bağlantı adımları ve güvenlik önerileri.</p><div class="prog-icon pi-pulse" style="--hue:100"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="12" height="9" rx="1.4"/><path d="M7 20h4"/><path d="M9 13v7"/><circle cx="19" cy="17" r="3"/><path d="M15 9l2 2"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantısı</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
 <p><b>Chrome Remote Desktop</b>, Google'ın geliştirdiği ücretsiz uzak masaüstü eklentisidir. Bir bilgisayara başka bir cihazdan, tarayıcı veya uygulama üzerinden bağlanıp o bilgisayarı uzaktan kontrol etmeyi sağlar.</p>
 <h2 id="b1">Ne işe yarar?</h2>
 <ul>
@@ -58,10 +58,20 @@
 <li><a href="https://remotedesktop.google.com/access">remotedesktop.google.com/access</a> adresine gidin ve ekrandaki yönergeyi takip ederek uzaktan erişimi kurun.</li>
 <li>Bağlanmak istediğiniz cihazda da aynı Google hesabıyla oturum açılmış olmalı.</li>
 </ol>
+<p><b>Kendi bilgisayarınıza uzaktan erişim (ayrıntılı):</b></p>
+<ol>
+<li>Erişilecek bilgisayarda remotedesktop.google.com/access sayfasında uzaktan erişimi kurma düğmesine tıklayın. Sayfa, Windows için küçük bir ana makine (host) kurulum dosyası indirir; bu dosyayı çalıştırıp kurulumu tamamlayın.</li>
+<li>Bilgisayara tanınabilir bir ad verin ve en az 6 haneli bir PIN belirleyin. Bu PIN, bağlanırken her seferinde sorulur; doğum tarihi gibi tahmin edilebilir sayılar seçmeyin.</li>
+<li>Başka bir cihazdan aynı Google hesabıyla aynı sayfayı açın (telefonda Chrome Remote Desktop uygulamasını kullanın), listeden bilgisayarı seçin ve PIN'i girin.</li>
+<li>Uzaktaki bilgisayarın açık ve internete bağlı olması gerekir. Bilgisayar uyku moduna geçerse bağlantı kurulamaz; Windows güç ayarlarından uyku süresini buna göre düzenleyin.</li>
+</ol>
+<p><b>Başkasına tek seferlik destek verme:</b> Desteği alacak kişi remotedesktop.google.com/support sayfasında bir erişim kodu oluşturur ve kodu size iletir. Siz aynı sayfadaki destek verme bölümüne kodu girersiniz; karşı taraf bağlantıyı onaylamadan erişim başlamaz. Kod kısa süre sonra geçersiz olur ve bağlantı karşı tarafça istenildiği an sonlandırılabilir.</p>
 <h2 id="b5">Notlar</h2>
 <ul>
-<li>Uzaktan erişimi kapatmak istediğinde remotedesktop.google.com/access üzerinden bilgisayarı listeden kaldırabilirsiniz.</li>
-<li>Destek kodu paylaşırken yalnızca güvendiğiniz kişilere verin; kod, o kişiye bilgisayarınıza tam erişim sağlar.</li>
+<li>Uzaktan erişimi kapatmak istediğinizde remotedesktop.google.com/access üzerinden bilgisayarı listeden kaldırabilirsiniz.</li>
+<li>Destek kodunu yalnızca güvendiğiniz kişilere verin; kod, o kişiye bilgisayarınıza tam erişim sağlar.</li>
+<li>Telefonla arayıp "bilgisayarınızda virüs var, bağlanmamız gerekiyor" diyen kişiler çoğunlukla dolandırıcıdır. Böyle bir bağlantıya izin verdiyseniz bağlantıyı kesin, parolalarınızı değiştirin ve <a href="windows-12-windows-defender-ile-virus-taramasi.html">Windows Defender ile tam tarama</a> yapın.</li>
+<li>Uzak oturumda dosya aktarımı mümkündür; aynı ağdaki cihazlar arasında yalnızca dosya göndermek istiyorsanız <a href="ucretsiz-61-localsend.html">LocalSend</a> daha basit bir yoldur.</li>
 </ul>
 <h2 id="b6">Güvenlik Geçmişi</h2>
 <div class="sec-card sec-ok"><span class="sec-pill ok">Bilinen önemli bir güvenlik olayı yok</span><p>Google tarafından geliştirilen resmî bir eklenti olup bilinen bir veri skandalı veya kötü niyetli el değiştirme kaydı yoktur. Uzak masaüstü erişimi sağlayan doğası gereği yüksek yetkili bir araçtır; risk eklentinin kendisinden değil, erişim kodunun kiminle paylaşıldığından (sahte teknik destek dolandırıcılığı) kaynaklanabilir.</p><p class="sec-note"><b>Not:</b> Erişim PIN/kodu hiçbir zaman tanımadık kişilerle (sahte teknik destek aramaları dahil) paylaşılmamalıdır.</p></div>

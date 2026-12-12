@@ -34,7 +34,7 @@
 <article class="post">
 <div class="body" style="--a:#e44d26;--b:#f0a04b">
 <!--px--><div class="px-hero"><small>HTML Rehberi</small><p>display: flex ile öğeleri yatay veya dikey dizme, hizalama, boşluk bırakma, satıra sarma ve esnek boyutlandırma.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Temel mantık</a></li><li><a href="#b2">Kapsayıcı özellikleri</a></li><li><a href="#b3">Sık kullanılan örnekler</a></li><li><a href="#b4">Öğe özellikleri</a></li><li><a href="#b5">Kart sırası örneği</a></li><li><a href="#b6">Özet</a></li></ol></nav><!--/px-->
-<p>Flexbox, öğeleri tek bir sıra (yatay veya dikey) üzerinde düzenlemek için tasarlanmış yerleşim yöntemidir. Menüler, kart sıraları, ortalama ve eşit aralıklı dizme işlerinde yaygın olarak kullanılır.</p>
+<p>Flexbox, öğeleri tek bir sıra (yatay veya dikey) üzerinde düzenlemek için tasarlanmış yerleşim yöntemidir. Menüler, kart sıraları, ortalama ve eşit aralıklı dizme işlerinde yaygın olarak kullanılır. Konuya <a href="html-14-kutu-modeli-konumlandirma.html">kutu modeli ve display özelliği</a> bilinerek başlamak işi kolaylaştırır. Aşağıdaki özellikleri tek tek değiştirip sonucu anında görmek için <a href="html-arac-08-flexbox-oyun-alani.html">Flexbox Oyun Alanı</a> aracını kullanabilirsiniz.</p>
 <h2 id="b1">Temel mantık</h2>
 <p>Bir öğeye <code>display: flex</code> verildiğinde o öğe <b>flex kapsayıcı</b>, doğrudan çocukları ise <b>flex öğeleri</b> olur.</p>
 <pre>&lt;div class="sira"&gt;
@@ -88,7 +88,7 @@
 <tr><td><code>flex-basis</code></td><td>Büyüme veya küçülme öncesindeki başlangıç boyutu.</td></tr>
 <tr><td><code>flex</code></td><td>Üçünün kısa yazımı: <code>flex: 1</code> boş alanı eşit paylaşmayı sağlar.</td></tr>
 <tr><td><code>align-self</code></td><td>Tek bir öğenin çapraz eksen hizalamasını değiştirir.</td></tr>
-<tr><td><code>order</code></td><td>Öğelerin görsel sırasını değiştirir (HTML sırası aynı kalır).</td></tr>
+<tr><td><code>order</code></td><td>Öğelerin görsel sırasını değiştirir (HTML sırası aynı kalır; klavyeyle gezinme ve ekran okuyucular HTML sırasını izlediği için önemli içerikte dikkatli kullanın).</td></tr>
 </tbody>
 </table>
 <pre>.yan-panel { width: 240px; }
@@ -109,7 +109,7 @@
 <li>Kapsayıcıya <code>display: flex</code> verilir; çocuklar flex öğesi olur.</li>
 <li>Ana eksen için <code>justify-content</code>, çapraz eksen için <code>align-items</code> kullanılır.</li>
 <li><code>gap</code> ile aralık, <code>flex-wrap</code> ile satıra geçiş, <code>flex: 1</code> ile alan paylaşımı sağlanır.</li>
-<li>Flexbox tek boyutlu (satır veya sütun) düzenler içindir; satır ve sütunu birlikte yönetmek için Grid kullanılır.</li>
+<li>Flexbox tek boyutlu (satır veya sütun) düzenler içindir; satır ve sütunu birlikte yönetmek için bir sonraki derste anlatılan <a href="html-16-css-grid.html">CSS Grid</a> kullanılır.</li>
 </ul>
 </div>
 </article>

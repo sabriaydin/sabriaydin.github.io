@@ -44,10 +44,10 @@
   console.log("Sayfa yüklendi");
 &lt;/script&gt;</pre>
 <ul>
-<li><code>defer</code>, betiğin sayfa tamamen yüklendikten sonra çalışmasını sağlar. Böylece betik, sayfadaki öğelere erişmeye çalışırken öğelerin henüz yüklenmemiş olması sorunu yaşanmaz.</li>
+<li><code>defer</code>, betiğin HTML'in tamamı okunup sayfa yapısı (DOM) hazır olduktan sonra çalışmasını sağlar. Böylece betik, sayfadaki öğelere erişmeye çalışırken öğelerin henüz yüklenmemiş olması sorunu yaşanmaz.</li>
 <li>Betik dosyası <code>head</code> içine <code>defer</code> ile ya da <code>&lt;/body&gt;</code> kapanışından hemen önce eklenir.</li>
 </ul>
-<p>Yazılan kodun çıktısı ve hataları tarayıcıdaki <b>Konsol</b>da görülür (<code>F12</code> tuşu, ardından <b>Console</b> sekmesi). <code>console.log()</code> ile değerler konsola yazdırılabilir.</p>
+<p>Yazılan kodun çıktısı ve hataları tarayıcıdaki <b>Konsol</b>da görülür (<code>F12</code> tuşu, ardından <b>Console</b> sekmesi; ayrıntılar <a href="html-22-gelistirici-araclari.html">geliştirici araçları</a> dersinde). <code>console.log()</code> ile değerler konsola yazdırılabilir.</p>
 <h2 id="b2">Değişkenler ve veri türleri</h2>
 <pre>const ad = "Ayşe";       // değişmeyecek değer
 let puan = 10;           // değişebilecek değer
@@ -182,7 +182,7 @@ kutu.style.color = "red";              // satır içi stil</pre>
 </ul>
 <h2 id="b12">Sırada ne var?</h2>
 <ul>
-<li><b>Web depolama</b> (<code>localStorage</code>): Bilgileri tarayıcıda saklayarak sayfa yenilendiğinde korumak.</li>
+<li><b>Web depolama</b> (<code>localStorage</code>): Bilgileri tarayıcıda saklayarak sayfa yenilendiğinde korumak (bkz. <a href="html-27-localstorage-ile-veri-saklama.html">localStorage ile veri saklama</a>). Bu dersteki bilgilerin tamamını kullanan bir örnek için <a href="html-23-yapilacaklar-listesi.html">yapılacaklar listesi uygulamasına</a> bakabilirsiniz.</li>
 <li><b>fetch API</b>: Başka bir kaynaktan veri çekmek.</li>
 <li><b>Modüller ve çerçeveler</b>: Daha büyük uygulamalar için kodu düzenleme yöntemleri.</li>
 <li><b>Araçlar</b>: Bu sitedeki <a href="../index.html?cat=araclar">Araçlar</a> kategorisindeki uygulamalar, JavaScript ile yazılmış örneklerdir ve sayfa kaynağından incelenebilir.</li>

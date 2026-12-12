@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>CrystalDiskInfo: Disk Sağlığı Denetleyici</title>
-<meta name="description" content="CrystalDiskInfo nedir, HDD ve SSD sağlığını nasıl gösterir ve resmi indirme bağlantısı.">
+<meta name="description" content="CrystalDiskInfo ile HDD ve SSD sağlık durumunu, sıcaklığı ve S.M.A.R.T. değerlerini okuma; İyi, Dikkat ve Kötü uyarılarının anlamı, winget kurulumu ve indirme bağlantısı.">
 <meta name="kategori" content="sistemaraclari">
 <meta name="tarih" content="2026-05-19 11:32">
 </head>
@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#5b3fa0;--b:#9b6bd9">
-<!--px--><div class="px-hero"><small>Sistem ve Bakım Araçları</small><p>CrystalDiskInfo nedir, HDD ve SSD sağlığını nasıl gösterir ve resmi indirme bağlantısı.</p><div class="prog-icon pi-pulse pi-l" style="--hue:57"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.2"/><path d="M4 12h3l1.5-3 2 6 1.5-3H20"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Sistem ve Bakım Araçları</small><p>CrystalDiskInfo ile HDD ve SSD sağlık durumunu, sıcaklığı ve S.M.A.R.T. değerlerini okuma; İyi, Dikkat ve Kötü uyarılarının anlamı, winget kurulumu ve indirme bağlantısı.</p><div class="prog-icon pi-pulse pi-l" style="--hue:57"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.2"/><path d="M4 12h3l1.5-3 2 6 1.5-3H20"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
 <p><b>CrystalDiskInfo</b>, sabit disk (HDD) ve SSD sürücülerin sağlık durumunu, sıcaklığını ve S.M.A.R.T. bilgilerini gösteren ücretsiz bir Windows programıdır. Arızaya yaklaşan disk erken fark edilerek yedekleme için zaman kazanılır.</p>
 <h2 id="b1">Ne işe yarar?</h2>
 <ul>
@@ -51,21 +51,31 @@
 <tr><td>Resmi indirme sayfası</td><td><a href="https://crystalmark.info/en/download/">crystalmark.info/en/download</a></td></tr>
 </tbody>
 </table>
+<p>winget ile kurmak için: <code>winget install --id CrystalDewWorld.CrystalDiskInfo -e</code></p>
 <h2 id="b4">Kurulum</h2>
 <ol>
 <li>Standard sürümün yükleyicisini indirin ve çalıştırın.</li>
-<li>Programı açın; her disk için durum ve sıcaklık bilgisi ana pencerede görünür.</li>
-<li>Durum bilgisi <b>Kötü</b> veya <b>Dikkat</b> ise yedek al ve diski değiştirmeyi planlayın.</li>
+<li>Programı açın; her disk için durum ve sıcaklık bilgisi ana pencerede görünür. Birden fazla disk varsa üstteki disk simgeleri arasında geçiş yapın.</li>
+<li>Durum bilgisi <b>Kötü</b> veya <b>Dikkat</b> ise önemli verilerinizin yedeğini hemen alın ve diski değiştirmeyi planlayın.</li>
 </ol>
+<p>Durumu yorumlarken:</p>
+<ul>
+<li><b>İyi</b>: Önemli bir sorun görünmüyor. SSD'lerde yanında gösterilen yüzde, üreticinin bildirdiği kalan ömür tahminidir.</li>
+<li><b>Dikkat</b>: Bazı değerler eşiği aştı. HDD'lerde en sık neden yeniden ayrılmış (Reallocated), bekleyen (Current Pending) veya düzeltilemeyen (Uncorrectable) sektör sayısının artmasıdır. Bu sayılar zamanla artıyorsa disk bozulmaya başlıyor demektir.</li>
+<li><b>Kötü</b>: Disk arıza eşiğinde. Diske yeni veri yazmayın; önce yedek alın.</li>
+<li><b>Bilinmiyor</b>: Program S.M.A.R.T. bilgisini okuyamadı. Bazı USB kutuları ve RAID denetleyicileri bu bilgiyi iletmez.</li>
+</ul>
 <h2 id="b5">Güvenli indirme ve notlar</h2>
 <ul>
 <li>Sayfada Standard, Aoi, Shizuku ve Kurei Kei sürümleri bulunur; işlevleri aynıdır, yalnızca görünümleri farklıdır.</li>
 <li>Program yalnızca bilgi gösterir; diski onarmaz. Durum "Kötü" ise önemli veriler hemen yedeklenmelidir.</li>
 <li>Programı yalnızca geliştiricinin sitesinden indirmek gerekir.</li>
+<li>Program yalnızca açıkken ölçüm yapar. Sürekli izleme için <b>Function</b> (İşlev) menüsündeki <b>Resident</b> ve <b>Startup</b> seçenekleri açılarak program sistem tepsisinde çalıştırılabilir ve sıcaklık uyarısı alınabilir.</li>
+<li>Yüksek sıcaklık uyarısı alıyorsanız kasa havalandırmasını ve dizüstü bilgisayarlarda fan çıkışlarının tıkalı olmadığını kontrol edin.</li>
 </ul>
 <h2 id="b6">Güvenlik Geçmişi</h2>
 <div class="sec-card sec-ok"><span class="sec-pill ok">Bilinen önemli bir güvenlik olayı yok</span><p>Programa ait kayıtlı bir CVE veya büyük güvenlik olayı tespit edilmemiştir. Geçmişte kurulum sihirbazında istenmeyen ek yazılım (bundleware) teklifleri nedeniyle eleştiri almıştır; bu doğrudan bir güvenlik açığı değildir.</p><p class="sec-note"><b>Not:</b> Kurulum sırasında sunulan ek yazılım tekliflerinin dikkatlice reddedilmesi önerilir.</p></div>
-<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır.</blockquote>
+<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır. İşlemci ve ekran kartı sıcaklıklarını da izlemek için <a href="ucretsiz-26-hwinfo.html">HWiNFO</a> yazısına, arızalı disklerin sık neden olduğu çökmeler için <a href="windows-08-mavi-ekran-hatalari-bsod.html">mavi ekran hataları</a> rehberine, kaybolan dosyalar için <a href="windows-13-silinen-dosyalari-geri-getirme.html">silinen dosyaları geri getirme</a> rehberine bakabilirsiniz.</blockquote>
 </div>
 </article>
 </main>

@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>PDFsam Basic: PDF Birleştirme ve Bölme Aracı</title>
-<meta name="description" content="PDFsam Basic nedir, neler yapar ve resmi indirme bağlantıları.">
+<meta name="description" content="PDFsam Basic ile PDF dosyalarını birleştirme, sayfa aralığına veya yer işaretine göre bölme, döndürme ve sayfa ayıklama; çevrimdışı çalışma, winget kurulumu ve indirme bağlantısı.">
 <meta name="kategori" content="ofis">
 <meta name="tarih" content="2026-04-29 11:28">
 </head>
@@ -33,13 +33,15 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#1565c0;--b:#42a5f5">
-<!--px--><div class="px-hero"><small>Ofis ve Üretkenlik</small><p>PDFsam Basic nedir, neler yapar ve resmi indirme bağlantıları.</p><div class="prog-icon pi-float" style="--hue:254"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4v6a4 4 0 0 0 4 4h6"/><path d="M12 11l3 3-3 3"/><path d="M19 4v6a4 4 0 0 1-4 4"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Ofis ve Üretkenlik</small><p>PDFsam Basic ile PDF dosyalarını birleştirme, sayfa aralığına veya yer işaretine göre bölme, döndürme ve sayfa ayıklama; çevrimdışı çalışma, winget kurulumu ve indirme bağlantısı.</p><div class="prog-icon pi-float" style="--hue:254"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4v6a4 4 0 0 0 4 4h6"/><path d="M12 11l3 3-3 3"/><path d="M19 4v6a4 4 0 0 1-4 4"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
 <p><b>PDFsam Basic</b>, PDF dosyalarını birleştirmek, bölmek, döndürmek ve sayfalarını ayıklamak için kullanılan ücretsiz ve açık kaynaklı bir masaüstü programıdır.</p>
 <h2 id="b1">Ne işe yarar?</h2>
 <ul>
 <li>PDF dosyalarını birleştirir.</li>
 <li>Sayfa aralığına göre bölme yapar.</li>
 <li>Sayfaları döndürür ve ayıklar.</li>
+<li>Belgeleri yer işaretlerine (bookmark) veya belirli bir dosya boyutuna göre bölebilir.</li>
+<li>İki PDF'in sayfalarını sırayla karıştırabilir (Alternate Mix); ön ve arka yüzleri ayrı taranmış belgeleri birleştirmek için kullanışlıdır.</li>
 <li>İşlemler bilgisayarınızda yapılır; dosyalar çevrimiçi servise yüklenmez.</li>
 </ul>
 <h2 id="b2">Desteklenen platformlar</h2>
@@ -51,21 +53,25 @@
 <tr><td>Resmi indirme sayfası</td><td><a href="https://pdfsam.org/download-pdfsam-basic/">pdfsam.org/download-pdfsam-basic</a></td></tr>
 </tbody>
 </table>
+<p>winget ile kurmak için: <code>winget install --id PDFsam.PDFsam -e</code></p>
 <h2 id="b4">Kurulum</h2>
 <ol>
 <li>Resmi sayfadan işletim sisteminize uygun sürümü indirin.</li>
 <li>Kurulumu tamamlayın ve programı açın.</li>
-<li>İstediğiniz modülü (Birleştirin, Böl vb.) seçin; dosyayı ekleyin ve çalıştırın.</li>
+<li>İstediğiniz modülü (ör. birleştirme için <b>Merge</b>, bölme için <b>Split</b>) seçin; dosyaları ekleyin ve sıralarını kontrol edin.</li>
+<li>Sayfa aralığı gerekiyorsa <code>1-3,7,10-12</code> biçiminde yazın, çıktı klasörünü seçin ve <b>Run</b> (Çalıştır) düğmesine basın.</li>
 </ol>
 <h2 id="b5">Güvenli indirme ve notlar</h2>
 <ul>
-<li>Önemli belgelerde işlem öncesi bir yedek bulundur.</li>
+<li>Önemli belgelerde işlem öncesi bir yedek bulundurun.</li>
 <li>Parola korumalı PDF’lerde önce parola girilmesi gerekebilir.</li>
 <li>Yalnızca resmi sayfadan indirin.</li>
+<li>Program ve indirme sayfasında ücretli <b>PDFsam Enhanced</b> ve <b>PDFsam Visual</b> tanıtımları görünebilir. Ücretsiz ve açık kaynaklı olan sürüm <b>PDFsam Basic</b>'tir; birleştirme ve bölme için ücretli sürüm gerekmez.</li>
+<li>PDFsam Basic sayfa içeriğini (metin, resim) düzenlemez; yalnızca sayfaları düzenler.</li>
 </ul>
 <h2 id="b6">Güvenlik Geçmişi</h2>
 <div class="sec-card sec-ok"><span class="sec-pill ok">Bilinen önemli bir güvenlik olayı yok</span><p>Tespit edilen güvenlik açıkları (CVE-2025-14401/14402/14403, PDF Launch Action üzerinden kod çalıştırma riski) ticari "PDFsam Enhanced" sürümüne özgü olarak bildirilmiştir; açık kaynaklı PDFsam Basic için ayrı/doğrulanmış bir CVE bulunamamıştır.</p><p class="sec-note"><b>Not:</b> Güvenilmeyen kaynaklardan gelen PDF dosyaları açılırken temkinli olunmalıdır.</p></div>
-<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır.</blockquote>
+<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır. PDF'leri hızlıca okumak ve not eklemek için <a href="ucretsiz-12-sumatrapdf.html">SumatraPDF</a>, belgeleri PDF olarak dışa aktarmak için <a href="ucretsiz-11-libreoffice.html">LibreOffice</a> veya <a href="ucretsiz-31-onlyoffice-desktop-editors.html">ONLYOFFICE Desktop Editors</a> yazısına bakabilirsiniz.</blockquote>
 </div>
 </article>
 </main>

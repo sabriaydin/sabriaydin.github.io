@@ -35,7 +35,7 @@
 <div class="body" style="--a:#0e6655;--b:#1abc9c">
 <!--px--><div class="px-hero"><small>Batch Uygulamaları</small><p>Aynı anda birden fazla konsol penceresi açarak, her birinde farklı bir işlem çalışıyormuş görünümü veren batch programı.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Nasıl kullanılır?</a></li><li><a href="#b2">Kod nasıl çalışıyor?</a></li><li><a href="#b3">Özelleştirme</a></li></ol></nav><!--/px-->
 <p>Bu program, tek bir pencere yerine birden fazla küçük konsol penceresi açar; her pencerede farklı bir mesaj akışı gösterilerek yoğun bir "kontrol merkezi" görünümü oluşturulur. Bu örnek, önceki örneklerden birkaçını (Matrix yağmuru, ağ taraması, komut geçmişi) aynı anda başlatmak için de kullanılabilir.</p>
-<div class="uyari"><p><b>Önemli:</b> Bu program tamamen görsel bir gösteridir; hiçbir dosyayı silmez, hiçbir ayarı değiştirmez ve internete bağlanmaz. Yalnızca ekran yazısını, rengini ve bir pencere başlığını değiştirir; pencereyi kapattığınızda bilgisayarınızda hiçbir iz kalmaz. Şaka amaçlı kullanırken karşındaki kişiyi gerçekten korkutmamaya dikkat et.</p></div>
+<div class="uyari"><p><b>Önemli:</b> Bu program tamamen görsel bir gösteridir; hiçbir dosyayı silmez, hiçbir ayarı değiştirmez ve internete bağlanmaz. Yalnızca ekran yazısını, rengini ve bir pencere başlığını değiştirir; pencereyi kapattığınızda bilgisayarınızda hiçbir iz kalmaz. Şaka amaçlı kullanırken karşınızdaki kişiyi gerçekten korkutmamaya dikkat edin.</p></div>
 <h2 id="b1">Nasıl kullanılır?</h2>
 <ol>
 <li>Aşağıdaki kodu Not Defteri'ne yapıştırın ve <code>program-32-cok-pencereli-hacker-masaustu.bat</code> adıyla kaydedin (Kayıt türü: <b>Tüm dosyalar</b>).</li>
@@ -53,9 +53,15 @@ start "Panel 3" cmd /k "color 0a &amp;&amp; echo GUVENLIK TARAMASI... &amp;&amp;
 echo Tum paneller acildi.
 pause >nul</pre>
 <h2 id="b2">Kod nasıl çalışıyor?</h2>
-<p><code>start "Panel 1" cmd /k "..."</code> satırı, yeni ve bağımsız bir konsol penceresi açıp içinde belirtilen komutu çalıştırır. Üç ayrı <code>start</code> satırıyla üç farklı pencere aynı anda açılır; her biri kendi rengiyle ve mesajıyla çalışır. Pencereleri kapatmak için her birini ayrı ayrı kapatman gerekir.</p>
+<p><code>start "Panel 1" cmd /k "..."</code> satırı, yeni ve bağımsız bir konsol penceresi açıp içinde belirtilen komutu çalıştırır. Üç ayrı <code>start</code> satırıyla üç farklı pencere aynı anda açılır; her biri kendi rengiyle ve mesajıyla çalışır. Pencereleri kapatmak için her birini ayrı ayrı kapatmanız gerekir.</p>
+<p>Tırnak içindeki <code>&amp;&amp;</code> işareti, yeni pencerede komutları sırayla çalıştırır (önceki komut başarılı olursa sonrakine geçer). <code>start</code> komutundan sonraki ilk tırnaklı ifade (<code>"Panel 1"</code>) pencere başlığıdır; bu yüzden başlık boş bile olsa tırnakların yazılması gerekir.</p>
 <h2 id="b3">Özelleştirme</h2>
-<p>Kodun başındaki <b>AYARLAR</b> bölümündeki (varsa) değerleri değiştirerek metni, rengi veya hızı kendinize göre ayarlayabilirsiniz. <code>color 0a</code> komutundaki ilk rakam zemin, ikinci rakam yazı rengidir (0: siyah, a: açık yeşil, b: açık camgöbeği, c: açık kırmızı, e: sarı, f: beyaz).</p>
+<ul>
+<li><b>Panel ekleme</b>: Yeni bir <code>start "Panel 4" cmd /k "..."</code> satırı ekleyin; her panele farklı bir <code>color</code> değeri verebilirsiniz (0: siyah, a: açık yeşil, b: açık camgöbeği, c: açık kırmızı, e: sarı, f: beyaz).</li>
+<li><b>Diğer örnekleri başlatma</b>: Bu sitedeki başka bir şaka betiğini aynı klasöre kaydettiyseniz panel satırını <code>start "Matrix" cmd /c program-14-matrix-yagmuru.bat</code> biçiminde yazarak o betiği ayrı bir pencerede çalıştırabilirsiniz.</li>
+<li><b>Pencere konumu</b>: <code>start</code> komutu pencerelerin ekrandaki yerini belirleyemez; Windows bunları kendisi yerleştirir. Pencereleri <b>Windows tuşu + ok tuşları</b> ile ekranın kenarlarına yaslayabilirsiniz.</li>
+</ul>
+<blockquote><code>start</code> ile yeni pencerede program veya betik çalıştırma <a href="egitim-17-surec-hizmet.html">süreç ve hizmet yönetimi</a> rehberinde anlatılır. Panellerde çalıştırmaya uygun örnekler: <a href="program-14-matrix-yagmuru.html">Matrix yağmuru</a>, <a href="program-21-sahte-ag-taramasi.html">sahte ağ taraması</a> ve <a href="program-27-akan-kod-arka-plani.html">akan kod arka planı</a>.</blockquote>
 </div>
 </article>
 </main>

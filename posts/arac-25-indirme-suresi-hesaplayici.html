@@ -83,13 +83,15 @@ tb.innerHTML=[['Kbps',1e3],['Mbps',1e6],['Gbps',1e9],['KB/s',8e3],['MB/s',8e6],[
 <li>Bu yüzden <b>Mbps ÷ 8 = MB/s</b>. Örneğin 100 Mbps = 12,5 MB/s, 1000 Mbps (1 Gbps) = 125 MB/s.</li>
 <li>Gerçek indirme hızı; Wi-Fi sinyali, sunucunun hızı, protokol ek yükü ve aynı anda bağlantıyı kullanan diğer cihazlar nedeniyle genellikle paket hızının %80 ile %95'i arasındadır. Araçtaki <b>verim</b> alanı bunu hesaba katar.</li>
 </ul>
+<p><b>Örnek:</b> 50 GB'lık bir oyunu 100 Mbps bağlantıyla indirmek teorik olarak 1 saat 6 dakika 40 saniye sürer. Verimi %90 kabul ederseniz tahmin yaklaşık 1 saat 14 dakikaya çıkar ve indirme programı hızı 11,25 MB/s civarında gösterir.</p>
+<p>Aynı hesap dosya <b>yükleme</b> (bulut yedekleme, video paylaşma) için de geçerlidir; bu durumda hız alanına paketinizin yükleme hızını yazın. ADSL, VDSL ve kablo internet paketlerinin çoğunda yükleme hızı indirme hızından çok daha düşüktür, bu yüzden büyük bir yedeğin buluta gönderilmesi indirmesinden kat kat uzun sürebilir.</p>
 <h2 id="b4">GB mı, GiB mı?</h2>
 <p>Depolama üreticileri ve ağ hızları <b>ondalık</b> birimler kullanır (1 GB = 1.000.000.000 bayt). Windows ise boyutları <b>ikili</b> birimlerle hesaplar (1 GiB = 1.073.741.824 bayt) ama "GB" olarak gösterir. Bu yüzden 1 TB'lık bir disk Windows'ta yaklaşık 931 GB görünür. Dosya boyutunu Windows'tan okuduysanız araçta <b>GiB</b> seçmek daha doğru sonuç verir.</p>
 <h2 id="b5">Gerçek hızınızı ölçmek</h2>
 <p>Bağlantı hızınızı ölçmek için bir hız testi sitesini kablolu bağlantıyla ve başka indirme yokken kullanın. Bilgisayarınızın ağ bağdaştırıcısının anlaşma hızını Windows'ta şu komutla görebilirsiniz:</p>
 <pre>netsh wlan show interfaces          &amp; rem Wi-Fi: "Alım hızı" ve "İletim hızı" satırları
 powershell -c "Get-NetAdapter | Select Name, LinkSpeed"</pre>
-<p>Bağlantı sorunları için <a href="windows-09-wifi-internet-baglanti-sorunlari.html">Wi-Fi ve internet bağlantı sorunları</a> yazısına, ağ komutları için <a href="arac-05-ag-komutlari-olusturucu.html">ağ komutları oluşturucu</a> aracına bakabilirsiniz.</p>
+<p>Bağlantı sorunları için <a href="windows-09-wifi-internet-baglanti-sorunlari.html">Wi-Fi ve internet bağlantı sorunları</a> yazısına, ağ komutları için <a href="arac-05-ag-komutlari-olusturucu.html">ağ komutları oluşturucu</a> aracına bakabilirsiniz. Batch betiklerinde <code>curl</code> ile dosya indirmeyi ve bağlantı testini <a href="egitim-23-ag-komutlari.html">ağ ve internet komutları</a> rehberinde bulabilirsiniz.</p>
 </div>
 </article>
 </main>

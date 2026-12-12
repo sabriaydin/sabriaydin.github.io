@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Bazzite</title>
-<meta name="description" content="Oyun odaklı, SteamOS benzeri değiştirilemez sistem. Bazzite nedir, kimler için uygundur ve resmi indirme bağlantısı.">
+<meta name="description" content="Bazzite nedir: Fedora Atomic tabanlı, Steam hazır gelen oyun dağıtımı. Kimlere uygun, masaüstü ve Steam Deck imajları, ujust update ve geri dönüş.">
 <meta name="kategori" content="linuxgelismis">
 <meta name="tarih" content="2026-03-20 10:36">
 <link rel="stylesheet" href="../assets/css/linux.css">
@@ -34,18 +34,33 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#e11d48;--b:#fda4af">
-<!--px--><div class="lx-hero"><div class="lx-bar"><i></i><i></i><i></i><span>terminal</span></div><div class="lx-scr"><p><b>$</b> whoami</p><p class="o">Bazzite</p><p><b>$</b> cat hakkinda.txt</p><p class="o">Oyun odaklı, SteamOS benzeri değiştirilemez sistem</p><p><b>$</b> <span class="cur"></span></p></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Bazzite kimler için uygun?</a></li><li><a href="#b2">Öne çıkan özellikler</a></li><li><a href="#b3">Resmi indirme bağlantısı</a></li><li><a href="#b4">İndirdikten sonra</a></li></ol></nav><div class="lx-spec"><div><small>Taban</small><b>Fedora Atomic</b></div><div><small>Paket yöneticisi</small><b>rpm-ostree, Flatpak</b></div><div><small>Masaüstü</small><b>KDE Plasma, GNOME</b></div><div><small>Yayın modeli</small><b>Sürekli güncel (imaj tabanlı)</b></div><div><small>Zorluk</small><b><span class="lx-meter" role="img" aria-label="Zorluk: Kolay"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><small>Kolay</small></b></div></div><div class="lx-tags"><span>Oyuncu</span><span>El konsolu</span></div><!--/px-->
-<p>Bazzite, Fedora Atomic tabanlı; oyun odaklı, SteamOS benzeri bir deneyim sunan ve Universal Blue projesinden doğan bir dağıtımdır.</p>
+<!--px--><div class="lx-hero"><div class="lx-bar"><i></i><i></i><i></i><span>terminal</span></div><div class="lx-scr"><p><b>$</b> whoami</p><p class="o">Bazzite</p><p><b>$</b> cat hakkinda.txt</p><p class="o">Oyun odaklı, SteamOS benzeri değiştirilemez sistem</p><p><b>$</b> <span class="cur"></span></p></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Bazzite kimler için uygun?</a></li><li><a href="#b2">Öne çıkan özellikler</a></li><li><a href="#b3">Sistem gereksinimleri (yaklaşık)</a></li><li><a href="#b4">Resmi indirme bağlantısı</a></li><li><a href="#b5">İndirdikten sonra</a></li><li><a href="#b6">Kurulumdan sonra ilk adımlar</a></li></ol></nav><div class="lx-spec"><div><small>Taban</small><b>Fedora Atomic</b></div><div><small>Paket yöneticisi</small><b>rpm-ostree, Flatpak</b></div><div><small>Masaüstü</small><b>KDE Plasma, GNOME</b></div><div><small>Yayın modeli</small><b>Sürekli güncel (imaj tabanlı)</b></div><div><small>Zorluk</small><b><span class="lx-meter" role="img" aria-label="Zorluk: Kolay"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><small>Kolay</small></b></div></div><div class="lx-tags"><span>Oyuncu</span><span>El konsolu</span></div><!--/px-->
+<p>Bazzite, Fedora Atomic tabanlı; oyun odaklı, SteamOS benzeri bir deneyim sunan ve Universal Blue projesinden doğan bir dağıtımdır. Sistem dosyaları salt okunur bir imaj olarak gelir; güncellemeler bu imajın tamamı değiştirilerek uygulanır. Steam kurulu gelir ve oyun için gereken sürücü ve ayarların çoğu hazırdır.</p>
 <h2 id="b1">Bazzite kimler için uygun?</h2>
-<p>Linux’ta oyun oynamak, el konsolları ve oyun odaklı bir bilgisayar kurmak isteyenler.</p>
+<h3>Uygun olduğu durumlar</h3>
+<ul>
+<li>Linux’ta Steam ve diğer oyun mağazalarıyla oyun oynamak isteyen, kurulumla uğraşmak istemeyenler.</li>
+<li>Steam Deck veya benzeri el konsollarında SteamOS’a alternatif arayanlar.</li>
+<li>Televizyona bağlı, konsol gibi açılan bir oyun bilgisayarı (HTPC) kurmak isteyenler.</li>
+<li>Bozulması zor, güncellemesi sorun çıkarırsa geri alınabilen bir sistem isteyenler.</li>
+</ul>
+<h3>Uygun olmayabileceği durumlar</h3>
+<ul>
+<li>Sistem dosyalarını ve paketlerini sık sık doğrudan değiştirmek istiyorsanız: imaj tabanlı yapı buna izin vermez veya zahmetli hale getirir. Klasik paket yönetimli bir oyun dağıtımı için <a href="linux-23-nobara.html">Nobara</a>’ya bakabilirsiniz.</li>
+<li>Sunucu kurulumu veya oyun dışı özel iş istasyonu ihtiyaçları için tasarlanmamıştır.</li>
+<li>Rakip oyunlarda kullanılan bazı hile önleme (anti-cheat) sistemleri Linux’u desteklemediği için bazı çok oyunculu oyunlar çalışmayabilir.</li>
+</ul>
 <h2 id="b2">Öne çıkan özellikler</h2>
 <ul>
-<li>Fedora Atomic tabanlıdır.</li>
-<li>Oyun için hazır yapılandırma ve sürücü destekleri içerir.</li>
-<li>Sistem güncellemeleri atomik olarak uygulanır.</li>
-<li>Masaüstü ve el konsolu için sürümleri vardır.</li>
+<li><b>Masaüstü ortamı</b>: Masaüstü bilgisayarlar için KDE Plasma veya GNOME seçilir. El konsolu ve HTPC imajları doğrudan Steam’in konsol benzeri <b>oyun moduyla</b> açılır; istenirse masaüstüne geçilebilir.</li>
+<li><b>Paket yönetimi ve yazılım kaynakları</b>: Uygulamalar öncelikle <b>Flatpak</b> (Flathub) ile kurulur. Başka dağıtımların paketlerine ihtiyaç duyarsanız <b>Distrobox</b> kapsayıcıları kullanılabilir; sisteme <code>rpm-ostree</code> ile paket katmanlamak son çare olarak önerilir.</li>
+<li><b>Güncelleme modeli</b>: Fedora tabanını izleyen imaj tabanlı güncellemeler arka planda indirilir ve bir sonraki yeniden başlatmada devreye girer.</li>
+<li><b>Geri dönüş</b>: Önceki sistem imajı saklanır; bir güncelleme sorun çıkarırsa açılış menüsünden eski imajı seçebilirsiniz.</li>
+<li><b>Donanıma göre imajlar</b>: AMD/Intel ve NVIDIA ekran kartları için ayrı imajlar sunulur.</li>
 </ul>
-<h2 id="b3">Resmi indirme bağlantısı</h2>
+<h2 id="b3">Sistem gereksinimleri (yaklaşık)</h2>
+<p>Bazzite 64 bit x86 bilgisayarlar ve Steam Deck gibi desteklenen el konsolları içindir. Oyun performansı büyük ölçüde ekran kartınıza bağlıdır; desteklenen cihazların güncel listesi resmi sitede yer alır.</p>
+<h2 id="b4">Resmi indirme bağlantısı</h2>
 <table>
 <thead><tr><th>Seçenek</th><th>Bağlantı</th></tr></thead>
 <tbody>
@@ -53,11 +68,21 @@
 </tbody>
 </table>
 <blockquote>Bağlantı, yazının hazırlandığı tarihte geçerliydi. Sayfa adresi veya sürüm numarası zamanla değişebilir; sürüm ve gereksinim bilgilerini her zaman resmi sayfadan kontrol edin. Üçüncü taraf "indirme" sitelerinden uzak durun.</blockquote>
-<h2 id="b4">İndirdikten sonra</h2>
+<h2 id="b5">İndirdikten sonra</h2>
 <ol>
-<li>İndirdiğiniz dosya bir <b>ISO</b> imajıdır; bunu doğrudan çalıştıramazsınız, USB belleğe yazman gerekir.</li>
+<li>İndirme sayfası, cihaz türünüze ve ekran kartınıza göre doğru imajı seçmenizi ister; seçiminizi dikkatle yapın.</li>
+<li>İndirdiğiniz dosya bir <b>ISO</b> imajıdır; bunu doğrudan çalıştıramazsınız, USB belleğe yazmanız gerekir. Bunun için <a href="ucretsiz-05-rufus.html">Rufus</a> gibi bir yazma aracı kullanabilirsiniz; resmi belgelerde önerilen yöntemi de kontrol edin.</li>
 <li>Resmi sayfadaki <b>sağlama (checksum)</b> değeriyle dosyanızı karşılaştırın. Nasıl yapılacağı <a href="linux-01-linux-dagitimi-secme-ve-kurulum-usb.html">giriş yazısında</a> anlatılıyor.</li>
-<li>USB’yi hazırlayıp bilgisayarı ondan başlatın; mümkünse önce <b>canlı modda</b> deneyin, beğenirseniz kurun.</li>
+<li>USB’yi hazırlayıp bilgisayarı ondan başlatın. Bazzite imajı her zaman canlı deneme sunmayabilir; kurulum programı doğrudan açılırsa hedef diski dikkatle seçin. Güvenli Önyükleme (Secure Boot) açıksa ilk açılışta bir anahtar kaydı istenebilir; resmi belgelerdeki adımları izleyin.</li>
+</ol>
+<h2 id="b6">Kurulumdan sonra ilk adımlar</h2>
+<ol>
+<li>Sistemi, Flatpak uygulamalarını ve kapsayıcıları tek komutla güncelleyin, ardından bilgisayarı yeniden başlatın:
+<pre>ujust update</pre></li>
+<li>Bir güncellemeden sonra sorun yaşarsanız açılış menüsünden önceki imajı seçin veya kalıcı olarak geri dönün:
+<pre>rpm-ostree rollback</pre></li>
+<li>Steam’e giriş yapın ve Windows oyunları için Steam ayarlarındaki uyumluluk (Proton) seçeneğinin açık olduğunu kontrol edin.</li>
+<li>Diğer uygulamaları yazılım merkezinden Flatpak olarak kurun. Terminal komutlarına yabancıysanız <a href="linux-rehber-02-terminal-ve-kabuk-temelleri.html">terminal ve kabuk temelleri</a> yazısı başlangıç için yeterlidir.</li>
 </ol>
 <p>Diğer dağıtımlara göz atmak için <a href="linux-01-linux-dagitimi-secme-ve-kurulum-usb.html">dağıtım seçme rehberine</a> bakabilirsiniz.</p>
 </div>

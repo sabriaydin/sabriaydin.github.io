@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Gentoo</title>
-<meta name="description" content="Kaynaktan derlenen, tamamen özelleştirilebilir. Gentoo nedir, kimler için uygundur ve resmi indirme bağlantısı.">
+<meta name="description" content="Gentoo nedir: Portage ile paketleri kaynaktan derleyen, USE bayraklarıyla özelleşen dağıtım. Kimlere uygun, stage3 kurulumu, emerge ile güncelleme ve indirme.">
 <meta name="kategori" content="linuxgelismis">
 <meta name="tarih" content="2026-07-03 14:23">
 <link rel="stylesheet" href="../assets/css/linux.css">
@@ -34,18 +34,31 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#6d28d9;--b:#c4b5fd">
-<!--px--><div class="lx-hero"><div class="lx-bar"><i></i><i></i><i></i><span>terminal</span></div><div class="lx-scr"><p><b>$</b> whoami</p><p class="o">Gentoo</p><p><b>$</b> cat hakkinda.txt</p><p class="o">Kaynaktan derlenen, tamamen özelleştirilebilir</p><p><b>$</b> <span class="cur"></span></p></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Gentoo kimler için uygun?</a></li><li><a href="#b2">Öne çıkan özellikler</a></li><li><a href="#b3">Resmi indirme bağlantısı</a></li><li><a href="#b4">İndirdikten sonra</a></li></ol></nav><div class="lx-spec"><div><small>Taban</small><b>Bağımsız</b></div><div><small>Paket yöneticisi</small><b>Portage</b></div><div><small>Masaüstü</small><b>Yok (isteğe bağlı kurulur)</b></div><div><small>Yayın modeli</small><b>Sürekli güncel (rolling)</b></div><div><small>Zorluk</small><b><span class="lx-meter" role="img" aria-label="Zorluk: Uzman"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><small>Uzman</small></b></div></div><div class="lx-tags"><span>Uzman</span><span>Özelleştirme</span></div><!--/px-->
-<p>Gentoo, yazılımların çoğunlukla kaynak koddan derlendiği Portage paket sistemini kullanan ve tamamen özelleştirilebilen bir dağıtımdır.</p>
+<!--px--><div class="lx-hero"><div class="lx-bar"><i></i><i></i><i></i><span>terminal</span></div><div class="lx-scr"><p><b>$</b> whoami</p><p class="o">Gentoo</p><p><b>$</b> cat hakkinda.txt</p><p class="o">Kaynaktan derlenen, tamamen özelleştirilebilir</p><p><b>$</b> <span class="cur"></span></p></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Gentoo kimler için uygun?</a></li><li><a href="#b2">Öne çıkan özellikler</a></li><li><a href="#b3">Sistem gereksinimleri (yaklaşık)</a></li><li><a href="#b4">Resmi indirme bağlantısı</a></li><li><a href="#b5">İndirdikten sonra</a></li><li><a href="#b6">Kurulumdan sonra ilk adımlar</a></li></ol></nav><div class="lx-spec"><div><small>Taban</small><b>Bağımsız</b></div><div><small>Paket yöneticisi</small><b>Portage</b></div><div><small>Masaüstü</small><b>Yok (isteğe bağlı kurulur)</b></div><div><small>Yayın modeli</small><b>Sürekli güncel (rolling)</b></div><div><small>Zorluk</small><b><span class="lx-meter" role="img" aria-label="Zorluk: Uzman"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><small>Uzman</small></b></div></div><div class="lx-tags"><span>Uzman</span><span>Özelleştirme</span></div><!--/px-->
+<p>Gentoo, yazılımların çoğunlukla kaynak koddan derlendiği Portage paket sistemini kullanan ve tamamen özelleştirilebilen bir dağıtımdır. Her programın hangi özelliklerle derleneceğini siz seçersiniz; böylece sistemde yalnızca ihtiyaç duyduğunuz bileşenler bulunur. Kurulum, ayrıntılı resmi <b>Gentoo Handbook</b> izlenerek elle yapılır.</p>
 <h2 id="b1">Gentoo kimler için uygun?</h2>
-<p>Sistemi her ayrıntısıyla kontrol etmek ve öğrenmek isteyen uzmanlar.</p>
+<h3>Uygun olduğu durumlar</h3>
+<ul>
+<li>Linux’un nasıl bir araya geldiğini derinlemesine öğrenmek isteyenler.</li>
+<li>Her paketin derleme seçeneklerini kendi ihtiyacına göre ayarlamak isteyen uzmanlar.</li>
+<li>OpenRC veya systemd arasında seçim yapabilmek isteyenler.</li>
+</ul>
+<h3>Uygun olmayabileceği durumlar</h3>
+<ul>
+<li>Hızlıca kurup kullanmaya başlamak istiyorsanız: kurulum saatler sürebilir ve büyük programların derlenmesi uzun zaman alır. Kontrolü elinizde tutan ama daha hızlı bir seçenek için <a href="linux-06-arch-linux.html">Arch Linux</a>’a bakabilirsiniz.</li>
+<li>Düşük güçlü bir dizüstü bilgisayarda sık güncelleme yapmak, derleme süreleri nedeniyle zahmetli olabilir.</li>
+<li>Linux’a yeni başlayanlar için ilk dağıtım olarak önerilmez.</li>
+</ul>
 <h2 id="b2">Öne çıkan özellikler</h2>
 <ul>
-<li>Portage paket sistemini kullanır.</li>
-<li>Yazılımlar çoğunlukla kaynak koddan derlenir.</li>
-<li>USE bayraklarıyla özelleştirme sunar.</li>
-<li>Sürekli güncel (rolling) yapıdadır.</li>
+<li><b>Masaüstü ortamı</b>: Hazır gelmez. KDE Plasma, GNOME, Xfce veya bir pencere yöneticisini kurulumdan sonra kendiniz derleyip kurarsınız; seçtiğiniz <b>profil</b> buna uygun varsayılanları belirler.</li>
+<li><b>Paket yönetimi ve yazılım kaynakları</b>: Portage’in komut satırı aracı <b>emerge</b>’dür. <b>USE bayrakları</b> ile her paketin hangi özelliklerle derleneceğini <code>/etc/portage/make.conf</code> dosyasında belirlersiniz. Gentoo bir süredir sık kullanılan paketler için resmi <b>ikili paketler</b> de sunar; bu, derleme süresini kısaltabilir.</li>
+<li><b>Güncelleme modeli</b>: Sürekli güncel (rolling); sistem düzenli güncellemelerle güncel tutulur.</li>
+<li><b>Esnek çekirdek</b>: Çekirdeği kendiniz yapılandırıp derleyebilir veya hazır dağıtım çekirdeğini kullanabilirsiniz.</li>
 </ul>
-<h2 id="b3">Resmi indirme bağlantısı</h2>
+<h2 id="b3">Sistem gereksinimleri (yaklaşık)</h2>
+<p>Gentoo birçok işlemci mimarisini destekler. Gereksinimler büyük ölçüde derlediğiniz yazılımlara bağlıdır; çok çekirdekli işlemci ve bol RAM derleme süresini belirgin biçimde kısaltır. Mimariye göre ayrıntılar Handbook’ta yer alır.</p>
+<h2 id="b4">Resmi indirme bağlantısı</h2>
 <table>
 <thead><tr><th>Seçenek</th><th>Bağlantı</th></tr></thead>
 <tbody>
@@ -53,11 +66,21 @@
 </tbody>
 </table>
 <blockquote>Bağlantı, yazının hazırlandığı tarihte geçerliydi. Sayfa adresi veya sürüm numarası zamanla değişebilir; sürüm ve gereksinim bilgilerini her zaman resmi sayfadan kontrol edin. Üçüncü taraf "indirme" sitelerinden uzak durun.</blockquote>
-<h2 id="b4">İndirdikten sonra</h2>
+<h2 id="b5">İndirdikten sonra</h2>
 <ol>
-<li>İndirdiğiniz dosya bir <b>ISO</b> imajıdır; bunu doğrudan çalıştıramazsınız, USB belleğe yazman gerekir.</li>
+<li>İndirdiğiniz dosya bir <b>ISO</b> imajıdır; bunu doğrudan çalıştıramazsınız, USB belleğe yazmanız gerekir. Bunun için <a href="ucretsiz-05-rufus.html">Rufus</a> veya birden fazla ISO’yu tek bellekte tutmanızı sağlayan <a href="ucretsiz-60-ventoy.html">Ventoy</a> kullanabilirsiniz. İndirme sayfasında küçük, komut satırlı <b>minimal kurulum</b> imajının yanında masaüstlü bir canlı imaj (LiveGUI) da bulunur.</li>
 <li>Resmi sayfadaki <b>sağlama (checksum)</b> değeriyle dosyanızı karşılaştırın. Nasıl yapılacağı <a href="linux-01-linux-dagitimi-secme-ve-kurulum-usb.html">giriş yazısında</a> anlatılıyor.</li>
-<li>USB’yi hazırlayıp bilgisayarı ondan başlatın; mümkünse önce <b>canlı modda</b> deneyin, beğenirseniz kurun.</li>
+<li>USB’yi hazırlayıp bilgisayarı ondan başlatın; mümkünse önce <b>canlı modda</b> deneyin, beğenirseniz kurun. Kurulumda aynı sayfadan uygun <b>stage3</b> arşivini (OpenRC veya systemd) indirip Handbook’taki adımları sırayla izlersiniz.</li>
+</ol>
+<h2 id="b6">Kurulumdan sonra ilk adımlar</h2>
+<ol>
+<li>Paket ağacını eşitleyip tüm sistemi güncelleyin:
+<pre>sudo emerge --sync
+sudo emerge -avuDN @world</pre>
+Bu komut neyin derleneceğini önce listeler ve onayınızı ister.</li>
+<li>Güncellemeden sonra artık gerekmeyen paketleri <code>sudo emerge -a --depclean</code> ile kaldırın.</li>
+<li>Önemli duyuruları <code>eselect news read</code> ile okuyun; yapılandırma dosyası değişikliklerini <code>dispatch-conf</code> veya <code>etc-update</code> ile gözden geçirin.</li>
+<li>Komut satırı kullanımına alışmak için <a href="linux-rehber-02-terminal-ve-kabuk-temelleri.html">terminal ve kabuk temelleri</a>, paket yöneticilerini karşılaştırmak için <a href="linux-rehber-07-paket-yonetimi-apt-dnf-pacman.html">paket yönetimi rehberi</a> yardımcı olur.</li>
 </ol>
 <p>Diğer dağıtımlara göz atmak için <a href="linux-01-linux-dagitimi-secme-ve-kurulum-usb.html">dağıtım seçme rehberine</a> bakabilirsiniz.</p>
 </div>

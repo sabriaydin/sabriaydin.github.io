@@ -142,6 +142,14 @@ ciz();
 </ul>
 <blockquote>Önizlemeler yaklaşık görünümdür; her platform kartı kendi tasarımıyla ve farklı kırpma oranlarıyla gösterir.</blockquote>
 <p>Konunun ayrıntılı anlatımı için <a href="html-21-seo-meta-etiketleri.html">HTML Rehberi: Arama Motoru Uyumu (SEO) ve Meta Etiketleri</a> yazısına bakabilirsiniz.</p>
+<h2 id="b4">Etiketleri ekledikten sonra</h2>
+<ul>
+<li><b>Yerini kontrol edin:</b> Kod <code>&lt;head&gt;</code> içinde olmalıdır. Araç, kodu <code>&lt;html&gt;</code> ve <code>&lt;head&gt;</code> satırlarıyla birlikte verir; sayfanızda bu satırlar zaten varsa yalnızca aradaki etiketleri kopyalayın, <code>&lt;head&gt;</code> iki kez yazılmasın. Sayfada ikinci bir <code>&lt;title&gt;</code> veya <code>description</code> kalmadığından emin olun.</li>
+<li><b>Yayındaki sayfayı inceleyin:</b> Tarayıcıda sayfaya sağ tıklayıp <b>Sayfa kaynağını görüntüle</b> (<code>Ctrl+U</code>) seçeneğiyle etiketlerin gerçekten yayına çıktığını görebilirsiniz.</li>
+<li><b>Paylaşım kartını test edin:</b> Facebook'un <b>Sharing Debugger</b>, LinkedIn'in <b>Post Inspector</b> gibi resmî araçları kartın nasıl göründüğünü gösterir ve önbellekteki eski kartı yeniler. Bu araçlar ve arama motorları yalnızca internetten erişilebilen adresleri okuyabilir; bilgisayarınızdaki bir dosyayı test edemezsiniz.</li>
+<li><b>noindex ile robots.txt'yi birlikte kullanmayın:</b> Sayfayı <code>robots.txt</code> ile tarama dışı bırakırsanız arama motoru sayfayı açamaz ve içindeki <code>noindex</code> etiketini hiç görmez. Dizinden çıkarmak istediğiniz sayfanın taranmasına izin verin.</li>
+</ul>
+<blockquote>Yeni bir sayfaya başlıyorsanız temel kodu <a href="html-arac-06-sayfa-iskeleti-olusturucu.html">HTML Sayfa İskeleti Oluşturucu</a> ile alıp bu araçtaki etiketleri ekleyebilirsiniz. Paylaşım görselinin boyutunu ve dosya büyüklüğünü ayarlamak için <a href="arac-13-resim-boyutlandirici.html">Resim Boyutlandırıcı</a> aracını kullanabilirsiniz.</blockquote>
 <script src="../assets/js/arac.js"></script>
 </div>
 </article>

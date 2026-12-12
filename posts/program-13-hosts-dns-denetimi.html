@@ -140,10 +140,11 @@ exit /b</pre>
 </ul>
 <h2 id="b4">Sonuçların yorumlanması</h2>
 <ul>
-<li>Windows'un varsayılan <code>hosts</code> dosyası yalnızca yorum içerir. Kendiniz eklemediğiniz bir satır varsa şüphelidir; özellikle banka, e-posta veya arama motoru adlarının başka bir adrese yönlendirilmesi ciddi bir işarettir.</li>
-<li>Tanınmayan DNS sunucusu otomatik olarak kötü niyetli değildir (internet sağlayıcıları kendi sunucularını kullanır), ancak kurulmadığı hâlde değiştirilmişse yönlendirici ve bilgisayar ayarları kontrol edilmelidir.</li>
+<li>Windows'un varsayılan <code>hosts</code> dosyası yalnızca yorum içerir. Kendiniz eklemediğiniz bir satır varsa şüphelidir; özellikle banka, e-posta veya arama motoru adlarının başka bir adrese yönlendirilmesi ciddi bir işarettir. Dosyayı güvenle açıp şüpheli satırı silmenin adımları <a href="windows-30-hosts-dosyasi-duzenleme.html">hosts dosyasını düzenleme</a> yazısında. Bazı reklam engelleme ve geliştirme araçları da bu dosyaya satır ekler; satırı silmeden önce hangi programın eklediğini düşünün.</li>
+<li>Tanınmayan DNS sunucusu otomatik olarak kötü niyetli değildir (internet sağlayıcıları kendi sunucularını kullanır), ancak kurulmadığı hâlde değiştirilmişse yönlendirici ve bilgisayar ayarları kontrol edilmelidir. DNS ayarını bilinen bir sağlayıcıya döndürmek ve şifreli DNS'i açmak için <a href="windows-28-dns-sunucusu-degistirme-ve-sifreli-dns.html">DNS sunucusu değiştirme ve şifreli DNS</a> yazısına bakabilirsiniz.</li>
+<li>Tarayıcıların kendi güvenli DNS (DNS over HTTPS) ayarı açıksa tarayıcı, Windows'ta görünen DNS sunucusunu kullanmayabilir; bu betik tarayıcı içindeki ayarı görmez.</li>
 <li>Kullanılmadığı hâlde etkin bir proxy veya PAC adresi, trafiğin başka bir sunucudan geçirildiği anlamına gelebilir. Kurumsal ağlarda bu ayarların bulunması normaldir.</li>
-<li>Bulgu tespit edildiğinde ilgili ayar kaldırılmalı, sistem virüs taramasından geçirilmeli ve önemli hesapların parolaları başka bir cihazdan değiştirilmelidir.</li>
+<li>Bulgu tespit edildiğinde ilgili ayar kaldırılmalı, sistem virüs taramasından geçirilmeli (<a href="windows-12-windows-defender-ile-virus-taramasi.html">Windows Defender ile virüs taraması</a>) ve önemli hesapların parolaları başka bir cihazdan değiştirilmelidir.</li>
 </ul>
 <blockquote><code>hosts</code> dosyası yalnızca okunur; betik dosyada değişiklik yapmaz. Tek değişiklik, istenirse DNS önbelleğinin temizlenmesidir.</blockquote>
 </div>

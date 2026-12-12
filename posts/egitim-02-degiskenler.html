@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Batch Rehberi: Değişkenler ve set Komutu</title>
-<meta name="description" content="set ile değişken tanımlama, kullanıcıdan bilgi alma, matematik işlemleri ve hazır sistem değişkenleri.">
+<meta name="description" content="set ile değişken tanımlama, set /p ile kullanıcıdan bilgi alma, set /a ile matematik işlemleri, hazır sistem değişkenleri ve setlocal kullanımı.">
 <meta name="kategori" content="batch">
 <meta name="tarih" content="2026-03-12 22:40">
 </head>
@@ -33,14 +33,14 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#1e8449;--b:#58d68d">
-<!--px--><div class="px-hero"><small>Batch Rehberi</small><p>set ile değişken tanımlama, kullanıcıdan bilgi alma, matematik işlemleri ve hazır sistem değişkenleri.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Değişken tanımlama ve kullanma</a></li><li><a href="#b2">Kullanıcıdan bilgi alma</a></li><li><a href="#b3">Matematik işlemleri</a></li><li><a href="#b4">Hazır sistem değişkenleri</a></li><li><a href="#b5">Değişkeni silme ve listeleme</a></li><li><a href="#b6">setlocal ile değişkenleri sınırlamak</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Batch Rehberi</small><p>set ile değişken tanımlama, set /p ile kullanıcıdan bilgi alma, set /a ile matematik işlemleri, hazır sistem değişkenleri ve setlocal kullanımı.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Değişken tanımlama ve kullanma</a></li><li><a href="#b2">Kullanıcıdan bilgi alma</a></li><li><a href="#b3">Matematik işlemleri</a></li><li><a href="#b4">Hazır sistem değişkenleri</a></li><li><a href="#b5">Değişkeni silme ve listeleme</a></li><li><a href="#b6">setlocal ile değişkenleri sınırlamak</a></li></ol></nav><!--/px-->
 <p>Değişken, bir değere verdiğiniz isimdir. Batch'te <code>set</code> komutuyla oluşturulur ve değeri <code>%</code> işaretleri arasında yazarak kullanılır.</p>
 <h2 id="b1">Değişken tanımlama ve kullanma</h2>
 <pre>@echo off
 set ad=Sabri
 echo Merhaba %ad%
 pause</pre>
-<p><code>set ad=Sabri</code> satırında eşittirin etrafına boşluk koyma. <code>set ad = Sabri</code> yazarsanız değişkenin adı <code>ad </code> (sonunda boşlukla) olur ve <code>%ad%</code> boş gelir. Değerin sonuna yanlışlıkla boşluk girmesini önlemek için en güvenli yazım tırnaklıdır:</p>
+<p><code>set ad=Sabri</code> satırında eşittirin etrafına boşluk koymayın.<code>set ad = Sabri</code> yazarsanız değişkenin adı <code>ad </code> (sonunda boşlukla) olur ve <code>%ad%</code> boş gelir. Değerin sonuna yanlışlıkla boşluk girmesini önlemek için en güvenli yazım tırnaklıdır:</p>
 <pre>set "ad=Sabri"</pre>
 <p>Değişken adlarında büyük/küçük harf fark etmez: <code>%AD%</code> ile <code>%ad%</code> aynı değişkendir.</p>
 <h2 id="b2">Kullanıcıdan bilgi alma</h2>
@@ -65,7 +65,7 @@ set /a sayac=1
 set /a sayac+=1
 echo Sayac: %sayac%
 pause</pre>
-<p>Kalan (mod) işleminde batch dosyasının içinde <code>%%</code> yazılır; doğrudan komut satırında tek <code>%</code> yeterlidir. <code>+=</code>, <code>-=</code>, <code>*=</code> ve <code>/=</code> kısaltmaları da çalışır.</p>
+<p>Kalan (mod) işleminde batch dosyasının içinde <code>%%</code> yazılır; doğrudan komut satırında tek <code>%</code> yeterlidir. <code>+=</code>, <code>-=</code>, <code>*=</code> ve <code>/=</code> kısaltmaları da çalışır. Bit işlemleri, başında 0 olan sayıların sekizlik okunması tuzağı ve ondalık hesap çözümleri <a href="egitim-14-aritmetik-rastgele.html">Aritmetik ve Rastgele Sayılar</a> dersinde anlatılıyor.</p>
 <h2 id="b4">Hazır sistem değişkenleri</h2>
 <table>
 <thead><tr><th>Değişken</th><th>Ne verir</th></tr></thead>
@@ -91,14 +91,14 @@ pause</pre>
 set</pre>
 <p><code>set ad=</code> değişkeni siler. Parametresiz <code>set</code> tüm değişkenleri listeler; <code>set a</code> yazarsanız adı <code>a</code> ile başlayanları gösterir.</p>
 <h2 id="b6">setlocal ile değişkenleri sınırlamak</h2>
-<p>Normalde bir script içinde tanımladığınız değişkenler script bittikten sonra da komut penceresinde kalır. Bunu istemiyorsanız dosyanın başına <code>setlocal</code>, sonuna <code>endlocal</code> yazın. Böylece değişkenler yalnızca bu script içinde yaşar.</p>
+<p>Normalde bir script içinde tanımladığınız değişkenler script bittikten sonra da komut penceresinde kalır. Bunu istemiyorsanız dosyanın başına <code>setlocal</code>, sonuna <code>endlocal</code> yazın. Böylece değişkenler yalnızca bu script içinde yaşar. Kalıcı ortam değişkenleri, <code>setx</code> ve PATH ayarı <a href="egitim-16-ortam-degiskenleri-path.html">Ortam Değişkenleri ve PATH</a> dersinde ele alınıyor.</p>
 <pre>@echo off
 setlocal
 set "gecici=Bu sadece bu scriptte var"
 echo %gecici%
 endlocal
 pause</pre>
-<p>Bir sonraki derste bu değişkenleri <code>if</code> ile karşılaştırıp kararlar vereceğiz.</p>
+<p>Bir sonraki derste bu değişkenleri <a href="egitim-03-if-else.html"><code>if</code> ile karşılaştırıp</a> kararlar vereceğiz.</p>
 </div>
 </article>
 </main>

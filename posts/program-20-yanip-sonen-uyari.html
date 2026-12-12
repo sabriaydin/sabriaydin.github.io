@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Yanıp Sönen Uyarı Mesajları Ekranı</title>
-<meta name="description" content="Kırmızı ve siyah arasında geçiş yaparak yanıp sönen bir uyarı mesajı gösteren, dikkat çekici batch programı.">
+<meta name="description" content="Yazı rengini açık ve koyu kırmızı arasında değiştirerek güvenlik uyarısı mesajını yanıp söndüren, goto döngüsüyle çalışan zararsız batch programı.">
 <meta name="kategori" content="batchornek">
 <meta name="tarih" content="2026-07-18 09:20">
 </head>
@@ -33,9 +33,9 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#0e6655;--b:#1abc9c">
-<!--px--><div class="px-hero"><small>Batch Uygulamaları</small><p>Kırmızı ve siyah arasında geçiş yaparak yanıp sönen bir uyarı mesajı gösteren, dikkat çekici batch programı.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Nasıl kullanılır?</a></li><li><a href="#b2">Kod nasıl çalışıyor?</a></li><li><a href="#b3">Özelleştirme</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Batch Uygulamaları</small><p>Yazı rengini açık ve koyu kırmızı arasında değiştirerek güvenlik uyarısı mesajını yanıp söndüren, goto döngüsüyle çalışan zararsız batch programı.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Nasıl kullanılır?</a></li><li><a href="#b2">Kod nasıl çalışıyor?</a></li><li><a href="#b3">Özelleştirme</a></li></ol></nav><!--/px-->
 <p>Bu program, ekran rengini kısa aralıklarla değiştirerek bir uyarı mesajının yanıp sönmesini sağlar. Yalnızca görsel bir efekttir.</p>
-<div class="uyari"><p><b>Önemli:</b> Bu program tamamen görsel bir gösteridir; hiçbir dosyayı silmez, hiçbir ayarı değiştirmez ve internete bağlanmaz. Yalnızca ekran yazısını, rengini ve bir pencere başlığını değiştirir; pencereyi kapattığınızda bilgisayarınızda hiçbir iz kalmaz. Şaka amaçlı kullanırken karşındaki kişiyi gerçekten korkutmamaya dikkat et.</p></div>
+<div class="uyari"><p><b>Önemli:</b> Bu program tamamen görsel bir gösteridir; hiçbir dosyayı silmez, hiçbir ayarı değiştirmez ve internete bağlanmaz. Yalnızca ekran yazısını, rengini ve bir pencere başlığını değiştirir; pencereyi kapattığınızda bilgisayarınızda hiçbir iz kalmaz. Şaka amaçlı kullanırken karşınızdaki kişiyi gerçekten korkutmamaya dikkat edin.</p></div>
 <h2 id="b1">Nasıl kullanılır?</h2>
 <ol>
 <li>Aşağıdaki kodu Not Defteri'ne yapıştırın ve <code>program-20-yanip-sonen-uyari.bat</code> adıyla kaydedin (Kayıt türü: <b>Tüm dosyalar</b>).</li>
@@ -58,9 +58,14 @@ echo     Olagandisi etkinlik tespit edildi
 timeout /t 1 >nul
 goto dongu</pre>
 <h2 id="b2">Kod nasıl çalışıyor?</h2>
-<p><code>color 0c</code> (siyah zemin, açık kırmızı yazı) ile <code>color 04</code> (siyah zemin, koyu kırmızı yazı) arasında art arda geçiş yapılarak göz yanıltıcı bir yanıp sönme etkisi elde edilir. <code>timeout /t 1</code> her adımda bir saniyelik bekleme ekler; bu süreyi kısaltarak efekti hızlandırabilirsiniz.</p>
+<p><code>color 0c</code> (siyah zemin, açık kırmızı yazı) ile <code>color 04</code> (siyah zemin, koyu kırmızı yazı) arasında art arda geçiş yapılarak göz yanıltıcı bir yanıp sönme etkisi elde edilir. <code>timeout /t 1</code> her adımda yaklaşık bir saniyelik bekleme ekler. <code>goto dongu</code> satırı programı başa döndürür; pencereyi kapatana kadar yanıp sönme sürer.</p>
 <h2 id="b3">Özelleştirme</h2>
-<p>Kodun başındaki <b>AYARLAR</b> bölümündeki (varsa) değerleri değiştirerek metni, rengi veya hızı kendinize göre ayarlayabilirsiniz. <code>color 0a</code> komutundaki ilk rakam zemin, ikinci rakam yazı rengidir (0: siyah, a: açık yeşil, b: açık camgöbeği, c: açık kırmızı, e: sarı, f: beyaz).</p>
+<ul>
+<li><b>Renk</b>: İlk rakam zemin, ikinci rakam yazı rengidir (0: siyah, 4: kırmızı, c: açık kırmızı, e: sarı, f: beyaz). Daha belirgin bir etki için iki renkten birini <code>color 4f</code> (kırmızı zemin, beyaz yazı) yapabilirsiniz.</li>
+<li><b>Mesaj</b>: İki bloktaki <code>echo</code> satırlarını aynı şekilde değiştirin; farklı yazarsanız metin her geçişte değişir.</li>
+<li><b>Hız</b>: <code>timeout</code> saniye cinsinden çalışır. <code>timeout /t 0</code> yazarsanız geçişler çok hızlanır; hızlı yanıp sönen ışıklardan rahatsız olabilecek kişilerin yanında bunu kullanmayın.</li>
+</ul>
+<blockquote>Mesajdaki <code>!!!</code> işaretleri, kodda gecikmeli genişletme kapalı olduğu için olduğu gibi görünür; dosyaya <code>setlocal enabledelayedexpansion</code> eklerseniz ünlemler ve aralarındaki metin ekrandan kaybolur. Etiket ve <code>goto</code> ile döngü kurmak <a href="egitim-05-goto-call.html">etiketler, goto ve call</a> rehberinde, <code>color</code> ve <code>cls</code> komutları <a href="egitim-11-temel-komutlar.html">temel komutlar</a> rehberinde anlatılır. Uyarıdan sonra şakayı açıklayan bir örnek için <a href="program-29-geri-sayim-sakasi.html">sayaçlı geri sayım ekranı</a> yazısına bakabilirsiniz.</blockquote>
 </div>
 </article>
 </main>

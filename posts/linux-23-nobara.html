@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Nobara</title>
-<meta name="description" content="Fedora tabanlı, oyun ve içerik üretimi odaklı. Nobara nedir, kimler için uygundur ve resmi indirme bağlantısı.">
+<meta name="description" content="Nobara nedir, Fedora tabanlı bu oyun dağıtımı neleri hazır getirir, kimlere uygun değildir; güncelleme aracı, ilk adımlar ve resmi indirme bağlantısı.">
 <meta name="kategori" content="linuxgelismis">
 <meta name="tarih" content="2026-06-13 11:14">
 <link rel="stylesheet" href="../assets/css/linux.css">
@@ -34,18 +34,30 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#be123c;--b:#fb7185">
-<!--px--><div class="lx-hero"><div class="lx-bar"><i></i><i></i><i></i><span>terminal</span></div><div class="lx-scr"><p><b>$</b> whoami</p><p class="o">Nobara</p><p><b>$</b> cat hakkinda.txt</p><p class="o">Fedora tabanlı, oyun ve içerik üretimi odaklı</p><p><b>$</b> <span class="cur"></span></p></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Nobara kimler için uygun?</a></li><li><a href="#b2">Öne çıkan özellikler</a></li><li><a href="#b3">Resmi indirme bağlantısı</a></li><li><a href="#b4">İndirdikten sonra</a></li></ol></nav><div class="lx-spec"><div><small>Taban</small><b>Fedora</b></div><div><small>Paket yöneticisi</small><b>DNF</b></div><div><small>Masaüstü</small><b>KDE Plasma, GNOME</b></div><div><small>Yayın modeli</small><b>Sabit</b></div><div><small>Zorluk</small><b><span class="lx-meter" role="img" aria-label="Zorluk: Kolay"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><small>Kolay</small></b></div></div><div class="lx-tags"><span>Oyuncu</span><span>İçerik üretimi</span></div><!--/px-->
-<p>Nobara, Fedora tabanlı; oyun, yayın ve içerik üretimi için ek paketler, sürücüler ve ayarlar içeren bir dağıtımdır.</p>
+<!--px--><div class="lx-hero"><div class="lx-bar"><i></i><i></i><i></i><span>terminal</span></div><div class="lx-scr"><p><b>$</b> whoami</p><p class="o">Nobara</p><p><b>$</b> cat hakkinda.txt</p><p class="o">Fedora tabanlı, oyun ve içerik üretimi odaklı</p><p><b>$</b> <span class="cur"></span></p></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Nobara kimler için uygun?</a></li><li><a href="#b2">Öne çıkan özellikler</a></li><li><a href="#b3">Sistem gereksinimleri (yaklaşık)</a></li><li><a href="#b4">Resmi indirme bağlantısı</a></li><li><a href="#b5">İndirdikten sonra</a></li><li><a href="#b6">Kurulumdan sonra ilk adımlar</a></li></ol></nav><div class="lx-spec"><div><small>Taban</small><b>Fedora</b></div><div><small>Paket yöneticisi</small><b>DNF</b></div><div><small>Masaüstü</small><b>KDE Plasma, GNOME</b></div><div><small>Yayın modeli</small><b>Sabit</b></div><div><small>Zorluk</small><b><span class="lx-meter" role="img" aria-label="Zorluk: Kolay"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><small>Kolay</small></b></div></div><div class="lx-tags"><span>Oyuncu</span><span>İçerik üretimi</span></div><!--/px-->
+<p>Nobara, Fedora tabanlı; oyun, yayın ve içerik üretimi için ek paketler, sürücüler ve ayarlar içeren bir dağıtımdır. Proje, Steam’in Proton katmanının topluluk sürümü Proton-GE’yi de geliştiren GloriousEggroll tarafından yürütülür. Amaç, Fedora’da kurulumdan sonra elle yapılan codec, sürücü ve oyun ayarlarını baştan hazır sunmaktır.</p>
 <h2 id="b1">Nobara kimler için uygun?</h2>
-<p>Linux’ta oyun oynamak ve hazır kurulum isteyenler.</p>
+<h3>Uygun olduğu durumlar</h3>
+<ul>
+<li>Linux’ta Steam ve diğer oyun platformlarıyla oyun oynamak ve hazır bir kurulum isteyenler.</li>
+<li>Yayın, video kurgusu veya ses kaydı gibi içerik üretimi yapanlar.</li>
+<li>NVIDIA ekran kartı kullanıp sürücü kurulumuyla uğraşmak istemeyenler.</li>
+</ul>
+<h3>Uygun olmayabileceği durumlar</h3>
+<ul>
+<li>Uzun süre değişmeyen, kurumsal düzeyde kararlılık bekleyenler: Nobara küçük bir ekip tarafından geliştirilir ve Fedora’ya göre daha fazla değişiklik içerir.</li>
+<li>Saf Fedora deneyimi ve geniş resmî belge isteyenler: <a href="linux-05-fedora-workstation.html">Fedora Workstation</a> daha uygun olabilir.</li>
+</ul>
 <h2 id="b2">Öne çıkan özellikler</h2>
 <ul>
-<li>Fedora tabanlıdır.</li>
-<li>Oyun için ek paketler ve sürücü desteği içerir.</li>
-<li>DNF paket yöneticisini kullanır.</li>
-<li>Birden çok masaüstü sürümü bulunur.</li>
+<li><b>Masaüstü ortamı</b>: Özelleştirilmiş KDE Plasma ana sürümdür; GNOME ve büyük ekrana uygun, Steam odaklı sürümler de sunulur. Seçenekler indirme sayfasında listelenir.</li>
+<li><b>Paket yönetimi ve yazılım kaynakları</b>: Fedora depolarının yanında Nobara’nın kendi depoları kullanılır; temel paket yöneticisi DNF’tir. Flatpak uygulamaları da desteklenir.</li>
+<li><b>Güncelleme modeli</b>: Sabit sürüm; Fedora’nın sürüm takibini izler. Yeni Fedora sürümü çıktıktan bir süre sonra Nobara’nın da yeni sürümü yayımlanır.</li>
+<li>Oyun için yamalanmış bir çekirdek, medya codec’leri ve oyun araçlarına kolay erişim hazır gelir; NVIDIA kullanıcıları için ayrı imaj seçeneği bulunabilir.</li>
 </ul>
-<h2 id="b3">Resmi indirme bağlantısı</h2>
+<h2 id="b3">Sistem gereksinimleri (yaklaşık)</h2>
+<p>64 bit bir işlemci gerekir. Oyun deneyimi asıl olarak ekran kartına ve RAM miktarına bağlıdır; oynamak istediğiniz oyunun gereksinimlerini ve resmi sayfayı kontrol edin.</p>
+<h2 id="b4">Resmi indirme bağlantısı</h2>
 <table>
 <thead><tr><th>Seçenek</th><th>Bağlantı</th></tr></thead>
 <tbody>
@@ -53,12 +65,22 @@
 </tbody>
 </table>
 <blockquote>Bağlantı, yazının hazırlandığı tarihte geçerliydi. Sayfa adresi veya sürüm numarası zamanla değişebilir; sürüm ve gereksinim bilgilerini her zaman resmi sayfadan kontrol edin. Üçüncü taraf "indirme" sitelerinden uzak durun.</blockquote>
-<h2 id="b4">İndirdikten sonra</h2>
+<h2 id="b5">İndirdikten sonra</h2>
 <ol>
-<li>İndirdiğiniz dosya bir <b>ISO</b> imajıdır; bunu doğrudan çalıştıramazsınız, USB belleğe yazman gerekir.</li>
+<li>İndirdiğiniz dosya bir <b>ISO</b> imajıdır; bunu doğrudan çalıştıramazsınız, USB belleğe yazmanız gerekir. Bunun için <a href="ucretsiz-05-rufus.html">Rufus</a> veya birden fazla ISO’yu tek bellekte tutmanızı sağlayan <a href="ucretsiz-60-ventoy.html">Ventoy</a> kullanabilirsiniz.</li>
 <li>Resmi sayfadaki <b>sağlama (checksum)</b> değeriyle dosyanızı karşılaştırın. Nasıl yapılacağı <a href="linux-01-linux-dagitimi-secme-ve-kurulum-usb.html">giriş yazısında</a> anlatılıyor.</li>
 <li>USB’yi hazırlayıp bilgisayarı ondan başlatın; mümkünse önce <b>canlı modda</b> deneyin, beğenirseniz kurun.</li>
 </ol>
+<h2 id="b6">Kurulumdan sonra ilk adımlar</h2>
+<ol>
+<li>Sistemi, Nobara ile gelen <b>sistem güncelleme aracıyla</b> güncelleyin. Proje, Nobara’ya özgü paketlerin doğru sırayla güncellenmesi için bu aracın kullanılmasını önerir; terminalden toplu güncelleme yapmadan önce resmî belgelere bakın.</li>
+<li>Tek bir paketi aramak veya kurmak için terminalde DNF kullanılır:
+<pre>dnf search paket-adi
+sudo dnf install paket-adi</pre></li>
+<li>İlk açılıştaki karşılama ekranından sürücü, codec ve oyun araçlarıyla ilgili önerileri gözden geçirin; NVIDIA kullanıyorsanız sürücünün kurulu olduğunu kontrol edin.</li>
+<li>Sistem bölümü Btrfs ise güncellemeden önce anlık görüntü (snapshot) almak, sorun çıktığında geri dönmeyi kolaylaştırır.</li>
+</ol>
+<p>DNF komutlarının ayrıntıları için <a href="linux-rehber-07-paket-yonetimi-apt-dnf-pacman.html">paket yönetimi rehberine</a> bakabilirsiniz.</p>
 <p>Diğer dağıtımlara göz atmak için <a href="linux-01-linux-dagitimi-secme-ve-kurulum-usb.html">dağıtım seçme rehberine</a> bakabilirsiniz.</p>
 </div>
 </article>

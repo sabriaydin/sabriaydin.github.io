@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>IDM Integration Module</title>
-<meta name="description" content="Internet Download Manager'ın tarayıcı entegrasyon eklentisi nedir, nasıl kurulur ve dikkat edilmesi gerekenler.">
+<meta name="description" content="Internet Download Manager'ın tarayıcı entegrasyon eklentisi: indirmeleri IDM'e yönlendirme, Edge ve Chrome'da kurulum, sorun giderme ve sahte IDM eklentilerinden korunma.">
 <meta name="kategori" content="eklentiler">
 <meta name="tarih" content="2026-07-09 14:52">
 </head>
@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#00838f;--b:#4dd0e1">
-<!--px--><div class="px-hero"><small>Tarayıcı Eklentileri</small><p>Internet Download Manager'ın tarayıcı entegrasyon eklentisi nedir, nasıl kurulur ve dikkat edilmesi gerekenler.</p><div class="prog-icon pi-float pi-l" style="--hue:218"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v10"/><path d="M8 9l4 4 4-4"/><path d="M5 17h14v3H5z"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Resmi indirme bağlantısı</a></li><li><a href="#b3">Kurulum</a></li><li><a href="#b4">Dikkat edilmesi gerekenler</a></li><li><a href="#b5">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Tarayıcı Eklentileri</small><p>Internet Download Manager'ın tarayıcı entegrasyon eklentisi: indirmeleri IDM'e yönlendirme, Edge ve Chrome'da kurulum, sorun giderme ve sahte IDM eklentilerinden korunma.</p><div class="prog-icon pi-float pi-l" style="--hue:218"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v10"/><path d="M8 9l4 4 4-4"/><path d="M5 17h14v3H5z"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Resmi indirme bağlantısı</a></li><li><a href="#b3">Kurulum</a></li><li><a href="#b4">Dikkat edilmesi gerekenler</a></li><li><a href="#b5">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
 <p><b>IDM Integration Module</b>, Tonec Inc. tarafından geliştirilen <b>Internet Download Manager (IDM)</b> masaüstü programının tarayıcıyla konuşmasını sağlayan küçük bir yardımcı eklentidir.</p>
 <h2 id="b1">Ne işe yarar?</h2>
 <ul>
@@ -49,7 +49,7 @@
 <tr><td>Google Chrome</td><td>Mevcut değil — bkz. aşağıdaki not</td></tr>
 </tbody>
 </table>
-<p>Ayrıca IDM programını resmi siteden kurduğunda, kurulum sırasında desteklenen tarayıcılara bu entegrasyonu otomatik olarak ekler: <a href="https://www.internetdownloadmanager.com/">internetdownloadmanager.com</a></p>
+<p>Ayrıca IDM programını resmi siteden kurduğunuzda, kurulum sırasında desteklenen tarayıcılara bu entegrasyonu otomatik olarak ekler: <a href="https://www.internetdownloadmanager.com/">internetdownloadmanager.com</a></p>
 <h2 id="b3">Kurulum</h2>
 <ol>
 <li>Edge kullanıyorsanız yukarıdaki bağlantıdan eklentiyi doğrudan ekleyebilirsiniz.</li>
@@ -57,11 +57,19 @@
 <li>IDM'i çalıştırın; program menüsünden <b>Seçenekler &gt; Genel</b> altında tarayıcı entegrasyonlarını kontrol edebilirsiniz.</li>
 <li>Tarayıcınız eklentiyi otomatik eklemediyse, IDM'in kendi arayüzünden "tarayıcı eklentilerini yönet" adımıyla elle etkinleştirebilirsiniz.</li>
 </ol>
+<p><b>Entegrasyon çalışmıyorsa:</b></p>
+<ul>
+<li>Tarayıcının eklentiler sayfasını açın (Chrome'da <code>chrome://extensions</code>, Edge'de <code>edge://extensions</code>) ve IDM Integration Module'ün yüklü ve açık olduğunu kontrol edin. Gizli pencerelerde de çalışmasını istiyorsanız eklentinin ayrıntılarından buna izin verin.</li>
+<li>IDM'i en son sürüme güncelleyin. Tarayıcı güncellemeleri eski IDM sürümleriyle uyumsuzluk yaratabilir; entegrasyon sorunları çoğunlukla güncellemeyle çözülür.</li>
+<li>IDM'de <b>Seçenekler &gt; Genel</b> bölümünde kullandığınız tarayıcının işaretli olduğundan emin olun, ardından tarayıcıyı tamamen kapatıp yeniden açın.</li>
+<li>Chrome'da eklenti hâlâ görünmüyorsa IDM'in resmi sitesindeki SSS bölümünde tarif edilen elle kurulum yöntemini izleyin; bu yöntemde eklenti dosyası mağazadan değil, IDM'in kendi kurulum klasöründen eklenir.</li>
+</ul>
+<p>Ücretsiz bir alternatif arıyorsanız, sayfadaki videoları doğrudan tarayıcı içinden indiren <a href="eklenti-21-video-downloadhelper.html">Video DownloadHelper</a> yazısına bakabilirsiniz.</p>
 <h2 id="b4">Dikkat edilmesi gerekenler</h2>
 <p>IDM ücretli (deneme süreli) bir programdır. Chrome Web Store'da "IDM Integration Module" adıyla aranırken, resmi Tonec Inc. programıyla ilgisi olmayan, kişisel bir e-posta adresiyle yayınlanmış "Integration Module Download Manager" gibi taklit eklentilere rastlanabiliyor; bu yüzden bu yazıda Chrome için bir bağlantı verilmemiştir.</p>
 <h2 id="b5">Güvenlik Geçmişi</h2>
 <div class="sec-card sec-warn"><span class="sec-pill warn">Geçmişte bilinen açık/olay var — dikkat edilmeli</span><p>Chrome Web Store'da "IDM Integration Module" adıyla yayınlanan ve resmî entegrasyon modülünü taklit eden sahte bir uzantı, 200.000'den fazla kez indirilmiş ve adware (reklam yazılımı) olarak sınıflandırılmıştır; varsayılan arama motorunu değiştirip spam sitelere yönlendirmeler yapmıştır. Tonec Inc., mağazadaki tüm "IDM" uzantılarının sahte olduğunu, şikâyet edilmelerine rağmen tekrar yayınlandıklarını belirtmiştir. Bu nedenle bu yazıda Chrome için bir uzantı bağlantısı verilmemiştir.</p><p class="sec-note"><b>Not:</b> Bu eklenti yalnızca resmî IDM programının kendi kurulumu üzerinden veya yukarıdaki resmî Edge Add-ons sayfasından edinilmeli; mağazada "IDM" adıyla aratılarak bulunan başka hiçbir uzantı kurulmamalıdır.</p></div>
-<blockquote>Bu eklentiyi yalnızca IDM programını resmi siteden kurarak veya yukarıdaki resmi Edge Add-ons sayfasından edin. Aynı ada benzeyen başka eklentiler zararlı olabilir. Bağlantılar yazının hazırlandığı tarihte geçerliydi.</blockquote>
+<blockquote>Bu eklentiyi yalnızca IDM programını resmi siteden kurarak veya yukarıdaki resmi Edge Add-ons sayfasından edin. Aynı ada benzeyen başka eklentiler zararlı olabilir. Daha önce mağazadan sahte bir IDM eklentisi kurduysanız eklentiyi kaldırın, tarayıcının arama motoru ayarını kontrol edin ve <a href="windows-12-windows-defender-ile-virus-taramasi.html">Windows Defender ile tam tarama</a> yapın. Bağlantılar yazının hazırlandığı tarihte geçerliydi.</blockquote>
 </div>
 </article>
 </main>

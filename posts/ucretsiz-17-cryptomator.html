@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Cryptomator: Bulut Dosyaları İçin Şifreleme</title>
-<meta name="description" content="Cryptomator nedir, bulutta saklanan dosyalar nasıl şifrelenir ve resmi indirme bağlantısı.">
+<meta name="description" content="Cryptomator ile Dropbox, Google Drive ve OneDrive dosyalarını yüklemeden önce şifreleme; kasa oluşturma, kurtarma anahtarı, mobil sürüm notları, winget kurulumu ve indirme bağlantısı.">
 <meta name="kategori" content="guvenlik">
 <meta name="tarih" content="2026-07-20 23:28">
 </head>
@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#b71c1c;--b:#ef5350">
-<!--px--><div class="px-hero"><small>Güvenlik ve Gizlilik</small><p>Cryptomator nedir, bulutta saklanan dosyalar nasıl şifrelenir ve resmi indirme bağlantısı.</p><div class="prog-icon pi-float" style="--hue:231"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17a4 4 0 0 1 0-8 5 5 0 0 1 9.6-1.6A4 4 0 1 1 18 17H7z"/><rect x="10" y="15" width="4" height="4" rx="1"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Güvenlik ve Gizlilik</small><p>Cryptomator ile Dropbox, Google Drive ve OneDrive dosyalarını yüklemeden önce şifreleme; kasa oluşturma, kurtarma anahtarı, mobil sürüm notları, winget kurulumu ve indirme bağlantısı.</p><div class="prog-icon pi-float" style="--hue:231"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17a4 4 0 0 1 0-8 5 5 0 0 1 9.6-1.6A4 4 0 1 1 18 17H7z"/><rect x="10" y="15" width="4" height="4" rx="1"/></svg></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Ne işe yarar?</a></li><li><a href="#b2">Desteklenen platformlar</a></li><li><a href="#b3">Resmi indirme bağlantıları</a></li><li><a href="#b4">Kurulum</a></li><li><a href="#b5">Güvenli indirme ve notlar</a></li><li><a href="#b6">Güvenlik Geçmişi</a></li></ol></nav><!--/px-->
 <p><b>Cryptomator</b>, Dropbox, Google Drive veya OneDrive gibi bulut hizmetlerine yüklenen dosyaları yüklenmeden önce şifreleyen bir programdır. Şifreli klasör (kasa) açıldığında normal bir sürücü gibi kullanılır.</p>
 <h2 id="b1">Ne işe yarar?</h2>
 <ul>
@@ -51,21 +51,27 @@
 <tr><td>Resmi indirme sayfası</td><td><a href="https://cryptomator.org/downloads/">cryptomator.org/downloads</a></td></tr>
 </tbody>
 </table>
+<p>winget ile kurmak için: <code>winget install --id Cryptomator.Cryptomator -e</code></p>
 <h2 id="b4">Kurulum</h2>
 <ol>
 <li>İşletim sisteminize uygun sürümü indirin ve kurun.</li>
-<li><b>Kasa ekle</b> ile bulut klasöründe yeni bir kasa oluşturun ve parola belirleyin.</li>
-<li>Kasayı açın ve dosyaları sürücü olarak görünen bölüme kopyalayın.</li>
+<li><b>Kasa ekle</b> ile bulut klasöründe (ör. bilgisayarınızdaki OneDrive veya Dropbox klasörü) yeni bir kasa oluşturun ve parola belirleyin.</li>
+<li>Kasa oluşturulurken sunulan <b>kurtarma anahtarı</b> seçeneğini kullanın ve anahtarı kasadan ayrı, güvenli bir yerde saklayın.</li>
+<li>Kasanın kilidini açın ve dosyaları sürücü olarak görünen bölüme kopyalayın. Dosyaları doğrudan bulut klasöründeki şifreli kasa klasörüne değil, bu sürücüye koymalısınız.</li>
+<li>İşiniz bitince kasayı <b>Kilitle</b> düğmesiyle kapatın. Kasa kilitliyken bulut klasöründe yalnızca anlamsız adlı şifreli dosyalar görünür.</li>
 </ol>
 <h2 id="b5">Güvenli indirme ve notlar</h2>
 <ul>
 <li>Masaüstünde tüm işlev ve şifreleme özellikleri ücretsizdir. Android ve iOS ücretsiz sürümleri salt okunurdur; yazma için tek seferlik ücretli lisans gerekir.</li>
 <li>Windows ve macOS kurulumu WinFsp, FUSE-T veya macFUSE gibi üçüncü taraf sürücüler önerir veya içerir.</li>
 <li>Kasa parolası unutulursa dosyalara erişilemez; kurtarma anahtarı güvenli yerde saklanmalıdır.</li>
+<li>Cryptomator dosya içeriklerini ve dosya adlarını şifreler; ancak dosya sayısı, yaklaşık boyutlar ve değişiklik zamanları bulut hizmeti tarafından görülebilir.</li>
+<li>Aynı kasayı birden fazla cihazda aynı anda açıp aynı dosyayı düzenlemek eşitleme çakışmalarına yol açabilir. Bir cihazda işiniz bitince kasayı kilitleyip eşitlemenin tamamlanmasını bekleyin.</li>
+<li>Bulut hizmetinin "isteğe bağlı dosyalar" özelliği açıksa kasa dosyaları bilgisayara indirilmeden açılamayabilir; kasa klasörünü her zaman cihazda tutulacak şekilde ayarlamak sorunları azaltır.</li>
 </ul>
 <h2 id="b6">Güvenlik Geçmişi</h2>
 <div class="sec-card sec-ok"><span class="sec-pill ok">Bilinen önemli bir güvenlik olayı yok</span><p>Kamuya açık kaynaklarda büyük çaplı bir CVE veya güvenlik olayı tespit edilmemiştir; proje açık kaynaklıdır ve zaman zaman bağımsız denetimlerden geçmektedir.</p></div>
-<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır.</blockquote>
+<blockquote>Bağlantılar yazının hazırlandığı tarihte geçerliydi. Sürüm numarası ve indirme seçenekleri zamanla değişebilir; güncel bilgiler için resmi sayfaya bakılmalıdır. Bulut yerine yerel disk veya USB bellek şifrelemek için <a href="ucretsiz-34-veracrypt.html">VeraCrypt</a> yazısına ve <a href="windows-23-bitlocker-ile-disk-sifreleme.html">BitLocker ile disk şifreleme</a> rehberine, kasa parolasını güvenle saklamak için <a href="ucretsiz-15-keepassxc.html">KeePassXC</a> yazısına bakabilirsiniz.</blockquote>
 </div>
 </article>
 </main>

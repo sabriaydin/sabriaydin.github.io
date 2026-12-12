@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Mavi ekran hatası (BSOD) nedenleri ve çözümü</title>
-<meta name="description" content="Windows mavi ekran hatalarında hata kodunu okuma ve izlenecek çözüm adımları.">
+<meta name="description" content="Windows mavi ekran (BSOD) hatalarında durdurma kodunu okuma, sık görülen kodların anlamı, döküm dosyası ve olay kayıtları, RAM, disk ve sürücü kontrolüyle çözüm adımları.">
 <meta name="kategori" content="windows">
 <meta name="tarih" content="2026-05-23 10:21">
 </head>
@@ -33,27 +33,62 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#0067c0;--b:#00a4ef">
-<!--px--><div class="px-hero"><small>Windows Rehber</small><p>Windows mavi ekran hatalarında hata kodunu okuma ve izlenecek çözüm adımları.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Sık görülen kodlar</a></li><li><a href="#b2">Çözüm adımları</a></li><li><a href="#b3">Mavi ekran kayıtlarını görme</a></li></ol></nav><!--/px-->
-<p>Mavi ekran (BSOD), Windows'un kendini korumak için sistemi durdurduğu kritik hata ekranıdır. Ekranda bir <b>durdurma kodu</b> görünür; çözümün anahtarı budur.</p>
+<!--px--><div class="px-hero"><small>Windows Rehber</small><p>Windows mavi ekran (BSOD) hatalarında durdurma kodunu okuma, sık görülen kodların anlamı, döküm dosyası ve olay kayıtları, RAM, disk ve sürücü kontrolüyle çözüm adımları.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Sık görülen kodlar</a></li><li><a href="#b2">Çözüm adımları</a></li><li><a href="#b3">Mavi ekran kayıtlarını görme</a></li><li><a href="#b4">Kodu göremeden yeniden başlıyorsa</a></li><li><a href="#b5">Windows açılmıyorsa</a></li></ol></nav><!--/px-->
+<p>Mavi ekran (BSOD), Windows'un kendini korumak için sistemi durdurduğu kritik hata ekranıdır. Ekranda bir <b>durdurma kodu</b> görünür; çözümün anahtarı budur. Windows 11'in güncel sürümlerinde bu ekran mavi yerine siyah arka planla ve daha sade biçimde görünebilir; durdurma kodu ve varsa soruna yol açan dosyanın adı yine yazar.</p>
+<p>Tek seferlik bir mavi ekran genellikle önemsizdir. Sık tekrarlıyorsa veya belirli bir işte (oyun, uyku modundan çıkış, USB aygıtı takma) ortaya çıkıyorsa aşağıdaki adımları uygulayın.</p>
 <h2 id="b1">Sık görülen kodlar</h2>
 <ul>
 <li><b>CRITICAL_PROCESS_DIED</b>: Önemli bir sistem işlemi çöktü; sistem dosyası bozulması olabilir.</li>
 <li><b>IRQL_NOT_LESS_OR_EQUAL</b> ve <b>PAGE_FAULT_IN_NONPAGED_AREA</b>: Çoğunlukla RAM veya sürücü kaynaklıdır.</li>
+<li><b>DRIVER_IRQL_NOT_LESS_OR_EQUAL</b>: Bir sürücü hatası. Ekranda <code>.sys</code> uzantılı bir dosya adı yazıyorsa (ör. ağ veya ekran kartı sürücüsü) suçlu odur.</li>
 <li><b>SYSTEM_SERVICE_EXCEPTION</b>: Sürücü veya yazılım çakışması.</li>
+<li><b>VIDEO_TDR_FAILURE</b>: Ekran kartı sürücüsü yanıt vermedi; sürücüyü temiz kurun, hız aşırtmayı kapatın.</li>
+<li><b>DPC_WATCHDOG_VIOLATION</b>: Çoğunlukla depolama (SSD) sürücüsü veya bellenimi kaynaklıdır.</li>
+<li><b>WHEA_UNCORRECTABLE_ERROR</b>: Donanım hatası; hız aşırtma, aşırı ısınma veya güç sorunu olabilir.</li>
+<li><b>KERNEL_SECURITY_CHECK_FAILURE</b>: Bozuk sürücü, sistem dosyası veya bellek.</li>
 <li><b>INACCESSIBLE_BOOT_DEVICE</b>: Disk veya önyükleme sorunu.</li>
 <li><b>MEMORY_MANAGEMENT</b>: Bellek hatası.</li>
 </ul>
 <h2 id="b2">Çözüm adımları</h2>
 <ol>
 <li><b>Son değişikliği geri alın</b>: Mavi ekran yeni bir sürücü, program veya güncellemeden sonra başladıysa onu kaldırın ya da <a href="windows-14-sistem-geri-yukleme-ile-eski-haline-donme.html">sistem geri yükleme</a> yapın.</li>
-<li><b>Sistem dosyalarını onarın</b>: Yönetici terminalinde <code>sfc /scannow</code> ve ardından <code>DISM /Online /Cleanup-Image /RestoreHealth</code> çalıştırın.</li>
+<li><b>Sistem dosyalarını onarın</b>: Yönetici terminalinde <code>sfc /scannow</code> ve ardından <code>DISM /Online /Cleanup-Image /RestoreHealth</code> çalıştırın (doğru sıra ve sonuçların yorumu için <a href="windows-22-sfc-ve-dism-ile-sistem-dosyalarini-onarma.html">SFC ve DISM yazısı</a>).</li>
 <li><b>Sürücüleri güncelleyin</b>, özellikle ekran kartı ve yonga seti (<a href="windows-07-surucu-driver-guncelleme-ve-sorun-giderme.html">sürücü yazısı</a>).</li>
-<li><b>Belleği sınayın</b>: Başlat'ta <b>Windows Bellek Tanılama</b> yazıp çalıştırın.</li>
-<li><b>Diski denetleyin</b>: <code>chkdsk C: /f</code> komutu bir sonraki açılışta diski tarar.</li>
+<li><b>Belleği sınayın</b>: Başlat'ta <b>Windows Bellek Tanılama</b> yazıp çalıştırın (veya <b>Win + R</b> &gt; <code>mdsched</code>). Bilgisayar yeniden başlar ve testi yapar; sonuç Windows açıldığında bildirim olarak görünür. Hata çıkarsa bellek modüllerini tek tek takarak bozuk olanı bulun.</li>
+<li><b>Hız aşırtmayı kapatın</b>: UEFI ayarlarında açtığınız XMP/EXPO bellek profili veya işlemci/ekran kartı hız aşırtması kararsızlığa yol açabilir. Sorun bitene kadar varsayılan değerlere dönün.</li>
+<li><b>Diski denetleyin</b>: <code>chkdsk C: /f</code> komutu bir sonraki açılışta diski tarar. Diskin SMART sağlık durumunu da kontrol edin.</li>
 <li><b>Aşırı ısınma</b> belirtisi varsa fan ve toz temizliğini yapın.</li>
 </ol>
+<pre>mdsched
+chkdsk C: /f</pre>
 <h2 id="b3">Mavi ekran kayıtlarını görme</h2>
 <p><b>Olay Görüntüleyicisi</b>'ni açın, <b>Windows Günlükleri &gt; Sistem</b> bölümünde <b>Kritik</b> ve <b>Hata</b> kayıtlarına bakın. Sorun sürerse <a href="windows-15-guvenli-mod-ile-windows-i-acma.html">güvenli modda</a> çalışıp sorunlu yazılımı kaldırın.</p>
+<ul>
+<li><b>Olay Kimliği 1001</b> (BugCheck): Mavi ekranın durdurma kodunu ve döküm dosyasının yerini içerir.</li>
+<li><b>Olay Kimliği 41</b> (Kernel-Power): Bilgisayarın düzgün kapatılmadan yeniden başladığını gösterir; ani güç kesintisi veya donma da bu kaydı oluşturur.</li>
+</ul>
+<p>Son mavi ekran kayıtlarını PowerShell ile listelemek için:</p>
+<pre>Get-WinEvent -FilterHashtable @{LogName='System'; ProviderName='Microsoft-Windows-WER-SystemErrorReporting'} -MaxEvents 5 | Format-List TimeCreated, Message</pre>
+<p>Daha kolay bir görünüm için <b>Güvenilirlik İzleyicisi</b>'ni açın. Çöküşler gün gün çizelgede kırmızı X ile işaretlenir; hangi güncelleme veya program kurulumundan sonra başladığı kolayca görülür:</p>
+<pre>perfmon /rel</pre>
+<h2 id="b4">Kodu göremeden yeniden başlıyorsa</h2>
+<p>Bilgisayar hata ekranını gösterip hemen yeniden başlıyorsa otomatik yeniden başlatmayı kapatın:</p>
+<ol>
+<li><b>Win + R</b> &gt; <code>sysdm.cpl</code> &gt; <b>Gelişmiş</b> sekmesi.</li>
+<li><b>Başlangıç ve Kurtarma</b> bölümünde <b>Ayarlar</b>'a tıklayın.</li>
+<li><b>Otomatik olarak yeniden başlat</b> kutusunun işaretini kaldırın.</li>
+<li><b>Hata ayıklama bilgilerini yaz</b> listesinde <b>Küçük bellek dökümü</b> veya <b>Otomatik bellek dökümü</b> seçili olsun.</li>
+</ol>
+<p>Döküm dosyaları <code>C:\Windows\Minidump</code> klasörüne kaydedilir. Bu dosyalar, Microsoft Store'daki resmî <b>WinDbg</b> uygulamasıyla açılıp <code>!analyze -v</code> komutuyla incelenebilir; çıktıdaki <b>MODULE_NAME</b> ve <b>IMAGE_NAME</b> satırları genellikle sorunlu sürücüyü gösterir. Disk temizleme araçları bu dökümleri silebilir; incelemeden önce temizlik yapmayın.</p>
+<h2 id="b5">Windows açılmıyorsa</h2>
+<p>Windows art arda iki-üç kez açılamazsa kendiliğinden <b>Otomatik Onarım</b> ekranına geçer. Burada <b>Gelişmiş seçenekler &gt; Sorun giderme &gt; Gelişmiş seçenekler</b> altında şunları deneyin:</p>
+<ul>
+<li><b>Başlangıç Ayarları</b> &gt; <b>Yeniden başlat</b> &gt; <b>4</b> tuşu ile güvenli mod.</li>
+<li><b>Güncelleştirmeleri kaldır</b>: Sorun son güncellemeyle başladıysa son kalite güncelleştirmesini kaldırın.</li>
+<li><b>Sistem Geri Yükleme</b>: Sorunsuz bir tarihe dönün.</li>
+<li><b>Başlangıç Onarımı</b>: Önyükleme dosyalarını onarmayı dener.</li>
+</ul>
+<p>Bu ekran kendiliğinden gelmezse Windows kurulum USB'siyle açıp <b>Bilgisayarınızı onarın</b> bağlantısından aynı seçeneklere ulaşabilirsiniz. Hiçbiri işe yaramazsa ve donanım testleri temiz çıkıyorsa son çare dosyaları yedekleyip temiz kurulumdur.</p>
 </div>
 </article>
 </main>

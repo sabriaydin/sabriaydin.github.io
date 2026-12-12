@@ -113,7 +113,7 @@ goto :menu</pre>
 <h2 id="b3">Kod nasıl çalışıyor?</h2>
 <ul>
 <li><b><code>choice</code> menüsü:</b> <code>choice /c 1234</code> yalnızca bu tuşları kabul eder. <code>if errorlevel</code> kontrolleri <b>büyükten küçüğe</b> yazılmalıdır; çünkü <code>if errorlevel N</code> "N veya daha büyük" anlamına gelir.</li>
-<li><b><code>Get-NetTCPConnection</code>:</b> Bağlantı listesini PowerShell nesneleri olarak verir. <code>-State Listen</code> dinleyenleri, <code>-State Established</code> kurulmuş bağlantıları seçer.</li>
+<li><b><code>Get-NetTCPConnection</code>:</b> Bağlantı listesini PowerShell nesneleri olarak verir. <code>-State Listen</code> dinleyenleri, <code>-State Established</code> kurulmuş bağlantıları seçer. Batch içinden PowerShell çağırmanın kuralları <a href="egitim-21-powershell-araclar.html">PowerShell ve yardımcı araçlar</a> rehberinde anlatılıyor.</li>
 <li><b>Program adı:</b> Her bağlantıda <code>OwningProcess</code> (işlem numarası) alınır ve <code>Get-Process</code> ile program adına çevrilir.</li>
 <li><b>Erişim ayrımı:</b> Adres <code>127.0.0.1</code> veya <code>::1</code> ise port yalnızca yerel; <code>0.0.0.0</code> veya başka bir adres ise ağdan erişilebilirdir.</li>
 <li><b>Riskli port tablosu:</b> PowerShell sözlüğü (<code>@{...}</code>) port numaralarını açıklamalarıyla eşler; ağa açık portlar bu sözlükte aranır.</li>
@@ -121,9 +121,10 @@ goto :menu</pre>
 <h2 id="b4">Sonuçların yorumlanması</h2>
 <ul>
 <li><code>AG</code> olarak işaretli ve tanımadığınız bir port için program adı araştırılmalıdır. Windows hizmetleri <code>svchost</code>, <code>System</code> gibi adlarla görünür; bunlar normaldir.</li>
-<li>Uzak Masaüstü, SMB gibi hizmetler kullanılmıyorsa kapatılmalı ve güvenlik duvarında dışarıya kapalı tutulmalıdır.</li>
+<li>Uzak Masaüstü, SMB gibi hizmetler kullanılmıyorsa kapatılmalı ve güvenlik duvarında dışarıya kapalı tutulmalıdır. Bir programın ağ erişimini kural ile engellemek için <a href="windows-26-guvenlik-duvari-ile-programin-internetini-engelleme.html">Windows Güvenlik Duvarı ile program engelleme</a> yazısına bakabilirsiniz.</li>
 <li>Aktif bağlantılar listesinde bilinmeyen bir programın bilinmeyen bir adrese bağlandığı görülürse virüs taraması yapılmalıdır.</li>
 <li>Program adı boş görünüyorsa betik yönetici olarak çalıştırılmalıdır; bazı işlemlerin bilgisi yalnızca yönetici yetkisiyle okunabilir.</li>
+<li>Betik yalnızca TCP bağlantılarına bakar. UDP portlarını görmek için PowerShell'de <code>Get-NetUDPEndpoint</code>, klasik komut satırında <code>netstat -ano -p udp</code> kullanılabilir. <code>netstat -abno</code> (yönetici olarak) TCP bağlantılarını program dosyası adıyla birlikte verir; ayrıntılar <a href="egitim-23-ag-komutlari.html">Batch ağ komutları</a> rehberinde.</li>
 </ul>
 <blockquote>Betik yalnızca listeleme yapar; hiçbir bağlantıyı veya hizmeti kapatmaz. Bir hizmeti kapatmadan önce ne işe yaradığının araştırılması gerekir.</blockquote>
 </div>

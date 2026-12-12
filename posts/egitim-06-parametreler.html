@@ -59,7 +59,7 @@ if "%~1"=="" (
 )
 echo Kaynak: %~1</pre>
 <h2 id="b3">%~ değiştiricileri</h2>
-<p>Parametrenin önüne <code>~</code> koyarsanız tırnaklar kalkar. Harf ekleyerek dosya yolunun parçalarını da alabilirsiniz. Aşağıda <code>%1</code> olarak <code>C:\Belgeler\rapor.pdf</code> verildiğini düşün:</p>
+<p>Parametrenin önüne <code>~</code> koyarsanız tırnaklar kalkar. Harf ekleyerek dosya yolunun parçalarını da alabilirsiniz. Aşağıda <code>%1</code> olarak <code>C:\Belgeler\rapor.pdf</code> verildiğini düşünün:</p>
 <table>
 <thead><tr><th>İfade</th><th>Sonuç</th></tr></thead>
 <tbody>
@@ -105,7 +105,8 @@ shift
 goto :dongu
 :bitti
 pause</pre>
-<p>Bu script'in üzerine birkaç dosyayı birden sürükleyip bıraktığında hepsini sırayla yazdırır. Sonraki derste dosya ve klasörlerle çalışan temel komutlara geçiyoruz.</p>
+<p>Bu script'in üzerine birkaç dosyayı birden sürükleyip bıraktığınızda hepsini sırayla yazdırır. Sonraki derste <a href="egitim-07-dosya-klasor.html">dosya ve klasörlerle çalışan temel komutlara</a> geçiyoruz.</p>
+<blockquote>Alt programlara (<code>call :etiket</code>) gönderilen değerler de aynı <code>%1</code> ve <code>%~1</code> kurallarıyla okunur; bunu <a href="egitim-05-goto-call.html">goto ve call</a> dersinde görmüştünüz. Sürükle-bırak ile gelen dosya yolunu <code>%~1</code> ile okuyan gerçek bir örnek için <a href="program-09-hash-dogrulayici.html">Hash Doğrulayıcı</a> programına bakabilirsiniz.</blockquote>
 </div>
 </article>
 </main>

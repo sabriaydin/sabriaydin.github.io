@@ -35,7 +35,7 @@
 <div class="body" style="--a:#0e6655;--b:#1abc9c">
 <!--px--><div class="px-hero"><small>Batch Uygulamaları</small><p>Art arda engel aşılıyor mesajları göstererek bir güvenlik duvarının adım adım geçildiği izlenimini veren batch programı.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Nasıl kullanılır?</a></li><li><a href="#b2">Kod nasıl çalışıyor?</a></li><li><a href="#b3">Özelleştirme</a></li></ol></nav><!--/px-->
 <p>Bu program, önceden yazılmış bir mesaj listesini sırayla ekrana basarak bir güvenlik engelinin adım adım aşıldığı görünümünü oluşturur.</p>
-<div class="uyari"><p><b>Önemli:</b> Bu program tamamen görsel bir gösteridir; hiçbir dosyayı silmez, hiçbir ayarı değiştirmez ve internete bağlanmaz. Yalnızca ekran yazısını, rengini ve bir pencere başlığını değiştirir; pencereyi kapattığınızda bilgisayarınızda hiçbir iz kalmaz. Şaka amaçlı kullanırken karşındaki kişiyi gerçekten korkutmamaya dikkat et.</p></div>
+<div class="uyari"><p><b>Önemli:</b> Bu program tamamen görsel bir gösteridir; hiçbir dosyayı silmez, hiçbir ayarı değiştirmez ve internete bağlanmaz. Yalnızca ekran yazısını, rengini ve bir pencere başlığını değiştirir; pencereyi kapattığınızda bilgisayarınızda hiçbir iz kalmaz. Şaka amaçlı kullanırken karşınızdaki kişiyi gerçekten korkutmamaya dikkat edin.</p></div>
 <h2 id="b1">Nasıl kullanılır?</h2>
 <ol>
 <li>Aşağıdaki kodu Not Defteri'ne yapıştırın ve <code>program-24-sahte-guvenlik-duvari-asma.bat</code> adıyla kaydedin (Kayıt türü: <b>Tüm dosyalar</b>).</li>
@@ -63,7 +63,12 @@ pause >nul</pre>
 <h2 id="b2">Kod nasıl çalışıyor?</h2>
 <p>Bu örnekte rastgelelik yoktur; her satır sabit bir mesajı sırayla yazdırır ve aralarında <code>timeout /t 1</code> ile bir saniyelik bekleme bırakır. İsterseniz mesaj sayısını artırabilir veya bekleme süresini değiştirebilirsiniz.</p>
 <h2 id="b3">Özelleştirme</h2>
-<p>Kodun başındaki <b>AYARLAR</b> bölümündeki (varsa) değerleri değiştirerek metni, rengi veya hızı kendinize göre ayarlayabilirsiniz. <code>color 0a</code> komutundaki ilk rakam zemin, ikinci rakam yazı rengidir (0: siyah, a: açık yeşil, b: açık camgöbeği, c: açık kırmızı, e: sarı, f: beyaz).</p>
+<ul>
+<li><b>Adım ekleme</b>: Yeni bir <code>echo [x/5] ...</code> satırı ile ardından bir <code>timeout /t 1 &gt;nul</code> satırı ekleyin; adım sayısı değişirse köşeli parantezlerdeki toplamı (<code>/5</code>) da güncelleyin.</li>
+<li><b>Hız</b>: <code>timeout /t 1</code> değerini 2 veya 3 yaparak adımları yavaşlatabilirsiniz. Bekleme sırasında bir tuşa basılırsa <code>timeout</code> beklemeyi erken bitirir; bunu engellemek için <code>/nobreak</code> ekleyebilirsiniz.</li>
+<li><b>Renk</b>: <code>color 0a</code> komutundaki ilk rakam zemin, ikinci rakam yazı rengidir (0: siyah, a: açık yeşil, b: açık camgöbeği, c: açık kırmızı, e: sarı, f: beyaz).</li>
+</ul>
+<blockquote><code>timeout</code>, <code>cls</code> ve <code>color</code> ile ekran düzenleme <a href="egitim-09-menu-yapimi.html">menü yapımı</a> rehberinde anlatılır. Gösteriyi <a href="program-22-erisim-saglandi.html">Erişim Sağlandı final ekranı</a> ile bitirebilirsiniz. Gerçek Windows Güvenlik Duvarı'nın nasıl yönetildiğini merak ediyorsanız <a href="windows-26-guvenlik-duvari-ile-programin-internetini-engelleme.html">güvenlik duvarı ile bir programın internetini engelleme</a> rehberine bakabilirsiniz.</blockquote>
 </div>
 </article>
 </main>

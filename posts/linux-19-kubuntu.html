@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Kubuntu</title>
-<meta name="description" content="Ubuntu’nun KDE Plasma sürümü. Kubuntu nedir, kimler için uygundur ve resmi indirme bağlantısı.">
+<meta name="description" content="Kubuntu nedir, KDE Plasma ve Discover ile nasıl çalışır, kimlere uygundur; kurulum sonrası güncelleme, sürücü ve codec adımları ile resmi indirme bağlantısı.">
 <meta name="kategori" content="linuxos">
 <meta name="tarih" content="2026-03-01 09:05">
 <link rel="stylesheet" href="../assets/css/linux.css">
@@ -34,18 +34,30 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#1d99f3;--b:#7cc7ff">
-<!--px--><div class="lx-hero"><div class="lx-bar"><i></i><i></i><i></i><span>terminal</span></div><div class="lx-scr"><p><b>$</b> whoami</p><p class="o">Kubuntu</p><p><b>$</b> cat hakkinda.txt</p><p class="o">Ubuntu’nun KDE Plasma sürümü</p><p><b>$</b> <span class="cur"></span></p></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Kubuntu kimler için uygun?</a></li><li><a href="#b2">Öne çıkan özellikler</a></li><li><a href="#b3">Resmi indirme bağlantısı</a></li><li><a href="#b4">İndirdikten sonra</a></li></ol></nav><div class="lx-spec"><div><small>Taban</small><b>Ubuntu</b></div><div><small>Paket yöneticisi</small><b>APT</b></div><div><small>Masaüstü</small><b>KDE Plasma</b></div><div><small>Yayın modeli</small><b>Sabit (6 aylık, LTS)</b></div><div><small>Zorluk</small><b><span class="lx-meter" role="img" aria-label="Zorluk: Çok kolay"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><small>Çok kolay</small></b></div></div><div class="lx-tags"><span>Özelleştirme</span><span>Windows’tan geçenler</span></div><!--/px-->
-<p>Kubuntu, Ubuntu’nun resmî türevlerinden biridir; varsayılan masaüstü olarak şık ve özelleştirilebilir KDE Plasma’yı kullanır.</p>
+<!--px--><div class="lx-hero"><div class="lx-bar"><i></i><i></i><i></i><span>terminal</span></div><div class="lx-scr"><p><b>$</b> whoami</p><p class="o">Kubuntu</p><p><b>$</b> cat hakkinda.txt</p><p class="o">Ubuntu’nun KDE Plasma sürümü</p><p><b>$</b> <span class="cur"></span></p></div></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Kubuntu kimler için uygun?</a></li><li><a href="#b2">Öne çıkan özellikler</a></li><li><a href="#b3">Sistem gereksinimleri (yaklaşık)</a></li><li><a href="#b4">Resmi indirme bağlantısı</a></li><li><a href="#b5">İndirdikten sonra</a></li><li><a href="#b6">Kurulumdan sonra ilk adımlar</a></li></ol></nav><div class="lx-spec"><div><small>Taban</small><b>Ubuntu</b></div><div><small>Paket yöneticisi</small><b>APT</b></div><div><small>Masaüstü</small><b>KDE Plasma</b></div><div><small>Yayın modeli</small><b>Sabit (6 aylık, LTS)</b></div><div><small>Zorluk</small><b><span class="lx-meter" role="img" aria-label="Zorluk: Çok kolay"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><small>Çok kolay</small></b></div></div><div class="lx-tags"><span>Özelleştirme</span><span>Windows’tan geçenler</span></div><!--/px-->
+<p>Kubuntu, Ubuntu’nun resmî türevlerinden biridir; varsayılan masaüstü olarak şık ve özelleştirilebilir KDE Plasma’yı kullanır. Altyapı, depolar ve sürüm takvimi Ubuntu ile aynıdır; farkı arayüz ve birlikte gelen KDE uygulamalarıdır (Dolphin dosya yöneticisi, Konsole terminali, Kate metin düzenleyicisi gibi).</p>
 <h2 id="b1">Kubuntu kimler için uygun?</h2>
-<p>Ubuntu’nun kararlılığını KDE Plasma’nın esnekliğiyle birlikte isteyenler.</p>
+<h3>Uygun olduğu durumlar</h3>
+<ul>
+<li>Ubuntu’nun kararlılığını ve geniş topluluk desteğini KDE Plasma’nın esnekliğiyle birlikte isteyenler.</li>
+<li>Windows’a benzeyen görev çubuğu ve başlat menüsü düzeninden kolayca alışmak isteyenler.</li>
+<li>Tema, panel, kısayol ve pencere davranışlarını ayrıntılı ayarlamayı sevenler.</li>
+</ul>
+<h3>Uygun olmayabileceği durumlar</h3>
+<ul>
+<li>Çok eski veya az RAM’li bilgisayarlar: bu durumda daha hafif <a href="linux-21-lubuntu.html">Lubuntu</a> daha akıcı olur.</li>
+<li>Az seçenekli, sade bir arayüz isteyenler: çok sayıdaki ayar kafa karıştırabilir.</li>
+</ul>
 <h2 id="b2">Öne çıkan özellikler</h2>
 <ul>
-<li>Ubuntu tabanlıdır ve Ubuntu depolarını kullanır.</li>
-<li>KDE Plasma ile yüksek düzeyde özelleştirilebilir bir arayüz sunar.</li>
-<li>Geniş uygulama ve donanım desteği vardır.</li>
-<li>Windows’a yakın bir masaüstü düzeni sağlar.</li>
+<li><b>Masaüstü ortamı</b>: KDE Plasma. Ayarların çoğu <b>Sistem Ayarları</b> uygulamasında toplanır; görünüm, paneller ve kısayollar buradan değiştirilir.</li>
+<li><b>Paket yönetimi ve yazılım kaynakları</b>: Ubuntu depoları ve APT kullanılır. Grafik arayüzden yazılım kurmak için <b>Discover</b> yazılım merkezi gelir. Firefox gibi bazı uygulamalar Ubuntu’da olduğu gibi Snap paketi olarak gelir.</li>
+<li><b>Güncelleme modeli</b>: Sabit sürüm. Yaklaşık altı ayda bir ara sürüm, iki yılda bir LTS sürümü çıkar. Resmî türevlerin LTS destek süresi ana Ubuntu’dan kısadır (genellikle üç yıl); uzun süre aynı sürümde kalacaksanız LTS’i seçin.</li>
+<li><b>KDE Connect</b> ile Android telefonunuzla dosya, bildirim ve pano paylaşımı yapabilirsiniz.</li>
 </ul>
-<h2 id="b3">Resmi indirme bağlantısı</h2>
+<h2 id="b3">Sistem gereksinimleri (yaklaşık)</h2>
+<p>Güncel sürümler yalnızca 64 bit işlemcilerde çalışır. KDE Plasma orta düzeyde kaynak kullanır ve günümüz bilgisayarlarının çoğunda rahat çalışır; kesin RAM ve disk değerleri için resmi sayfaya bakın.</p>
+<h2 id="b4">Resmi indirme bağlantısı</h2>
 <table>
 <thead><tr><th>Seçenek</th><th>Bağlantı</th></tr></thead>
 <tbody>
@@ -53,12 +65,23 @@
 </tbody>
 </table>
 <blockquote>Bağlantı, yazının hazırlandığı tarihte geçerliydi. Sayfa adresi veya sürüm numarası zamanla değişebilir; sürüm ve gereksinim bilgilerini her zaman resmi sayfadan kontrol edin. Üçüncü taraf "indirme" sitelerinden uzak durun.</blockquote>
-<h2 id="b4">İndirdikten sonra</h2>
+<h2 id="b5">İndirdikten sonra</h2>
 <ol>
-<li>İndirdiğiniz dosya bir <b>ISO</b> imajıdır; bunu doğrudan çalıştıramazsınız, USB belleğe yazman gerekir.</li>
+<li>İndirdiğiniz dosya bir <b>ISO</b> imajıdır; bunu doğrudan çalıştıramazsınız, USB belleğe yazmanız gerekir. Bunun için <a href="ucretsiz-05-rufus.html">Rufus</a> veya birden fazla ISO’yu tek bellekte tutmanızı sağlayan <a href="ucretsiz-60-ventoy.html">Ventoy</a> kullanabilirsiniz.</li>
 <li>Resmi sayfadaki <b>sağlama (checksum)</b> değeriyle dosyanızı karşılaştırın. Nasıl yapılacağı <a href="linux-01-linux-dagitimi-secme-ve-kurulum-usb.html">giriş yazısında</a> anlatılıyor.</li>
 <li>USB’yi hazırlayıp bilgisayarı ondan başlatın; mümkünse önce <b>canlı modda</b> deneyin, beğenirseniz kurun.</li>
 </ol>
+<h2 id="b6">Kurulumdan sonra ilk adımlar</h2>
+<ol>
+<li>Sistemi güncelleyin. Discover’daki <b>Güncellemeler</b> bölümünü kullanabilir ya da terminalde (Konsole) şu komutu çalıştırabilirsiniz:
+<pre>sudo apt update &amp;&amp; sudo apt upgrade</pre></li>
+<li>NVIDIA ekran kartı veya özel Wi-Fi yongası kullanıyorsanız önerilen sürücüleri kurun. Bunu Sistem Ayarları içindeki sürücü yöneticisinden veya şu komutla yapabilirsiniz:
+<pre>sudo ubuntu-drivers install</pre></li>
+<li>Kurulumda üçüncü taraf yazılımları seçmediyseniz, bazı video ve ses biçimleri ile Microsoft yazı tipleri için şu paketi kurun:
+<pre>sudo apt install kubuntu-restricted-extras</pre></li>
+<li>Sistemin yedeğini almak için depodaki <b>Timeshift</b> aracını kurup bir anlık görüntü oluşturun: <code>sudo apt install timeshift</code></li>
+</ol>
+<p>APT komutlarının ayrıntıları ve paket arama, kaldırma gibi işlemler için <a href="linux-rehber-07-paket-yonetimi-apt-dnf-pacman.html">paket yönetimi rehberine</a> bakabilirsiniz.</p>
 <p>Diğer dağıtımlara göz atmak için <a href="linux-01-linux-dagitimi-secme-ve-kurulum-usb.html">dağıtım seçme rehberine</a> bakabilirsiniz.</p>
 </div>
 </article>

@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>HTML Rehberi: Formlar</title>
-<meta name="description" content="form, input türleri, label, select, textarea ve button ile kullanıcıdan veri alan formlar oluşturma.">
+<meta name="description" content="form, input türleri, label, select, textarea ve button ile veri alan formlar oluşturma; required gibi doğrulama nitelikleri, fieldset ve legend ile gruplama.">
 <meta name="kategori" content="html">
 <meta name="tarih" content="2026-04-24 21:54">
 </head>
@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#e44d26;--b:#f0a04b">
-<!--px--><div class="px-hero"><small>HTML Rehberi</small><p>form, input türleri, label, select, textarea ve button ile kullanıcıdan veri alan formlar oluşturma.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Temel form</a></li><li><a href="#b2">input türleri</a></li><li><a href="#b3">Seçim kutuları</a></li><li><a href="#b4">Açılır liste ve çok satırlı metin</a></li><li><a href="#b5">Yardımcı nitelikler</a></li><li><a href="#b6">Tam örnek</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>HTML Rehberi</small><p>form, input türleri, label, select, textarea ve button ile veri alan formlar oluşturma; required gibi doğrulama nitelikleri, fieldset ve legend ile gruplama.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Temel form</a></li><li><a href="#b2">input türleri</a></li><li><a href="#b3">Seçim kutuları</a></li><li><a href="#b4">Açılır liste ve çok satırlı metin</a></li><li><a href="#b5">Yardımcı nitelikler</a></li><li><a href="#b6">Tam örnek</a></li></ol></nav><!--/px-->
 <p>Formlar kullanıcıdan bilgi toplar: arama kutusu, üyelik, iletişim, anket... Bir form; bilgi giriş alanlarından (<code>input</code>, <code>select</code>, <code>textarea</code>) ve gönder düğmesinden oluşur.</p>
 <h2 id="b1">Temel form</h2>
 <pre>&lt;form action="/gonder" method="post"&gt;
@@ -94,6 +94,7 @@
 <tr><td><code>disabled</code></td><td>Alanı kullanılamaz yapar</td></tr>
 </tbody>
 </table>
+<p><code>placeholder</code> bir etiketin yerini tutmaz: kullanıcı yazmaya başlayınca kaybolur ve ekran okuyucular her zaman okumaz. Her alana mutlaka bir <code>&lt;label&gt;</code> verin; formların herkes tarafından kullanılabilmesi için diğer önlemler <a href="html-20-erisilebilirlik.html">erişilebilirlik</a> dersinde anlatılıyor. Tarayıcının <code>required</code> ve <code>type="email"</code> denetimleri kullanıcıya kolaylık sağlar, ancak gönderilen veriyi her zaman sunucu tarafında da denetlemek gerekir.</p>
 <h2 id="b6">Tam örnek</h2>
 <pre>&lt;form action="#" method="post"&gt;
   &lt;fieldset&gt;
@@ -124,7 +125,7 @@
 &lt;/form&gt;</pre>
 <p><code>&lt;fieldset&gt;</code> ve <code>&lt;legend&gt;</code> ilgili alanları bir çerçevede gruplar ve gruba ad verir.</p>
 <blockquote>Önemli: GitHub Pages gibi statik sitelerde form verisini alıp saklayacak bir sunucu yoktur. Bu yüzden <code>action</code> adresi bir form hizmetine ya da kendi sunucunuza işaret etmelidir. Yukarıdaki örnek arayüzü öğretmek içindir; gönderince bir yere kaydedilmez.</blockquote>
-<p>Formu görerek denemek için kodu <a href="html-arac-02-html-onizleme.html">HTML Önizleme</a> aracına yapıştırın. Sonraki derste sayfayı anlamlı bölümlere ayıran etiketleri öğreneceksiniz.</p>
+<p>Formu görerek denemek için kodu <a href="html-arac-02-html-onizleme.html">HTML Önizleme</a> aracına yapıştırın; alanları seçerek hazır form kodu almak isterseniz <a href="html-arac-09-html-form-olusturucu.html">HTML Form Oluşturucu</a> işinizi hızlandırır. Sonraki derste sayfayı <a href="html-08-anlamsal-yapi.html">anlamlı bölümlere ayıran etiketleri</a> öğreneceksiniz.</p>
 </div>
 </article>
 </main>

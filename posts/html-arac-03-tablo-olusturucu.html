@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>HTML Tablo Oluşturucu</title>
-<meta name="description" content="Satır ve sütun sayısını seçin, hücreleri doldurun; hazır HTML tablo kodunu kopyalayın.">
+<meta name="description" content="Satır ve sütun sayısını seçip hücreleri doldurun; thead, caption ve başlık hücreleri içeren hazır HTML tablo kodunu önizleyin ve tek tıkla kopyalayın.">
 <meta name="kategori" content="htmlaraclari">
 <meta name="tarih" content="2026-04-09 13:34">
 </head>
@@ -33,7 +33,7 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#c0392b;--b:#ff7e5f">
-<!--px--><div class="px-hero"><small>HTML Uygulamaları</small><p>Satır ve sütun sayısını seçin, hücreleri doldurun; hazır HTML tablo kodunu kopyalayın.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Aracı deneyin</a></li><li><a href="#b2">Nasıl kullanılır?</a></li><li><a href="#b3">Bilmen gerekenler</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>HTML Uygulamaları</small><p>Satır ve sütun sayısını seçip hücreleri doldurun; thead, caption ve başlık hücreleri içeren hazır HTML tablo kodunu önizleyin ve tek tıkla kopyalayın.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Aracı deneyin</a></li><li><a href="#b2">Nasıl kullanılır?</a></li><li><a href="#b3">Bilmeniz gerekenler</a></li><li><a href="#b4">Tabloya CSS ile stil verme</a></li></ol></nav><!--/px-->
 <p>Tablo kodunu elle yazmak uzun ve hataya açıktır. Bu araçla satır ve sütun sayısını seçip hücreleri doldurursunuz; geçerli HTML kodunu ve nasıl göründüğünü anında alırsınız.</p>
 <h2 id="b1">Aracı deneyin</h2>
 <div class="arac">
@@ -89,13 +89,34 @@ ciz();
 <li><b>İlk satır başlık olsun</b> seçiliyse ilk satır <code>&lt;th&gt;</code> başlık hücreleriyle yazılır.</li>
 <li><b>Kodu kopyala</b> ile tabloyu alıp kendi sayfanıza (<code>&lt;body&gt;</code> içine) yapıştırın.</li>
 </ol>
-<h2 id="b3">Bilmen gerekenler</h2>
+<h2 id="b3">Bilmeniz gerekenler</h2>
 <ul>
-<li>Önizleme, tabloyu hiçbir stil uygulamadan gösterir; kenarlık yoksa çizgi görmezsiniz. Çizgi için <b>Kenarlık ekle</b> seçeneğini açın ya da kendi CSS'ini yazın.</li>
-<li>Hücre birleştirme (<code>colspan</code>, <code>rowspan</code>) için 6. dersteki örneklere bakın ve oluşturduğun koda elle ekleyin.</li>
+<li>Önizleme, tabloyu hiçbir stil uygulamadan gösterir; kenarlık yoksa çizgi görmezsiniz. Çizgi için <b>Kenarlık ekle</b> seçeneğini açın ya da kendi CSS kodunuzu yazın.</li>
+<li>Hücre birleştirme (<code>colspan</code>, <code>rowspan</code>) için 6. dersteki örneklere bakın ve oluşturduğunuz koda elle ekleyin.</li>
 <li>Hücrelere yazdığınız <code>&lt;</code> ve <code>&amp;</code> gibi karakterler otomatik olarak güvenli kodlara çevrilir.</li>
+<li>Başlık hücrelerine eklenen <code>scope="col"</code>, ekran okuyuculara o hücrenin bir sütun başlığı olduğunu bildirir. <code>&lt;caption&gt;</code> ile verilen tablo başlığı da tablonun ne anlattığını özetler; ikisini de silmeyin.</li>
+<li>Tabloyu yalnızca tablo biçimindeki veriler (fiyat listesi, ders programı, karşılaştırma) için kullanın. Sayfa düzeni kurmak için tablo yerine Flexbox veya Grid tercih edin.</li>
 </ul>
 <p>Tabloların nasıl çalıştığını <a href="html-06-tablolar.html">HTML Rehberi: Tablolar</a> dersinde ayrıntılı bulabilirsiniz.</p>
+<h2 id="b4">Tabloya CSS ile stil verme</h2>
+<p><code>border="1"</code> özniteliği tarayıcılarda hâlâ çalışır ama güncel HTML'de eskimiş sayılır; görünümü CSS ile vermek daha esnektir. Oluşturduğunuz tablonun <code>border="1"</code> kısmını silip sayfanıza şu stili ekleyebilirsiniz:</p>
+<pre>table {
+  border-collapse: collapse;   /* çift çizgileri teke indirir */
+  width: 100%;
+}
+th, td {
+  border: 1px solid #ccc;
+  padding: 8px 12px;
+  text-align: left;
+}
+thead th {
+  background: #f0f0f0;
+}
+tbody tr:nth-child(even) {
+  background: #fafafa;         /* zebra deseni */
+}</pre>
+<p>Sütunu çok olan tablolar telefonda ekrandan taşar. Tabloyu <code>&lt;div style="overflow-x:auto"&gt;</code> içine alırsanız sayfa bozulmaz, tablo kendi içinde yana kaydırılır.</p>
+<blockquote>Stili denemek için kopyaladığınız tabloyu ve CSS kodunu <a href="html-arac-02-html-onizleme.html">HTML Önizleme</a> aracına yapıştırın. Dar ekranlara uyum için <a href="html-17-duyarli-tasarim.html">duyarlı tasarım</a> rehberine bakabilirsiniz.</blockquote>
 <script src="../assets/js/arac.js"></script>
 </div>
 </article>

@@ -21,7 +21,7 @@
 <script src="../assets/js/app.js" defer></script>
 <!--/kalip:head-->
 <title>Otomatik Yedekleme Aracı</title>
-<meta name="description" content="Seçtiğiniz klasörü tarih damgalı olarak yedekleyen, eski yedekleri kendiliğinden temizleyen hazır batch programı.">
+<meta name="description" content="Seçtiğiniz klasörü robocopy ile tarih damgalı klasörlere yedekleyen, işlemleri günlüğe yazan ve eski yedekleri kendiliğinden silen hazır batch programı.">
 <meta name="kategori" content="batchornek">
 <meta name="tarih" content="2026-03-01 13:24">
 </head>
@@ -33,13 +33,13 @@
 <main id="app">
 <article class="post">
 <div class="body" style="--a:#0e6655;--b:#1abc9c">
-<!--px--><div class="px-hero"><small>Batch Uygulamaları</small><p>Seçtiğiniz klasörü tarih damgalı olarak yedekleyen, eski yedekleri kendiliğinden temizleyen hazır batch programı.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Nasıl kullanılır?</a></li><li><a href="#b2">Kod nasıl çalışıyor?</a></li><li><a href="#b3">Özelleştirme</a></li></ol></nav><!--/px-->
+<!--px--><div class="px-hero"><small>Batch Uygulamaları</small><p>Seçtiğiniz klasörü robocopy ile tarih damgalı klasörlere yedekleyen, işlemleri günlüğe yazan ve eski yedekleri kendiliğinden silen hazır batch programı.</p></div><nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol><li><a href="#b1">Nasıl kullanılır?</a></li><li><a href="#b2">Kod nasıl çalışıyor?</a></li><li><a href="#b3">Özelleştirme</a></li></ol></nav><!--/px-->
 <p>Bu program bir klasörü (örneğin Belgelerim) her çalıştırdığında <b>tarih ve saat damgalı yeni bir klasöre</b> kopyalar. Hata olursa sizi uyarır, her işlemi bir kayıt dosyasına yazar ve yalnızca en yeni birkaç yedeği saklayıp eskilerini siler. Böylece disk dolmaz.</p>
 <h2 id="b1">Nasıl kullanılır?</h2>
 <ol>
 <li>Aşağıdaki kodu Not Defteri'ne yapıştırın ve <code>yedekle.bat</code> adıyla kaydedin (Kayıt türü: <b>Tüm dosyalar</b>).</li>
 <li>Dosyayı Not Defteri ile açın, yalnızca <b>AYARLAR</b> bölümündeki üç satırı kendinize göre değiştirin.</li>
-<li>Çift tıklayarak çalıştırın. İlk denemeyi küçük bir klasörle yapman önerilir.</li>
+<li>Çift tıklayarak çalıştırın. İlk denemeyi küçük bir klasörle yapmanız önerilir.</li>
 </ol>
 <pre>@echo off
 setlocal
@@ -105,19 +105,20 @@ pause
 exit /b %SONUC%</pre>
 <h2 id="b2">Kod nasıl çalışıyor?</h2>
 <ul>
-<li><b>AYARLAR</b>: Yedeklenecek klasör (<code>KAYNAK</code>), yedeklerin toplanacağı yer (<code>HEDEF</code>) ve kaç yedeğin saklanacağı (<code>SAKLANACAK</code>). Başka hiçbir satıra dokunman gerekmez.</li>
-<li><b>Tarih damgası</b>: <code>%date%</code> ve <code>%time%</code> bölgesel ayara göre değiştiği için bunun yerine PowerShell'e saati sorarız. Çıktı <code>2026-10-13_21-30</code> gibi her bilgisayarda aynı biçimde gelir.</li>
+<li><b>AYARLAR</b>: Yedeklenecek klasör (<code>KAYNAK</code>), yedeklerin toplanacağı yer (<code>HEDEF</code>) ve kaç yedeğin saklanacağı (<code>SAKLANACAK</code>). Başka hiçbir satıra dokunmanız gerekmez.</li>
+<li><b>Tarih damgası</b>: <code>%date%</code> ve <code>%time%</code> bölgesel ayara göre değiştiği için bunun yerine PowerShell'e saati sorarız. Çıktı <code>2026-10-13_21-30</code> gibi her bilgisayarda aynı biçimde gelir. Bu yöntemin ayrıntıları <a href="egitim-15-tarih-saat.html">Batch'te tarih ve saat işlemleri</a> rehberinde anlatılıyor.</li>
 <li><b>robocopy</b>: Windows'un yerleşik kopyalama aracıdır. <code>/E</code> alt klasörleri de alır, <code>/R:2 /W:2</code> hata durumunda 2 kez, 2 saniye arayla yeniden dener, <code>/LOG+</code> ve <code>/TEE</code> ile hem ekrana hem kayıt dosyasına yazar.</li>
-<li><b>Hata kodu</b>: robocopy 0-7 arasındaki kodları "başarılı" sayar (dosya kopyalandı, değişiklik yok gibi). <b>8 ve üstü</b> gerçek hatadır; bu yüzden <code>if %SONUC% GEQ 8</code> ile kontrol edilir.</li>
+<li><b>Hata kodu</b>: robocopy 0-7 arasındaki kodları "başarılı" sayar (dosya kopyalandı, değişiklik yok gibi). <b>8 ve üstü</b> gerçek hatadır; bu yüzden <code>if %SONUC% GEQ 8</code> ile kontrol edilir. Hata kodlarıyla çalışmanın genel kuralları için <a href="egitim-08-hata-yonetimi.html">hata yönetimi ve log tutma</a> rehberine bakabilirsiniz.</li>
 <li><b>Eski yedekleri silme</b>: <code>dir /b /ad /o-n</code> yedek klasörlerini en yeniden en eskiye sıralar. <code>skip=5</code> ilk 5 satırı atlar; geriye kalanlar (en eskiler) silinir. Klasör adları tarihle başladığı için sıralama adla yapılabilir.</li>
 </ul>
 <h2 id="b3">Özelleştirme</h2>
 <ul>
 <li>Birden fazla klasör yedeklemek için <code>robocopy</code> satırını farklı <code>KAYNAK</code> değerleriyle tekrar yazabilirsiniz.</li>
 <li>Harici diske yedek alıyorsanız <code>HEDEF=E:\Yedekler</code> gibi yazın. Disk takılı değilse program hata mesajı gösterir.</li>
-<li>Her gün otomatik çalışması için Başlat menüsünden <b>Görev Zamanlayıcı</b>'yı açın, "Temel görev oluştur" de ve <code>yedekle.bat</code> dosyasını seçin.</li>
+<li>Her gün otomatik çalışması için Başlat menüsünden <b>Görev Zamanlayıcı</b>'yı açın, <b>Temel Görev Oluştur</b>'u seçin ve <code>yedekle.bat</code> dosyasını gösterin. Aynı işi komut satırından da yapabilirsiniz: <code>schtasks /create /tn "Gunluk Yedek" /tr "C:\Betikler\yedekle.bat" /sc daily /st 21:00</code>. Komutu hazırlamak için <a href="arac-04-gorev-zamanlayici-komutu.html">zamanlanmış görev komutu oluşturucu</a> aracını kullanabilirsiniz.</li>
+<li>Zamanlanmış görev olarak çalıştıracaksanız sondaki <code>pause</code> satırlarını kaldırın. Aksi halde pencere bir tuşa basılmasını bekler ve görev bitmiş sayılmaz; görev "kullanıcı oturum açmış olsun olmasın çalıştır" seçeneğiyle arka planda çalışıyorsa hiç kapanmaz.</li>
 </ul>
-<blockquote>Dikkat: Her yedek klasörün <b>tam kopyasıdır</b>, bu yüzden hedef diskte yeterli yer olmalı. Yolların sonuna ters bölü (\) koyma; <code>D:\Yedekler\</code> yerine <code>D:\Yedekler</code> yazın.</blockquote>
+<blockquote>Dikkat: Her yedek klasörün <b>tam kopyasıdır</b>, bu yüzden hedef diskte yeterli yer olmalı. Yolların sonuna ters bölü (\) koymayın; <code>D:\Yedekler\</code> yerine <code>D:\Yedekler</code> yazın. Yedeği aynı diskte tutmak disk arızasına karşı korumaz; mümkünse harici bir disk kullanın. Linux tarafında aynı işi yapan yöntem için <a href="linux-rehber-16-rsync-ile-yedekleme-ve-esitleme.html">rsync ile yedekleme</a> yazısına bakabilirsiniz.</blockquote>
 </div>
 </article>
 </main>
