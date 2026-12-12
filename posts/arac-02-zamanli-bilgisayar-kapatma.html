@@ -151,8 +151,10 @@ const hesapla=()=>{
   const res=(bat)=>{
     const k=kur(bat);let cmd,iptal='shutdown /a',ozet;
     if(zt==='g'){
-      const s=Math.max(0,(+$('sk-sa').value||0)*3600+(+$('sk-dk').value||0)*60+(+$('sk-sn').value||0));
+      const s=Math.floor(Math.max(0,(+$('sk-sa').value||0)*3600+(+$('sk-dk').value||0)*60+(+$('sk-sn').value||0))); // shutdown /t ondalık kabul etmez
       if(s>MAX){return {hata:'Süre en fazla 315360000 saniye (10 yıl) olabilir.'}}
+      // timeout komutu en fazla 99999 saniye bekler; uyku, kilit, oturum kapatma ve hazırda bekletme timeout ile geciktirilir
+      if(!doğrudan&&s>99999){return {hata:'Bu işlem için süre en fazla 99999 saniye (yaklaşık 27,7 saat) olabilir. Daha uzun süre için "Belirli saatte" seçeneğini kullanın.'}}
       if(doğrudan){cmd='shutdown '+k.ana+k.msj+' /t '+s}
       else if(k.i==='u'||k.i==='k'||k.i==='l'||k.i==='h'){
         const is=k.i==='l'?'shutdown '+k.ana:k.i==='h'?'shutdown '+k.ana:k.ana;
@@ -164,8 +166,10 @@ const hesapla=()=>{
       if(!t)return {hata:'Bir saat seçilmelidir.'};
       const sc=$('sk-gun').value;
       let tr=k.i==='u'?'rundll32.exe powrprof.dll,SetSuspendState 0,1,0':k.i==='k'?'rundll32.exe user32.dll,LockWorkStation':'shutdown '+k.ana;
-      if(doğrudan)tr='shutdown '+k.ana+k.msj+' /t 30';
+      // schtasks /tr içindeki \" cmd için tırnak sayılmaz; mesajdaki & | < > ^ komutu bölmesin diye çıkarılır
+      if(doğrudan)tr='shutdown '+k.ana+k.msj.replace(/[&|<>^]/g,'')+' /t 30';
       const trq=tr.replace(/"/g,'\\"');
+      if(trq.length>261)return {hata:'Görev komutu çok uzun (schtasks en fazla 261 karakter kabul eder). Mesajı kısaltın.'};
       cmd='schtasks /create /tn "ZamanliKapatma" /tr "'+trq+'" /sc '+sc+' /st '+t+' /f';
       iptal='schtasks /delete /tn "ZamanliKapatma" /f';
       ozet=(sc==='daily'?'Her gün ':'Bir kez, ')+t+' saatinde bilgisayar '+ad[k.i]+(doğrudan?' (30 saniyelik uyarıyla)':'')+'.';
@@ -194,7 +198,7 @@ hesapla();
 <h2 id="b2">Komut nasıl çalıştırılır?</h2>
 <ol>
 <li>Üretilen komutu <b>Kopyala</b> düğmesiyle kopyalayın.</li>
-<li><code>Win + R</code> tuşlarına basıp <code>cmd</code> yazarak Komut İstemi'ni açın. Komut doğrudan <code>Win + R</code> penceresine de yapıştırılabilir.</li>
+<li><code>Win + R</code> tuşlarına basıp <code>cmd</code> yazarak Komut İstemi'ni açın. Yalnızca <code>shutdown</code> ile başlayan komutlar doğrudan <code>Win + R</code> penceresine de yapıştırılabilir; <code>timeout</code> ile başlayanlar Komut İstemi'nde çalıştırılmalıdır.</li>
 <li>Komutu yapıştırıp <code>Enter</code> tuşuna basın. Kapatma geri sayımı başlar ve Windows bir bildirim gösterir.</li>
 <li>Vazgeçmek için <b>iptal komutu</b> çalıştırılır (<code>shutdown /a</code>).</li>
 </ol>

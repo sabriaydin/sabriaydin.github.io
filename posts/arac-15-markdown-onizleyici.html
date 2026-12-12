@@ -54,17 +54,22 @@ Bu bir **kalın** ve *italik* örnektir.
     <button type="button" class="ikinci" id="md-temiz">Temizle</button>
   </div>
   <h3>Önizleme</h3>
-  <iframe id="md-onz" class="onizle" title="Markdown önizleme" sandbox></iframe>
+  <iframe id="md-onz" class="onizle" title="Markdown önizleme" sandbox="allow-popups allow-popups-to-escape-sandbox"></iframe>
 </div>
 <script>
 (()=>{
 const $=id=>document.getElementById(id),g=$('md-g'),onz=$('md-onz');
-const kacEt=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-const satirIci=s=>kacEt(s)
-  .replace(/`([^`]+)`/g,'<code>$1</code>')
+const kacEt=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+/* Satır içi kod ve ters bölüyle kaçırılan karakterler önce yer tutucuya alınır; böylece `a*b*c` içinde italik,
+   \*yıldız\* içinde biçimlendirme yapılmaz. Sonra yerlerine geri konur. */
+const satirIci=s=>{const sakla=[],yt=h=>'\u0000'+(sakla.push(h)-1)+'\u0000';
+  return kacEt(s)
+  .replace(/`([^`]+)`/g,(m,k)=>yt('<code>'+k+'</code>'))
+  .replace(/\\([\\`*_\[\]()#>-])/g,(m,c)=>yt(c))
   .replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>')
   .replace(/\*([^*]+)\*/g,'<i>$1</i>')
-  .replace(/\[([^\]]+)\]\(([^)]+)\)/g,'<a href="$2">$1</a>');
+  .replace(/\[([^\]]+)\]\(([^)]+)\)/g,(m,t,u)=>'<a href="'+(/^\s*(javascript|data|vbscript):/i.test(u)?'#':u)+'">'+t+'</a>')
+  .replace(/\u0000(\d+)\u0000/g,(m,i)=>sakla[i])};
 const donustur=md=>{
   const satirlar=md.replace(/\r\n/g,'\n').split('\n');
   let html='',liAcik=false,alintiAcik=false;
@@ -80,7 +85,8 @@ const donustur=md=>{
     kapat();html+='<p>'+satirIci(satir)+'</p>'});
   kapat();
   return html};
-const BAS='<!doctype html><meta charset="utf-8"><style>body{font:16px/1.6 -apple-system,Segoe UI,Arial,sans-serif;color:#2a2a2e;padding:14px}code{background:#f1eee9;padding:2px 5px;border-radius:4px}blockquote{margin:0 0 1em;padding:6px 14px;border-left:4px solid #8f8a82;color:#555}h1,h2,h3,h4,h5,h6{margin:0.6em 0 0.3em}ul{margin:0.4em 0;padding-left:1.4em}a{color:#a8231f}</style>';
+/* Önizlemedeki bağlantılar önizlemenin içinde değil, yeni sekmede açılır */
+const BAS='<!doctype html><meta charset="utf-8"><base target="_blank"><style>body{font:16px/1.6 -apple-system,Segoe UI,Arial,sans-serif;color:#2a2a2e;padding:14px}code{background:#f1eee9;padding:2px 5px;border-radius:4px}blockquote{margin:0 0 1em;padding:6px 14px;border-left:4px solid #8f8a82;color:#555}h1,h2,h3,h4,h5,h6{margin:0.6em 0 0.3em}ul{margin:0.4em 0;padding-left:1.4em}a{color:#a8231f}</style>';
 const guncelle=()=>{onz.srcdoc=BAS+donustur(g.value)};
 g.addEventListener('input',guncelle);
 $('md-temiz').onclick=()=>{g.value='';guncelle()};

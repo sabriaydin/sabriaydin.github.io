@@ -132,6 +132,8 @@ const hesapla=()=>{
   if(sc==='monthly'&&!(ay>=1&&ay<=31))return hata('Ayın günü 1 ile 31 arasında olmalıdır.');
   const idle=Math.floor(+$('gz-idle').value);
   if(sc==='onidle'&&!(idle>=1&&idle<=999))return hata('Boşta kalma süresi 1 ile 999 dakika arasında olmalıdır.');
+  /* /tr içindeki \" cmd için tırnak sayılmaz; komut hem tırnak hem & | < > ^ içeriyorsa bu karakterler tırnak dışında kalır ve schtasks satırını böler */
+  if(/"/.test(kom)&&/[&|<>^]/.test(kom))return hata('Komut hem tırnak (") hem de & | < > ^ karakterlerinden birini içeriyor; schtasks bunu doğru aktaramaz. Komutu bir .bat dosyasına yazıp görev olarak o dosyayı çalıştırın.');
   const P=['schtasks /create','/tn "'+ad+'"','/tr "'+kom.replace(/"/g,'\\"')+'"','/sc '+sc.toUpperCase()];
   if(MO[sc]&&(mo>1||sc==='minute'||sc==='hourly'))P.push('/mo '+mo);
   if(sc==='weekly')P.push('/d '+gunler.join(','));

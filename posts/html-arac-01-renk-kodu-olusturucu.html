@@ -92,6 +92,8 @@ $('hex').oninput=()=>{let v=$('hex').value.trim().replace(/^#/,'');
 ['r','g','b'].forEach(i=>$(i).oninput=()=>{renk=[sinir($('r').value,0,255),sinir($('g').value,0,255),sinir($('b').value,0,255)];yaz('rgb')});
 ['h','hsl-s','l'].forEach(i=>$(i).oninput=()=>{renk=hsl2rgb(sinir($('h').value,0,360),sinir($('hsl-s').value,0,100),sinir($('l').value,0,100));yaz('hsl')});
 $('rastgele').onclick=()=>{renk=[0,0,0].map(()=>Math.floor(Math.random()*256));yaz()};
+// Alandan çıkınca sınır dışı değer (R=300) sınırlanmış haliyle (255) alana geri yazılır
+['r','g','b','h','hsl-s','l'].forEach(i=>$(i).addEventListener('change',()=>yaz()));
 $('palet').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=[...$('palet').children].indexOf(b);renk=hex2rgb(b.dataset.c);yaz('palet');$('palet').children[i].focus()};
 yaz();
 })();
@@ -109,20 +111,20 @@ yaz();
 <tbody>
 <tr><td>HEX</td><td><code>#B72A25</code></td><td>Kırmızı, yeşil, mavi değerlerinin 16'lık sistemde yazımı. En yaygın biçim.</td></tr>
 <tr><td>RGB</td><td><code>rgb(183, 42, 37)</code></td><td>Kırmızı, yeşil, mavi miktarı (0-255).</td></tr>
-<tr><td>HSL</td><td><code>hsl(3, 66%, 43%)</code></td><td>Ton (0-360 derece), doygunluk ve parlaklık. Açık ve koyu tonlar üretmek için en kolayı.</td></tr>
+<tr><td>HSL</td><td><code>hsl(2, 66%, 43%)</code></td><td>Ton (0-360 derece), doygunluk ve parlaklık. Açık ve koyu tonlar üretmek için en kolayı.</td></tr>
 </tbody>
 </table>
 <h2 id="b4">CSS'te kullanımı</h2>
 <pre>h1 {
   color: #B72A25;
-  background-color: hsl(3, 66%, 93%);
+  background-color: hsl(2, 66%, 93%);
   border-bottom: 3px solid rgb(183, 42, 37);
 }</pre>
 <p>Üç yazım da aynı sonucu verir; birini seçin ve tutarlı kullanın. Rengi öğrendiklerinizi uygulamak için <a href="html-arac-02-html-onizleme.html">HTML Önizleme</a> aracında deneyebilirsiniz.</p>
 <p>Saydamlık gerekiyorsa koda dördüncü bir değer (alfa) eklenir. Aşağıdaki üç satır da aynı rengi yüzde 50 saydam verir; 8 haneli HEX yazımında son iki hane saydamlığı belirtir (<code>80</code> yaklaşık yüzde 50'dir):</p>
 <pre>.kutu {
   background: rgb(183 42 37 / 50%);
-  background: hsl(3 66% 43% / 0.5);
+  background: hsl(2 66% 43% / 0.5);
   background: #B72A2580;
 }</pre>
 <p>Sitede aynı rengi birçok yerde kullanacaksanız kodu bir kez CSS değişkenine atayın (<code>:root { --ana-renk: #B72A25; }</code>) ve her yerde <code>var(--ana-renk)</code> yazın. Böylece rengi değiştirmek için tek satırı düzenlemeniz yeter.</p>

@@ -66,7 +66,7 @@
 const $=id=>document.getElementById(id);
 const f=(n,d=2)=>n.toLocaleString('tr-TR',{maximumFractionDigits:d});
 const sure=s=>{if(!isFinite(s))return '-';if(s<1)return '1 saniyeden kısa';const p=[[86400,'gün'],[3600,'saat'],[60,'dakika'],[1,'saniye']];let k=Math.round(s);const o=[];for(const[x,a]of p){const n=Math.floor(k/x);if(n){o.push(n+' '+a);k-=n*x}}return o.slice(0,3).join(' ')};
-const hesap=()=>{const b=parseFloat($('is-boyut').value)*+$('is-bbirim').value*8,h=parseFloat($('is-hiz').value)*+$('is-hbirim').value,v=Math.min(100,Math.max(1,parseFloat($('is-verim').value)||100))/100;
+const hesap=()=>{const b=parseFloat($('is-boyut').value)*+$('is-bbirim').value*8,h=parseFloat($('is-hiz').value)*+$('is-hbirim').value,pv=parseFloat($('is-verim').value),v=Math.min(100,Math.max(1,isNaN(pv)?100:pv))/100; // 0 yazılınca %100 değil en az %1 kabul edilir
 const tb=$('is-sonuc').querySelector('tbody');
 if(!(b>=0)||!(h>0)){tb.innerHTML='<tr><td>Boyut ve hız için sıfırdan büyük değerler yazın.</td></tr>';return}
 tb.innerHTML=[['Teorik süre (%100 verim)',sure(b/h)],['Tahmini gerçek süre (%'+Math.round(v*100)+' verim)',sure(b/(h*v))],['Beklenen indirme hızı',f(h*v/8e6)+' MB/s']].map(([k,x])=>`<tr><th scope="row" style="text-align:left">${k}</th><td><b>${x}</b></td></tr>`).join('')};

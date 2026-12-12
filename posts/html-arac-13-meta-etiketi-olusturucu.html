@@ -98,7 +98,7 @@ const ciz=()=>{
   if(b)L.push(`<title>${esc(b)}</title>`);
   if(a)L.push(`<meta name="description" content="${esc(a)}">`);
   if(y)L.push(`<meta name="author" content="${esc(y)}">`);
-  if($('me-noindex').checked)L.push('<meta name="robots" content="noindex, nofollow">');
+  if($('me-noindex').checked)L.push('<meta name="robots" content="noindex">'); // yalnızca dizine eklemeyi engeller; sayfadaki bağlantılar izlenmeye devam eder
   if(u)L.push(`<link rel="canonical" href="${esc(u)}">`);
   if($('me-tema').checked)L.push(`<meta name="theme-color" content="${$('me-renk').value}">`);
   L.push('','<!-- Open Graph (Facebook, LinkedIn, WhatsApp, Discord vb.) -->',`<meta property="og:type" content="${t}">`);
@@ -107,7 +107,7 @@ const ciz=()=>{
   if(b)L.push(`<meta property="og:title" content="${esc(b)}">`);
   if(a)L.push(`<meta property="og:description" content="${esc(a)}">`);
   if(u)L.push(`<meta property="og:url" content="${esc(u)}">`);
-  if(g)L.push(`<meta property="og:image" content="${esc(g)}">`,'<meta property="og:image:width" content="1200">','<meta property="og:image:height" content="630">');
+  if(g)L.push(`<meta property="og:image" content="${esc(g)}">`); // boyut etiketleri eklenmez: görselin gerçek boyutu bilinmeden 1200×630 yazmak yanlış bilgi olur
   L.push('','<!-- X (Twitter) kartı -->',`<meta name="twitter:card" content="${g?'summary_large_image':'summary'}">`);
   if(b)L.push(`<meta name="twitter:title" content="${esc(b)}">`);
   if(a)L.push(`<meta name="twitter:description" content="${esc(a)}">`);

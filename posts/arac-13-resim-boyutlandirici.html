@@ -52,15 +52,21 @@
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
-let resim=null;
+let resim=null,sonUrl=null;
 const isle=()=>{
   if(!resim)return;
   const hedefG=+$('rb-genislik').value,oran=hedefG/resim.width,hedefY=Math.round(resim.height*oran);
   const c=$('rb-tuval');c.width=hedefG;c.height=hedefY;
-  const ctx=c.getContext('2d');ctx.drawImage(resim,0,0,hedefG,hedefY);
+  const ctx=c.getContext('2d');
+  // JPEG saydamlığı desteklemez; saydam alanlar siyah yerine beyaz olsun diye önce beyaz zemin boyanır
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,hedefG,hedefY);ctx.drawImage(resim,0,0,hedefG,hedefY);
   const kalite=+$('rb-kalite').value/100;
   c.toBlob(blob=>{
-    const url=URL.createObjectURL(blob);
+    // Tuval çok büyükse veya bellek yetmezse tarayıcı blob üretemez
+    if(!blob){$('rb-bilgi').textContent='Resim işlenemedi (boyut çok büyük). Daha küçük bir genişlik deneyin.';return}
+    // Önceki sonucun bellekteki kopyası serbest bırakılır; kaydırıcı her oynadığında bellek dolmaz
+    if(sonUrl)URL.revokeObjectURL(sonUrl);
+    const url=sonUrl=URL.createObjectURL(blob);
     $('rb-onizleme').src=url;$('rb-onizleme').style.display='block';
     $('rb-indir').href=url;$('rb-indir').style.display='inline-block';
     $('rb-bilgi').textContent='Yeni boyut: '+hedefG+' × '+hedefY+' px — dosya boyutu: '+(blob.size/1024).toFixed(1)+' KB (orijinal: '+(resim._boyut/1024).toFixed(1)+' KB)'
@@ -69,8 +75,10 @@ $('rb-dosya').addEventListener('change',e=>{
   const f=e.target.files[0];if(!f)return;
   $('rb-bilgi').textContent='Yükleniyor...';
   const img=new Image();
-  img.onload=()=>{resim=img;resim._boyut=f.size;$('rb-genislik').max=Math.max(img.width,4000);$('rb-genislik').value=Math.min(img.width,800);$('rb-genislikd').textContent=$('rb-genislik').value;isle()};
-  img.src=URL.createObjectURL(f)});
+  const kaynak=URL.createObjectURL(f);
+  img.onerror=()=>{URL.revokeObjectURL(kaynak);$('rb-bilgi').textContent='Bu dosya resim olarak açılamadı. JPG, PNG, WebP veya GIF seçin.'};
+  img.onload=()=>{URL.revokeObjectURL(kaynak);resim=img;resim._boyut=f.size;$('rb-genislik').max=Math.max(img.width,4000);$('rb-genislik').value=Math.min(img.width,800);$('rb-genislikd').textContent=$('rb-genislik').value;isle()};
+  img.src=kaynak});
 ['rb-genislik','rb-kalite'].forEach(i=>$(i).addEventListener('input',()=>{$('rb-genislikd').textContent=$('rb-genislik').value;$('rb-kalited').textContent=$('rb-kalite').value;isle()}));
 })();
 </script>
@@ -90,7 +98,7 @@ $('rb-dosya').addEventListener('change',e=>{
 <p>Örnek: 4000 × 3000 piksel, yaklaşık 4-5 MB'lık bir telefon fotoğrafını 1600 piksel genişliğe ve %80 kaliteye indirdiğinizde dosya çoğu zaman birkaç yüz KB'a düşer; ekranda bakıldığında fark neredeyse görülmez. Bir web sayfasında içerik genişliği 800 piksel civarındaysa görseli bundan çok daha büyük yüklemenin bir faydası yoktur.</p>
 <h2 id="b4">Dikkat edilecekler</h2>
 <ul>
-<li><b>Çıktı her zaman JPEG'dir.</b> PNG, WebP veya GIF yükleseniz de sonuç <code>.jpg</code> olarak kaydedilir. JPEG saydamlığı desteklemediği için saydam PNG'lerin (ör. logolar) arka planı genellikle siyah görünür; bu tür görseller için bu aracı kullanmayın.</li>
+<li><b>Çıktı her zaman JPEG'dir.</b> PNG, WebP veya GIF yükleseniz de sonuç <code>.jpg</code> olarak kaydedilir. JPEG saydamlığı desteklemediği için saydam PNG'lerin (ör. logolar) saydam alanları beyaz olur; saydamlığın korunması gereken görseller için bu aracı kullanmayın.</li>
 <li><b>Büyütmek kaliteyi artırmaz.</b> Hedef genişliği orijinalden büyük seçerseniz resim yalnızca gerilir, ayrıntı eklenmez ve dosya büyür.</li>
 <li><b>Meta veriler aktarılmaz.</b> Çekim tarihi, kamera modeli ve GPS konumu gibi EXIF bilgileri yeni dosyada yer almaz. Konum bilgisini paylaşmak istemediğiniz fotoğraflar için bu bir avantajdır; ancak arşivleyeceğiniz orijinalleri saklayın.</li>
 <li><b>Tekrar tekrar sıkıştırmayın.</b> JPEG her kaydedişte biraz daha kalite kaybeder. Düzenlemeyi her zaman orijinal dosya üzerinden yapın.</li>

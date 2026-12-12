@@ -159,8 +159,11 @@ const hesapla=()=>{
     sonDosya='yeniden-adlandir.ps1';sonIcerik='\ufeff'+t.replace(/\n/g,'\r\n')+'\r\n';
   }else{
     const c=s=>s.replace(/"/g,'').replace(/%/g,'%%'),e=dn?'echo ':'';
-    const L=['@echo off','chcp 65001 >nul','setlocal enabledelayedexpansion'];
-    if(kl)L.push('cd /d "'+kl.replace(/%/g,'%%')+'"');
+    /* Klasöre geçiş, gecikmeli genişletme (!) açılmadan önce yapılır; böylece klasör adındaki ! silinmez.
+       Klasör bulunamazsa betik durur; yoksa .bat'ın bulunduğu klasördeki dosyalar yeniden adlandırılırdı. */
+    const L=['@echo off','chcp 65001 >nul'];
+    if(kl)L.push('cd /d "'+kl.replace(/%/g,'%%')+'" || (echo Klasör bulunamadı: '+kl.replace(/%/g,'%%').replace(/[&|<>^()]/g,'^$&')+' & pause & exit /b 1)');
+    L.push('setlocal enabledelayedexpansion');
     if(o==='sira')L.push('set /a n='+(v.bas-1));
     L.push('for /f "delims=" %%f in (\'dir /b /a-d "'+c(f)+'"\') do (');
     const a=c(v.a),b=c(v.b);

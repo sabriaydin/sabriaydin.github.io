@@ -70,10 +70,12 @@ const ozel={suid:4,sgid:2,sticky:1};
 const kutudanSayi=()=>{const d=KIM.map(([k])=>kutular.filter(c=>c.dataset.k===k&&c.checked).reduce((t,c)=>t+ +c.dataset.b,0));const s=Object.keys(ozel).reduce((t,k)=>t+($('ch-'+k).checked?ozel[k]:0),0);return(s?String(s):'')+d.join('')};
 const sayidanKutu=v=>{const d=v.padStart(4,'0').slice(-4).split('').map(Number);Object.keys(ozel).forEach(k=>$('ch-'+k).checked=!!(d[0]&ozel[k]));KIM.forEach(([k],i)=>kutular.filter(c=>c.dataset.k===k).forEach(c=>c.checked=!!(d[i+1]&+c.dataset.b)))};
 const sembol=v=>{const d=v.padStart(4,'0').split('').map(Number),s=d[0];let r='';[1,2,3].forEach(i=>{const x=d[i];let a=(x&4?'r':'-')+(x&2?'w':'-');let c=x&1?'x':'-';if(i===1&&s&4)c=x&1?'s':'S';if(i===2&&s&2)c=x&1?'s':'S';if(i===3&&s&1)c=x&1?'t':'T';r+=a+c});return r};
-const esdeger=v=>{const d=v.padStart(4,'0').split('').map(Number);const p=x=>(x&4?'r':'')+(x&2?'w':'')+(x&1?'x':'');return'chmod u='+p(d[1])+',g='+p(d[2])+',o='+p(d[3])};
-const ciz=v=>{const q=s=>s.replace(/(["\\$`])/g,'\\$1');const ad=$('ch-dosya').value.trim()||'dosya';const ar=/[\s'"$`\\]/.test(ad)?'"'+q(ad)+'"':ad;
+const esdeger=v=>{const d=v.padStart(4,'0').split('').map(Number);const p=x=>(x&4?'r':'')+(x&2?'w':'')+(x&1?'x':'');// Özel bitler de yazılır: u=rwx tek başına setuid'i temizler, 4755 ile aynı sonucu vermez
+return'chmod u='+p(d[1])+(d[0]&4?'s':'')+',g='+p(d[2])+(d[0]&2?'s':'')+',o='+p(d[3])+(d[0]&1?'t':'')};
+const ciz=v=>{const q=s=>s.replace(/(["\\$`])/g,'\\$1');const ad=$('ch-dosya').value.trim()||'dosya';// Kabukta özel anlamı olan karakter içeren adlar tırnağa alınır; - ile başlayan ad seçenek sanılmasın diye ./ eklenir
+const ar=/^[\w.\/@%+=:,-]+$/.test(ad)?(ad[0]==='-'?'./'+ad:ad):'"'+q(ad)+'"';
 const sem=sembol(v);$('ch-sembol').textContent=sem;$('ch-ls').textContent='-'+sem+'  (klasörse d'+sem+')';
-$('ch-komut').textContent='chmod '+($('ch-r').checked?'-R ':'')+v+' '+ar;$('ch-esd').textContent=esdeger(v)+' '+ar;
+$('ch-komut').textContent='chmod '+($('ch-r').checked?'-R ':'')+v+' '+ar;$('ch-esd').textContent=esdeger(v).replace('chmod ','chmod '+($('ch-r').checked?'-R ':''))+' '+ar;
 const d=v.padStart(4,'0').split('').map(Number);const u=[];
 if(d[3]&2)u.push('Diğer kullanıcılara yazma izni verildi; çoğu durumda bu güvenli değildir (ör. 777 yerine 755 veya 775 tercih edin).');
 if(d[0]&4)u.push('setuid dosyanın sahibin yetkisiyle çalışmasını sağlar; yalnızca bilinçli olarak kullanılmalıdır.');

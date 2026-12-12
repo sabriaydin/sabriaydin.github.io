@@ -37,6 +37,8 @@
 <p>Düğme, sitenin en çok tıklanan öğesidir. Bu araçla yazı, renk, boyut ve köşe yuvarlaklığını ayarlayıp tasarımı canlı görürsünüz; CSS kodu hazır olur.</p>
 <h2 id="b1">Aracı deneyin</h2>
 <div class="arac">
+  <!-- Önizleme düğmesi sitenin genel düğme stilinden (parlaklaşma, yazı tipi) etkilenmesin; üretilen CSS ile aynı görünsün -->
+  <style>.arac #d-dugme{font-family:inherit;transition:background .15s;filter:none}.arac #d-dugme:hover{filter:none;background:var(--hv)!important}</style>
   <div class="kutu" style="display:flex;align-items:center;justify-content:center;height:150px;background:#e7e4df"><button type="button" id="d-dugme" style="cursor:pointer">Düğme</button></div>
   <div class="satir">
     <label for="d-m">Düğme yazısı<input type="text" id="d-m" value="Satın al"></label>
@@ -64,7 +66,8 @@ const guncelle=()=>{
   const d=$('d-dugme'),y=$('d-y').value,p=$('d-p').value,c=$('d-c').value,b=$('d-b').value;
   d.textContent=$('d-m').value||'Düğme';
   Object.assign(d.style,{color:$('d-r').value,background:$('d-a').value,border:b+'px solid '+$('d-k').value,fontSize:y+'px',padding:p+'px '+(p*2)+'px',borderRadius:c+'px',fontWeight:'700'});
-  let k=`.dugme {\n  color: ${$('d-r').value};\n  background: ${$('d-a').value};\n  border: ${b}px solid ${$('d-k').value};\n  font-size: ${y}px;\n  font-weight: 700;\n  padding: ${p}px ${p*2}px;\n  border-radius: ${c}px;\n  cursor: pointer;\n}`;
+  d.style.setProperty('--hv',$('d-g').checked?koyu($('d-a').value):$('d-a').value);
+  let k=`.dugme {\n  color: ${$('d-r').value};\n  background: ${$('d-a').value};\n  border: ${b}px solid ${$('d-k').value};\n  font-size: ${y}px;\n  font-family: inherit;\n  font-weight: 700;\n  padding: ${p}px ${p*2}px;\n  border-radius: ${c}px;\n  cursor: pointer;\n}`;
   if($('d-g').checked)k+=`\n\n.dugme:hover {\n  background: ${koyu($('d-a').value)};\n}`;
   $('d-cikti').textContent=k};
 ['d-m','d-r','d-a','d-k','d-y','d-p','d-c','d-b','d-g'].forEach(i=>$(i).addEventListener('input',guncelle));

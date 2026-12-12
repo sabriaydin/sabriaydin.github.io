@@ -93,7 +93,8 @@ const ayristir=()=>{
   let n=0;u.searchParams.forEach((v,k)=>{satir(tp,k,v);n++});
   if(!n)satir(tp,'(parametre yok)','');
   const sil=[];[...u.searchParams.keys()].forEach(k=>{if(TAKIP.test(k)){sil.push(k)}});
-  sil.forEach(k=>u.searchParams.delete(k));
+  /* Kalan parametreler olduğu gibi korunur: searchParams.delete tüm sorguyu form biçiminde yeniden yazar (%20 → +, ?flag → ?flag=) */
+  if(sil.length){const kal=u.search.slice(1).split('&').filter(p=>{let k=p.split('=')[0];try{k=decodeURIComponent(k.replace(/\+/g,' '))}catch(e){}return p&&!sil.includes(k)});u.search=kal.length?'?'+kal.join('&'):''}
   $('ua-temiz').textContent=u.href;
   $('ua-silinen').textContent=sil.length?'Kaldırılan: '+[...new Set(sil)].join(', '):'Bilinen bir takip parametresi bulunmadı.';
 };

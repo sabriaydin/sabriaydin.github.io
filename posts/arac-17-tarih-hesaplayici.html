@@ -61,6 +61,7 @@ const hesapla=()=>{
   const b=$('td-bas').value,s=$('td-bit').value;
   if(!b||!s){$('td-sonuc').textContent='';return}
   const d1=new Date(b+'T00:00:00'),d2=new Date(s+'T00:00:00');
+  if(isNaN(d1)||isNaN(d2)){$('td-sonuc').textContent='Geçerli bir tarih girin.';return}
   const farkGun=Math.round((d2-d1)/GUN);
   const mutlak=Math.abs(farkGun);
   const hafta=Math.floor(mutlak/7),kalanGun=mutlak%7;
@@ -93,6 +94,8 @@ const hesapla=()=>{
   const t=$('te-tarih').value,gun=+$('te-gun').value;
   if(!t||Number.isNaN(gun)){$('te-sonuc').textContent='';return}
   const d=new Date(t+'T00:00:00');d.setDate(d.getDate()+gun);
+  // Çok büyük gün sayısı veya hatalı tarih JavaScript'in tarih aralığını aşar
+  if(isNaN(d)){$('te-sonuc').textContent='Sonuç desteklenen tarih aralığının dışında.';return}
   $('te-sonuc').textContent='Sonuç: '+GUNLER[d.getDay()]+', '+d.getDate()+' '+AYLAR[d.getMonth()]+' '+d.getFullYear()};
 ['te-tarih','te-gun'].forEach(i=>$(i).addEventListener('input',hesapla));
 hesapla();

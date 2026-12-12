@@ -66,8 +66,9 @@ const ikili=n=>[24,16,8,0].map(s=>((n>>>s)&255).toString(2).padStart(8,'0')).joi
 let son=[];
 const hesapla=()=>{
   let v=$('sn-ip').value.trim();const m=v.match(/^(.+?)\s*\/\s*(\d{1,2})$/);
-  if(m){v=m[1];if(+m[2]<=32)sel.value=m[2]}
-  const ip=ipOku(v);const tb=$('sn-sonuc').querySelector('tbody');
+  const tb=$('sn-sonuc').querySelector('tbody');
+  if(m){v=m[1];if(+m[2]>32){$('sn-hata').textContent='Önek (/ sonrası) 0 ile 32 arasında olmalı.';tb.innerHTML='';son=[];return}sel.value=m[2]}
+  const ip=ipOku(v);
   if(ip===null){$('sn-hata').textContent='Geçerli bir IPv4 adresi yazın (ör. 10.0.0.5 veya 172.16.4.20/20).';tb.innerHTML='';son=[];return}
   $('sn-hata').textContent='';
   const n=+sel.value,mask=n?(0xFFFFFFFF<<(32-n))>>>0:0,ag=(ip&mask)>>>0,yayin=(ag|(~mask>>>0))>>>0,top=2**(32-n);

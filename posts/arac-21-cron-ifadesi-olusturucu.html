@@ -86,13 +86,16 @@ else if(sa==='*')z='her saatin '+liste(K[0],x=>x+'.')+' dakikasında';
 else if(/^\*\/\d+$/.test(sa)&&/^\d+$/.test(dk))z=sa.slice(2)+' saatte bir, '+dk+'. dakikada';
 else if(/^\d+$/.test(dk))z='saat '+liste(K[1],x=>iki(x)+':'+iki(+dk));
 else z='saat '+liste(K[1],iki)+' içinde, '+liste(K[0],x=>x+'.')+' dakikalarda';
-const p=[];if(gun!=='*')p.push('ayın '+liste(K[2],x=>x+'.')+' günü');
-if(hg!=='*')p.push(liste(new Set([...K[4]].map(x=>x%7)),x=>HG[x])+' günleri');
+/* Cron kuralı: ayın günü ve haftanın günü İKİSİ DE kısıtlıysa (alan * ile başlamıyorsa) "veya", biri * ile başlıyorsa "ve" ile birleşir.
+   Ay her zaman ek bir koşuldur ("ve"). */
+const gunK=gun[0]!=='*',hgK=hg[0]!=='*',gp=[];
+if(gun!=='*')gp.push('ayın '+liste(K[2],x=>x+'.')+' günü');
+if(hg!=='*')gp.push(liste(new Set([...K[4]].map(x=>x%7)),x=>HG[x])+' günleri');
+const p=[];if(gp.length)p.push(gp.join(gunK&&hgK?' veya ':' ve ')+(gunK&&hgK?' (ayın günü veya haftanın günü tutarsa)':''));
 if(ay!=='*')p.push(liste(K[3],x=>AY[x])+' ayında');
-const bag=gun!=='*'&&hg!=='*'?' (ayın günü veya haftanın günü tutarsa)':'';
-return'Çalışma zamanı: '+(p.length?p.join(gun!=='*'&&hg!=='*'?' veya ':', ')+bag+', ':'her gün, ')+z+'.'};
+return'Çalışma zamanı: '+(p.length?p.join(', ')+', ':'her gün, ')+z+'.'};
 const sonraki=(v,K)=>{const out=[];const d=new Date();d.setSeconds(0,0);d.setMinutes(d.getMinutes()+1);
-const hgK=new Set([...K[4]].map(x=>x%7));const gunYild=v[2]==='*',hgYild=v[4]==='*';
+const hgK=new Set([...K[4]].map(x=>x%7));const gunYild=v[2][0]==='*',hgYild=v[4][0]==='*'; // Vixie cron/cronie: * ile başlayan alan (*/2 dahil) "yıldız" sayılır
 const bitis=d.getTime()+366*864e5; // en fazla bir yıl ileri bakar
 while(d.getTime()<bitis&&out.length<5){
  const gunT=K[2].has(d.getDate()),hgT=hgK.has(d.getDay());

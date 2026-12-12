@@ -89,14 +89,16 @@ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)t[i*w+j]=eq(a[i],b[j])?t[(i+1)*w+j
 const out=[];let i=0,j=0;while(i<n&&j<m){if(eq(a[i],b[j])){out.push(['=',i,j]);i++;j++}else if(t[(i+1)*w+j]>=t[i*w+j+1])out.push(['-',i++,-1]);else out.push(['+',-1,j++])}
 while(i<n)out.push(['-',i++,-1]);while(j<m)out.push(['+',-1,j++]);return out};
 /* Değişen satır çiftinde kelime düzeyinde vurgu */
-const kelime=(x,y)=>{const A=x.split(/(\s+|\b)/).filter(Boolean),B=y.split(/(\s+|\b)/).filter(Boolean);if(A.length*B.length>40000)return[esc(x),esc(y)];
+const kelime=(x,y)=>{// Kelimeler Unicode harflere göre ayrılır; \b yalnız İngilizce harfleri tanıdığı için 'değer' kelimesi ğ'de bölünürdü
+const ay=s=>s.split(/(\s+|[^\p{L}\p{N}_]+)/u).filter(Boolean),A=ay(x),B=ay(y);if(A.length*B.length>40000)return[esc(x),esc(y)];
 const d=lcs(A,B,(p,q)=>p===q);let s='',e='';d.forEach(([o,i,j])=>{if(o==='=')s+=esc(A[i]),e+=esc(B[j]);else if(o==='-')s+='<del>'+esc(A[i])+'</del>';else e+='<ins>'+esc(B[j])+'</ins>'});return[s,e]};
 const satir=(cls,na,nb,isr,html)=>`<div class="df-s ${cls}"><span class="n">${na}</span><span class="n">${nb}</span><span class="i">${isr}</span><span>${html||' '}</span></div>`;
 const karsilastir=()=>{
   const A=$('df-a').value.replace(/\r/g,'').split('\n'),B=$('df-b').value.replace(/\r/g,'').split('\n');
   if(A.length>SINIR||B.length>SINIR){$('df-ozet').textContent='Metinler en fazla '+SINIR+' satır olabilir.';$('df-sonuc').innerHTML='';return}
   const nor=s=>{if($('df-bosluk').checked)s=s.trim();if($('df-harf').checked)s=s.toLocaleLowerCase('tr');return s};
-  const d=lcs(A,B,(x,y)=>nor(x)===nor(y));const ayni=$('df-ayni').checked;
+  // Satırlar bir kez normalleştirilir; karşılaştırma her hücrede yeniden yapılmaz (2000×2000 satırda donmayı önler)
+  const An=A.map(nor),Bn=B.map(nor);const d=lcs(An,Bn,(x,y)=>x===y);const ayni=$('df-ayni').checked;
   let ek=0,sil=0,h='',gizli=0;
   const bosalt=()=>{if(gizli){h+=`<div class="df-gizli">… ${gizli} aynı satır gizlendi</div>`;gizli=0}};
   for(let k=0;k<d.length;k++){const[o,i,j]=d[k];

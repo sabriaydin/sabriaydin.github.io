@@ -65,8 +65,10 @@ const iki=n=>String(n).padStart(2,'0');
 const simdi=()=>{const t=Date.now();$('uz-simdi-s').textContent=Math.floor(t/1000);$('uz-simdi-ms').textContent=t};
 simdi();setInterval(simdi,1000);
 const goreli=ms=>{const f=(ms-Date.now())/1000,a=Math.abs(f);const b=[[31536000,'yıl'],[2592000,'ay'],[86400,'gün'],[3600,'saat'],[60,'dakika'],[1,'saniye']].find(([s])=>a>=s)||[1,'saniye'];const n=Math.floor(a/b[0]);return a<1?'şimdi':n+' '+b[1]+(f<0?' önce':' sonra')};
-const coz=()=>{const v=$('uz-ts').value.trim().replace(/[\s.]/g,'');const tb=$('uz-sonuc').querySelector('tbody');
-if(!/^-?\d{1,16}$/.test(v)){tb.innerHTML=v?'<tr><td>Yalnızca rakam yazın (ör. 1767225600).</td></tr>':'';return}
+/* Birden fazla nokta varsa binlik ayırıcıdır (1.767.225.600) ve silinir; tek nokta ondalıktır (Python time.time(): 1767225600.5) */
+const coz=()=>{let v=$('uz-ts').value.trim().replace(/\s/g,'');const tb=$('uz-sonuc').querySelector('tbody');
+if(/^-?\d{1,3}(\.\d{3}){2,}$/.test(v))v=v.replace(/\./g,'');
+if(!/^-?\d{1,16}(\.\d+)?$/.test(v)){tb.innerHTML=v?'<tr><td>Yalnızca rakam yazın (ör. 1767225600).</td></tr>':'';return}
 const n=+v,ms=Math.abs(n)>=1e11?n:n*1000,birim=Math.abs(n)>=1e11?'milisaniye':'saniye';const d=new Date(ms);
 if(isNaN(d)){tb.innerHTML='<tr><td>Bu değer geçerli bir tarih aralığında değil.</td></tr>';return}
 const sat=[['Algılanan birim',birim],['Yerel saat',d.toLocaleString('tr-TR',{weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'})],['UTC',d.toLocaleString('tr-TR',{timeZone:'UTC',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'})+' UTC'],['ISO 8601',d.toISOString()],['Göreli',goreli(ms)]];

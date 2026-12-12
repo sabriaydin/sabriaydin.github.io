@@ -77,7 +77,8 @@ const uret=()=>{const[R,C]=boyut(),bas=$('bas').checked,cap=$('cap').value.trim(
   $('cikti').textContent=k;
   $('onz').srcdoc='<!doctype html><meta charset="utf-8"><style>body{font:16px Arial,sans-serif;color:#1c1c1e;background:#f3f1ed;padding:10px}</style>'+k};
 ['sat','sut'].forEach(i=>$(i).oninput=ciz);
-$('bas').onchange=()=>{veri.length=0;ciz()};
+/* Başlık satırı açılıp kapanınca yalnızca ilk satırdaki hazır yazılar (Başlık N / Veri) değişir; kullanıcının yazdıkları korunur */
+$('bas').onchange=()=>{const r=veri[0]||[];r.forEach((v,c)=>{if(v==='Veri'||v==='Başlık '+(c+1))delete r[c]});ciz()};
 $('cer').onchange=uret;$('cap').oninput=uret;
 ciz();
 })();

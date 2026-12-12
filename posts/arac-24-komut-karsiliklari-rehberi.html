@@ -129,7 +129,7 @@ const K=[
 ['Güvenlik','Dosya özeti (SHA-256)','certutil -hashfile dosya.iso SHA256','Get-FileHash dosya.iso -Algorithm SHA256','sha256sum dosya.iso'],
 ['Güvenlik','Dosya izinlerini görüntüle','icacls dosya.txt','Get-Acl dosya.txt | Format-List','ls -l dosya.txt'],
 ['Güvenlik','Dosya sahibini değiştir','takeown /f dosya.txt','—   (takeown veya Set-Acl ile)','sudo chown kullanici:grup dosya.txt'],
-['Zamanlama','Komutu ileri bir zamanda çalıştır','schtasks /create /tn Yedek /tr C:\\yedek.bat /sc daily /st 03:00','Register-ScheduledTask (New-ScheduledTaskAction ... ile)','crontab -e   →   0 3 * * * /home/k/yedek.sh'],
+['Zamanlama','Komutu ileri bir zamanda çalıştır','schtasks /create /tn Yedek /tr C:\\yedek.bat /sc daily /st 03:00','Register-ScheduledTask   (New-ScheduledTaskAction ... ile)','crontab -e   (açılan dosyaya satır: 0 3 * * * /home/k/yedek.sh)'],
 ['Zamanlama','Belirli süre bekle','timeout /t 10','Start-Sleep -Seconds 10','sleep 10']
 ];
 const gruplar=[...new Set(K.map(k=>k[0]))];gruplar.forEach(g=>{const o=document.createElement('option');o.textContent=g;$('kk-grup').append(o)});

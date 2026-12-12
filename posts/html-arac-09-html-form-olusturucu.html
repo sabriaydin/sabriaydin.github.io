@@ -71,7 +71,8 @@ const kod=()=>{
     if(f.t==='checkbox')return `  <p><label><input type="checkbox" name="${ka(f.a)}"${r}> ${ka(f.e)}</label></p>`;
     let k;
     if(f.t==='textarea')k=`<textarea id="${ka(id)}" name="${ka(f.a)}" rows="4"${r}></textarea>`;
-    else if(f.t==='select')k=`<select id="${ka(id)}" name="${ka(f.a)}"${r}>\n${f.s.split(',').map(x=>x.trim()).filter(Boolean).map(x=>`      <option>${ka(x)}</option>`).join('\n')}\n    </select>`;
+    else if(f.t==='select')// Zorunlu açılır listede ilk seçenek boş değerli olmalı; yoksa ilk seçenek hep seçili sayılır ve required işe yaramaz
+k=`<select id="${ka(id)}" name="${ka(f.a)}"${r}>\n${f.z?'      <option value="">Seçin</option>\n':''}${f.s.split(',').map(x=>x.trim()).filter(Boolean).map(x=>`      <option>${ka(x)}</option>`).join('\n')}\n    </select>`;
     else k=`<input type="${f.t}" id="${ka(id)}" name="${ka(f.a)}"${r}>`;
     return `  <p>\n    <label for="${ka(id)}">${ka(f.e)}</label>\n    ${k}\n  </p>`}).join('\n');
   return `<form action="#" method="post">\n${g}\n  <button type="submit">Gönder</button>\n</form>`};
@@ -83,7 +84,10 @@ const ciz=()=>{
 const sec=()=>{$('fm-sl').hidden=$('fm-t').value!=='select'};
 $('fm-t').addEventListener('input',sec);
 $('fm-ekle').onclick=()=>{
-  const a=$('fm-a').value.trim().replace(/[^a-zA-Z0-9_-]/g,'');
+  // Türkçe harfler silinmek yerine karşılıklarına çevrilir: yaş → yas, şehir → sehir
+  const TR={ç:'c',ğ:'g',ı:'i',ö:'o',ş:'s',ü:'u',Ç:'C',Ğ:'G',İ:'I',Ö:'O',Ş:'S',Ü:'U'};
+  const a=$('fm-a').value.trim().replace(/[çğıöşüÇĞİÖŞÜ]/g,c=>TR[c]).replace(/\s+/g,'_').replace(/[^a-zA-Z0-9_-]/g,'');
+  if($('fm-t').value==='select'&&!$('fm-s').value.split(',').some(x=>x.trim())){$('fm-bilgi').textContent='Açılır liste için en az bir seçenek yazın (virgülle ayırarak).';return}
   if(!a||!$('fm-e').value.trim()){$('fm-bilgi').textContent='Etiket ve alan adı boş olamaz. Alan adında yalnızca harf, rakam, _ ve - kullanılır.';return}
   if(al.some(x=>x.a===a)){$('fm-bilgi').textContent='"'+a+'" adında bir alan zaten var. Her alanın adı farklı olmalıdır (aynı ad, sayfada aynı id\'yi iki kez üretir).';return}
   al.push({t:$('fm-t').value,e:$('fm-e').value.trim(),a,z:$('fm-z').checked,s:$('fm-s').value});ciz()};

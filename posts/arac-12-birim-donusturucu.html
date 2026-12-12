@@ -66,7 +66,7 @@ const $=id=>document.getElementById(id);
 // Her birim, kategorisinin temel biriminden (metre, kilogram, litre) kaç kat olduğunu tutar.
 const BIRIM={
   uzunluk:{taban:'metre',birimler:{milimetre:0.001,santimetre:0.01,metre:1,kilometre:1000,inç:0.0254,fit:0.3048,yarda:0.9144,mil:1609.344}},
-  agirlik:{taban:'kilogram',birimler:{miligram:0.000001,gram:0.001,kilogram:1,ton:1000,ons:0.0283495,pound:0.45359237}},
+  agirlik:{taban:'kilogram',birimler:{miligram:0.000001,gram:0.001,kilogram:1,ton:1000,ons:0.028349523125,pound:0.45359237}},
   hacim:{taban:'litre',birimler:{mililitre:0.001,litre:1,'metreküp':1000,'ABD galonu':3.785411784,'ABD pinti':0.473176473}}
 };
 const AD={milimetre:'Milimetre (mm)',santimetre:'Santimetre (cm)',metre:'Metre (m)',kilometre:'Kilometre (km)','inç':'İnç (in)',fit:'Fit (ft)',yarda:'Yarda (yd)',mil:'Mil (mi)',
@@ -91,8 +91,9 @@ const hesapla=()=>{
   let sonuc;
   if(kat==='sicaklik'){const c=cToK(deger,k);sonuc=kFromC(c,h)}
   else{const b=BIRIM[kat].birimler;sonuc=deger*b[k]/b[h]}
-  const basamak=Math.abs(sonuc)>=1000||sonuc===0?2:6;
-  $('bd-sonuc').textContent=deger+' '+(AD[k]||k)+' = '+(+sonuc.toFixed(basamak))+' '+(AD[h]||h)};
+  // Çok küçük sonuçlar (ör. 1 mg = 0.000000001 t) sabit 6 basamakta 0 görünmesin diye anlamlı basamakla yazılır
+  const a=Math.abs(sonuc),yaz=sonuc===0?0:a>=1000?+sonuc.toFixed(2):a>=1e-6?+sonuc.toFixed(6):+sonuc.toPrecision(6);
+  $('bd-sonuc').textContent=deger+' '+(AD[k]||k)+' = '+yaz+' '+(AD[h]||h)};
 $('bd-kategori').addEventListener('input',kategoriDegisti);
 ['bd-deger','bd-kaynak','bd-hedef'].forEach(i=>$(i).addEventListener('input',hesapla));
 kategoriDegisti();
