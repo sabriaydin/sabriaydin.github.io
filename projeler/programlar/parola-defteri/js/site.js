@@ -18,15 +18,15 @@ const ayir=t=>{const L=t.replace(/\r/g,'').replace(/^\uFEFF/,'').split('\n'),f={
   f.govde=L.slice(i).join('\n');return f.surum&&f.baslik?f:null};
 /* posts/1.txt, 2.txt, 3.txt ... dosyalarını sırayla okur; ilk eksik numarada durur */
 const yukle=async()=>{const o=[];
-  for(let s=1;s<200;s+=10){
-    const r=await Promise.all(Array.from({length:10},(_,i)=>fetch('posts/'+(s+i)+'.txt',{cache:'no-cache'}).then(x=>x.ok?x.text():null).catch(()=>null)));
-    let son=false;r.forEach(t=>{if(t===null)son=true;else if(!son){const f=ayir(t);if(f)o.push(f)}});
-    if(son)break}
+  /* Teker teker ister: olmayan dosyalar için gereksiz 404 isteği gitmez */
+  for(let s=1;s<200;s++){
+    const t=await fetch('posts/'+s+'.txt',{cache:'no-cache'}).then(x=>x.ok?x.text():null).catch(()=>null);
+    if(t===null)break;const f=ayir(t);if(f)o.push(f)}
   return o.reverse()};
 /* Sürüm numarası tarih biçimindeyse (2026.08.25) başına "v" konmaz */
 const sur=s=>(/^\d{4}[.\-/]/.test(s)?'':'v')+s;
 const goster=(el,f)=>{const a=mk('article','t u'),h=mk('header'),dt=new Date(f.tarih);
-  h.append(mk('span','v',sur(f.surum)),mk('h3','',f.baslik));
+  h.append(mk('span','v',sur(f.surum)),mk(document.querySelector('main h2,body>section h2')?'h3':'h2','',f.baslik));
   if(!isNaN(dt)){const d=mk('time','',dt.toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'}));d.dateTime=f.tarih;h.append(d)}
   a.append(h);let ul=null;
   (f.govde||'').split('\n').forEach(l=>{l=l.trim();
