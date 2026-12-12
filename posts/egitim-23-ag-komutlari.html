@@ -98,7 +98,7 @@ tasklist /fi "pid eq 12345"     &amp; rem yukaridaki sonuctaki PID yazilir</pre>
 <tr><td><code>arp -a</code></td><td>Yerel ağdaki bilinen cihazların IP ve MAC eşleşmeleri</td></tr>
 <tr><td><code>getmac /v</code></td><td>Bilgisayarınızın MAC adresleri</td></tr>
 <tr><td><code>hostname</code></td><td>Bilgisayar adı</td></tr>
-<tr><td><code>net view</code></td><td>Ağdaki bilgisayarları listeler (ağ bulma açıksa)</td></tr>
+<tr><td><code>net view</code></td><td>Ağdaki bilgisayarları listeler; Windows 10 1709 ve sonrasında gereken Computer Browser (SMB1) hizmeti olmadığından genellikle 6118 hatası verir. <code>net view \\bilgisayar</code> belirli bir bilgisayarın paylaşımlarını listeler.</td></tr>
 <tr><td><code>net use Z: \\sunucu\paylasim</code></td><td>Ağ paylaşımını sürücü olarak bağlar. <code>net use Z: /delete</code> ile kaldırılır.</td></tr>
 <tr><td><code>route print</code></td><td>Yönlendirme tablosu</td></tr>
 <tr><td><code>netsh wlan show profiles</code></td><td>Kayıtlı Wi-Fi ağları</td></tr>

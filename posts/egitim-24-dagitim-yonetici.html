@@ -38,7 +38,7 @@
 <h2 id="b1">.bat ve .cmd farkı</h2>
 <ul>
 <li>Her ikisi de aynı komut yorumlayıcısı tarafından çalıştırılır; günlük kullanımda fark yoktur.</li>
-<li>Eski <code>.bat</code> dosyalarında <code>set /a</code> gibi bazı komutlar hata durumunda <code>ERRORLEVEL</code> değerini farklı ayarlayabilir. <code>.cmd</code> dosyalarında davranış daha tutarlıdır.</li>
+<li><code>.bat</code> dosyalarında <code>set</code>, <code>set /a</code>, <code>path</code>, <code>prompt</code>, <code>assoc</code> ve <code>ftype</code> komutları başarılı olduğunda <code>ERRORLEVEL</code> değerini değiştirmez, önceki hata kodu kalır. <code>.cmd</code> dosyalarında bu komutlar başarılı olunca <code>ERRORLEVEL</code> 0 olur.</li>
 <li>İkisinden biri seçildiğinde tüm projede aynısı kullanılır.</li>
 </ul>
 <h2 id="b2">Çalıştırma yolları</h2>
@@ -74,14 +74,14 @@ if %errorlevel% NEQ 0 (
     powershell -NoProfile -Command "Start-Process -FilePath '%~f0' -Verb RunAs"
     exit /b
 )
-
+cd /d "%~dp0"
 echo Yonetici olarak calisiyor.
 rem ... yetki gerektiren islemler ...
 pause</pre>
 <ul>
 <li><code>Start-Process -Verb RunAs</code>, Kullanıcı Hesabı Denetimi (UAC) penceresini gösterir; kullanıcı onaylarsa betik yeni, yetkili pencerede çalışır.</li>
 <li><code>%~f0</code> betiğin tam yoludur. Yolda tek tırnak karakteri varsa komut bozulur.</li>
-<li>Yükseltilmiş pencere, varsayılan olarak <code>C:\Windows\System32</code> klasöründe başlar. Betiğin başına <code>cd /d "%~dp0"</code> eklenmelidir.</li>
+<li>Yükseltilmiş pencere, varsayılan olarak <code>C:\Windows\System32</code> klasöründe başlar. Örnekteki <code>cd /d "%~dp0"</code> satırı, çalışma klasörünü betiğin bulunduğu klasöre alır.</li>
 </ul>
 <blockquote>Betikler gereğinden fazla yetki istememelidir. Yalnızca gerçekten gereken işlemlerde yönetici yetkisi kullanılmalıdır. Bu, hatalı komutun verebileceği zararı da sınırlar.</blockquote>
 <h2 id="b4">SmartScreen ve güvenlik uyarıları</h2>

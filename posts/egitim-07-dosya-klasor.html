@@ -82,9 +82,10 @@ robocopy "C:\Fotograflar" "D:\Yedek\Fotograflar" /e</pre>
 <p><code>robocopy</code> çıkış kodları farklıdır: 0 ile 7 arası başarı (dosya kopyalandı, bazıları atlandı gibi durumlar), 8 ve üzeri hatadır. Bu yüzden kontrolü <code>if %errorlevel% geq 8</code> ile yaparsınız (<a href="egitim-08-hata-yonetimi.html">Hata Yönetimi</a> dersi). <code>robocopy</code> ile tam bir yedekleme betiği için <a href="program-01-yedekleme-araci.html">Yedekleme Aracı</a> programına bakabilirsiniz.</p>
 <h2 id="b4">Taşıma ve yeniden adlandırma: move, ren</h2>
 <pre>move rapor.docx D:\Arsiv\
-move "C:\Gecici\klasor" "D:\Arsiv\klasor"
+move "D:\Gecici\klasor" "D:\Arsiv\klasor"
 ren eski.txt yeni.txt
 ren *.jpeg *.jpg</pre>
+<p><code>move</code> dosyaları başka bir sürücüye de taşır, ancak <b>klasörü</b> yalnızca aynı sürücü içinde taşıyabilir; C: sürücüsündeki bir klasörü D: sürücüsüne taşımaya çalışırsanız "Erişim engellendi" hatası alırsınız. Klasörü sürücüler arasında taşımak için <code>robocopy "C:\Gecici\klasor" "D:\Arsiv\klasor" /e /move</code> kullanılır.</p>
 <p><code>ren</code> yalnızca adı değiştirir, dosyayı başka klasöre taşımaz; hedef adda yol yazmazsınız. <code>ren *.jpeg *.jpg</code> gibi jokerle toplu uzantı değiştirebilirsiniz. Ada önek ya da sıra numarası eklemek gibi daha karmaşık işler için <code>for</code> döngüsü gerekir; hazır komut üretmek isterseniz <a href="arac-03-toplu-dosya-yeniden-adlandirma.html">Toplu Dosya Yeniden Adlandırma</a> aracını kullanabilirsiniz.</p>
 <h2 id="b5">Silme: del</h2>
 <pre>del dosya.txt
@@ -100,8 +101,8 @@ del /s /q "C:\Gecici\*.log"</pre>
 </table>
 <blockquote><code>del</code> dosyaları Geri Dönüşüm Kutusu'na göndermez. Yeni yazdığınız bir silme komutunu çalıştırmadan önce aynı kalıpla <code>dir /s /b "C:\Gecici\*.log"</code> komutunu çalıştırıp silinecek dosyaların listesine bakın.</blockquote>
 <h2 id="b6">Dosya içeriği ve özellikleri</h2>
-<pre>echo Merhaba &gt; not.txt
-echo Ikinci satir &gt;&gt; not.txt
+<pre>echo Merhaba&gt; not.txt
+echo Ikinci satir&gt;&gt; not.txt
 type not.txt
 findstr /i "hata" log.txt
 attrib +h gizli.txt

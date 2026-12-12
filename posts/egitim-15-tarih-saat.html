@@ -75,6 +75,8 @@ set /a FARK=BITIS-BASLA
 if %FARK% LSS 0 set /a FARK+=8640000
 set /a SN=FARK/100
 set /a YSN=FARK%%100
+set "YSN=0%YSN%"
+set "YSN=%YSN:~-2%"
 echo Gecen sure: %SN%,%YSN% saniye
 pause
 exit /b
@@ -96,7 +98,7 @@ timeout /t -1               &amp; rem tusa basilana kadar bekler
 ping -n 6 127.0.0.1 &gt; nul   &amp; rem ~5 saniye bekler (timeout calismayan ortamlarda)</pre>
 <p><code>timeout</code>, girdi yönlendirilen durumlarda (örneğin zamanlanmış görevler) hata verebilir; bu durumda <code>ping</code> yöntemi kullanılır. Zamanlama ile ilgili ayrıntılar için bkz. <a href="egitim-19-zamanlama-otomasyon.html">Zamanlama ve Otomasyon</a>.</p>
 <h2 id="b5">Eski dosyaları tarihe göre silme: forfiles</h2>
-<p><code>forfiles</code> komutu, dosyaları son değiştirilme tarihine göre seçer. <code>/d -30</code> ifadesi "30 günden eski" anlamına gelir:</p>
+<p><code>forfiles</code> komutu, dosyaları son değiştirilme tarihine göre seçer. <code>/d -30</code> ifadesi "30 gün veya daha eski" anlamına gelir:</p>
 <pre>@echo off
 rem D:\Yedekler klasorunde 30 gunden eski .zip dosyalarini listele (deneme)
 forfiles /p "D:\Yedekler" /m *.zip /d -30 /c "cmd /c echo @path @fdate"
@@ -110,7 +112,7 @@ pause</pre>
 <tr><td><code>/p yol</code></td><td>Aranacak klasör</td></tr>
 <tr><td><code>/s</code></td><td>Alt klasörlere de bakar</td></tr>
 <tr><td><code>/m maske</code></td><td>Dosya adı maskesi (<code>*.log</code>)</td></tr>
-<tr><td><code>/d -N</code></td><td>N günden eski dosyalar. <code>/d +N</code> yeni olanlar, <code>/d gg.aa.yyyy</code> belirli tarihten eski olanlar (bölgesel biçimle)</td></tr>
+<tr><td><code>/d -N</code></td><td>N gün veya daha eski dosyalar. <code>/d -gg.aa.yyyy</code> bu tarih veya öncesi, <code>/d gg.aa.yyyy</code> bu tarih veya sonrası (bölgesel biçimle). İşaret yazılmazsa <code>+</code> sayılır.</td></tr>
 <tr><td><code>/c "komut"</code></td><td>Her dosya için çalıştırılacak komut. <code>@path</code> tam yol, <code>@file</code> dosya adı, <code>@fdate</code> tarih değişkenleridir.</td></tr>
 </tbody>
 </table>

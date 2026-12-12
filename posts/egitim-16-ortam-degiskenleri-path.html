@@ -37,7 +37,7 @@
 <p>Ortam değişkenleri, Windows ve programların ortak kullandığı adlandırılmış değerlerdir. <code>PATH</code> değişkeni, komutların hangi klasörlerde aranacağını belirler. Batch betiklerinde bunları okumayı, geçici veya kalıcı değiştirmeyi bilmek, betiklerin farklı bilgisayarlarda çalışabilmesi için gereklidir. <code>set</code> komutunun temel kullanımı için <a href="egitim-02-degiskenler.html">Değişkenler ve set Komutu</a> dersine bakılabilir.</p>
 <h2 id="b1">Ortam değişkenlerini görüntüleme</h2>
 <pre>set                  &amp; rem tum degiskenleri listeler
-set PATH               &amp; rem adi PATH ile baslayanlari listeler
+set PATH&amp; rem adi PATH ile baslayanlari listeler
 echo %PATH%            &amp; rem PATH'in degerini yazar
 echo %USERPROFILE%     &amp; rem C:\Users\kullanici
 where notepad        &amp; rem bir komutun/programin bulundugu yeri gosterir</pre>
@@ -85,7 +85,7 @@ echo %PROJE%     &amp; rem setx'ten once ne varsa o gorunur
 pause</pre>
 <ul>
 <li><code>setx</code> değeri hemen mevcut pencereye yansıtmaz; yeni açılan pencerelerde görünür.</li>
-<li><code>setx</code> ile yazılan değer 1024 karakterle sınırlıdır; daha uzun değerler <b>sessizce kesilir</b>.</li>
+<li><code>setx</code> ile yazılan değer 1024 karakterle sınırlıdır; daha uzun değerler bir uyarıyla <b>1024 karakterde kesilerek</b> kaydedilir.</li>
 <li><code>setx PATH "%PATH%;C:\Araclar"</code> komutu, kullanıcı ve sistem <code>PATH</code> değerlerini birleştirip yalnızca kullanıcıya yazar, kopya ve kesilme sorunlarına yol açar. <b>PATH için <code>setx</code> kullanılmamalıdır.</b></li>
 </ul>
 <h2 id="b4">PATH'e güvenli klasör ekleme</h2>

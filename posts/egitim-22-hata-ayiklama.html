@@ -57,10 +57,10 @@ echo on</pre>
 <tr><td><code>set X = 5</code> sonrası <code>%X%</code> boş</td><td><code>=</code> çevresindeki boşluklar değişken adının ve değerin parçası olur</td><td><code>set "X=5"</code> biçimini kullanın</td></tr>
 <tr><td>Döngü içinde değişken güncellenmiyor</td><td>Yüzde genişletmesi bloğun başında yapılır</td><td><code>setlocal enabledelayedexpansion</code> ve <code>!X!</code> kullanın</td></tr>
 <tr><td><code>if %X%==5</code> ifadesinde "beklenmeyen" hatası</td><td><code>X</code> boşsa komut <code>if ==5</code> olur</td><td><code>if "%X%"=="5"</code> yazın</td></tr>
-<tr><td>Betikte <code>%1</code> yerine <code>1</code> görünüyor</td><td>Betik içinde tek <code>%</code> yazılmış</td><td>Betikte <code>for</code> değişkeni <code>%%i</code> olmalıdır</td></tr>
+<tr><td><code>for</code> satırında "i şu anda beklenmiyordu" hatası</td><td>Betik içinde for değişkeni tek <code>%</code> ile (<code>%i</code>) yazılmış</td><td>Betikte <code>for</code> değişkeni <code>%%i</code> olmalıdır</td></tr>
 <tr><td>Parantezli blokta <code>)</code> hatası</td><td>Blok içindeki metinde veya yolda <code>)</code> var</td><td>Metin tırnak içine alınır veya <code>^)</code> yazılır, ya da <code>goto</code> kullanılır</td></tr>
 <tr><td>Betik kendini çağırıyor</td><td>Betiğe <code>ping.bat</code> gibi komut adı verilmiş</td><td>Betiği farklı adlandırın (bkz. <a href="egitim-16-ortam-degiskenleri-path.html">Ortam Değişkenleri ve PATH</a>)</td></tr>
-<tr><td><code>goto :eof</code> sonrası kod çalışıyor</td><td>Etiketler arasında <code>exit /b</code> unutulmuş</td><td>Her alt programdan önce ana akış <code>exit /b</code> ile bitirilir</td></tr>
+<tr><td>Ana akış bitince alt program kodu da çalışıyor</td><td>Etiketler arasında <code>exit /b</code> unutulmuş</td><td>Her alt programdan önce ana akış <code>exit /b</code> ile bitirilir</td></tr>
 <tr><td>Dosya adı bozuk karakterli</td><td>Kodlama uyuşmazlığı</td><td>Bkz. <a href="egitim-20-karakter-kodlamasi.html">Türkçe Karakterler ve Kodlama</a></td></tr>
 </tbody>
 </table>

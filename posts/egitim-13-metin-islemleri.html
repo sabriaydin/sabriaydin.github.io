@@ -133,7 +133,7 @@ for /f "tokens=1,2,3 delims=," %%a in ("%KAYIT%") do (
     echo Sehir : %%c
 )
 
-rem tum parcalar tek degiskende: tokens=2* ikinci parca ve geri kalan
+rem ilk parca ve geri kalanin tamami: tokens=1,*
 for /f "tokens=1,* delims= " %%a in ("birinci ikinci ucuncu") do echo %%a / %%b
 pause</pre>
 <ul>

@@ -57,7 +57,7 @@ echo %C%</pre>
 <tr><td><code>%%</code></td><td>Mod (kalan)</td><td><code>set /a X=7%%2</code> sonucu 1</td></tr>
 <tr><td><code>( )</code></td><td>İşlem önceliği</td><td><code>set /a X=(2+3)*4</code> sonucu 20</td></tr>
 <tr><td><code>+=  -=  *=  /=  %%=</code></td><td>Kısaltılmış atama</td><td><code>set /a SAYAC+=1</code></td></tr>
-<tr><td><code>&lt;&lt;  &gt;&gt;</code></td><td>Bit kaydırma</td><td><code>set /a X=1&lt;&lt;3</code> sonucu 8</td></tr>
+<tr><td><code>&lt;&lt;  &gt;&gt;</code></td><td>Bit kaydırma</td><td><code>set /a "X=1&lt;&lt;3"</code> sonucu 8</td></tr>
 <tr><td><code>&amp;  |  ^</code></td><td>Bit düzeyinde VE, VEYA, ÖZEL VEYA</td><td><code>set /a X="6&amp;3"</code> sonucu 2</td></tr>
 <tr><td><code>~  !</code></td><td>Bit tersleme, mantıksal değil</td><td><code>set /a X=!0</code> sonucu 1</td></tr>
 </tbody>
@@ -79,12 +79,16 @@ pause</pre>
 <li>Sınır aşıldığında hata verilmez, sonuç sessizce taşar: <code>set /a X=2147483647+1</code> sonucu <code>-2147483648</code> olur.</li>
 <li>Büyük sayılar (dosya boyutları gibi) için bayt yerine MB veya GB cinsine çevirme ya da PowerShell kullanma gerekir.</li>
 </ul>
-<pre>rem Bayt'i MB'a cevir (taşmadan once bol)
-set /a MB=BAYT/1048576</pre>
+<pre>rem Bayt'i MB'a cevir (2 GB'tan kucuk degerler icin)
+set /a MB=BAYT/1048576
+
+rem 2 GB ve ustu: son 6 hane metin olarak atilir (yaklasik MB)
+set /a MB=%BAYT:~0,-6%</pre>
+<p><code>set /a</code> bölmeden önce değeri okurken bile 2147483647 sınırını aşamaz: <code>BAYT=5000000000</code> iken ilk satır hata vermeden 2047 sonucunu verir. Bu yüzden 2 GB'tan büyük dosya boyutlarında ikinci yöntem veya PowerShell kullanılır.</p>
 <h2 id="b5">Sekizlik sayı tuzağı</h2>
-<p>Başında <code>0</code> bulunan sayılar <code>set /a</code> içinde <b>sekizlik</b> (octal) kabul edilir. <code>08</code> ve <code>09</code> geçersiz rakamlar içerdiği için hata verir. Bu durum özellikle <code>%time%</code> veya <code>%date%</code> içindeki saat ve dakika değerleri sayı olarak kullanıldığında sorun çıkarır:</p>
+<p>Başında <code>0</code> bulunan sayılar <code>set /a</code> içinde <b>sekizlik</b> (octal) kabul edilir. <code>08</code> ve <code>09</code> geçersiz rakamlar içerdiği için <code>%DAKIKA%</code> biçiminde kullanıldığında hata verir; değişken adıyla (<code>DAKIKA</code>) kullanıldığında ise hata vermeden 0 sayılır. Bu durum özellikle <code>%time%</code> veya <code>%date%</code> içindeki saat ve dakika değerleri sayı olarak kullanıldığında sorun çıkarır:</p>
 <pre>set "DAKIKA=08"
-set /a TOPLAM=DAKIKA+5            &amp; rem HATA: gecersiz sayi
+set /a TOPLAM=%DAKIKA%+5          &amp; rem HATA: gecersiz sayi
 set /a TOPLAM=1%DAKIKA% %% 100 + 5 &amp; rem DOGRU: 108 mod 100 = 8, sonuc 13</pre>
 <p>Çözümde sayının önüne <code>1</code> eklenerek <code>108</code> elde edilir, <code>%% 100</code> ile baştaki <code>1</code> atılır. <code>0x</code> ile başlayan sayılar onaltılık kabul edilir: <code>set /a X=0xFF</code> sonucu 255'tir. İkili, sekizlik ve onaltılık değerleri birbirine çevirip kontrol etmek için <a href="arac-27-sayi-tabani-donusturucu.html">Sayı Tabanı Dönüştürücü</a> aracını kullanabilirsiniz.</p>
 <h2 id="b6">Ondalık sayılar</h2>
@@ -133,8 +137,12 @@ pause</pre>
 <blockquote><code>%RANDOM%</code> güvenlik amaçlı (parola, anahtar) kullanılmamalıdır; tahmin edilebilir bir üreteçtir. Parola üretmek için <a href="arac-01-guclu-parola-uretici.html">Güçlü Parola Üretici</a> aracı kullanılabilir.</blockquote>
 <h2 id="b9">Örnek: basit hesap makinesi</h2>
 <pre>@echo off
+set "SAYI1="
+set "SAYI2="
 set /p SAYI1=Birinci sayi: 
 set /p SAYI2=Ikinci sayi: 
+rem Sayi olmayan veya bos girisleri 0 yapar
+set /a SAYI1=SAYI1, SAYI2=SAYI2
 set /a TOPLAM=SAYI1+SAYI2
 set /a CARPIM=SAYI1*SAYI2
 echo Toplam: %TOPLAM%
@@ -148,12 +156,12 @@ set /a BOLUM=SAYI1/SAYI2
 set /a KALAN=SAYI1%%SAYI2
 echo Bolum: %BOLUM% Kalan: %KALAN%
 pause</pre>
-<p>Bölme satırları bilerek <code>if</code> bloğunun dışına yazılmıştır: blok içinde <code>set /a</code> ile hesaplanan bir değeri aynı blokta <code>%BOLUM%</code> diye yazdırmak, gecikmeli genişletme açılmadıkça boş ya da eski değeri gösterir.</p>
+<p><code>set /a SAYI1=SAYI1, SAYI2=SAYI2</code> satırı girişleri sayıya çevirir: boş bırakılan veya harf içeren değerler 0 olur, böylece sıfıra bölme denetimi her durumda çalışır. Bölme satırları bilerek <code>if</code> bloğunun dışına yazılmıştır: blok içinde <code>set /a</code> ile hesaplanan bir değeri aynı blokta <code>%BOLUM%</code> diye yazdırmak, gecikmeli genişletme açılmadıkça boş ya da eski değeri gösterir.</p>
 <h2 id="b10">Özet</h2>
 <ul>
 <li><code>set /a</code> yalnızca tamsayı ile, 32 bit sınırları içinde çalışır; bölme sonucu küçülür.</li>
 <li><code>%%</code> betikte mod işlecidir. Bit işleçleri içeren ifadeler tırnak içine alınır.</li>
-<li>Başında sıfır olan sayılar sekizlik sayılır; <code>08</code> ve <code>09</code> hata verir.</li>
+<li>Başında sıfır olan sayılar sekizlik sayılır; <code>08</code> ve <code>09</code> hata verir veya sessizce 0 sayılır.</li>
 <li>Ondalık işlemler için sayı çarpılarak ayrılır veya PowerShell kullanılır.</li>
 <li><code>%RANDOM% %% n</code> ile 0 ile n-1 arasında sayı üretilir.</li>
 </ul>

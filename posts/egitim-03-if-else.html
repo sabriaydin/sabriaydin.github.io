@@ -47,13 +47,15 @@ pause</pre>
 <p><code>else</code>, <code>if</code> bloğunun kapanış parantezinin <b>aynı satırında</b> olmalıdır:</p>
 <pre>@echo off
 set /p "yas=Yasin kac? "
+if "%yas%"=="" set "yas=0"
 if %yas% geq 18 (
     echo Yetiskinsin.
 ) else (
     echo Henuz 18 yasindan kucuksun.
 )
 pause</pre>
-<p>Aşağıdaki yazım hata verir, çünkü <code>else</code> alt satıra düşmüştür:</p>
+<p>İkinci satırdaki <code>if "%yas%"=="" set "yas=0"</code>, kullanıcı hiçbir şey yazmadan Enter'a basarsa değişkeni 0 yapar. Bu satır olmazsa sayı karşılaştırması <code>if  geq 18</code> olur ve script hata verip kapanır. Sayı karşılaştırmasında değişkeni tırnağa almak çözüm değildir: <code>"10" lss "9"</code> metin olarak karşılaştırılır ve doğru çıkar.</p>
+<p>Aşağıdaki yazım hata verir, çünkü <code>else</code> alt satıra düşmüştür. Üstelik <code>else</code> bloğundaki komutlar koşuldan bağımsız olarak her seferinde çalışır:</p>
 <pre>if %yas% geq 18 (
     echo Yetiskinsin.
 )

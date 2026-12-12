@@ -40,7 +40,7 @@
 <thead><tr><th>Yöntem</th><th>Ne zaman çalışır?</th><th>Yönetici?</th></tr></thead>
 <tbody>
 <tr><td>Başlangıç klasörü</td><td>Kullanıcı oturum açtığında</td><td>Hayır</td></tr>
-<tr><td><code>schtasks</code></td><td>Belirli saat, gün, oturum açma, sistem başlangıcı</td><td>Kullanıcı görevleri için hayır, sistem görevleri için evet</td></tr>
+<tr><td><code>schtasks</code></td><td>Belirli saat, gün, oturum açma, sistem başlangıcı</td><td>Saatli kullanıcı görevleri için hayır; oturum açma, sistem başlangıcı ve sistem görevleri için evet</td></tr>
 <tr><td><code>shell:startup</code> kısayolu</td><td>Oturum açıldığında</td><td>Hayır</td></tr>
 <tr><td>Kayıt defteri <code>Run</code> anahtarı</td><td>Oturum açıldığında</td><td>Hayır (<code>HKCU</code>)</td></tr>
 </tbody>
@@ -55,7 +55,7 @@ schtasks /create /tn "GunlukYedek" /tr "C:\Betikler\yedek.bat" /sc daily /st 22:
 rem Her pazartesi 09:30
 schtasks /create /tn "HaftalikRapor" /tr "C:\Betikler\rapor.bat" /sc weekly /d MON /st 09:30
 
-rem Kullanici oturum actiginda
+rem Kullanici oturum actiginda (onlogon ve onstart yonetici penceresi ister)
 schtasks /create /tn "AcilistaCalis" /tr "C:\Betikler\acilis.bat" /sc onlogon
 
 rem Her 30 dakikada bir
