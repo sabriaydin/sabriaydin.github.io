@@ -129,6 +129,9 @@ mark{padding:0 .12em;border-radius:3px;background:rgba(227,179,65,.32);color:#ff
 /* Liste alanı */
 .pg{padding-top:clamp(40px,5vw,64px);padding-bottom:24px}
 .pg>.sh:first-child{margin-top:0}
+/* Ana sayfa: vitrinin alt çizgisi listeyi ayırır; liste hemen başlar, ilk yazıda ikinci bir çizgi olmaz */
+#vitrin:not([hidden]):not(:empty)+.pg{padding-top:0}
+#vitrin:not([hidden]):not(:empty)+.pg #list>.card:first-child{border-top:0}
 .status{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-bottom:22px;color:var(--mu);font:500 .92rem var(--m)}
 .status a{color:var(--ac);border-bottom:1px solid currentColor}
 
@@ -257,18 +260,15 @@ pre{padding:18px 20px;border:1px solid var(--line);border-radius:14px;background
 .arac table{background:var(--bg)}
 
 /* ---------------------------------------------------------------- Alt bilgi */
-.foot{margin-top:clamp(72px,9vw,120px);padding:56px 0 28px;border-top:1px solid var(--line);color:var(--mu)}
-.cols{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:48px}
-.cols.c4{grid-template-columns:1.4fr 1fr 1.4fr 1fr}
-.foot h2{margin:0 0 16px;color:var(--mu2);font:500 .76rem/1.4 var(--m);letter-spacing:.1em;text-transform:uppercase}
-.foot p{max-width:40ch;font-size:.95rem;line-height:1.6}
-.foot ul{list-style:none;padding:0;display:grid;gap:10px;font-size:.95rem}
+.foot{margin-top:clamp(72px,9vw,120px);padding:40px 0 28px;border-top:1px solid var(--line);color:var(--mu)}
+.fbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 48px}
+.fme{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;min-width:0}
+.foot p{max-width:46ch;font-size:.92rem;line-height:1.6}
+.flinks{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 24px;font-size:.92rem}
 .foot a{transition:color .15s}
 .foot a:hover{color:var(--tx)}
-.flogo{display:inline-block;margin-bottom:14px}
-.fstat{margin-top:14px;color:var(--mu2);font:500 .82rem var(--m)}
-.foot ul.fsub{margin-top:8px;padding-left:14px;border-left:1px solid var(--line)}
-.foot .copy{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;max-width:none;margin-top:48px;padding-top:22px;border-top:1px solid var(--line);color:var(--mu2);font:500 .8rem/1.5 var(--m)}
+.flogo{display:inline-block}
+.foot .copy{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;max-width:none;margin-top:28px;padding-top:20px;border-top:1px solid var(--line);color:var(--mu2);font:500 .8rem/1.5 var(--m)}
 
 /* ---------------------------------------------------------------- Duyarlı düzen */
 @media(max-width:1100px){
@@ -289,7 +289,6 @@ pre{padding:18px 20px;border:1px solid var(--line);border-radius:14px;background
 .kr{grid-template-columns:56px minmax(0,1fr) 70px}
 .kr .kd{display:none}
 .tb{grid-template-columns:1fr}
-.cols.c4{grid-template-columns:1fr 1fr}
 }
 @media(max-width:700px){
 .bar{gap:12px;height:64px}
@@ -307,7 +306,7 @@ pre{padding:18px 20px;border:1px solid var(--line);border-radius:14px;background
 .pn-item{padding:24px}
 .pn-item+.pn-item,.pn-grid>span+.pn-item{border-left:0;border-top:1px solid var(--line)}
 .pn-item.r{text-align:left}
-.cols,.cols.c4{grid-template-columns:1fr;gap:32px}
+.fbar,.fme{flex-direction:column;align-items:flex-start}
 .foot .copy{flex-direction:column;align-items:flex-start}
 .arac{padding:18px}
 }
