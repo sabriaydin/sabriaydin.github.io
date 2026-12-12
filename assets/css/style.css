@@ -65,7 +65,9 @@ img,svg,video{max-width:100%}
 #s{width:240px;height:40px;padding:0 14px;border:1px solid var(--line2);border-radius:10px;background:var(--bg2);color:var(--tx);font:400 .92rem var(--h);transition:border-color .15s,box-shadow .15s,width .2s}
 #s::placeholder{color:var(--mu2)}
 #s:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px var(--ac-soft)}
-#res{position:absolute;right:0;top:calc(100% + 10px);width:400px;max-width:90vw;padding:6px;border:1px solid var(--line2);border-radius:var(--r);background:#11151b;box-shadow:0 24px 48px rgba(0,0,0,.55);overflow:hidden}
+#res{position:absolute;right:0;top:calc(100% + 10px);width:440px;max-width:90vw;max-height:calc(100vh - 110px);padding:6px;border:1px solid var(--line2);border-radius:var(--r);background:#11151b;box-shadow:0 24px 48px rgba(0,0,0,.55);overflow-y:auto;overscroll-behavior:contain}
+#res a.rf{display:block;margin-top:4px;padding:11px 14px;border-top:1px solid var(--line);border-radius:0 0 8px 8px;color:var(--ac);font:600 .85rem var(--h)}
+#res a.rf:hover,#res a.rf.sel{background:var(--bg3)}
 #res .rh{padding:8px 14px 6px;font:500 .72rem/1.4 var(--m);letter-spacing:.08em;text-transform:uppercase;color:var(--mu2)}
 #res a{display:grid;gap:3px;padding:10px 14px;border-radius:8px;line-height:1.35}
 #res a:hover,#res a.sel{background:var(--bg3)}
@@ -91,15 +93,6 @@ mark{padding:0 .12em;border-radius:3px;background:rgba(227,179,65,.32);color:#ff
 .hx .kicker{margin-bottom:16px}
 .hx-t{font-size:clamp(2rem,4.4vw,3.5rem);line-height:1.05;letter-spacing:-.04em;font-weight:800;text-wrap:balance}
 .hx-l{max-width:36em;margin-top:28px;color:var(--mu);font-size:clamp(1.05rem,1.6vw,1.3rem);line-height:1.55}
-.hx-s{display:flex;align-items:center;gap:14px;width:min(100%,760px);height:64px;margin-top:28px;padding:0 12px 0 22px;border:1px solid var(--line2);border-radius:16px;background:var(--bg2);transition:border-color .15s,box-shadow .15s}
-.hx-s:focus-within{border-color:var(--ac);box-shadow:0 0 0 4px var(--ac-soft)}
-.hx-s>span{color:var(--ac);font:700 1.1rem var(--m)}
-.hx-s input{flex:1;min-width:0;height:100%;border:0;background:none;color:var(--tx);font:400 1.1rem var(--m);outline:none}
-.hx-s input::placeholder{color:var(--mu2)}
-.hx-s .btn{height:48px}
-.hx-p{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:20px;color:var(--mu2);font-size:.95rem}
-.hx-p a{color:var(--tx2);border-bottom:1px solid var(--line2);transition:color .15s,border-color .15s}
-.hx-p a:hover{color:var(--tx);border-color:var(--ac)}
 
 /* Bölüm başlığı */
 .sh{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0 0 34px;font:700 clamp(1.7rem,3vw,2.5rem)/1.15 var(--h);letter-spacing:-.03em}
@@ -274,8 +267,9 @@ pre{padding:18px 20px;border:1px solid var(--line);border-radius:14px;background
 /* ---------------------------------------------------------------- Duyarlı düzen */
 @media(max-width:1100px){
 .burger{display:inline-grid;place-items:center;order:3;width:42px;height:42px;padding:0;border:1px solid var(--line2);border-radius:10px;font-size:1.1rem}
-.search{order:2;flex:1 1 0;min-width:0;max-width:280px;margin-left:auto}
+.search{position:static;order:2;flex:1 1 0;min-width:0;max-width:280px;margin-left:auto}
 #s{width:100%}
+#res{left:var(--gut);right:var(--gut);top:calc(100% + 8px);width:auto;max-width:560px;margin-left:auto}
 #nav{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:stretch;gap:2px;margin:0;padding:12px var(--gut) 18px;max-height:calc(100vh - 72px);overflow-y:auto;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 24px 40px rgba(0,0,0,.5)}
 #nav.open{display:flex}
 #nav>a,.dd>button{text-align:left;padding:12px 10px;font-size:1rem}
@@ -296,9 +290,6 @@ pre{padding:18px 20px;border:1px solid var(--line);border-radius:14px;background
 #hdr{min-height:65px}
 #nav{top:64px}
 .logo{font-size:.98rem}
-.hx-s{height:60px;padding:0 8px 0 16px;border-radius:14px}
-.hx-s input{font-size:1rem}
-.hx-s .btn{height:44px;padding:0 16px}
 .kr{grid-template-columns:40px minmax(0,1fr) auto;gap:14px;padding:20px 0}
 .kr b{font-size:1.5rem}
 .list .card{grid-template-columns:1fr;gap:10px;padding:24px 0}

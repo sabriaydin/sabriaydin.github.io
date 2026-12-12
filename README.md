@@ -107,7 +107,7 @@ Node.js kurulu değilse `powershell -ExecutionPolicy Bypass -File scripts\denetl
 - Yeni yazı algılama: tek dosya yükle, liste, sitemap, RSS ve arama güncellensin
 - Ana sayfada sayfalama: 5'erli sayfalar, Önceki/Sonraki düğmeleri, sayfa numaraları; kategori ve arama sonuçlarında da çalışır
 - Arama motoru ve sosyal medya paylaşımı için canonical, Open Graph, Twitter ve `BlogPosting` verisi; `sitemap.xml` (yazılar, araç, oyun ve hakkında sayfası dahil), `feed.xml`, `robots.txt`
-- Sitede arama: başlık, özet ve yazı metni; Türkçe karakterlerden bağımsız (zeka = zekâ), ok tuşlarıyla gezinme; masaüstünde `/` tuşu arama kutusuna odaklanır
+- Sitede arama (üst çubuktaki kutu): yazarken "Bunu mu arıyorsunuz?" listesinde en uygun 6 yazı, Enter ile tüm sonuçlar; başlık, özet ve yazı metni; Türkçe karakterlerden bağımsız (zeka = zekâ), ok tuşlarıyla gezinme; masaüstünde `/` tuşu arama kutusuna odaklanır
 - Ana sayfa vitrini: karşılama alanı, yazı/araç/kategori sayıları, konu kutucukları ve öne çıkan araçlar; son 21 günde yayımlanan yazılarda "Yeni" rozeti
 - Klavye ve ekran okuyucu desteği (içeriğe geç bağlantısı, açılır menü, odak göstergesi)
 - Yazı sayfalarında okuma çubuğu, önceki/sonraki yazı, benzer yazılar, bağlantıyı kopyalama, yazdırma düzeni

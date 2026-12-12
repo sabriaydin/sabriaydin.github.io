@@ -76,13 +76,26 @@ document.addEventListener('click',e=>{if(!e.target.closest('.dd'))setDd(false);i
 let sel=-1;const items=()=>[...res.querySelectorAll('a')];
 const mark=()=>items().forEach((a,i)=>a.classList.toggle('sel',i===sel));
 s.value=q.get('q')||'';
-/* Anlık arama kaldırıldı: yazarken sonuç listesi açılmaz ve liste canlı süzülmez; arama Enter ile yapılır. Kutu boşaltılırsa liste eski haline döner. */
-s.oninput=()=>{res.hidden=true;res.innerHTML='';if(page==='home'&&!s.value.trim())window.onSearch&&window.onSearch()};
-s.onfocus=loadFull;
+/* Öneri listesi: yazarken kutunun altında "Bunu mu arıyorsunuz?" başlığıyla en uygun 6 yazı açılır.
+   Sıralama: başlığın başında > başlıkta kelime başında > başlıkta > özette/kategoride > yazı metninde. Enter tüm sonuçları açar. */
+const ONERI=6;
+const puan=(p,t)=>{const ti=fold(p.title);if(ti.startsWith(t))return 5;if((' '+ti).includes(' '+t))return 4;if(ti.includes(t))return 3;
+if(fold(p.excerpt+' '+(C[p.cat]||'')).includes(t))return 2;return(full[p.id]||'').includes(t)?1:0};
+const tumu=t=>home+'?q='+encodeURIComponent(t);
+let oneriT=0;
+const oner=()=>{const ham=s.value.trim(),t=fold(ham);sel=-1;
+if(t.length<2||document.activeElement!==s){res.hidden=true;res.innerHTML='';return}
+const bul=P.map((p,i)=>[p,puan(p,t),i]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]||a[2]-b[2]);
+const eski=HL;HL=t;
+res.innerHTML=bul.length?`<div class="rh">Bunu mu arıyorsunuz?</div>${bul.slice(0,ONERI).map(([p])=>`<a href="${url(p)}"><span class="rt">${hl(p.title)}</span><span class="rc">${esc(C[p.cat]||'')}</span></a>`).join('')}<a class="rf" href="${tumu(ham)}">${bul.length>ONERI?`Tüm sonuçları gör (${bul.length})`:'Sonuçları listede göster'} →</a>`
+:`<em>"${esc(ham)}" için sonuç bulunamadı${fullState===1?' (yazı metinleri yükleniyor…)':''}</em>`;
+HL=eski;res.hidden=false};
+s.oninput=()=>{clearTimeout(oneriT);oneriT=setTimeout(oner,90);if(page==='home'&&!s.value.trim())window.onSearch&&window.onSearch()};
+s.onfocus=()=>{loadFull();if(s.value.trim())oner()};
 s.onkeydown=e=>{const it=items();
 if(e.key==='ArrowDown'&&it.length){e.preventDefault();sel=(sel+1)%it.length;mark()}
 else if(e.key==='ArrowUp'&&it.length){e.preventDefault();sel=(sel-1+it.length)%it.length;mark()}
-else if(e.key==='Enter'){if(sel>=0&&it[sel])location.href=it[sel].href;else if(page!=='home')location.href=home+'?q='+encodeURIComponent(s.value);else{loadFull();window.onSearch&&window.onSearch()}}};
+else if(e.key==='Enter'){if(sel>=0&&it[sel])location.href=it[sel].href;else if(page!=='home')location.href=tumu(s.value.trim());else{res.hidden=true;loadFull();window.onSearch&&window.onSearch()}}};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){res.hidden=true;sel=-1;setDd(false)}
 /* "/" tuşu arama kutusuna odaklanır (bir alana yazı yazılırken çalışmaz) */
 else if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||'')&&!(document.activeElement||{}).isContentEditable){e.preventDefault();s.focus()}});
@@ -90,13 +103,12 @@ if(matchMedia('(min-width:1041px) and (pointer:fine)').matches)s.placeholder='Si
 
 /* Ana sayfa */
 if(page==='home'){
-/* Vitrin (site.js > vitrin): sade karşılama; başlık, arama ve sık arananlar. Hemen ardından son yazılar gelir. */
+/* Vitrin (site.js > vitrin): sade karşılama; yalnızca başlık. Arama üst çubuktaki kutudan yapılır. Hemen ardından son yazılar gelir. */
 const V=S.vitrin||null;
 const vitrin=()=>{if(!V)return'';
 const tools=P.filter(p=>p.cat==='araclar'||p.cat==='htmlaraclari').length;
 const baslik=esc((V.baslik||S.name).replace(/\n/g,' '));
-const ara=(V.aramalar||[]).map(t=>`<a href="${home}?q=${encodeURIComponent(t)}">${esc(t)}</a>`).join('');
-return`<section class="hx" aria-labelledby="heroB"><div class="wrap"><p class="kicker">$ ${P.length} rehber · ${tools} araç · reklam yok</p><h1 class="hx-t" id="heroB">${baslik}</h1><form class="hx-s" action="${home}" method="get" role="search"><span aria-hidden="true">&gt;</span><input name="q" type="search" placeholder="${esc(V.ipucu||'format, winget, chmod, mavi ekran…')}" aria-label="Rehberlerde ara" autocomplete="off" enterkeyhint="search"><button class="btn" type="submit">Ara</button></form>${ara?`<p class="hx-p"><span>Sık arananlar:</span>${ara}</p>`:''}</div></section>`};
+return`<section class="hx" aria-labelledby="heroB"><div class="wrap"><p class="kicker">$ ${P.length} rehber · ${tools} araç · reklam yok</p><h1 class="hx-t" id="heroB">${baslik}</h1></div></section>`};
 app.innerHTML=`${V?'':`<h1 class="sr">${esc(S.name)}: ${esc(S.description||'')}</h1>`}<div id="vitrin">${vitrin()}</div><div class="wrap pg"><h2 class="sh" id="son">Son yazılar</h2><p class="status" id="cnt" hidden><span id="cntt"></span><a href="${home}">Tüm yazılara dön</a></p><div class="grid list" id="list"></div><nav class="pager" id="pager" aria-label="Sayfalama" hidden></nav><p class="sr" id="pgs" aria-live="polite"></p></div>`;
 const PER=7; // sayfa başına yazı sayısı
 const gk=v=>AG.some(g=>g.key===v)?v:'';
