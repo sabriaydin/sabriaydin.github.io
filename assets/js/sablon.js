@@ -1,6 +1,6 @@
 /* Yazı sayfası şablonu.
    Tüm kategoriler sitenin ortak temasını kullanır: koyu sayfa, geniş başlık, solda "Bu yazıda" içindekiler.
-   Kategoriler yalnızca vurgu rengiyle (assets/js/app.js içindeki PAL ya da yazının kendi --a/--b değerleri) ayrışır.
+   Kategoriler yalnızca vurgu rengiyle (assets/js/site.js içindeki colors ya da yazının kendi --a/--b değerleri) ayrışır.
    Yazı dosyalarının içeriği (başlıklar, paragraflar, tablolar, kod blokları, araçlar) taşınır, değiştirilmez.
    Görünüm assets/css/sablon.css içindedir. */
 (function (g) {

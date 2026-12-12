@@ -3,7 +3,7 @@ window.SITE = {
   name: 'Sabri Aydın',
   description: 'Teknoloji ve kodlama üzerine kişisel blog.',
 
-  // Footer'ın ilk sütunundaki metin
+  // Footer'da logonun yanındaki kısa tanıtım metni
   about: 'Teknoloji ve kodlama üzerine notlar. Beğendiğim şeyleri burada paylaşıyorum.',
 
   // Kategoriler: 'kısa-ad': 'Menüde görünen ad'
@@ -75,7 +75,7 @@ window.SITE = {
     }
   ],
 
-  // Kategori vurgu renkleri: [koyu ton, açık ton]. Ana sayfa kartları ve yazı şablonu (sablon.js) bunu kullanır.
+  // Kategori vurgu renkleri: [koyu ton, açık ton]. Ana sayfa listesi ve yazı şablonu (sablon.js) bunu kullanır.
   // Yeni kategori eklerken buraya da bir satır eklemek yeterlidir; yoksa sitenin kırmızısı kullanılır.
   colors: {
     windows: ['#0067c0', '#00a4ef'], windowsos: ['#1f4e8c', '#3d8bd9'], html: ['#e44d26', '#f0a04b'], htmlaraclari: ['#c0392b', '#ff7e5f'],
@@ -90,10 +90,8 @@ window.SITE = {
     baslik: 'Bilgisayarın için\nnet cevaplar.'
   },
 
-  // Footer'ın son sütunundaki bağlantılar (istediğin kadar ekleyebilir veya silebilirsin)
+  // Footer'ın sağındaki bağlantılar (istediğin kadar ekleyebilir veya silebilirsin)
   links: [
-    { text: 'Tüm araçlar', url: 'index.html?cat=araclar' },
-    { text: 'Online HTML Editörü', url: 'araclar/html-editor/' },
     { text: 'RSS akışı', url: 'feed.xml' },
     { text: 'Hakkında ve Gizlilik', url: 'hakkinda.html' }
   ],

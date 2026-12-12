@@ -98,37 +98,9 @@ mark{padding:0 .12em;border-radius:3px;background:rgba(227,179,65,.32);color:#ff
 .hx .wrap{padding-top:clamp(40px,6vw,72px);padding-bottom:clamp(36px,5vw,60px)}
 .hx .kicker{margin-bottom:16px}
 .hx-t{font-size:clamp(2rem,4.4vw,3.5rem);line-height:1.05;letter-spacing:-.04em;font-weight:800;text-wrap:balance}
-.hx-l{max-width:36em;margin-top:28px;color:var(--mu);font-size:clamp(1.05rem,1.6vw,1.3rem);line-height:1.55}
-
-/* Bölüm başlığı */
-.sh{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0 0 34px;font:700 clamp(1.7rem,3vw,2.5rem)/1.15 var(--h);letter-spacing:-.03em}
-.sh small{font:500 .9rem var(--m);letter-spacing:0;color:var(--mu2)}
-.kp{padding-top:clamp(64px,8vw,104px)}
-
-/* Konu satırları */
-.kr{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,380px) 80px;align-items:center;gap:24px;padding:28px 0;border-top:1px solid var(--line);transition:background .2s}
-.kr:last-child{border-bottom:1px solid var(--line)}
-.kr .kn{font:500 .92rem var(--m);color:var(--c,var(--ac))}
-.kr b{font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.1;font-weight:700;letter-spacing:-.03em;transition:transform .25s,color .2s}
-.kr .kd{color:var(--mu);font-size:1.02rem;line-height:1.5}
-.kr .kc{font:500 .92rem var(--m);color:var(--mu2);text-align:right;transition:color .2s}
-.kr:hover b{transform:translateX(8px);color:#fff}
-.kr:hover .kc{color:var(--c,var(--ac))}
-
-/* Araçlar bloğu */
-.tb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(32px,5vw,72px);align-items:center;margin-top:clamp(56px,7vw,88px);padding:clamp(32px,4.5vw,60px) clamp(24px,4.5vw,64px);border:1px solid var(--line);border-radius:24px;background:linear-gradient(135deg,rgba(61,220,151,.06),transparent 45%),var(--bg2)}
-.tb h2{margin:14px 0 0;font-size:clamp(1.9rem,3.6vw,2.8rem);line-height:1.08;font-weight:800;letter-spacing:-.035em}
-.tb p:not(.kicker){margin-top:16px;color:var(--mu);font-size:1.08rem;line-height:1.55}
-.tb .btn{margin-top:26px}
-.tb-l a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);font-size:clamp(1.05rem,1.6vw,1.3rem);font-weight:600;transition:color .15s,padding .2s}
-.tb-l a:last-child{border-bottom:0}
-.tb-l a::after{content:"→";color:var(--mu2);transition:color .15s,transform .2s}
-.tb-l a:hover{color:#fff;padding-left:6px}
-.tb-l a:hover::after{color:var(--ac);transform:translateX(4px)}
 
 /* Liste alanı */
 .pg{padding-top:clamp(40px,5vw,64px);padding-bottom:24px}
-.pg>.sh:first-child{margin-top:0}
 /* Ana sayfa: vitrinin alt çizgisi listeyi ayırır; liste hemen başlar, ilk yazıda ikinci bir çizgi olmaz */
 #vitrin:not([hidden]):not(:empty)+.pg{padding-top:0}
 #vitrin:not([hidden]):not(:empty)+.pg #list>.card:first-child{border-top:0}
@@ -286,17 +258,12 @@ pre{padding:18px 20px;border:1px solid var(--line);border-radius:14px;background
 .mg .ar{display:none}
 .menu a.sub{position:relative;padding-left:26px;color:var(--mu)}
 .menu a.sub::before{content:"–";position:absolute;left:12px;color:var(--mu2)}
-.kr{grid-template-columns:56px minmax(0,1fr) 70px}
-.kr .kd{display:none}
-.tb{grid-template-columns:1fr}
 }
 @media(max-width:700px){
 .bar{gap:12px;height:64px}
 #hdr{min-height:65px}
 #nav{top:64px}
 .logo{font-size:.98rem}
-.kr{grid-template-columns:40px minmax(0,1fr) auto;gap:14px;padding:20px 0}
-.kr b{font-size:1.5rem}
 .list .card{grid-template-columns:1fr;gap:10px;padding:24px 0}
 .list .side{flex-direction:row;align-items:center;gap:6px 12px;padding:0}
 .pager{flex-wrap:wrap}
@@ -314,7 +281,7 @@ pre{padding:18px 20px;border:1px solid var(--line);border-radius:14px;background
 
 /* ---------------------------------------------------------------- Yazdırma */
 @media print{
-#hdr,#ftr,.progress,.totop,.toast,.pn,.skip,.back,.copy-link,.pager,.hx,.kp,.tb{display:none!important}
+#hdr,#ftr,.progress,.totop,.toast,.pn,.skip,.back,.copy-link,.pager,.hx{display:none!important}
 body{background:#fff;color:#000;display:block}
 .post{max-width:none;padding:0}
 .post .body,.body h2,.body h3,.body strong,.meta,.body blockquote{color:#000}
