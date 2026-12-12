@@ -174,6 +174,36 @@ var bt=(st.replace(/\\./g,'').match(/`/g)||[]).length;if(bt%2===1)tpl=true;
 if(/\/\*/.test(st)&&st.indexOf('*/')<0)com=true;
 }
 return out.join('\n')}
+/* ---------- Sonsuz döngü koruması (yalnızca önizleme) ----------
+   for/while/do gövdesinin başına "if(__hedLP())break;" eklenir. Aynı görevde döngüler 2,5 saniyeyi aşarsa
+   döngü kırılır ve konsola uyarı yazılır; böylece otomatik çalıştırmada yarım yazılmış bir while(true){}
+   sayfayı dondurmaz. Satır sayısı değişmez, indirilen/kopyalanan koda dokunulmaz. */
+function loopProtect(s){
+var re=/\s+|\/\/[^\n]*|\/\*[\s\S]*?(?:\*\/|$)|"(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?|`(?:\\[\s\S]|[^`\\])*`?|[A-Za-z_$][\w$]*|\d[\w.]*|[\s\S]/g;
+var rx=/\/(?![*\/])(?:\\.|\[(?:\\.|[^\]\\\n])*\]|[^\/\\\n\[])+\/[a-z]*/y;
+var tk=[],m,prev='';
+while((m=re.exec(s))){var t=m[0];
+if(/^\s/.test(t)||/^\/[\/*]/.test(t))continue;
+if(t==='/'&&(prev===''||/^(return|typeof|case|in|of|delete|void|do|else)$/.test(prev)||/^[(,=:\[!&|?{};+\-*%<>~^]$/.test(prev))){rx.lastIndex=m.index;var r=rx.exec(s);if(r){re.lastIndex=rx.lastIndex;tk.push({t:'/re/',i:m.index,e:rx.lastIndex});prev='a';continue}}
+tk.push({t:t,i:m.index,e:m.index+t.length});prev=/^["'`\d]/.test(t)?'a':t}
+var ins=[];
+for(var i=0;i<tk.length;i++){var w=tk[i].t;
+if(w!=='for'&&w!=='while'&&w!=='do')continue;
+if(i>0&&(tk[i-1].t==='.'||tk[i-1].t==='?.'))continue;
+var j=i+1;
+if(w==='do'){if(tk[j]&&tk[j].t==='{')ins.push(tk[j].e);continue}
+if(w==='for'&&tk[j]&&tk[j].t==='await')j++;
+if(!tk[j]||tk[j].t!=='(')continue;
+var d=0;for(;j<tk.length;j++){if(tk[j].t==='(')d++;else if(tk[j].t===')'){d--;if(!d)break}}
+if(tk[j+1]&&tk[j+1].t==='{')ins.push(tk[j+1].e)}
+if(!ins.length)return s;
+var o='',p=0;ins.sort(function(a,b){return a-b}).forEach(function(x){o+=s.slice(p,x)+'if(__hedLP())break;';p=x});
+return o+s.slice(p)}
+/* HTML içindeki satır içi JavaScript bloklarına da aynı koruma uygulanır (src'li ve JS olmayan type'lar hariç) */
+function protectHTML(h){return h.replace(/(<script\b([^>]*)>)([\s\S]*?)(<\/script\s*>)/gi,function(all,open,at,body,close){
+if(/\bsrc\s*=/i.test(at))return all;var ty=/\btype\s*=\s*["']?([^"'\s>]+)/i.exec(at);
+if(ty&&!/^(module|text\/javascript|application\/javascript)$/i.test(ty[1]))return all;
+return open+loopProtect(body)+close})}
 /* ---------- Editör ---------- */
 function Editor(lang,host,onInput,onCaret){
 host.innerHTML='<div class="g"><div class="gi"></div></div><div class="w"><div class="cl"></div><div class="fm"></div><div class="hl"></div><textarea spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" wrap="off" aria-label="'+lang.toUpperCase()+' kodu"></textarea></div>';
@@ -334,13 +364,16 @@ return E}
 /* ---------- Şablonlar ---------- */
 var TPL=window.HED_TPL||[['Boş sayfa','','','','Başlangıç']];
 /* ---------- Durum ---------- */
-var st={html:'',css:'',js:'',tab:'html',lay:'',theme:'dark',fs:14,auto:false,dev:''};
-var had=false;try{var sv=JSON.parse(localStorage.getItem(LS)||'null');if(sv&&typeof sv==='object'){had=!!sv.saved;for(var k in st)if(k!=='auto'&&k in sv&&typeof sv[k]===typeof st[k])st[k]=sv[k]}}catch(e){}
+/* Otomatik çalıştırma varsayılan olarak açıktır ve kullanıcının seçimi hatırlanır; sonsuz döngüler loopProtect ile durdurulur */
+var st={html:'',css:'',js:'',tab:'html',lay:'',theme:'dark',fs:14,auto:true,dev:''};
+var had=false;try{var sv=JSON.parse(localStorage.getItem(LS)||'null');if(sv&&typeof sv==='object'){had=!!sv.saved;for(var k in st)if(k!=='auto'&&k in sv&&typeof sv[k]===typeof st[k])st[k]=sv[k];
+/* Eski sürüm "auto" alanını her zaman false kaydediyordu; kullanıcının gerçek seçimi "oto" alanında tutulur */
+if(typeof sv.oto==='boolean')st.auto=sv.oto}}catch(e){}
 if(!had){st.html=TPL[0][1];st.css=TPL[0][2];st.js=TPL[0][3]}
 if(!st.lay)st.lay=window.innerWidth<=820?'stack':'split';
 var eds={},cur=st.tab,saveT=0,runT=0,jsOff=0,jsN=0,errN=0;
 function save(){clearTimeout(saveT);saveT=setTimeout(function(){
-try{localStorage.setItem(LS,JSON.stringify({html:eds.html.ta.value,css:eds.css.ta.value,js:eds.js.ta.value,tab:cur,lay:st.lay,theme:st.theme,fs:st.fs,auto:st.auto,dev:st.dev,saved:1}));$('#s-save').textContent='Kaydedildi '+new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}catch(e){$('#s-save').textContent='Kaydedilemedi'}},400)}
+try{localStorage.setItem(LS,JSON.stringify({html:eds.html.ta.value,css:eds.css.ta.value,js:eds.js.ta.value,tab:cur,lay:st.lay,theme:st.theme,fs:st.fs,oto:st.auto,dev:st.dev,saved:1}));$('#s-save').textContent='Kaydedildi '+new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}catch(e){$('#s-save').textContent='Kaydedilemedi'}},400)}
 function caret(E){
 if(E!==eds[cur])return;
 var v=E.ta.value,p=E.ta.selectionStart,ls=v.lastIndexOf('\n',p-1)+1,ln=v.slice(0,p).split('\n').length;
@@ -350,21 +383,33 @@ $('#s-len').textContent=v.split('\n').length+' satır · '+v.length+' karakter'}
 function onInput(E){caret(E);save();if(st.auto){clearTimeout(runT);runT=setTimeout(run,600)}updFind()}
 $$('.hed-ed').forEach(function(h){var l=h.getAttribute('data-l');eds[l]=Editor(l,h,onInput,caret);eds[l].onRun=run;eds[l].onSave=download;eds[l].onFind=openFind;eds[l].set(st[l])});
 /* ---------- Önizleme ---------- */
-var HOOK='<script>(function(){var P=parent;function s(t,a,l){try{P.postMessage({hed:1,t:t,a:a,l:l},"*")}catch(e){}}function f(v){try{if(typeof v==="string")return v;if(v instanceof Error)return v.stack||String(v);if(typeof v==="function")return String(v);if(v&&typeof v==="object")return JSON.stringify(v,function(k,x){return typeof x==="function"?"[Function]":x},2);return String(v)}catch(e){return String(v)}}["log","info","warn","error","debug"].forEach(function(m){var o=console[m];console[m]=function(){s(m,[].slice.call(arguments).map(f));try{o.apply(console,arguments)}catch(e){}}});addEventListener("error",function(e){s("error",[e.message||"Hata"],e.lineno)});addEventListener("unhandledrejection",function(e){s("error",["Promise hatası: "+f(e.reason)])});addEventListener("message",function(e){if(e.data&&e.data.hedEval!=null){try{s("result",[f((0,eval)(e.data.hedEval))])}catch(x){s("error",[String(x)])}}})})();<\/script>';
+var HOOK='<script>(function(){var P=parent;function s(t,a,l){try{P.postMessage({hed:1,t:t,a:a,l:l},"*")}catch(e){}}function f(v){try{if(typeof v==="string")return v;if(v instanceof Error)return v.stack||String(v);if(typeof v==="function")return String(v);if(v&&typeof v==="object")return JSON.stringify(v,function(k,x){return typeof x==="function"?"[Function]":x},2);return String(v)}catch(e){return String(v)}}["log","info","warn","error","debug"].forEach(function(m){var o=console[m];console[m]=function(){s(m,[].slice.call(arguments).map(f));try{o.apply(console,arguments)}catch(e){}}});addEventListener("error",function(e){s("error",[e.message||"Hata"],e.lineno)});addEventListener("unhandledrejection",function(e){s("error",["Promise hatası: "+f(e.reason)])});addEventListener("message",function(e){if(e.data&&e.data.hedEval!=null){try{s("result",[f((0,eval)(e.data.hedEval))])}catch(x){s("error",[String(x)])}}});var S=0,C=0;window.__hedLP=function(){if(++C<1000)return false;C=0;var n=Date.now();if(!S){S=n;setTimeout(function(){S=0},0);return false}if(n-S>2500){S=0;s("error",["Sonsuz döngü olabilir: 2,5 saniyeden uzun süren döngü durduruldu."]);return true}return false}})();<\/script>';
+/* Önizlemedeki hata satırını HTML bölümündeki satıra çevirmek için: hBas = HTML'den önceki satır sayısı (parça belge),
+   stSat/stN = tam belgede </head> önüne eklenen CSS'in başladığı satır ve kapladığı satır sayısı */
+var hBas=0,stSat=0,stN=0;
 function build(clean){
 var h=eds.html.ta.value,c=eds.css.ta.value,j=eds.js.ta.value,full=/<html[\s>]|<!doctype/i.test(h);
+if(!clean){h=protectHTML(h);j=loopProtect(j)}
 var sty=c.trim()?'<style>\n'+c+'\n</style>':'',js=j.trim()?'<script>\n'+j.replace(/<\/script/gi,'<\\/script')+'\n<\/script>':'',hook=clean?'':HOOK,d;
+hBas=0;stSat=0;stN=0;
 if(full){d=h;
 if(/<head[^>]*>/i.test(d))d=d.replace(/<head[^>]*>/i,function(m){return m+hook});
 else if(/<html[^>]*>/i.test(d))d=d.replace(/<html[^>]*>/i,function(m){return m+'<head>'+hook+'</head>'});
+/* <!DOCTYPE> her zaman ilk satırda kalmalı; önüne bir şey eklenirse sayfa "quirks" kipine düşer */
+else if(/<!doctype[^>]*>/i.test(d))d=d.replace(/<!doctype[^>]*>/i,function(m){return m+hook});
 else d=hook+d;
-if(sty){if(/<\/head>/i.test(d))d=d.replace(/<\/head>/i,function(){return sty+'\n</head>'});else d=d+sty}
-if(js){if(/<\/body>/i.test(d))d=d.replace(/<\/body>/i,function(){return js+'\n</body>'});else d=d+'\n'+js}
+if(sty){var hk=d.search(/<\/head>/i);
+if(hk>-1){stSat=d.slice(0,hk).split('\n').length;stN=sty.split('\n').length;d=d.slice(0,hk)+sty+'\n'+d.slice(hk)}else d=d+sty}
+if(js){if(/<\/body>/i.test(d))d=d.replace(/<\/body>(?![\s\S]*<\/body>)/i,function(){return js+'\n</body>'});else d=d+'\n'+js}
 }else{
-var t=(/<title>([\s\S]*?)<\/title>/i.exec(h)||[0,'Belge'])[1];
-d='<!DOCTYPE html>\n<html lang="tr">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>'+(clean?'Belge':'Önizleme')+'</title>\n'+hook+(sty?sty+'\n':'')+'</head>\n<body>\n'+h+'\n'+js+'\n</body>\n</html>'}
+d='<!DOCTYPE html>\n<html lang="tr">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>'+(clean?'Belge':'Önizleme')+'</title>\n'+hook+(sty?sty+'\n':'')+'</head>\n<body>\n';
+hBas=d.split('\n').length-1;d+=h+'\n'+js+'\n</body>\n</html>'}
 if(!clean&&js){var ix=d.indexOf(js);jsOff=ix<0?0:d.slice(0,ix).split('\n').length;jsN=j.split('\n').length}else{jsOff=0;jsN=0}
 return d}
+/* Önizleme satırı → HTML bölümündeki satır (bulunamazsa 0) */
+function htmlSatir(l){var n=eds.html.ta.value.split('\n').length,x;
+if(stN){if(l>stSat&&l<stSat+stN)return 0;x=l>=stSat+stN?l-stN:l}else x=l-hBas;
+return x>=1&&x<=n?x:0}
 var ifr=$('#h-if'),cl=$('#h-cl'),cn=$('#h-cn');
 function log(t,txt){var d=document.createElement('div');d.className=t;d.textContent=txt;cl.appendChild(d);while(cl.childNodes.length>400)cl.removeChild(cl.firstChild);cl.scrollTop=cl.scrollHeight;
 if(t==='error'){errN++;cn.classList.add('er')}cn.textContent=cl.childNodes.length}
@@ -373,7 +418,9 @@ function run(){clearTimeout(runT);clearCons();ifr.srcdoc=build(false)}
 window.addEventListener('message',function(e){
 if(e.source!==ifr.contentWindow||!e.data||!e.data.hed)return;
 var t=e.data.t,a=e.data.a||[],txt=a.join(' ');
-if(t==='error'&&e.data.l&&e.data.l>jsOff&&e.data.l<=jsOff+jsN+1)txt+='  (JS satır '+(e.data.l-jsOff)+')';
+if(t==='error'&&e.data.l){var L=e.data.l,hs;
+if(jsN&&L>jsOff&&L<=jsOff+jsN)txt+='  (JS satır '+(L-jsOff)+')';
+else if((hs=htmlSatir(L)))txt+='  (HTML satır '+hs+')'}
 log(t==='debug'?'log':t,txt)});
 /* ---------- Araç çubuğu ---------- */
 function setTab(l){cur=l;$$('.hed-tab').forEach(function(b){b.setAttribute('aria-selected',b.getAttribute('data-l')===l?'true':'false')});
@@ -403,7 +450,11 @@ eds.html.set(TPL[0][1]);eds.css.set(TPL[0][2]);eds.js.set(TPL[0][3]);setTab('htm
 $('#h-fmt').onclick=function(){var E=eds[cur];if(E.reindent())log('sys',cur.toUpperCase()+' girintileri düzenlendi.');else log('sys','Girintiler zaten düzgün.')};
 function copyText(t){return(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()).catch(function(){var x=document.createElement('textarea');x.value=t;x.style.cssText='position:fixed;opacity:0';document.body.appendChild(x);x.select();try{document.execCommand('copy')}catch(e){}x.remove()})}
 $('#h-copy').onclick=function(){var b=this;copyText(build(true)).then(function(){b.textContent='Kopyalandı ✓';setTimeout(function(){b.textContent='Kopyala'},1500)})};
-function download(){var blob=new Blob([build(true)],{type:'text/html;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='sayfa.html';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)}
+/* İndirilen dosyanın adı HTML'deki <title>'dan üretilir: "Kişisel Portföy" → kisisel-portfoy.html */
+function dosyaAdi(){var t=(/<title[^>]*>([\s\S]*?)<\/title>/i.exec(eds.html.ta.value)||[0,''])[1],tr={'ç':'c','ğ':'g','ı':'i','ö':'o','ş':'s','ü':'u','â':'a','î':'i','û':'u'};
+t=t.toLocaleLowerCase('tr').replace(/[çğıöşüâîû]/g,function(c){return tr[c]}).replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60);
+return(t&&t!=='belge'?t:'sayfa')+'.html'}
+function download(){var blob=new Blob([build(true)],{type:'text/html;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=dosyaAdi();document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)}
 $('#h-dl').onclick=download;
 $('#h-tab').onclick=function(){var blob=new Blob([build(true)],{type:'text/html;charset=utf-8'}),u=URL.createObjectURL(blob);window.open(u,'_blank','noopener');setTimeout(function(){URL.revokeObjectURL(u)},60000)};
 var file=$('#h-file');$('#h-open').onclick=function(){file.click()};
@@ -464,5 +515,5 @@ window.addEventListener('resize',function(){for(var k in eds)eds[k].sync()});
 root.style.setProperty('--fs',st.fs+'px');setTheme(st.theme);setLay(st.lay);setDev(st.dev);setTab(st.tab||'html');
 for(var k2 in eds)eds[k2].render();
 caret(eds[cur]);run();
-window.__hed={eds:eds,run:run,emmet:emmet,build:build,st:st};
+window.__hed={eds:eds,run:run,emmet:emmet,build:build,st:st,loopProtect:loopProtect,dosyaAdi:dosyaAdi};
 })();
