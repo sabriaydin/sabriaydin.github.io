@@ -73,7 +73,7 @@ Her yazıda `<!--kalip:head-->` … `<!--/kalip:head-->`, `<!--kalip:ust-->` …
 ## Kalite denetimi
 `node scripts/build.mjs --deploy _site --base https://...` ardından `node scripts/denetle.mjs _site`: kırık bağlantı ve görsel, eksik veya yinelenen başlık/özet, h1 sayısı, kırık içindekiler bağlantısı, alt metni olmayan görsel gibi sorunları listeler. GitHub Actions bunu her yayında çalıştırır; sonuç Actions sayfasında görünür ve yayını durdurmaz.
 
-Node.js kurulu değilse `powershell -ExecutionPolicy Bypass -File scripts\denetle.ps1` derleme yapmadan depodaki HTML dosyalarını tarar. Kırık iç bağlantı ve eksik dosya, kırık çapa, yinelenen id, `noopener` olmadan `target="_blank"`, `http://` bağlantı, alt'sız görsel; yazılarda eksik kalıp/özet/kategori, kapanmayan etiket ve birden fazla h1; `posts/index.js` ile dosyaların uyumu. Her türden ilk 25 kaydı gösterir, hepsi için `-Tum` eklenir. Sorun yoksa "Sorun bulunmadı." yazar.
+Node.js kurulu değilse `powershell -ExecutionPolicy Bypass -File scripts\denetle.ps1` derleme yapmadan depodaki HTML dosyalarını tarar. Kırık iç bağlantı ve eksik dosya, kırık çapa, yinelenen id, `noopener` olmadan `target="_blank"`, `http://` bağlantı, alt'sız görsel; yazılarda eksik kalıp/özet/kategori, kapanmayan etiket ve birden fazla h1; `tarih` biçimi, gelecek tarih ve aynı kategoride aynı güne düşen birden fazla yazı; `posts/index.js` ile dosyaların uyumu. Her türden ilk 25 kaydı gösterir, hepsi için `-Tum` eklenir. Sorun yoksa "Sorun bulunmadı." yazar.
 
 ## Proje ve program sayfaları (projeler/)
 - Her proje kendi klasöründe, kendi tasarımıyla durur (`projeler/oyunlar/`, `projeler/programlar/`, `projeler/diger/`). Menüde görünmesi için `assets/js/site.js` içindeki `menus` > `Projeler` bölümüne bir satır eklenir.

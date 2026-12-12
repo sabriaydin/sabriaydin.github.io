@@ -3,6 +3,7 @@
 #   - kırık iç bağlantı ve eksik dosya (href/src), kırık sayfa içi çapa (#...), yinelenen id
 #   - target="_blank" olup rel="noopener" olmayan bağlantılar, http:// bağlantılar, alt'sız görseller
 #   - yazılarda (posts/): kalıp bloğu, özet, kategori, açılıp kapanmayan etiketler, birden fazla h1, boş başlık/paragraf
+#   - yayın tarihi: biçim (YYYY-MM-DD SS:DD), gelecek tarih, aynı kategoride aynı güne birden fazla yazı
 #   - posts/index.js listesi ile posts/*.html dosyalarının uyumu
 # Kullanım:
 #   powershell -ExecutionPolicy Bypass -File scripts\denetle.ps1          (her türden ilk 25 kayıt)
@@ -15,6 +16,7 @@ param(
 $Root = (Resolve-Path $Root).Path.TrimEnd('\')
 $e = New-Object Text.UTF8Encoding($false)
 $R = [ordered]@{}
+$Gunler = @{}
 function Add-Kayit($k, $m) { if (-not $R.Contains($k)) { $R[$k] = New-Object System.Collections.Generic.List[string] }; $R[$k].Add($m) }
 
 $files = Get-ChildItem $Root -Recurse -Include *.html -File | Where-Object { $_.FullName -notmatch '\\(node_modules|_site|\.git|kalip)\\' }
@@ -67,7 +69,22 @@ foreach ($f in $files) {
     if ($n -gt 1) { Add-Kayit 'ÇOK-H1' "$rel $n" }
     foreach ($m in [regex]::Matches($body, '<(h[1-6])\b[^>]*>\s*</\1>')) { Add-Kayit 'BOŞ-BAŞLIK' "$rel $($m.Value)" }
     if ($body -match '<p>\s*</p>') { Add-Kayit 'BOŞ-P' $rel }
+    $tm = [regex]::Match($t, '<meta name="tarih" content="(\d{4}-\d{2}-\d{2}) \d{2}:\d{2}"')
+    if ($f.Name -like '_*') { }
+    elseif (-not $tm.Success) { Add-Kayit 'TARİH-YOK/BİÇİM' $rel }
+    else {
+      if ($tm.Groups[1].Value -gt (Get-Date).ToString('yyyy-MM-dd')) { Add-Kayit 'TARİH-GELECEKTE' "$rel $($tm.Groups[1].Value)" }
+      $kat = [regex]::Match($t, '<meta name="kategori" content="([^"]+)"').Groups[1].Value
+      $gun = "$kat|$($tm.Groups[1].Value)"
+      if (-not $Gunler.ContainsKey($gun)) { $Gunler[$gun] = New-Object System.Collections.Generic.List[string] }
+      $Gunler[$gun].Add($f.BaseName)
+    }
   }
+}
+
+# kural: aynı kategoride aynı güne birden fazla yazı düşmemeli
+foreach ($k in $Gunler.Keys) {
+  if ($Gunler[$k].Count -gt 1) { Add-Kayit 'AYNI-KATEGORİ-AYNI-GÜN' "$($k.Replace('|',' ')): $($Gunler[$k] -join ', ')" }
 }
 
 # posts/index.js listesi ile dosyalar
