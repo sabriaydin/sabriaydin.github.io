@@ -80,7 +80,7 @@
 <ol>
 <li>Sistemi güncelleyin:
 <pre>sudo dnf upgrade</pre></li>
-<li>Ek paketlere ihtiyacınız varsa EPEL deposunu ve onun gerektirdiği CRB deposunu etkinleştirin:
+<li>Ek paketlere ihtiyacınız varsa EPEL deposunu ve onun gerektirdiği CRB deposunu etkinleştirin (8 serisinde <code>crb</code> yerine <code>powertools</code> yazılır):
 <pre>sudo dnf config-manager --set-enabled crb
 sudo dnf install epel-release</pre></li>
 <li>SSH ile uzaktan yönetecekseniz parola yerine anahtarla giriş ayarlayın; açtığınız servisler için yalnızca gerekli portlara firewalld’de izin verin.</li>

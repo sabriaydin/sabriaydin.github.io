@@ -93,9 +93,10 @@ for %%f in (*.%~1) do (
         echo Atlandi, ayni adda dosya var: %%f
     ) else (
         if not exist "%ALT%\" md "%ALT%"
-        move "%%f" "%ALT%\" &gt;nul
-        echo Tasindi: %%f  ^&gt;  %ALT%
-        set /a TOPLAM+=1
+        move "%%f" "%ALT%\" &gt;nul 2&gt;&amp;1 &amp;&amp; (
+            echo Tasindi: %%f  ^&gt;  %ALT%
+            set /a TOPLAM+=1
+        ) || echo Tasinamadi, dosya acik olabilir: %%f
     )
 )
 shift
@@ -107,7 +108,7 @@ goto :dongu</pre>
 <li><code>call :tasi Resimler jpg png ...</code>: İlk değer klasör adı, geri kalanlar uzantılardır. Alt program <code>shift</code> ile ilk değeri atıp uzantıları teker teker işler. <code>call</code> ile alt program çağırma <a href="egitim-05-goto-call.html">etiketler, goto ve call</a> rehberinde, <code>shift</code> ise <a href="egitim-06-parametreler.html">parametreler</a> rehberinde anlatılıyor.</li>
 <li><code>for %%f in (*.%~1)</code>: O uzantıdaki her dosya için döngüyü bir kez çalıştırır. Joker karakterli <code>for</code> kullanımı için <a href="egitim-04-for-donguleri.html">for döngüleri</a> rehberine bakabilirsiniz.</li>
 <li><code>if exist "%ALT%\%%f"</code>: Hedefte aynı adlı dosya varsa üzerine yazmaz, atlar ve haber verir.</li>
-<li><code>set /a TOPLAM+=1</code>: Taşınan dosya sayısını sayar. Sayaç döngü içinde güncellendiği için sonda <code>%TOPLAM%</code> ile yazdırılır.</li>
+<li><code>set /a TOPLAM+=1</code>: Taşınan dosya sayısını sayar. <code>&amp;&amp;</code> sayesinde yalnızca gerçekten taşınan dosyalar sayılır; başka bir programda açık olduğu için taşınamayan dosya ayrıca bildirilir. Sayaç döngü içinde güncellendiği için sonda <code>%TOPLAM%</code> ile yazdırılır.</li>
 </ul>
 <h2 id="b3">Özelleştirme</h2>
 <ul>

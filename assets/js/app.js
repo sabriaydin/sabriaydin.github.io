@@ -15,16 +15,32 @@ const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const toastEl=document.createElement('div');toastEl.className='toast';toastEl.setAttribute('role','status');toastEl.setAttribute('aria-live','polite');document.body.appendChild(toastEl);
 let toastT=0;window.toast=m=>{toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>toastEl.classList.remove('on'),2000)};
 /* Arama vurgusu: Türkçe karakter ve büyük/küçük harf farkı gözetmeden eşleşen kısmı <mark> ile işaretler */
-let HL='';
-const hl=s=>{s=String(s);if(!HL)return esc(s);let f='';const map=[];for(let i=0;i<s.length;i++){const x=fold(s[i]);for(let k=0;k<x.length;k++)map.push(i);f+=x}
-const rs=[];let a=f.indexOf(HL);while(a>-1){const st=map[a],en=map[a+HL.length-1]+1;if(rs.length&&st<=rs[rs.length-1][1])rs[rs.length-1][1]=Math.max(rs[rs.length-1][1],en);else rs.push([st,en]);a=f.indexOf(HL,a+HL.length)}
+let HL=[];
+const hl=s=>{s=String(s);if(!HL.length)return esc(s);let f='';const map=[];for(let i=0;i<s.length;i++){const x=fold(s[i]);for(let k=0;k<x.length;k++)map.push(i);f+=x}
+const ham=[];HL.forEach(w=>{let a=f.indexOf(w);while(a>-1){ham.push([map[a],map[a+w.length-1]+1]);a=f.indexOf(w,a+w.length)}});
+const rs=[];ham.sort((x,y)=>x[0]-y[0]).forEach(([st,en])=>{if(rs.length&&st<=rs[rs.length-1][1])rs[rs.length-1][1]=Math.max(rs[rs.length-1][1],en);else rs.push([st,en])});
 if(!rs.length)return esc(s);let o='',p=0;rs.forEach(([x,y])=>{o+=esc(s.slice(p,x))+'<mark>'+esc(s.slice(x,y))+'</mark>';p=y});return o+esc(s.slice(p))};
 
-/* Yazı metinleri (yalnızca http/https üzerinde, arama ilk kullanıldığında yüklenir) */
+/* Yazı metinleri (yalnızca http/https üzerinde, arama ilk kullanıldığında yüklenir).
+   Yayınlanmış sitede tek dosyadan gelir (posts/arama.json, scripts/build.mjs üretir); o dosya yoksa yazılar tek tek okunur. */
 const full={};let fullState=0;
 const loadFull=()=>{if(fullState||!/^https?:/.test(location.protocol))return;fullState=1;
-Promise.all(P.map(p=>fetch(url(p)).then(r=>r.ok?r.text():'').then(t=>{const b=new DOMParser().parseFromString(t,'text/html').querySelector('.post .body');if(b)b.querySelectorAll('script,style,.px-hero,.px-toc').forEach(e=>e.remove());full[p.id]=fold(b?b.textContent:'')}).catch(()=>{}))).then(()=>{fullState=2;if(s.value.trim())s.oninput()})};
-const find=t=>{t=fold(t.trim());return t?P.filter(p=>(fold(p.title+' '+p.excerpt+' '+(C[p.cat]||''))+' '+(full[p.id]||'')).includes(t)):P};
+const bitti=()=>{fullState=2;if(s.value.trim())s.oninput();if(page==='home'&&new URLSearchParams(location.search).get('q'))window.onSearch&&window.onSearch()};
+fetch(root+'posts/arama.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{Object.keys(j).forEach(k=>{full[k]=duz(j[k])})}).catch(tekTek).then(bitti)};
+const tekTek=()=>Promise.all(P.map(p=>fetch(url(p)).then(r=>r.ok?r.text():'').then(t=>{const b=new DOMParser().parseFromString(t,'text/html').querySelector('.post .body');if(b)b.querySelectorAll('script,style,.px-hero,.px-toc').forEach(e=>e.remove());full[p.id]=duz(b?b.textContent:'')}).catch(()=>{})));
+/* Arama: her kelime ayrı aranır, sıraları önemli değildir; hepsinin yazıda geçmesi gerekir.
+   3'ten az sonuç varsa uzun kelimelerin ekleri atılarak bulunanlar da sona eklenir (açılıyor -> açılı: açılış, açılır).
+   Kelime puanı: başlığın başında 5 > başlıkta kelime başında 4 > başlıkta 3 > özette/kategoride 2 > yazı metninde 1. */
+const kelimeler=t=>{const w=[...new Set(t.split(/\s+/).filter(Boolean))],u=w.filter(x=>x.length>1);return u.length?u:w};
+const kok=w=>w.length>=7&&/^\p{L}+$/u.test(w)?w.slice(0,w.length-(w.length>7?3:2)):w;
+/* "Wi-Fi" ile "wifi" aynı sayılır */
+const duz=x=>fold(x).replace(/wi-fi/g,'wifi');
+const BI=new Map(),bilgi=p=>{let b=BI.get(p.id);if(!b){b={t:' '+duz(p.title),e:duz(p.excerpt+' '+(C[p.cat]||''))};BI.set(p.id,b)}return b};
+const puan=(p,ws,t)=>{const b=bilgi(p);let n=0;for(const w of ws){const v=b.t.startsWith(' '+w)?5:b.t.includes(' '+w)?4:b.t.includes(w)?3:b.e.includes(w)?2:(full[p.id]||'').includes(w)?1:0;if(!v)return 0;n+=v}
+return n/ws.length+(ws.length>1&&b.t.includes(t)?3:0)};
+const ara=ham=>{const t=duz(ham.trim());let ws=kelimeler(t);const bul=()=>P.map((p,i)=>[p,puan(p,ws,t),i]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]||a[2]-b[2]);
+let r=bul();if(r.length<3){const k=ws.map(kok);if(k.some((x,i)=>x!==ws[i])){const e=ws,v=new Set(r.map(x=>x[0]));ws=k;const ek=bul().filter(x=>!v.has(x[0]));if(ek.length)r=r.concat(ek);else ws=e}}return{ws,r:r.map(x=>x[0])}};
+const find=t=>t.trim()?ara(t).r:P;
 
 /* "Bunu mu demek istediniz?": yazım hatalı aramayı başlık ve özetlerdeki kelimelere göre düzeltir (winodws -> windows).
    Sözlük ilk kullanımda kurulur; her kelimenin sitede en sık geçen yazılışı gösterilir. */
@@ -91,19 +107,17 @@ let sel=-1;const items=()=>[...res.querySelectorAll('a')];
 const mark=()=>items().forEach((a,i)=>a.classList.toggle('sel',i===sel));
 s.value=q.get('q')||'';
 /* Öneri listesi: yazarken kutunun altında "Bunu mu arıyorsunuz?" başlığıyla en uygun 6 yazı açılır.
-   Sıralama: başlığın başında > başlıkta kelime başında > başlıkta > özette/kategoride > yazı metninde. Enter tüm sonuçları açar. */
+   Sıralama yukarıdaki kelime puanına göredir. Enter tüm sonuçları açar. */
 const ONERI=6;
-const puan=(p,t)=>{const ti=fold(p.title);if(ti.startsWith(t))return 5;if((' '+ti).includes(' '+t))return 4;if(ti.includes(t))return 3;
-if(fold(p.excerpt+' '+(C[p.cat]||'')).includes(t))return 2;return(full[p.id]||'').includes(t)?1:0};
 const tumu=t=>home+'?q='+encodeURIComponent(t);
 let oneriT=0;
 const oner=()=>{const ham=s.value.trim(),t=fold(ham);sel=-1;
 if(t.length<2||document.activeElement!==s){res.hidden=true;res.innerHTML='';return}
-const bul=P.map((p,i)=>[p,puan(p,t),i]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]||a[2]-b[2]);
-const eski=HL;HL=t;
+const {ws,r:bul}=ara(ham);
+const eski=HL;HL=ws;
 const dz=bul.length<3?duzelt(ham):'';
 const dzSatir=dz?`<a class="rd" href="${tumu(dz)}" data-q="${esc(dz)}">Bunu mu demek istediniz: <b>${esc(dz)}</b>?</a>`:'';
-res.innerHTML=bul.length?`${dzSatir}<div class="rh">Bunu mu arıyorsunuz?</div>${bul.slice(0,ONERI).map(([p])=>`<a href="${url(p)}"><span class="rt">${hl(p.title)}</span><span class="rc">${esc(C[p.cat]||'')}</span></a>`).join('')}<a class="rf" href="${tumu(ham)}">${bul.length>ONERI?`Tüm sonuçları gör (${bul.length})`:'Sonuçları listede göster'} →</a>`
+res.innerHTML=bul.length?`${dzSatir}<div class="rh">Bunu mu arıyorsunuz?</div>${bul.slice(0,ONERI).map(p=>`<a href="${url(p)}"><span class="rt">${hl(p.title)}</span><span class="rc">${esc(C[p.cat]||'')}</span></a>`).join('')}<a class="rf" href="${tumu(ham)}">${bul.length>ONERI?`Tüm sonuçları gör (${bul.length})`:'Sonuçları listede göster'} →</a>`
 :`<em>"${esc(ham)}" için sonuç bulunamadı${fullState===1?' (yazı metinleri yükleniyor…)':''}</em>${dzSatir}`;
 HL=eski;res.hidden=false};
 /* Düzeltme önerisine tıklanınca kutuya yazılır ve öneriler yenilenir */
@@ -127,9 +141,10 @@ const V=S.vitrin||null;
 const vitrin=()=>{if(!V)return'';
 const tools=P.filter(p=>p.cat==='araclar'||p.cat==='htmlaraclari').length;
 const baslik=esc((V.baslik||S.name).replace(/\n/g,' '));
-return`<section class="hx" aria-labelledby="heroB"><div class="wrap"><p class="kicker">$ ${P.length} rehber · ${tools} araç · reklam yok</p><h1 class="hx-t" id="heroB">${baslik}</h1></div></section>`};
-app.innerHTML=`${V?'':`<h1 class="sr">${esc(S.name)}: ${esc(S.description||'')}</h1>`}<div id="vitrin">${vitrin()}</div><div class="wrap pg"><h2 class="sr" id="son">Son yazılar</h2><p class="status" id="cnt" hidden><span id="cntt"></span><a href="${home}">Tüm yazılara dön</a></p><div class="grid list" id="list"></div><nav class="pager" id="pager" aria-label="Sayfalama" hidden></nav><p class="sr" id="pgs" aria-live="polite"></p></div>`;
+return`<section class="hx" aria-labelledby="heroB"><div class="wrap"><p class="kicker">$ ${P.length-tools} yazı · ${tools} araç · reklam yok</p><h1 class="hx-t" id="heroB">${baslik}</h1></div></section>`};
+app.innerHTML=`${V?'':`<h1 class="sr">${esc(S.name)}: ${esc(S.description||'')}</h1>`}<div id="vitrin">${vitrin()}</div><div class="wrap pg"><h1 class="fh" id="fh" hidden></h1><h2 class="sr" id="son">Son yazılar</h2><p class="status" id="cnt" hidden><span id="cntt"></span><a href="${home}">Tüm yazılara dön</a></p><div class="grid list" id="list"></div><nav class="pager" id="pager" aria-label="Sayfalama" hidden></nav><p class="sr" id="pgs" aria-live="polite"></p></div>`;
 const PER=7; // sayfa başına yazı sayısı
+const ANA=document.title;
 const gk=v=>AG.some(g=>g.key===v)?v:'';
 let tot=1,cat=C[q.get('cat')]?q.get('cat'):'',grp=cat?'':gk(q.get('grup')),pg=Math.max(1,parseInt(q.get('sayfa'),10)||1),last=s.value.trim();
 const qs=n=>{const u=new URLSearchParams(),t=s.value.trim();if(cat)u.set('cat',cat);else if(grp)u.set('grup',grp);if(t)u.set('q',t);if(n>1)u.set('sayfa',n);return u.toString()};
@@ -138,11 +153,14 @@ const href=n=>home+(qs(n)?'?'+qs(n):'');
 const nums=(n,c)=>{let a=[];if(n<=9)for(let i=1;i<=n;i++)a.push(i);else if(c<=4)a=[1,2,3,4,5,n];else if(c>=n-3)a=[1,n-4,n-3,n-2,n-1,n];else a=[1,c-1,c,c+1,n];const o=[];a.forEach((v,i)=>{if(i&&v-a[i-1]>1)o.push(0);o.push(v)});return o};
 const pb=(n,t,rel,off)=>off?`<span class="pgb off" aria-hidden="true">${t}</span>`:`<a class="pgb" rel="${rel}" href="${href(n)}" data-p="${n}">${t}</a>`;
 const pager=(n,c)=>`${pb(c-1,'‹ Önceki','prev',c<=1)}<ul>${nums(n,c).map(v=>v?`<li><a class="pgn" href="${href(v)}" data-p="${v}" aria-label="Sayfa ${v}"${v===c?' aria-current="page"':''}>${v}</a></li>`:'<li><button type="button" class="gap" data-gap aria-label="Sayfa numarası yaz ve git">…</button></li>').join('')}</ul>${pb(c+1,'Sonraki ›','next',c>=n)}`;
-const draw=()=>{window.lxMount&&lxMount(cat,grp);HL=fold(s.value.trim());const term=s.value.trim(),gi=grp?AG.find(g=>g.key===grp):null,f=!!(term||cat||gi);let r=find(term).filter(p=>cat?p.cat===cat:gi?leafCats(gi.items).includes(p.cat):true).filter(p=>!window.LXF||LXF.pass(p));pinCtx=term?0:(cat||gi?2:1);if(pinCtx)r=r.filter(pinOn).concat(r.filter(p=>!pinOn(p)));
+const draw=()=>{window.lxMount&&lxMount(cat,grp);const term=s.value.trim(),gi=grp?AG.find(g=>g.key===grp):null,f=!!(term||cat||gi);const bulunan=term?ara(term):{ws:[],r:P};HL=bulunan.ws;let r=bulunan.r.filter(p=>cat?p.cat===cat:gi?leafCats(gi.items).includes(p.cat):true).filter(p=>!window.LXF||LXF.pass(p));pinCtx=term?0:(cat||gi?2:1);if(pinCtx)r=r.filter(pinOn).concat(r.filter(p=>!pinOn(p)));
 if(term!==last){pg=1;last=term}
 const n=Math.max(1,Math.ceil(r.length/PER));pg=Math.min(pg,n);tot=n;
 $('#vitrin').hidden=f||pg>1;$('#son').hidden=f;
-$('#cnt').hidden=!f;$('#cntt').textContent=[cat&&C[cat]+' kategorisi',gi&&gi.name+' kategorisi',term&&'“'+term+'” araması'].filter(Boolean).join(' ve ')+': '+r.length+' yazı';
+/* Kategori, grup, arama ve ileri sayfaların kendi başlığı ve sekme adı olur */
+const ad=[cat?C[cat]:gi?gi.name:'',term&&'“'+term+'” araması'].filter(Boolean).join(': ')||(pg>1?'Tüm yazılar':'');
+$('#fh').hidden=!ad;$('#fh').textContent=ad;document.title=ad?ad+(pg>1?' (sayfa '+pg+')':'')+' | '+S.name:ANA;
+$('#cnt').hidden=!f;$('#cntt').textContent=r.length+' yazı';
 const dz=term&&r.length<3?duzelt(term):'';
 $('#list').innerHTML=(dz?`<p class="dz">Bunu mu demek istediniz: <a href="${tumu(dz)}" data-q="${esc(dz)}">${esc(dz)}</a>?</p>`:'')+(r.length?r.slice((pg-1)*PER,pg*PER).map(p=>card(p)).join(''):`<p class="mu">${term?'Eşleşen yazı yok. Başka bir kelime deneyin.':(window.LXF&&LXF.active?'Seçtiğiniz ölçütlere uyan dağıtım yok. Ölçütleri gevşetmeyi deneyin.':'Bu kategoride henüz yazı yok.')}</p>`);
 const pn=$('#pager');pn.hidden=n<2;pn.innerHTML=n>1?pager(n,pg):'';$('#pgs').textContent=n>1?`Sayfa ${pg} / ${n}`:'';
@@ -161,7 +179,7 @@ i.onblur=()=>setTimeout(()=>{if(i.isConnected)$('#pager').innerHTML=pager(tot,pg
 const a=e.target.closest('a[data-p]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button)return;e.preventDefault();go(+a.dataset.p)});
 addEventListener('popstate',()=>{const u=new URLSearchParams(location.search);cat=C[u.get('cat')]?u.get('cat'):'';grp=cat?'':gk(u.get('grup'));s.value=u.get('q')||'';last=s.value.trim();pg=Math.max(1,parseInt(u.get('sayfa'),10)||1);draw()});
 $('#list').addEventListener('click',e=>{const a=e.target.closest('.dz a');if(!a)return;e.preventDefault();s.value=a.dataset.q;pg=1;draw()});
-window.onSearch=draw;window.lxRedraw=()=>{pg=1;draw()};draw()}
+window.onSearch=draw;window.lxRedraw=()=>{pg=1;draw()};draw();if(last)loadFull()}
 
 /* Yazı sayfası: yazı metni HTML içinde hazır gelir; burada üst bölüm (yayınlanmış sitede zaten hazırdır) ve ek bölümler eklenir */
 if(page==='post'){
@@ -193,11 +211,13 @@ const ds=(document.querySelector('meta[name="description"]')||{}).content||'',mt
 const toc=hs.length>2?`<nav class="px-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol>${hs.map(h=>`<li><a href="#${h.id}">${esc(h.textContent)}</a></li>`).join('')}</ol></nav>`:'';
 bd.insertAdjacentHTML('afterbegin',`<div class="px-hero"><small>${esc(C[cat]||cat)}</small><p>${esc(ds)}</p></div>${toc}`)}}
 if(i>-1){
-/* Önceki / sonraki: ana sayfadaki liste sırasına göre */
-const prev=P[i-1],next=P[i+1];
+/* Önceki / sonraki: ders serilerinde (site.js > seri) ders numarasına göre, diğer yazılarda ana sayfadaki liste sırasına göre */
+const no=p=>+((p.id.match(/-(\d+)-/)||[])[1]||0),ders=(S.seri||[]).includes(P[i].cat)&&no(P[i])>0;
+const L=ders?P.filter(p=>p.cat===P[i].cat&&no(p)).sort((a,b)=>no(a)-no(b)):P,li=L.indexOf(P[i]);
+const prev=L[li-1],next=L[li+1],yd=ders?'ders':'yazı';
 const pn=(p,l,c)=>p?`<a class="pn-item ${c}" href="${url(p)}"><small>${l}</small><b>${esc(p.title)}</b></a>`:'<span></span>';
 let h='';
-if(prev||next)h+=`<nav class="wrap pn" aria-label="Yazılar arası gezinme"><div class="pn-grid">${pn(prev,'‹ Önceki yazı','l')}${pn(next,'Sonraki yazı ›','r')}</div></nav>`;
+if(prev||next)h+=`<nav class="wrap pn" aria-label="Yazılar arası gezinme"><div class="pn-grid">${pn(prev,'‹ Önceki '+yd,'l')}${pn(next,'Sonraki '+yd+' ›','r')}</div></nav>`;
 app.insertAdjacentHTML('beforeend',h)}
 /* Yana kaydırılabilen kod blokları klavyeyle de kaydırılabilsin */
 const prePin=()=>art.querySelectorAll('pre,table').forEach(e=>{e.scrollWidth>e.clientWidth?e.tabIndex=0:e.removeAttribute('tabindex')});prePin();addEventListener('resize',prePin);
@@ -209,7 +229,9 @@ art.querySelectorAll('.body>pre,.body>section>pre').forEach(pre=>{
   const icoOk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>';
   btn.innerHTML=icoCopy+'<span>Kopyala</span>';
   btn.onclick=async()=>{
-    const txt=pre.textContent;let ok=false;
+    /* Düğme <pre> içinde durduğu için kendi yazısı kopyaya karışmasın */
+    const kl=pre.cloneNode(true);kl.querySelectorAll('.code-copy').forEach(b=>b.remove());
+    const txt=kl.textContent;let ok=false;
     try{await navigator.clipboard.writeText(txt);ok=true}catch(e){const t=document.createElement('textarea');t.value=txt;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();try{ok=document.execCommand('copy')}catch(e2){}t.remove()}
     btn.classList.toggle('ok',ok);btn.innerHTML=(ok?icoOk:icoCopy)+`<span>${ok?'Kopyalandı':'Kopyalanamadı'}</span>`;
     setTimeout(()=>{btn.classList.remove('ok');btn.innerHTML=icoCopy+'<span>Kopyala</span>'},1800)

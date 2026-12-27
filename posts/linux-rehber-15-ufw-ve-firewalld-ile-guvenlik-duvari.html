@@ -52,7 +52,7 @@ sudo ufw allow 443/tcp                        # web (HTTPS)
 sudo ufw allow 6000:6010/tcp                  # port aralığı
 sudo ufw allow from 192.168.1.0/24            # yerel ağdan her şeye izin
 sudo ufw allow from 192.168.1.50 to any port 22 proto tcp   # yalnızca bir IP'den SSH
-sudo ufw deny from 203.0.113.7                # bir IP'yi engelle
+sudo ufw insert 1 deny from 203.0.113.7       # bir IP'yi engelle (listenin başına ekler)
 sudo ufw limit OpenSSH                        # kısa sürede çok deneme yapan IP'leri sınırla
 sudo ufw app list                             # hazır uygulama profilleri</pre>
 <h2 id="b4">ufw: kural silme ve kapatma</h2>
@@ -61,6 +61,7 @@ sudo ufw delete 3           # 3 numaralı kuralı sil
 sudo ufw delete allow 80/tcp
 sudo ufw disable            # güvenlik duvarını kapat (kurallar silinmez)
 sudo ufw reset              # tüm kuralları sil ve kapat</pre>
+<p><b>Sıra önemlidir:</b> ufw kuralları yukarıdan aşağıya dener ve ilk eşleşen kuralı uygular. Engelleme kuralını düz <code>ufw deny from ...</code> ile eklerseniz listenin sonuna gider; daha önce <code>allow 80/tcp</code> yazdıysanız o adres web sunucunuza erişmeye devam eder. <code>insert 1</code> kuralı en başa koyar (listede henüz hiç kural yoksa <code>insert 1</code> olmadan yazın). <code>OpenSSH</code> profili yalnızca SSH sunucusu kuruluysa bulunur; "profil bulunamadı" hatası alırsanız <code>sudo ufw allow 22/tcp</code> kullanın.</p>
 <p>Masaüstünde komut satırı yerine grafik arayüz isteyenler için <b>gufw</b> paketi vardır: <code>sudo apt install gufw</code>.</p>
 <h2 id="b5">firewalld: bölge (zone) mantığı</h2>
 <p>firewalld, ağ bağdaştırıcılarını <b>bölgelere</b> atar; her bölgenin kendi kuralları vardır. Varsayılan bölge çoğu sistemde <code>public</code>'tir.</p>

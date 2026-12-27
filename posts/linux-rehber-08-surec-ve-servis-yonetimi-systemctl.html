@@ -65,7 +65,7 @@ fg %1                  # ön plana getir
 nohup komut &amp;          # terminal kapansa da çalışsın
 disown %1              # işi terminalden ayır</pre>
 <h2 id="b6">Öncelik: nice ve renice</h2>
-<pre>nice -n 10 yedekleme.sh      # düşük öncelikle başlat (-20 en yüksek, 19 en düşük)
+<pre>nice -n 10 ./yedekleme.sh    # düşük öncelikle başlat (-20 en yüksek, 19 en düşük)
 renice 5 -p 1234              # çalışan sürecin önceliğini değiştir</pre><p>Negatif (yüksek) öncelik vermek için <code>sudo</code> gerekir.</p>
 <h2 id="b7">systemd ve servisler</h2>
 <p>Modern dağıtımların çoğu servisleri <code>systemd</code> ile yönetir. Servis tanımlarına “birim” (unit) denir ve <code>.service</code> uzantılıdır.</p><table><thead><tr><th>Komut</th><th>Açıklama</th></tr></thead><tbody><tr><td><code>systemctl status ssh</code></td><td>Durum ve son günlük satırları</td></tr><tr><td><code>sudo systemctl start ssh</code></td><td>Başlat</td></tr><tr><td><code>sudo systemctl stop ssh</code></td><td>Durdur</td></tr><tr><td><code>sudo systemctl restart ssh</code></td><td>Yeniden başlat</td></tr><tr><td><code>sudo systemctl reload ssh</code></td><td>Kesintisiz ayar yenile (destekleyen servisler)</td></tr><tr><td><code>sudo systemctl enable ssh</code></td><td>Açılışta otomatik başlat</td></tr><tr><td><code>sudo systemctl disable ssh</code></td><td>Açılışta başlatmayı kapat</td></tr><tr><td><code>sudo systemctl enable --now ssh</code></td><td>Hem etkinleştir hem hemen başlat</td></tr><tr><td><code>systemctl is-enabled ssh</code></td><td>Açılışta başlıyor mu?</td></tr><tr><td><code>systemctl list-units --type=service</code></td><td>Çalışan servisler</td></tr><tr><td><code>systemctl --failed</code></td><td>Hata veren servisler</td></tr></tbody></table><p>Servis adı dağıtıma göre değişebilir (Debian’da <code>ssh</code>, Fedora’da <code>sshd</code>).</p>
@@ -85,7 +85,7 @@ WantedBy=multi-user.target</pre><pre>sudo systemctl daemon-reload
 sudo systemctl enable --now benim.service</pre>
 <h2 id="b9">Günlükler: journalctl</h2>
 <table><thead><tr><th>Komut</th><th>Açıklama</th></tr></thead><tbody><tr><td><code>journalctl -e</code></td><td>Son kayıtlara git</td></tr><tr><td><code>journalctl -u ssh</code></td><td>Tek servisin kayıtları</td></tr><tr><td><code>journalctl -f</code></td><td>Canlı izle</td></tr><tr><td><code>journalctl -b</code></td><td>Bu açılıştan itibaren</td></tr><tr><td><code>journalctl -b -1</code></td><td>Bir önceki açılış</td></tr><tr><td><code>journalctl --since "1 hour ago"</code></td><td>Zaman aralığı</td></tr><tr><td><code>journalctl -p err</code></td><td>Yalnızca hata ve üstü</td></tr></tbody></table><pre>sudo journalctl -u nginx --since today -p warning
-dmesg | tail            # çekirdek iletileri
+sudo dmesg | tail       # çekirdek iletileri
 tail -f /var/log/syslog # klasik günlük dosyası</pre><p><code>/var/log/syslog</code> yalnızca rsyslog kurulu sistemlerde (ör. Ubuntu) bulunur; Fedora ve Arch gibi dağıtımlarda günlüklerin tamamı <code>journalctl</code> ile okunur. Filtreleme, önceki açılışın hatalarını bulma ve günlük boyutunu sınırlama <a href="linux-rehber-14-journalctl-ile-sistem-gunluklerini-okuma.html">journalctl ile sistem günlüklerini okuma</a> yazısında ayrıntılı anlatılır.</p>
 <h2 id="b10">Zamanlanmış görevler: cron</h2>
 <p><code>crontab -e</code> ile kullanıcıya özel görev tanımlanır. Her satırda beş zaman alanı ve komut bulunur.</p><pre># dk  saat  gün  ay  haftanın-günü  komut

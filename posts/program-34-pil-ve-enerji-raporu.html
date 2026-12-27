@@ -52,7 +52,9 @@
 setlocal EnableExtensions EnableDelayedExpansion
 title [ BATTERY CHECK ] Pil ve Enerji Raporu
 color 0B
-set "HEDEF=%USERPROFILE%\Desktop\Enerji_Raporlari"
+rem Masaustu klasorunu bul (OneDrive kullananlarda yeri farkli olabilir)
+for /f "delims=" %%d in ('powershell -NoProfile -Command "[Environment]::GetFolderPath('Desktop')"') do set "MASAUSTU=%%d"
+set "HEDEF=%MASAUSTU%\Enerji_Raporlari"
 if not exist "%HEDEF%" mkdir "%HEDEF%"
 
 net session &gt;nul 2&gt;&amp;1 &amp;&amp; (set "YONETICI=1") || (set "YONETICI=0")

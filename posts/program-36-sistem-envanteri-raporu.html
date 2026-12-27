@@ -55,7 +55,9 @@ setlocal EnableExtensions
 chcp 65001 &gt;nul
 title [ INVENTORY ] Sistem Envanteri Raporu
 color 0B
-set "RAPOR=%USERPROFILE%\Desktop\Sistem_Envanteri.txt"
+rem Masaustu klasorunu bul (OneDrive kullananlarda yeri farkli olabilir)
+for /f "delims=" %%d in ('powershell -NoProfile -Command "[Environment]::GetFolderPath('Desktop')"') do set "MASAUSTU=%%d"
+set "RAPOR=%MASAUSTU%\Sistem_Envanteri.txt"
 set "PS=powershell -NoProfile -ExecutionPolicy Bypass -Command"
 
 cls

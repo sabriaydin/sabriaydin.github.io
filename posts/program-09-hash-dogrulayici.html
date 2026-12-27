@@ -90,7 +90,10 @@ set "HASH=%HASH: =%"
 echo %HASH%| findstr /r "^[0-9a-fA-F][0-9a-fA-F]*$" &gt;nul || goto :hash_hata
 
 echo.
-echo [+] Dosya     : %DOSYA%
+rem Yolda ozel karakter (ornegin ve isareti) olabilir; !DOSYA! ile guvenle yazdirilir
+setlocal EnableDelayedExpansion
+echo [+] Dosya     : !DOSYA!
+endlocal
 echo [+] Algoritma : %ALG%
 echo [+] Ozet      : %HASH%
 echo.
@@ -110,7 +113,10 @@ goto :kayit
 echo [+] DOGRULANDI: Dosya butunlugu saglandi.
 
 :kayit
-&gt;&gt;"%~dp0hash_kayitlari.txt" echo %DATE% %TIME:~0,8% ^| %ALG% ^| %HASH% ^| %DOSYA%
+set "KAYIT=%~dp0hash_kayitlari.txt"
+setlocal EnableDelayedExpansion
+&gt;&gt;"!KAYIT!" echo %DATE% %TIME:~0,8% ^| %ALG% ^| %HASH% ^| !DOSYA!
+endlocal
 echo.
 echo [i] Sonuc su dosyaya eklendi: %~dp0hash_kayitlari.txt
 echo.
@@ -136,7 +142,8 @@ exit /b 1</pre>
 <li><b>Boşlukların temizlenmesi:</b> Bazı Windows sürümleri özeti bayt aralarında boşlukla yazar. <code>%HASH: =%</code> boşlukları siler.</li>
 <li><b>Biçim kontrolü:</b> <code>findstr /r "^[0-9a-fA-F][0-9a-fA-F]*$"</code> çıktının gerçekten onaltılık bir özet olduğunu doğrular; hata mesajı özet sanılmaz.</li>
 <li><b>Karşılaştırma:</b> <code>if /i</code> büyük/küçük harf farkını yok sayar; çünkü özet değerleri hem büyük hem küçük harfle yazılabilir.</li>
-<li><b>Kayıt:</b> <code>&gt;&gt;"%~dp0hash_kayitlari.txt"</code> sonuçları betiğin bulunduğu klasördeki dosyaya ekler.</li>
+<li><b>Kayıt:</b> <code>%~dp0hash_kayitlari.txt</code> yolu <code>KAYIT</code> değişkenine alınır ve <code>&gt;&gt;</code> ile sonuçlar betiğin bulunduğu klasördeki bu dosyaya eklenir.</li>
+<li><b><code>!DOSYA!</code>:</b> Dosya yolu ekrana <code>%DOSYA%</code> ile yazılsaydı, <code>Tom &amp; Jerry.zip</code> gibi bir adda <code>&amp;</code> işaretinden sonrası ayrı bir komut olarak çalıştırılırdı. Gecikmeli genişletme bunu önler. Adında <code>&amp;</code> olup boşluk olmayan bir dosyayı sürükleyip bırakırsanız yol eksik gelir; bu durumda betiği çift tıklayıp yolu elle yazın.</li>
 </ul>
 <h2 id="b4">Sonuçların yorumlanması</h2>
 <ul>

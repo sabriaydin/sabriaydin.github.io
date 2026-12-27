@@ -81,6 +81,10 @@ window.SITE = {
     guvenlik: ['#b71c1c', '#ef5350'], gelistirici: ['#283593', '#7986cb'], eklentiler: ['#00838f', '#4dd0e1'], araclar: ['#c2410c', '#fb923c']
   },
 
+  // Ders serileri: bu kategorilerde yazı altındaki "Önceki / Sonraki" bağlantıları dosya adındaki ders numarasını izler (egitim-14 -> egitim-15).
+  // Diğer kategorilerde ana sayfadaki tarih sırası kullanılır.
+  seri: ['batch', 'html'],
+
   // Ana sayfa vitrini (yalnızca ilk sayfada, arama/kategori seçili değilken görünür)
   // baslik: karşılama başlığı; \n satır kırar. Üstünde yazı ve araç sayıları otomatik gösterilir.
   vitrin: {

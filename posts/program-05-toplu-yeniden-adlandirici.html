@@ -42,7 +42,7 @@
 <li>Yeni adın başlangıcını (<code>tatil_</code>) ve dosya uzantısını (<code>jpg</code>) yazın. Önizlemeyi kontrol edip <code>E</code> ile onaylayın.</li>
 </ol>
 <pre>@echo off
-setlocal EnableDelayedExpansion
+setlocal DisableDelayedExpansion
 title Toplu Yeniden Adlandirici
 
 echo ==========================================
@@ -71,10 +71,14 @@ echo Onizleme:
 echo.
 set "SAYAC=0"
 for /f "delims=" %%f in ('dir /b /a-d "*.%UZANTI%" 2^&gt;nul') do (
-    if /i not "%%f"=="%~nx0" (
+    if /i not "%%f"=="%~nx0" if /i not "%%f"=="geri_al.bat" (
         set /a SAYAC+=1
+        set "ESKI=%%f"
+        set "UZ=%%~xf"
+        setlocal EnableDelayedExpansion
         set "NO=000!SAYAC!"
-        echo   %%f   yeni adi:   !ONEK!!NO:~-3!%%~xf
+        echo   !ESKI!   yeni adi:   !ONEK!!NO:~-3!!UZ!
+        endlocal
     )
 )
 if %SAYAC%==0 goto :dosya_yok
@@ -90,17 +94,26 @@ rem Geri alma dosyasini baslat
 set "SAYAC=0"
 set "BASARILI=0"
 for /f "delims=" %%f in ('dir /b /a-d "*.%UZANTI%" 2^&gt;nul') do (
-    if /i not "%%f"=="%~nx0" (
+    if /i not "%%f"=="%~nx0" if /i not "%%f"=="geri_al.bat" (
         set /a SAYAC+=1
+        set "ESKI=%%f"
+        set "UZ=%%~xf"
+        setlocal EnableDelayedExpansion
         set "NO=000!SAYAC!"
-        set "YENI=!ONEK!!NO:~-3!%%~xf"
+        set "YENI=!ONEK!!NO:~-3!!UZ!"
         if exist "!YENI!" (
             echo Atlandi, bu ad zaten var: !YENI!
         ) else (
-            ren "%%f" "!YENI!"
-            &gt;&gt;"geri_al.bat" echo ren "!YENI!" "%%f"
-            set /a BASARILI+=1
+            rem Geri alma dosyasinda yuzde isareti iki kez yazilmali
+            set "G_ESKI=!ESKI:%%=%%%%!"
+            set "G_YENI=!YENI:%%=%%%%!"
+            ren "!ESKI!" "!YENI!" &amp;&amp; (
+                &gt;&gt;"geri_al.bat" echo ren "!G_YENI!" "!G_ESKI!"
+            ) || echo Adlandirilamadi: !ESKI!
         )
+        endlocal
+        rem Eski ad artik yoksa islem basarilidir
+        if not exist "%%f" set /a BASARILI+=1
     )
 )
 
@@ -144,22 +157,22 @@ pause
 exit /b 0</pre>
 <h2 id="b2">Kod nasıl çalışıyor?</h2>
 <ul>
-<li><b>Gecikmeli genişletme</b>: <code>setlocal EnableDelayedExpansion</code> ile döngü içinde değişen değerler <code>!SAYAC!</code> biçiminde okunur. Bu olmadan sayaç her seferinde aynı sayıyı gösterirdi. Konunun ayrıntısı <a href="egitim-10-ileri-seviye.html">gecikmeli değişken ve kaçış karakterleri</a> rehberinde.</li>
+<li><b>Gecikmeli genişletme</b>: <code>setlocal EnableDelayedExpansion</code> ile döngü içinde değişen değerler <code>!SAYAC!</code> biçiminde okunur. Bu olmadan sayaç her seferinde aynı sayıyı gösterirdi. Özellik, dosya adı <code>ESKI</code> değişkenine alındıktan sonra açılıp <code>endlocal</code> ile kapatılır; baştan açık olsaydı adında ünlem (!) bulunan dosyaların adı bozulurdu. Konunun ayrıntısı <a href="egitim-10-ileri-seviye.html">gecikmeli değişken ve kaçış karakterleri</a> rehberinde.</li>
 <li><b>Sıfırlı numara</b>: <code>NO=000!SAYAC!</code> değişkenin başına üç sıfır ekler (0007 gibi), <code>!NO:~-3!</code> ise sondan 3 karakteri alır (007). Böylece dosyalar Gezgin'de doğru sırada dizilir. <code>:~</code> ile metinden parça alma <a href="egitim-13-metin-islemleri.html">metin işlemleri</a> rehberinde anlatılıyor.</li>
 <li><b>Uzantı korunur</b>: <code>%%~xf</code> dosyanın gerçek uzantısını verir. <code>jpg</code> yazsanız bile adı <code>.JPG</code> olan dosya adını <code>.JPG</code> olarak bırakır.</li>
-<li><b>Güvenlik</b>: Yeni ad zaten varsa (<code>if exist</code>) dosyanın üzerine yazmaz, atlar. Çalışan script'in kendisi de listeden çıkarılır.</li>
+<li><b>Güvenlik</b>: Yeni ad zaten varsa (<code>if exist</code>) dosyanın üzerine yazmaz, atlar. Çalışan script'in kendisi ve <code>geri_al.bat</code> da listeden çıkarılır.</li>
 <li><b>Geri alma dosyası</b>: Her başarılı işlemde <code>ren "yeni" "eski"</code> satırı <code>geri_al.bat</code> içine yazılır. Çalıştırınca tüm adlar eski haline döner.</li>
 <li><b>Temizlik</b>: Tırnaklı yol yapıştırsanız bile <code>%KLASOR:"=%</code> tırnakları temizler, uzantıya yanlışlıkla nokta yazsanız (<code>.jpg</code>) <code>%UZANTI:.=%</code> noktayı siler.</li>
 </ul>
 <h2 id="b3">Özelleştirme</h2>
 <ul>
 <li>Üç haneli numara yerine dört hane için <code>NO=0000!SAYAC!</code> ve <code>!NO:~-4!</code> yazın. 999'dan fazla dosya varsa bunu yapmalısınız.</li>
-<li>Sıra numarası yerine dosyaların tümüne ön ek eklemek isterseniz <code>YENI</code> satırını <code>set "YENI=!ONEK!%%f"</code> yapın.</li>
+<li>Sıra numarası yerine dosyaların tümüne ön ek eklemek isterseniz <code>YENI</code> satırını <code>set "YENI=!ONEK!!ESKI!"</code> yapın.</li>
 <li>Aynı işi alt klasörlerdeki dosyalar için yapmak isterseniz bu program yeterli değildir; her klasörde ayrı çalıştırın.</li>
-<li>Uzantı olarak <code>bat</code> girerseniz programın ürettiği <code>geri_al.bat</code> dosyası da listeye girebilir; bu programı .bat dosyalarını adlandırmak için kullanmayın.</li>
+<li>Programı aynı klasörde ikinci kez çalıştırırsanız <code>geri_al.bat</code> yeniden oluşturulur ve yalnızca son işlemi geri alır. Önceki dosyayı saklamak isterseniz adını değiştirin.</li>
 <li>Bul-değiştir, ön ek veya son ek gibi farklı kurallar gerekiyorsa <a href="arac-03-toplu-dosya-yeniden-adlandirma.html">toplu dosya yeniden adlandırma komutu oluşturucu</a> aracıyla hazır komut üretebilirsiniz. Grafik arayüz tercih ederseniz <a href="ucretsiz-24-microsoft-powertoys.html">Microsoft PowerToys</a> içindeki PowerRename aynı işi önizlemeyle yapar.</li>
 </ul>
-<blockquote>Dikkat: Sıralama, dosya adlarının alfabetik sırasına göredir. Dosya adında ünlem işareti (!) varsa o dosya atlanabilir veya yanlış adlandırılabilir. Yeni adın başlangıcında şu karakterleri kullanmayın: \ / : * ? " &lt; &gt; |. İlk denemenizi mutlaka dosyalarınızın bir kopyası üzerinde yapın.</blockquote>
+<blockquote>Dikkat: Sıralama, dosya adlarının alfabetik sırasına göredir. Yeni adın başlangıcında şu karakterleri kullanmayın: \ / : * ? " &lt; &gt; |. İlk denemenizi mutlaka dosyalarınızın bir kopyası üzerinde yapın.</blockquote>
 </div>
 </article>
 </main>

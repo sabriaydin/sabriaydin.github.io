@@ -54,7 +54,9 @@
 setlocal EnableExtensions
 title [ AUTOSTART AUDIT ] Baslangic ve Zamanlanmis Gorev Denetimi
 color 0A
-set "RAPOR=%USERPROFILE%\Desktop\baslangic_denetimi.txt"
+rem Masaustu klasorunu bul (OneDrive kullananlarda yeri farkli olabilir)
+for /f "delims=" %%d in ('powershell -NoProfile -Command "[Environment]::GetFolderPath('Desktop')"') do set "MASAUSTU=%%d"
+set "RAPOR=%MASAUSTU%\baslangic_denetimi.txt"
 
 cls
 echo.

@@ -104,6 +104,7 @@ mark{padding:0 .12em;border-radius:3px;background:rgba(227,179,65,.32);color:#ff
 /* Ana sayfa: vitrinin alt çizgisi listeyi ayırır; liste hemen başlar, ilk yazıda ikinci bir çizgi olmaz */
 #vitrin:not([hidden]):not(:empty)+.pg{padding-top:0}
 #vitrin:not([hidden]):not(:empty)+.pg #list>.card:first-child{border-top:0}
+.fh{margin:0 0 10px;font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.12;letter-spacing:-.03em;font-weight:800;overflow-wrap:anywhere}
 .status{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-bottom:22px;color:var(--mu);font:500 .92rem var(--m)}
 .status a{color:var(--ac);border-bottom:1px solid currentColor}
 

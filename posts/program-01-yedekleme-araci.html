@@ -66,7 +66,7 @@ echo.
 echo Yedekleme basliyor, lutfen bekle...
 echo.
 
-robocopy "%KAYNAK%" "%TAM_HEDEF%" /E /R:2 /W:2 /NP /TEE /LOG+:"%HEDEF%\yedek_log.txt"
+robocopy "%KAYNAK%" "%TAM_HEDEF%" /E /XJ /R:2 /W:2 /NP /TEE /LOG+:"%HEDEF%\yedek_log.txt"
 set "SONUC=%errorlevel%"
 if %SONUC% GEQ 8 goto :kopya_hata
 
@@ -107,7 +107,7 @@ exit /b %SONUC%</pre>
 <ul>
 <li><b>AYARLAR</b>: Yedeklenecek klasör (<code>KAYNAK</code>), yedeklerin toplanacağı yer (<code>HEDEF</code>) ve kaç yedeğin saklanacağı (<code>SAKLANACAK</code>). Başka hiçbir satıra dokunmanız gerekmez.</li>
 <li><b>Tarih damgası</b>: <code>%date%</code> ve <code>%time%</code> bölgesel ayara göre değiştiği için bunun yerine PowerShell'e saati sorarız. Çıktı <code>2026-10-13_21-30</code> gibi her bilgisayarda aynı biçimde gelir. Bu yöntemin ayrıntıları <a href="egitim-15-tarih-saat.html">Batch'te tarih ve saat işlemleri</a> rehberinde anlatılıyor.</li>
-<li><b>robocopy</b>: Windows'un yerleşik kopyalama aracıdır. <code>/E</code> alt klasörleri de alır, <code>/R:2 /W:2</code> hata durumunda 2 kez, 2 saniye arayla yeniden dener, <code>/LOG+</code> ve <code>/TEE</code> ile hem ekrana hem kayıt dosyasına yazar.</li>
+<li><b>robocopy</b>: Windows'un yerleşik kopyalama aracıdır. <code>/E</code> alt klasörleri de alır, <code>/XJ</code> bağlantı (junction) klasörlerini atlar, <code>/R:2 /W:2</code> hata durumunda 2 kez, 2 saniye arayla yeniden dener, <code>/LOG+</code> ve <code>/TEE</code> ile hem ekrana hem kayıt dosyasına yazar. <code>/XJ</code> önemlidir: Belgeler klasöründe "My Music" gibi gizli ve erişime kapalı bağlantılar bulunur; bu seçenek olmadan robocopy bunlarda "Erişim engellendi" hatası alır ve dosyalar kopyalansa bile program hata bildirir.</li>
 <li><b>Hata kodu</b>: robocopy 0-7 arasındaki kodları "başarılı" sayar (dosya kopyalandı, değişiklik yok gibi). <b>8 ve üstü</b> gerçek hatadır; bu yüzden <code>if %SONUC% GEQ 8</code> ile kontrol edilir. Hata kodlarıyla çalışmanın genel kuralları için <a href="egitim-08-hata-yonetimi.html">hata yönetimi ve log tutma</a> rehberine bakabilirsiniz.</li>
 <li><b>Eski yedekleri silme</b>: <code>dir /b /ad /o-n</code> yedek klasörlerini en yeniden en eskiye sıralar. <code>skip=5</code> ilk 5 satırı atlar; geriye kalanlar (en eskiler) silinir. Klasör adları tarihle başladığı için sıralama adla yapılabilir.</li>
 </ul>

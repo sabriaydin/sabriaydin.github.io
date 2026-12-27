@@ -80,7 +80,7 @@
 <ol>
 <li>Sistemi güncelleyin:
 <pre>sudo dnf upgrade</pre></li>
-<li>Ek paketler gerekiyorsa CRB deposunu ve EPEL’i etkinleştirin:
+<li>Ek paketler gerekiyorsa CRB deposunu ve EPEL’i etkinleştirin (8 serisinde <code>crb</code> yerine <code>powertools</code> yazılır):
 <pre>sudo dnf config-manager --set-enabled crb
 sudo dnf install epel-release</pre></li>
 <li>SSH için anahtarla giriş ayarlayın; firewalld’de yalnızca kullandığınız servislere izin verin ve SELinux’u kapatmak yerine doğru biçimde yapılandırın.</li>

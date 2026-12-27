@@ -53,6 +53,8 @@ const metaTag = (html, name) => {
 };
 
 const posts = [];
+// Site içi arama: her yazının metninde geçen kelimeler (yayında posts/arama.json olur; tarayıcı yüzlerce sayfa yerine tek dosya indirir)
+const arama = {};
 const files = fs.readdirSync(POSTS_DIR).filter(f => f.endsWith('.html') && !f.startsWith('_')).sort();
 for (const f of files) {
   const id = f.slice(0, -5);
@@ -74,9 +76,10 @@ for (const f of files) {
   if (!date || isNaN(new Date(date + 'T12:00:00'))) problems.push('tarih YIL-AY-GÜN biçiminde olmalı (örn. 2026-10-13 veya 2026-10-13 14:30)');
   if (problems.length) { warn(`posts/${f} listeye eklenmedi: ${problems.join('; ')}`); continue; }
 
-  const b = html.match(/<div class="body">([\s\S]*?)<\/div>\s*<\/article>/);
+  const b = html.match(/<div class="body"[^>]*>([\s\S]*?)<\/article>/);
   const text = b ? decode(b[1].replace(/<!--px-->[\s\S]*?<!--\/px-->/g, ' ').replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ')) : '';
   posts.push({ id, title, cat, date, time, pin: ['kategori', 'ana', 'hepsi'].includes(metaTag(html, 'sabit')) ? metaTag(html, 'sabit') : '', excerpt: desc });
+  arama[id] = [...new Set(text.split(/\s+/).map(w => w.replace(/^["'(\u201c\u2018]+|["')\u201d\u2019.,;:!?]+$/g, '').toLocaleLowerCase('tr')).filter(w => w.length > 1))].join(' ');
 }
 // En yeni yazı üstte: önce tarih ve saat, aynı anda yazılanlarda dosya adı (büyük numara önce)
 const key = p => p.date + ' ' + (p.time || '23:59');
@@ -121,6 +124,7 @@ const copyTree = (from, to) => {
 };
 copyTree(ROOT, OUT);
 fs.writeFileSync(path.join(OUT, 'posts', 'index.js'), manifest);
+fs.writeFileSync(path.join(OUT, 'posts', 'arama.json'), JSON.stringify(arama));
 if (!BASE) warn('--base verilmedi: sitemap.xml, feed.xml, canonical bağlantılar ve paylaşım görseli üretilmedi.');
 
 // Her yazıya arama motoru ve paylaşım etiketleri ile üst bölümü ekle

@@ -90,7 +90,7 @@ sudo nano /etc/fstab</pre>
 <pre>sudo systemctl daemon-reload
 sudo mount -a
 findmnt /mnt/veri</pre>
-<p><code>mount -a</code> hata vermiyorsa satır doğrudur. <code>nofail</code> seçeneği, disk takılı olmadığında sistemin açılışta takılmasını önler. Hatalı bir fstab satırı sistemi acil durum kipinde açabilir; bu yüzden düzenlemeden önce <code>sudo cp /etc/fstab /etc/fstab.yedek</code> ile yedek almak iyi bir alışkanlıktır.</p>
+<p><code>mount -a</code> hata vermiyor <b>ve</b> <code>findmnt</code> bağlanan diski gösteriyorsa satır doğrudur. <code>nofail</code> seçeneği, disk takılı olmadığında sistemin açılışta takılmasını önler; ancak bulunamayan aygıt için hata da yazdırmaz. Bu yüzden UUID'yi yanlış yazdıysanız <code>mount -a</code> sessiz kalır, <code>findmnt</code> ise boş çıktı verir. Hatalı bir fstab satırı sistemi acil durum kipinde açabilir; bu yüzden düzenlemeden önce <code>sudo cp /etc/fstab /etc/fstab.yedek</code> ile yedek almak iyi bir alışkanlıktır.</p>
 <h2 id="b7">Disk sağlığı ve dosya sistemi denetimi</h2>
 <pre>sudo apt install smartmontools        # Fedora: sudo dnf install smartmontools
 sudo smartctl -H /dev/sda             # genel sağlık: PASSED / FAILED

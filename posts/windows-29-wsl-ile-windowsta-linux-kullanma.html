@@ -78,7 +78,7 @@ wsl --update            # WSL'i günceller
 wsl --status            # varsayılan dağıtım ve sürüm bilgisi</pre>
 <p>Dağıtımın içindeki paketleri ayrıca güncellemeniz gerekir (Ubuntu ve Debian'da): <code>sudo apt update &amp;&amp; sudo apt upgrade</code>. Paket yönetimi için <a href="linux-rehber-07-paket-yonetimi-apt-dnf-pacman.html">paket yönetimi rehberine</a> bakabilirsiniz.</p>
 <h2 id="b7">Bellek ve işlemci sınırı</h2>
-<p>WSL 2 varsayılan olarak bilgisayardaki belleğin büyük bölümünü kullanabilir. Sınır koymak için <code>%UserProfile%\.wslconfig</code> dosyasını oluşturun (ör. <code>C:\Users\KullaniciAdi\.wslconfig</code>):</p>
+<p>WSL 2 varsayılan olarak bilgisayardaki belleğin en fazla yarısını kullanabilir. Sınır koymak için <code>%UserProfile%\.wslconfig</code> dosyasını oluşturun (ör. <code>C:\Users\KullaniciAdi\.wslconfig</code>):</p>
 <pre>[wsl2]
 memory=4GB
 processors=2</pre>
