@@ -76,7 +76,7 @@ Her yazıda `<!--kalip:head-->` … `<!--/kalip:head-->`, `<!--kalip:ust-->` …
 Node.js kurulu değilse `powershell -ExecutionPolicy Bypass -File scripts\denetle.ps1` derleme yapmadan depodaki HTML dosyalarını tarar. Kırık iç bağlantı ve eksik dosya, kırık çapa, yinelenen id, `noopener` olmadan `target="_blank"`, `http://` bağlantı, alt'sız görsel; yazılarda eksik kalıp/özet/kategori, kapanmayan etiket ve birden fazla h1; `tarih` biçimi, gelecek tarih ve aynı kategoride aynı güne düşen birden fazla yazı; `posts/index.js` ile dosyaların uyumu. Her türden ilk 25 kaydı gösterir, hepsi için `-Tum` eklenir. Sorun yoksa "Sorun bulunmadı." yazar.
 
 ## Proje ve program sayfaları (projeler/)
-- Her proje kendi klasöründe, kendi tasarımıyla durur (`projeler/oyunlar/`, `projeler/programlar/`, `projeler/diger/`). Menüde görünmesi için `assets/js/site.js` içindeki `menus` > `Projeler` bölümüne bir satır eklenir.
+- Her proje kendi klasöründe, kendi tasarımıyla durur (`projeler/programlar/`, `projeler/diger/`). Menüde görünmesi için `assets/js/site.js` içindeki `menus` > `Projeler` bölümüne bir satır eklenir.
 - Yeni proje sayfasında bulunması gerekenler: `<title>`, `description`, sayfada tek bir `<h1>`, `favicon` dosyaları ve "Bloga dön" bağlantısı. Eksikler `scripts/denetle.mjs` çıktısında görünür.
 - Yeni sayfanın canonical ve paylaşım etiketlerini alması için adresi `scripts/build.mjs` içindeki `EXTRA` listesine ekleyin.
 - İndirilecek dosyalar (`.rar` gibi) depoyu büyütür; GitHub Pages sitesi için toplam boyut 1 GB'ı aşmamalıdır. Çok büyüyen dosyalar GitHub Releases'e taşınıp sayfadaki bağlantı oraya verilebilir.
@@ -106,7 +106,7 @@ Node.js kurulu değilse `powershell -ExecutionPolicy Bypass -File scripts\denetl
 ## Neler hazır
 - Yeni yazı algılama: tek dosya yükle, liste, sitemap, RSS ve arama güncellensin
 - Ana sayfada sayfalama: 7'şerli sayfalar, Önceki/Sonraki düğmeleri, sayfa numaraları; kategori ve arama sonuçlarında da çalışır
-- Arama motoru ve sosyal medya paylaşımı için canonical, Open Graph, Twitter ve `BlogPosting` verisi; `sitemap.xml` (yazılar, araç, oyun ve hakkında sayfası dahil), `feed.xml`, `robots.txt`
+- Arama motoru ve sosyal medya paylaşımı için canonical, Open Graph, Twitter ve `BlogPosting` verisi; `sitemap.xml` (yazılar, araç, proje ve hakkında sayfası dahil), `feed.xml`, `robots.txt`
 - Sitede arama (üst çubuktaki kutu): yazarken "Bunu mu arıyorsunuz?" listesinde en uygun 6 yazı, Enter ile tüm sonuçlar; başlık, özet ve yazı metni; Türkçe karakterlerden bağımsız (zeka = zekâ), ok tuşlarıyla gezinme; masaüstünde `/` tuşu arama kutusuna odaklanır
 - Ana sayfa vitrini: yazı/araç sayılarıyla sade karşılama başlığı, hemen altında son yazılar listesi; son 21 günde yayımlanan yazılarda "Yeni" rozeti
 - Klavye ve ekran okuyucu desteği (içeriğe geç bağlantısı, açılır menü, odak göstergesi)

@@ -60,9 +60,6 @@ window.SITE = {
     {
       name: 'Projeler',
       items: [
-        { name: 'Oyunlar', items: [
-          { name: 'HungerMan', url: 'projeler/oyunlar/hungerman/' }
-        ] },
         { name: 'Yazılımlarım', items: [
           { name: 'GaleriX', url: 'projeler/programlar/galerix/' },
           { name: 'Parola Defteri', url: 'projeler/programlar/parola-defteri/' },
