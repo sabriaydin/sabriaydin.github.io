@@ -88,11 +88,13 @@ body {
 <p>Kullanıcıya sistem ayarından bağımsız seçim hakkı vermek için <code>html</code> öğesine bir <code>data-tema</code> özelliği eklenir:</p>
 <pre>&lt;button type="button" id="temaDugmesi" aria-pressed="false"&gt;Koyu tema&lt;/button&gt;</pre>
 <pre>:root[data-tema="koyu"] {
+  color-scheme: dark;    /* form öğeleri ve kaydırma çubukları da seçime uyar */
   --zemin: #1e1e21;
   --yazi: #e9e6e1;
   --kart: #2a2a2e;
 }
 :root[data-tema="acik"] {
+  color-scheme: light;
   --zemin: #ffffff;
   --yazi: #1c1c1e;
   --kart: #f3f1ed;

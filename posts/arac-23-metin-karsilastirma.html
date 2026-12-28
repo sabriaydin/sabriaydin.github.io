@@ -134,7 +134,7 @@ fc eski.txt yeni.txt
 fc /b dosya1.bin dosya2.bin
 
 # PowerShell
-Compare-Object (Get-Content eski.txt) (Get-Content yeni.txt)
+Compare-Object (Get-Content eski.txt -Encoding UTF8) (Get-Content yeni.txt -Encoding UTF8)
 
 # Linux
 diff -u eski.txt yeni.txt

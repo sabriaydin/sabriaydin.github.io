@@ -78,7 +78,9 @@
 <p>Ekran Görüntüleri klasörünü, OneDrive'a taşınmış olsa bile doğrudan açmak için <code>Win + R</code> ile şunu yazın:</p>
 <pre>shell:Screenshots</pre>
 <p>Panodaki görüntüyü Paint açmadan masaüstüne PNG olarak kaydetmek için Windows PowerShell 5.1'de:</p>
-<pre>(Get-Clipboard -Format Image).Save("$env:USERPROFILE\Desktop\ekran.png", [System.Drawing.Imaging.ImageFormat]::Png)</pre>
+<pre>$masaustu = [Environment]::GetFolderPath('Desktop')
+(Get-Clipboard -Format Image).Save("$masaustu\ekran.png", [System.Drawing.Imaging.ImageFormat]::Png)</pre>
+<p>İlk satır, masaüstü OneDrive'a taşınmış olsa bile doğru klasörü bulur. Panoda görüntü yoksa ikinci satır hata verir.</p>
 <h2 id="b7">Sık karşılaşılan sorunlar</h2>
 <ul>
 <li><b>PrtSc görüntüyü OneDrive'a kaydediyor veya başka bir program açılıyor</b>: OneDrive, ShareX, Lightshot gibi programlar PrtSc tuşunu devralabilir. OneDrive ayarlarındaki ekran görüntülerini kaydetme seçeneğini veya ilgili programın kısayol ayarını kapatın.</li>

@@ -56,7 +56,7 @@
 <pre>netsh wlan show profile name="EvAgi" key=clear</pre>
 <p>Çıktıdaki <b>Güvenlik ayarları</b> bölümünde yer alan <b>Anahtar İçeriği</b> (İngilizce sistemde <i>Key Content</i>) satırı şifredir. Satır görünmüyorsa komut istemini <b>yönetici olarak</b> açıp tekrar deneyin.</p>
 <p>Yalnızca şifre satırını görmek için:</p>
-<pre>netsh wlan show profile name="EvAgi" key=clear | findstr /i "Anahtar Key"</pre>
+<pre>netsh wlan show profile name="EvAgi" key=clear | findstr /c:"Anahtar " /c:"Key Content"</pre>
 <h2 id="b4">Kayıtlı ağları yönetme</h2>
 <table>
 <thead><tr><th>İşlem</th><th>Komut</th></tr></thead>

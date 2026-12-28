@@ -59,7 +59,7 @@ set "YIL=%BUGUN:~0,4%"
 set "AY=%BUGUN:~4,2%"
 set "GUN=%BUGUN:~6,2%"
 echo %GUN%.%AY%.%YIL%</pre>
-<blockquote>Eski rehberlerde tarih almak için <code>wmic os get localdatetime</code> komutu yer alır. WMIC, Microsoft tarafından kullanımdan kaldırılmıştır ve Windows 11 24H2 ile sonraki sürümlerde varsayılan olarak kurulu değildir; bu nedenle PowerShell kullanılmalıdır. Aynı bilgiyi WMI üzerinden almak gerekirse karşılığı <code>Get-CimInstance</code> cmdlet'idir: <code>powershell -NoProfile -Command "(Get-CimInstance Win32_OperatingSystem).LocalDateTime.ToString('yyyyMMddHHmmss')"</code> (WMIC'in verdiği <code>20261013213005</code> benzeri biçimi üretir). Ancak dosya adı için yukarıdaki <code>Get-Date -Format</code> yöntemi daha kısadır.</blockquote>
+<blockquote>Eski rehberlerde tarih almak için <code>wmic os get localdatetime</code> komutu yer alır. WMIC, 2026 güncellemeleriyle desteklenen Windows 11 sürümlerinden tamamen kaldırılmıştır; bu nedenle PowerShell kullanılmalıdır. Aynı bilgiyi WMI üzerinden almak gerekirse karşılığı <code>Get-CimInstance</code> cmdlet'idir: <code>powershell -NoProfile -Command "(Get-CimInstance Win32_OperatingSystem).LocalDateTime.ToString('yyyyMMddHHmmss')"</code> (WMIC'in verdiği <code>20261013213005</code> benzeri biçimi üretir). Ancak dosya adı için yukarıdaki <code>Get-Date -Format</code> yöntemi daha kısadır.</blockquote>
 <h2 id="b3">Geçen süreyi ölçme</h2>
 <p>Bir işlemin kaç saniye sürdüğünü ölçmek için başlangıç ve bitiş saatleri <b>yüzde saniyeye</b> çevrilip çıkarılır:</p>
 <pre>@echo off

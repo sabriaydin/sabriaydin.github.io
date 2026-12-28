@@ -126,7 +126,7 @@ $('js-temizle').onclick=()=>{$('js-g').value='';$('js-cikti').value='';$('js-hat
 </ul>
 <h2 id="b6">Komut satırında JSON</h2>
 <pre># PowerShell: dosyayı okuyup biçimlendirme
-Get-Content .\veri.json -Raw | ConvertFrom-Json | ConvertTo-Json -Depth 10
+Get-Content .\veri.json -Raw -Encoding UTF8 | ConvertFrom-Json | ConvertTo-Json -Depth 10
 
 # PowerShell 7: yalnızca geçerliliği denetleme (True / False)
 Get-Content .\veri.json -Raw | Test-Json
@@ -136,7 +136,7 @@ python -m json.tool veri.json
 
 # Linux: jq aracıyla biçimlendirme
 jq . veri.json</pre>
-<p>PowerShell'deki <code>ConvertTo-Json</code> komutu varsayılan olarak yalnızca 2 düzey derinliğe kadar yazar; iç içe veriler kesilmesin diye <code>-Depth</code> değeri verilmelidir.</p>
+<p>PowerShell'deki <code>ConvertTo-Json</code> komutu varsayılan olarak yalnızca 2 düzey derinliğe kadar yazar; iç içe veriler kesilmesin diye <code>-Depth</code> değeri verilmelidir. <code>-Encoding UTF8</code> ise Windows PowerShell 5.1'de Türkçe karakterlerin bozulmasını önler.</p>
 <blockquote>Web sayfalarında JSON'un en yaygın kullanımlarından biri tarayıcıda veri saklamaktır; örnek için <a href="html-27-localstorage-ile-veri-saklama.html">localStorage ile veri saklama</a> rehberine bakın. JSON dosyalarını renkli ve hata denetimli düzenlemek için <a href="ucretsiz-19-visual-studio-code.html">Visual Studio Code</a> kullanılabilir. Batch betiklerinden PowerShell komutu çağırmak için <a href="egitim-21-powershell-araclar.html">PowerShell ve yardımcı araçlar</a> rehberine bakın.</blockquote>
 <script src="../assets/js/arac.js"></script>
 </div>

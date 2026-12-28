@@ -85,7 +85,7 @@ d.addEventListener('click',e=>{if(e.target===d)d.close('iptal')});
 </tbody>
 </table>
 <h2 id="b4">form method="dialog" ile sonuç alma</h2>
-<p>Pencerenin içindeki bir <code>&lt;form method="dialog"&gt;</code> gönderildiğinde sayfa yenilenmez; pencere kapanır ve gönderen düğmenin <code>value</code> değeri <code>returnValue</code>'ya yazılır. Böylece "Kaydet" ve "Vazgeç" düğmeleri için ayrı ayrı JavaScript yazmanız gerekmez:</p>
+<p>Pencerenin içindeki bir <code>&lt;form method="dialog"&gt;</code> gönderildiğinde sayfa yenilenmez; pencere kapanır ve gönderen düğmenin <code>value</code> değeri <code>returnValue</code>'ya yazılır. Böylece "Kaydet" ve "Vazgeç" düğmeleri için ayrı ayrı JavaScript yazmanız gerekmez. Pencere Esc ile kapatılırsa <code>returnValue</code> değişmez ve önceki seçim olduğu gibi kalır; bu yüzden değeri her açılıştan önce sıfırlayın:</p>
 <pre>&lt;dialog id="onay"&gt;
   &lt;form method="dialog"&gt;
     &lt;p&gt;Dosya silinsin mi?&lt;/p&gt;
@@ -96,6 +96,10 @@ d.addEventListener('click',e=>{if(e.target===d)d.close('iptal')});
 
 &lt;script&gt;
   const onay = document.getElementById('onay');
+  function sor() {            // pencereyi açmak için sor() çağrılır
+    onay.returnValue = '';    // önceki "evet" yanıtını temizle
+    onay.showModal();
+  }
   onay.addEventListener('close', () =&gt; {
     if (onay.returnValue === 'evet') console.log('Silme işlemi onaylandı');
   });

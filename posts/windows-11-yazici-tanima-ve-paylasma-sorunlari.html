@@ -67,7 +67,7 @@ Test-NetConnection 192.168.1.50 -Port 9100</pre>
 <pre>net stop spooler
 del /Q /F /S "%systemroot%\System32\spool\PRINTERS\*.*"
 net start spooler</pre>
-<p>Komutları yönetici terminalinde çalıştırın. Bu işlem yalnızca bekleyen yazdırma işlerini siler; yazıcılar ve sürücüler yerinde kalır. PowerShell'de aynı işi belirli bir yazıcı için şöyle yapabilirsiniz:</p>
+<p>Komutları yönetici olarak açılmış <b>Komut İstemi</b>'nde çalıştırın; <code>del</code> satırı PowerShell'de hata verir (Terminal'de PowerShell açıldıysa önce <code>cmd</code> yazıp Enter'a basın). Bu işlem yalnızca bekleyen yazdırma işlerini siler; yazıcılar ve sürücüler yerinde kalır. PowerShell'de aynı işi belirli bir yazıcı için şöyle yapabilirsiniz:</p>
 <pre>Get-PrintJob -PrinterName "Yazıcı Adı" | Remove-PrintJob
 Restart-Service -Name Spooler -Force</pre>
 <blockquote>İnternette eski bir güvenlik önerisi olarak "Yazdırma Biriktiricisi hizmetini devre dışı bırakın" tavsiyesine rastlayabilirsiniz. Bu, bilgisayarda yazdırmayı tamamen kapatır. Hizmetin başlangıç türü <b>Otomatik</b> olmalıdır; güvenlik için Windows'u güncel tutmak yeterlidir.</blockquote>

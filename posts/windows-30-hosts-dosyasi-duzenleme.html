@@ -45,8 +45,8 @@
 <li>Düzenlemeyi yapıp <b>Ctrl + S</b> ile kaydedin.</li>
 </ol>
 <p>Komut satırından açmak için yönetici Komut İstemi'nde: <code>notepad %WINDIR%\System32\drivers\etc\hosts</code></p>
-<p>Değişiklik yapmadan önce bir yedek almak iyi bir alışkanlıktır:</p>
-<pre>copy %WINDIR%\System32\drivers\etc\hosts %USERPROFILE%\Desktop\hosts.yedek</pre>
+<p>Değişiklik yapmadan önce kullanıcı klasörünüze bir yedek almak iyi bir alışkanlıktır (Komut İstemi'nde):</p>
+<pre>copy %WINDIR%\System32\drivers\etc\hosts "%USERPROFILE%\hosts.yedek"</pre>
 <h2 id="b3">Satır biçimi</h2>
 <p>Her satıra önce IP adresi, ardından en az bir boşluk veya sekme ve alan adı yazılır. <code>#</code> ile başlayan satırlar açıklamadır ve dikkate alınmaz.</p>
 <pre># IP adresi     alan adı
@@ -69,6 +69,7 @@
 ::1       projem.test</pre>
 <p>Yerel kullanım için <code>.test</code> veya <code>.localhost</code> gibi gerçek internette kullanılmayan ayrılmış uzantıları tercih edin. Gerçek bir alan adını (ör. bir bankanın adresini) yönlendirmek, o siteye erişemeyip kafa karışıklığı yaşamanıza yol açar.</p>
 <h2 id="b6">Değişikliği doğrulama</h2>
+<p>Komut İstemi'nde:</p>
 <pre>ipconfig /flushdns         &amp; rem DNS önbelleğini temizler
 ping projem.test           &amp; rem hangi IP'ye gidildiğini gösterir</pre>
 <p><code>nslookup</code> komutu hosts dosyasını <b>okumaz</b>, doğrudan DNS sunucusuna sorar; bu yüzden doğrulama için <code>ping</code> veya PowerShell'de <code>Resolve-DnsName projem.test</code> kullanın. Tarayıcılar kendi önbelleklerini tuttuğu için değişikliğin tarayıcıda görünmesi için tarayıcıyı kapatıp açmanız gerekebilir.</p>

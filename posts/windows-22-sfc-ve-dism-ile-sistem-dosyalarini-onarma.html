@@ -50,7 +50,7 @@
 <li><b>Terminal (Yönetici)</b> veya Windows 10'da <b>Windows PowerShell (Yönetici)</b> seçeneğini seçin.</li>
 <li>Kullanıcı Hesabı Denetimi penceresinde <b>Evet</b>'e tıklayın.</li>
 </ol>
-<p>Komutlar hem Komut İstemi'nde hem PowerShell'de aynı şekilde çalışır.</p>
+<p>Aşağıdaki DISM, SFC ve chkdsk komutları hem Komut İstemi'nde hem PowerShell'de aynı şekilde çalışır.</p>
 <h2 id="b3">Önerilen sıra</h2>
 <p>Microsoft'un da önerdiği yaygın yöntem, önce DISM ile onarım kaynağını sağlamlaştırıp ardından SFC çalıştırmaktır:</p>
 <pre>DISM /Online /Cleanup-Image /CheckHealth
@@ -77,8 +77,8 @@ sfc /scannow</pre>
 <tr><td>İstenen işlemi gerçekleştiremedi</td><td>Güvenli modda SFC çalıştırmayı deneyin.</td></tr>
 </tbody>
 </table>
-<p>SFC'nin hangi dosyaları onardığı <code>C:\Windows\Logs\CBS\CBS.log</code> dosyasına yazılır. Yalnızca SFC satırlarını ayıklamak için:</p>
-<pre>findstr /c:"[SR]" %windir%\Logs\CBS\CBS.log &gt; "%userprofile%\Desktop\sfc_sonuc.txt"</pre>
+<p>SFC'nin hangi dosyaları onardığı <code>C:\Windows\Logs\CBS\CBS.log</code> dosyasına yazılır. Yalnızca SFC satırlarını ayıklayıp kullanıcı klasörünüze kaydetmek için yönetici olarak açılmış <b>Komut İstemi</b>'nde (<code>%windir%</code> gibi değişkenler PowerShell'de çalışmaz):</p>
+<pre>findstr /c:"[SR]" %windir%\Logs\CBS\CBS.log &gt; "%userprofile%\sfc_sonuc.txt"</pre>
 <h2 id="b5">İnternet yoksa: ISO ile onarım</h2>
 <p>DISM, Windows Update'e ulaşamazsa kurulu sürümle aynı Windows ISO dosyasını kaynak olarak kullanabilir:</p>
 <ol>

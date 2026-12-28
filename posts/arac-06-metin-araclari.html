@@ -142,10 +142,10 @@ say();
 <h2 id="b5">Komut satırı karşılıkları</h2>
 <p>Bir metin dosyası üzerinde aynı işlemlerin bir kısmı komut satırından da yapılabilir:</p>
 <pre># PowerShell: satır, kelime ve karakter sayısı
-Get-Content .\metin.txt | Measure-Object -Line -Word -Character
+Get-Content .\metin.txt -Encoding UTF8 | Measure-Object -Line -Word -Character
 
 # PowerShell: satırları sıralayıp tekrarları silme (büyük/küçük harf ayrımı yapmaz)
-Get-Content .\liste.txt | Sort-Object -Unique | Set-Content .\liste-temiz.txt
+Get-Content .\liste.txt -Encoding UTF8 | Sort-Object -Unique | Set-Content .\liste-temiz.txt -Encoding UTF8
 
 # CMD: satırları sıralama
 sort liste.txt /o liste-sirali.txt

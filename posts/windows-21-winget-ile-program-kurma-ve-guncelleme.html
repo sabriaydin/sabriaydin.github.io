@@ -70,12 +70,10 @@ winget uninstall --id VideoLAN.VLC -e
 winget show --id VideoLAN.VLC</pre>
 <p><code>winget list</code> bilgisayarda kurulu tüm programları (winget ile kurulmamış olanlar dahil) listeler. <code>winget show</code> bir paketin yayıncısını, lisansını, resmî sitesini ve indirme adresini gösterir; kurmadan önce paketin doğru yayıncıya ait olduğunu bununla kontrol edebilirsiniz.</p>
 <h2 id="b6">Program listesini yeni bilgisayara taşıma</h2>
-<p>Format sonrası tüm programları yeniden kurmak için kurulu listeyi bir dosyaya aktarıp yeni sistemde içe aktarabilirsiniz:</p>
-<pre>:: Eski bilgisayarda
-winget export -o programlar.json
-
-:: Yeni bilgisayarda
-winget import -i programlar.json --accept-package-agreements --accept-source-agreements</pre>
+<p>Format sonrası tüm programları yeniden kurmak için kurulu listeyi bir dosyaya aktarıp yeni sistemde içe aktarabilirsiniz. Eski bilgisayarda:</p>
+<pre>winget export -o programlar.json</pre>
+<p>Oluşan dosyayı yeni bilgisayara kopyalayıp bulunduğu klasörde:</p>
+<pre>winget import -i programlar.json --accept-package-agreements --accept-source-agreements</pre>
 <p>Dışa aktarma yalnızca winget deposunda bulunan programları içerir. Dosyayı açıp istemediğiniz satırları silebilirsiniz.</p>
 <h2 id="b7">Toplu kurulum betiği</h2>
 <p>Sık kullandığınız programları bir <code>.bat</code> dosyasına yazarak yeni kurulumlarda tek tıkla kurabilirsiniz:</p>

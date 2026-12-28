@@ -55,6 +55,7 @@
 <pre>bcdedit /set {current} safeboot minimal
 bcdedit /set {current} safeboot network
 bcdedit /deletevalue {current} safeboot</pre>
+<p>Bu komutları PowerShell'de çalıştıracaksanız süslü parantezli bölümü tırnak içine alın: <code>bcdedit /deletevalue '{current}' safeboot</code>. Tırnaksız yazılırsa PowerShell bu bölümü değiştirir ve komut hata verir.</p>
 <h2 id="b2">Shift ile yeniden başlatma</h2>
 <ol>
 <li>Başlat menüsünde <b>Shift</b> tuşuna basılı tutarak <b>Yeniden Başlat</b>'a tıklayın.</li>
@@ -85,7 +86,7 @@ bcdedit /deletevalue {current} safeboot</pre>
 <p>Güvenli modda bilgisayar sorunsuz çalışıyorsa sorun büyük olasılıkla yüklü bir sürücü veya programdadır. Suçluyu bulmak için normal modda "temiz önyükleme" yapın: msconfig'in <b>Hizmetler</b> sekmesinde <b>Tüm Microsoft hizmetlerini gizle</b>'yi işaretleyip kalanları devre dışı bırakın, Görev Yöneticisi'nin <b>Başlangıç</b> sekmesinde de tüm programları kapatın. Ardından öğeleri birer birer açarak sorunu yeniden üreten programı bulun. İşiniz bitince <b>Genel</b> sekmesinde <b>Normal başlangıç</b>'ı seçin.</p>
 <h2 id="b5">Sık karşılaşılan sorunlar</h2>
 <ul>
-<li><b>Bilgisayar sürekli güvenli modda açılıyor</b>: msconfig'de <b>Güvenli önyükleme</b> işaretini kaldırın veya <code>bcdedit /deletevalue {current} safeboot</code> komutunu çalıştırın.</li>
+<li><b>Bilgisayar sürekli güvenli modda açılıyor</b>: msconfig'de <b>Güvenli önyükleme</b> işaretini kaldırın veya yönetici Komut İstemi'nde <code>bcdedit /deletevalue {current} safeboot</code> komutunu çalıştırın.</li>
 <li><b>Oturum açılamıyor</b>: Güvenli modda PIN, yüz veya parmak izi ile giriş çalışmayabilir. Microsoft hesabıyla giriyorsanız hesabın parolasını kullanın; parolayı hatırlamıyorsanız önce normal modda veya başka bir cihazdan sıfırlayın.</li>
 <li><b>Program kaldırılamıyor</b>: Windows Installer hizmeti güvenli modda çalışmadığı için bazı programlar burada kaldırılamaz. Sürücüleri Aygıt Yöneticisi'nden, programları ise normal modda kaldırmayı deneyin.</li>
 <li><b>F8 tuşu çalışmıyor</b>: Windows 10 ve 11'de F8 menüsü varsayılan olarak kapalıdır; hızlı açılış nedeniyle tuşa basmaya da zaman kalmaz. Yukarıdaki yöntemleri kullanın.</li>

@@ -73,10 +73,10 @@ rem Gizli dosyaları göster (1 = göster, 2 = gizle)
 reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" /v Hidden /t REG_DWORD /d 1 /f</pre>
 <p>Eski hâline döndürmek için <code>HideFileExt</code> değerini <code>1</code>, <code>Hidden</code> değerini <code>2</code> yapın. Kayıt defteri hakkında daha fazlası için <a href="egitim-18-kayit-defteri.html">Batch ile kayıt defteri işlemleri</a> yazısına bakabilirsiniz.</p>
 <h2 id="b6">Bir dosyayı gizlemek veya göstermek</h2>
-<p>Tek bir dosyanın gizli özniteliğini <code>attrib</code> komutuyla değiştirebilirsiniz:</p>
-<pre>attrib +h "C:\Users\Ad\Belgeler\notlar.txt"   &amp; rem gizle
-attrib -h "C:\Users\Ad\Belgeler\notlar.txt"   &amp; rem gizliliği kaldır
-attrib "C:\Users\Ad\Belgeler\*"               &amp; rem öznitelikleri listele</pre>
+<p>Tek bir dosyanın gizli özniteliğini <code>attrib</code> komutuyla Komut İstemi'nde değiştirebilirsiniz. Dosya Gezgini'nde "Belgeler" görünse de klasörün diskteki gerçek adı <code>Documents</code>'tır; <code>Ad</code> yerine kendi kullanıcı klasörünüzün adını yazın:</p>
+<pre>attrib +h "C:\Users\Ad\Documents\notlar.txt"   &amp; rem gizle
+attrib -h "C:\Users\Ad\Documents\notlar.txt"   &amp; rem gizliliği kaldır
+attrib "C:\Users\Ad\Documents\*"               &amp; rem öznitelikleri listele</pre>
 <blockquote>Bir dosyayı gizlemek onu korumaz; gizli öğeleri gösteren herkes dosyayı görebilir. Gerçekten gizli kalması gereken dosyalar için <a href="windows-23-bitlocker-ile-disk-sifreleme.html">BitLocker</a> veya <a href="ucretsiz-34-veracrypt.html">VeraCrypt</a> gibi şifreleme yöntemleri kullanın.</blockquote>
 <h2 id="b7">USB bellekte dosyalar kayboldu mu?</h2>
 <p>Bazı USB virüsleri bellekteki dosyaları gizleyip yerlerine aynı adlı kısayollar koyar. Böyle bir durumda önce belleği <a href="windows-12-windows-defender-ile-virus-taramasi.html">Windows Defender ile tarayın</a>, ardından bellekteki öznitelikleri toplu olarak temizleyin (<code>E:</code> yerine kendi bellek harfinizi yazın):</p>

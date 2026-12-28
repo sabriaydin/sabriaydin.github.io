@@ -67,18 +67,20 @@
 netsh interface ipv4 add dnsservers name="Wi-Fi" address=1.0.0.1 index=2 validate=no</pre>
 <p>PowerShell ile aynı işlem:</p>
 <pre>Set-DnsClientServerAddress -InterfaceAlias "Wi-Fi" -ServerAddresses 1.1.1.1, 1.0.0.1</pre>
+<p>Bu komutlar yalnızca IPv4 için DNS ayarlar. Bağlantınızda IPv6 da varsa Windows, sağlayıcınızın IPv6 DNS sunucusunu kullanmaya devam edebilir; bu durumda seçtiğiniz hizmetin IPv6 adreslerini de tanımlayın.</p>
 <h2 id="b5">Şifreli DNS (DNS over HTTPS)</h2>
 <p>Normal DNS sorguları şifresizdir; aynı ağdaki biri veya servis sağlayıcınız hangi alan adlarını sorguladığınızı görebilir. <b>DNS over HTTPS (DoH)</b>, sorguları HTTPS ile şifreler. Windows 11, yukarıdaki tablodaki hizmetler gibi bilinen sunucular için DoH'u yerleşik olarak destekler:</p>
 <ul>
 <li>Ayarlar'da DNS'i el ile girdikten sonra <b>DNS over HTTPS</b> açılır listesinden <b>Açık (otomatik şablon)</b>'u seçin.</li>
-<li>Windows'un tanıdığı sunucuları görmek için: <code>netsh dns show encryption</code></li>
+<li>Windows'un tanıdığı sunucuları görmek için: <code>netsh dns show encryption</code> (Windows 10'da bulunmaz)</li>
 <li>Kaydettikten sonra Ayarlar'daki ağ özelliklerinde DNS adreslerinin yanında <b>(Şifrelenmiş)</b> ibaresi görünmelidir.</li>
 </ul>
 <p>Windows 10'da sistem genelinde DoH ayarı yoktur; tarayıcıların kendi ayarlarındaki "Güvenli DNS" seçeneği kullanılabilir.</p>
 <h2 id="b6">Önbelleği temizleme ve doğrulama</h2>
-<pre>ipconfig /flushdns                   &amp; rem DNS önbelleğini temizler
-ipconfig /all | findstr /i "DNS"     &amp; rem kullanılan DNS sunucularını gösterir
-nslookup ornek.com                   &amp; rem sorguyu hangi sunucunun yanıtladığını gösterir</pre>
+<p>Komut İstemi'nde:</p>
+<pre>ipconfig /flushdns                       &amp; rem DNS önbelleğini temizler
+netsh interface ipv4 show dnsservers     &amp; rem bağdaştırıcıların IPv4 DNS sunucularını gösterir
+nslookup ornek.com                       &amp; rem sorguyu hangi sunucunun yanıtladığını gösterir</pre>
 <h2 id="b7">Eski ayara dönme</h2>
 <p>Ayarlar'da <b>DNS sunucusu ataması</b>'nı tekrar <b>Otomatik (DHCP)</b> yapın ya da komutla:</p>
 <pre>netsh interface ipv4 set dnsservers name="Wi-Fi" source=dhcp</pre>

@@ -76,7 +76,7 @@ pause</pre>
 </tbody>
 </table>
 <h3>wmic yerine Get-CimInstance</h3>
-<p>Eski betiklerde sistem bilgisi almak için sıkça <code>wmic</code> komutu kullanılır. WMIC, Microsoft tarafından kullanımdan kaldırılmıştır ve Windows 11 24H2 ile sonraki sürümlerde varsayılan olarak kurulu değildir; bu nedenle <code>wmic</code> içeren betikler yeni bilgisayarlarda "tanınmayan komut" hatası verir. Aynı WMI sınıflarına PowerShell'deki <code>Get-CimInstance</code> ile ulaşılır:</p>
+<p>Eski betiklerde sistem bilgisi almak için sıkça <code>wmic</code> komutu kullanılır. WMIC, 2026 güncellemeleriyle desteklenen Windows 11 sürümlerinden tamamen kaldırılmıştır; bu nedenle <code>wmic</code> içeren betikler yeni bilgisayarlarda "tanınmayan komut" hatası verir. Aynı WMI sınıflarına PowerShell'deki <code>Get-CimInstance</code> ile ulaşılır:</p>
 <table>
 <thead><tr><th>Eski wmic komutu</th><th>PowerShell karşılığı</th></tr></thead>
 <tbody>

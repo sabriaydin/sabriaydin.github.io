@@ -55,6 +55,7 @@ git config --global init.defaultBranch main
 git --version</pre>
 <blockquote>GitHub'da e-posta adresini gizlemek isteniyorsa GitHub'ın verdiği <code>...@users.noreply.github.com</code> adresi kullanılabilir.</blockquote>
 <h2 id="b3">Yeni depo oluşturma ve ilk commit</h2>
+<p>Bu yazıdaki komutları PowerShell veya Git Bash'te çalıştırın. Komut İstemi (cmd) <code>#</code> ile başlayan açıklamaları tanımaz; orada yalnızca açıklamadan önceki bölümü yazın.</p>
 <pre>mkdir sayfam
 cd sayfam
 git init                      # klasörü Git deposu yapar
@@ -140,7 +141,7 @@ node_modules/
 <table>
 <thead><tr><th>Hata</th><th>Çözüm</th></tr></thead>
 <tbody>
-<tr><td><code>rejected ... fetch first</code> / <code>non-fast-forward</code></td><td>Uzak depoda yerelde olmayan commit'ler var. Önce <code>git pull</code>, sonra <code>git push</code> çalıştırılır.</td></tr>
+<tr><td><code>rejected ... fetch first</code> / <code>non-fast-forward</code></td><td>Uzak depoda yerelde olmayan commit'ler var. Önce <code>git pull</code>, sonra <code>git push</code> çalıştırılır. <code>git pull</code> "Need to specify how to reconcile divergent branches" hatası verirse <code>git pull --no-rebase</code> kullanılır; bu komut iki tarafın değişikliklerini birleştirir.</td></tr>
 <tr><td><code>fatal: not a git repository</code></td><td>Komut, <code>git init</code> yapılmamış bir klasörde çalıştırılıyor; doğru klasöre geçilmelidir.</td></tr>
 <tr><td><code>Author identity unknown</code></td><td><code>user.name</code> ve <code>user.email</code> ayarlanmamış; ilk ayar komutları çalıştırılır.</td></tr>
 <tr><td>Birleştirme çakışması (merge conflict)</td><td>İki dalda aynı satır değişmiş. Dosyadaki <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code>, <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> işaretleri arasından doğru sürüm bırakılıp işaretler silinir, ardından <code>git add</code> ve <code>git commit</code> yapılır.</td></tr>

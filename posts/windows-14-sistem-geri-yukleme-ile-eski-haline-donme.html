@@ -51,7 +51,7 @@ vssadmin resize shadowstorage /for=C: /on=C: /maxsize=10%</pre>
 <p>Komutla nokta oluşturmak ve var olan noktaları listelemek için (Windows PowerShell 5.1, yönetici olarak):</p>
 <pre>Checkpoint-Computer -Description "Sürücü kurulumu öncesi" -RestorePointType MODIFY_SETTINGS
 Get-ComputerRestorePoint</pre>
-<p>Windows, komutla oluşturulan noktalara varsayılan olarak 24 saatte bir izin verir; aynı gün ikinci komut uyarı vererek nokta oluşturmadan biter. Gerekirse Sistem Özellikleri penceresindeki <b>Oluştur</b> düğmesini kullanın. Bu komutlar PowerShell 7'de bulunmaz. Mevcut noktaları Komut İstemi'nde <code>vssadmin list shadows</code> ile de görebilirsiniz.</p>
+<p>Windows, komutla oluşturulan noktalara varsayılan olarak 24 saatte bir izin verir; aynı gün ikinci komut uyarı vererek nokta oluşturmadan biter. Gerekirse Sistem Özellikleri penceresindeki <b>Oluştur</b> düğmesini kullanın. Bu komutlar PowerShell 7'de bulunmaz. Mevcut noktaları yönetici Komut İstemi'nde <code>vssadmin list shadows</code> ile de görebilirsiniz.</p>
 <h2 id="b3">Geri yükleme</h2>
 <ol>
 <li>Aynı pencerede <b>Sistem Geri Yükleme</b> düğmesine basın (veya <code>Win + R</code> ile <code>rstrui</code> yazın).</li>

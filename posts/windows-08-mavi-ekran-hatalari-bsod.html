@@ -52,7 +52,7 @@
 <h2 id="b2">Çözüm adımları</h2>
 <ol>
 <li><b>Son değişikliği geri alın</b>: Mavi ekran yeni bir sürücü, program veya güncellemeden sonra başladıysa onu kaldırın ya da <a href="windows-14-sistem-geri-yukleme-ile-eski-haline-donme.html">sistem geri yükleme</a> yapın.</li>
-<li><b>Sistem dosyalarını onarın</b>: Yönetici terminalinde <code>sfc /scannow</code> ve ardından <code>DISM /Online /Cleanup-Image /RestoreHealth</code> çalıştırın (doğru sıra ve sonuçların yorumu için <a href="windows-22-sfc-ve-dism-ile-sistem-dosyalarini-onarma.html">SFC ve DISM yazısı</a>).</li>
+<li><b>Sistem dosyalarını onarın</b>: Yönetici terminalinde önce <code>DISM /Online /Cleanup-Image /RestoreHealth</code>, ardından <code>sfc /scannow</code> çalıştırın (sonuçların yorumu için <a href="windows-22-sfc-ve-dism-ile-sistem-dosyalarini-onarma.html">SFC ve DISM yazısı</a>).</li>
 <li><b>Sürücüleri güncelleyin</b>, özellikle ekran kartı ve yonga seti (<a href="windows-07-surucu-driver-guncelleme-ve-sorun-giderme.html">sürücü yazısı</a>).</li>
 <li><b>Belleği sınayın</b>: Başlat'ta <b>Windows Bellek Tanılama</b> yazıp çalıştırın (veya <b>Win + R</b> &gt; <code>mdsched</code>). Bilgisayar yeniden başlar ve testi yapar; sonuç Windows açıldığında bildirim olarak görünür. Hata çıkarsa bellek modüllerini tek tek takarak bozuk olanı bulun.</li>
 <li><b>Hız aşırtmayı kapatın</b>: UEFI ayarlarında açtığınız XMP/EXPO bellek profili veya işlemci/ekran kartı hız aşırtması kararsızlığa yol açabilir. Sorun bitene kadar varsayılan değerlere dönün.</li>

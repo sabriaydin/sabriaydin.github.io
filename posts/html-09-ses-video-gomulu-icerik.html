@@ -71,12 +71,14 @@
   width="560" height="315"
   src="https://www.youtube.com/embed/VIDEO_KODU"
   title="Video başlığı"
+  referrerpolicy="strict-origin-when-cross-origin"
   allowfullscreen&gt;
 &lt;/iframe&gt;</pre>
 <ul>
 <li><code>title</code>: Ekran okuyucular için iframe'in ne olduğunu söyler. Boş bırakmayın.</li>
 <li><code>src</code>: Gömülecek sayfanın adresi.</li>
 <li><code>allowfullscreen</code>: Tam ekran düğmesini açar.</li>
+<li><code>referrerpolicy</code>: Videonun hangi siteden açıldığını YouTube'a bildirir. Bu bilgi gitmezse oynatıcı "Hata 153" verebilir.</li>
 <li><code>loading="lazy"</code>: Sayfanın aşağısındaki iframe'lerin ancak ekrana yaklaşınca yüklenmesini sağlar; çok sayıda video gömülü sayfalarda hızı belirgin biçimde artırır (bkz. <a href="html-24-performans.html">sayfa performansı</a>).</li>
 </ul>
 <p>Eski gömme kodlarında görebileceğiniz <code>frameborder</code>, <code>scrolling</code> ve <code>marginwidth</code> gibi nitelikler güncel HTML'de eskimiştir; kenarlığı kaldırmak için CSS'te <code>border: 0</code> kullanın (aşağıdaki örnekte olduğu gibi).</p>
@@ -88,7 +90,7 @@
 &lt;/style&gt;
 
 &lt;div class="video-kutu"&gt;
-  &lt;iframe src="https://www.youtube.com/embed/VIDEO_KODU" title="Video başlığı" allowfullscreen&gt;&lt;/iframe&gt;
+  &lt;iframe src="https://www.youtube.com/embed/VIDEO_KODU" title="Video başlığı" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen&gt;&lt;/iframe&gt;
 &lt;/div&gt;</pre>
 <h2 id="b5">Dikkat edilecekler</h2>
 <ul>
@@ -97,7 +99,7 @@
 <li><b>Otomatik ses</b>: Sayfa açılır açılmaz ses çalan sayfalar kullanıcıyı rahatsız eder; <code>autoplay</code> kullanıyorsanız videoyu sessiz başlatın.</li>
 <li><b>Yol hataları</b>: Dosya <code>src</code> içindeki yolda yoksa oynatıcı boş görünür. <a href="html-04-gorseller.html">Görseller</a> dersindeki yol kurallarının aynısı geçerli.</li>
 </ul>
-<blockquote>Denemek için <a href="html-arac-02-html-onizleme.html">HTML Önizleme</a> aracına bir YouTube gömme kodu yapıştırıp çalıştığını görebilirsiniz.</blockquote>
+<blockquote>YouTube videosu, <a href="html-arac-02-html-onizleme.html">HTML Önizleme</a> aracının güvenli kutusunda veya çift tıklanarak açılan bir dosyada oynamayabilir. Gömme kodunu yayımlanmış sayfanızda deneyin.</blockquote>
 <p>Sonraki derste sayfanıza renk, yazı tipi ve düzen kazandıran <a href="html-10-css-giris.html">CSS'e giriş</a> yapacaksınız.</p>
 </div>
 </article>

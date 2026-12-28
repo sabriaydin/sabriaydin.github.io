@@ -69,7 +69,7 @@ cleanmgr /sagerun:1</pre>
 <ul>
 <li>Kullanmadığınız programları <b>Ayarlar &gt; Uygulamalar &gt; Yüklü uygulamalar</b>'dan (Windows 10'da <b>Ayarlar &gt; Uygulamalar &gt; Uygulamalar ve özellikler</b>) kaldırın.</li>
 <li>Büyük video ve arşivleri harici diske taşıyın.</li>
-<li>Hazırda Bekletme dosyası (hiberfil.sys) büyükse, yönetici terminalinde <code>powercfg /h off</code> ile kapatılabilir (hızlı başlatma da kapanır). Hızlı başlatmayı korumak istiyorsanız dosyayı küçültmek yeterlidir; geri açmak için <code>powercfg /h on</code> kullanılır:</li>
+<li>Hazırda Bekletme dosyası (hiberfil.sys) büyükse, yönetici terminalinde <code>powercfg /h off</code> ile kapatılabilir (hızlı başlatma da kapanır). Geri açmak için <code>powercfg /h on</code> kullanılır. Yalnızca hızlı başlatmayı kullanıyorsanız aşağıdaki komutla dosyayı küçültebilirsiniz; küçük dosya Hazırda Beklet seçeneğini desteklemez, bu seçeneği kullanıyorsanız çalıştırmayın (<code>powercfg /h /type full</code> eski haline döndürür):</li>
 </ul>
 <pre>powercfg /h /type reduced</pre>
 <ul>
