@@ -65,6 +65,9 @@ window.SITE = {
           { name: 'Parola Defteri', url: 'projeler/programlar/parola-defteri/' },
           { name: 'IPRadar', url: 'projeler/programlar/ip-radar/' }
         ] },
+        { name: 'Oyunlar', items: [
+          { name: 'HungerMan', url: 'https://sabriaydin.github.io/hungerman/' }
+        ] },
         { name: 'Diğer', items: [
           { name: 'GTA SA: Mod Paketi', url: 'projeler/diger/gtasa-50cleomodpaketi/' }
         ] }
